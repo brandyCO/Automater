@@ -91,12 +91,7 @@ def frame(t):
             r = (1 - q) * 2 + .4
             gg = np.exp(-((XX - x) ** 2 + (YY - y) ** 2) / (2 * r * r)) * (1 - q) * (1 - max(0, s - .7) / .4)
             out = out + gg[..., None] * np.array([1, .95, .85]) * sky[..., None]
-    # 31-33 moonlight breathes
-    s = sn(31)
-    if s > 0:
-        pulse = math.exp(-((sn(33) - .5) / .6) ** 2) * .3 if sn(33) > 0 else 0
-        glow = gaussian_filter(np.clip(out - .5, 0, 1), (20, 20, 0))
-        out = screen(out, np.array([.85, .9, 1]), glow * (min(1, s / 1.2) * .5 + pulse))
+    out = finale(out, t, tl, (.85, .9, 1))
     return np.clip(out, 0, 1)
 
 

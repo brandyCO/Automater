@@ -89,18 +89,13 @@ def frame(t):
         calm = 1 - mir
         dx = (np.sin(YY * .07 + t * 1.6) * (1 + 5 * calm) + wave * .6) * D
         breeze = sum(math.exp(-((sn(i) - 1) / .8) ** 2) for i in (28, 29, 30) if sn(i) > 0)
-        dx = dx + np.roll(wave, int(t * 40 * D) % W, 1) * 2.2 * breeze * D
+        dx = dx + np.roll(wave, int(t * 40 * D) % W, 1) * 4 * breeze * D
         src = warp(col, dx, 0)
         rev = np.clip((mir * 1.1 - (Y1 - 958) / 962) / .1, 0, 1)
         out = lay(out, src, layers['lake'] * rev)
         if breeze > 0:
-            out = screen(out, np.array([.9, .95, 1]), (layers['lake'] * np.clip(np.roll(wave, int(t * 40 * D) % W, 1) * .05, 0, .12) * breeze)[..., None])
-    # 31-33 alpenglow breathes
-    s = sn(31)
-    if s > 0:
-        pulse = math.exp(-((sn(33) - .5) / .6) ** 2) * .3 if sn(33) > 0 else 0
-        glow = gaussian_filter(np.clip(out - .5, 0, 1) * np.array([1, .7, .5]), (18, 18, 0))
-        out = screen(out, 1, glow * (min(1, s / 1.2) * .6 + pulse))
+            out = screen(out, np.array([.9, .95, 1]), (layers['lake'] * np.clip(np.roll(wave, int(t * 40 * D) % W, 1) * .12, 0, .3) * breeze)[..., None])
+    out = finale(out, t, tl, (1, .8, .6))
     return np.clip(out, 0, 1)
 
 

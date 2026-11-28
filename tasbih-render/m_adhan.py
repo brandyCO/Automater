@@ -74,14 +74,9 @@ def frame(t):
         out = lay(out, warp(img, sway, -dy), warp(m, sway, -dy) * ease_out(s / .5))
     # 26-30 the call echoes: a soft gold wave crosses the whole picture each tap
     for i in range(26, 31):
-        e = ring(tl.taps[i - 1], t, speed=650, width=110, k=.16)
+        e = ring(tl.taps[i - 1], t, speed=650, width=110, k=.32)
         if np.ndim(e): out = screen(out, np.array([1, .78, .4]), e[..., None])
-    # 31-33 the sun breathes
-    s = sn(31)
-    if s > 0:
-        pulse = math.exp(-((sn(33) - .5) / .6) ** 2) * .3 if sn(33) > 0 else 0
-        glow = gaussian_filter(np.clip(out - .55, 0, 1), (22, 22, 0))
-        out = screen(out, np.array([1, .85, .6]), glow * (min(1, s / 1.2) * .5 + pulse))
+    out = finale(out, t, tl, (1, .82, .5))
     return np.clip(out, 0, 1)
 
 

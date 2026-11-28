@@ -66,7 +66,7 @@ def motes(t, n, seed, region_mask, start, col=(1, .95, .75), rise=18, size=(1.5,
     for k, i in enumerate(idx):
         st = start + rng.uniform(0, .6)
         if t < st: continue
-        a = ease_out((t - st) / .6) * (.6 + .4 * math.sin(t * rng.uniform(1, 2.5) + k))
+        a = ease_out((t - st) / .6) * (.6 + .4 * math.sin(t * rng.uniform(1, 2.5) + k)) * (1 + 2.5 * math.exp(-((t - st - .1) / .12) ** 2))
         x = xs[i] + math.sin(t * .5 + k) * 6; y = ys[i] - (t - st) * rise
         if 0 <= int(y) < H and 0 <= int(x) < W:
             out[int(y), int(x)] += a * rng.uniform(*size) * 4
@@ -127,3 +127,46 @@ def lay(out, src, a):
 
 def nblur(a, m, s):
     return gaussian_filter(a * m[..., None], (s, s, 0)) / (gaussian_filter(m, s)[..., None] + 1e-4)
+
+
+_CX, _CY = W / 2, H * .45
+_DC = np.hypot(XX - _CX, YY - _CY)
+
+
+def finale(out, t, tl, col=(1, .9, .7), seed=1):
+    """Last three taps, each clearly visible: 31 a light sweep left to right, 32 right to left
+    (each leaves the picture a little richer), 33 the finale burst, then the picture breathes."""
+    col = np.array(col, np.float32)
+    out = np.clip(out, 0, 1)
+    lum = out @ np.array([.3, .55, .15], np.float32)
+    rich = 0
+    for i, d in ((tl.n - 2, 1), (tl.n - 1, -1)):
+        s = tl.since(i, t)
+        if s <= 0: continue
+        rich += ease_out(s / .9)
+        if s < 1.5:
+            pos = -250 + s / 1.2 * (W + 500)
+            proj = (XX if d > 0 else W - XX) + (YY - H / 2) * .3
+            band = np.exp(-((proj - pos) / 130) ** 2)
+            out = screen(out, col, (band * (.22 + .6 * lum ** 1.5))[..., None] * .9)
+    if rich:
+        m = out.mean(-1, keepdims=True)
+        out = np.clip(out + (out - m) * .07 * rich + .015 * rich * col, 0, 1)
+    s = tl.since(tl.n, t)
+    if s > 0:
+        ring = np.exp(-((_DC - s * 950) / 70) ** 2) * math.exp(-s / .9) * .9
+        flash = math.exp(-s / .3) * .3
+        out = screen(out, col, (ring + flash)[..., None])
+        rng = np.random.default_rng(seed)
+        sp = np.zeros((H, W), np.float32)
+        ys, xs = np.where(lum > np.quantile(lum, .8))
+        for k, j in enumerate(rng.choice(len(xs), 70)):
+            st = rng.uniform(0, .5); u = s - st
+            if u <= 0: continue
+            a = math.exp(-((u - .12) / .1) ** 2) * 1.6 + .35 * (.5 + .5 * math.sin(t * rng.uniform(1.5, 3) + k)) * min(1, u / .3)
+            sp[ys[j], xs[j]] += a
+        out = screen(out, np.ones(3, np.float32), (gaussian_filter(sp, 1.6) * 6 + gaussian_filter(sp, 6) * 4)[..., None])
+        breath = .5 + .5 * math.sin((s - .8) * 1.6)
+        glow = gaussian_filter(np.clip(out - .55, 0, 1), (16, 16, 0))
+        out = screen(out, col, glow * (.35 + .2 * breath * min(1, s / 1.5)))
+    return np.clip(out, 0, 1)

@@ -82,14 +82,9 @@ def frame(t):
     sw = sum(ease_out(sn(i) / 1.0) for i in range(26, 31)) / 5
     if sw > 0:
         band = np.exp(-(((X1 + (Y1 - 1300) * .6) - ((t * 140) % 1800 - 300)) / 220) ** 2)
-        out = screen(out, np.array([1, .9, .55]), (band * layers['grass'] * sheen_n * .12 * sw)[..., None])
-        out = screen(out, np.array([1, .92, .7]), (np.exp(-dsun / 420) * .25 * sw)[..., None])
-    # 31-33 morning glow
-    s = sn(31)
-    if s > 0:
-        pulse = math.exp(-((sn(33) - .5) / .6) ** 2) * .25 if sn(33) > 0 else 0
-        glow = gaussian_filter(np.clip(out - .6, 0, 1), (18, 18, 0))
-        out = screen(out, 1, glow * (min(1, s / 1.2) * .45 + pulse))
+        out = screen(out, np.array([1, .9, .55]), (band * layers['grass'] * sheen_n * .3 * sw)[..., None])
+        out = screen(out, np.array([1, .92, .7]), (np.exp(-dsun / 420) * .4 * sw)[..., None])
+    out = finale(out, t, tl, (1, .9, .65))
     return np.clip(out, 0, 1)
 
 

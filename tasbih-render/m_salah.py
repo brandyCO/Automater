@@ -71,21 +71,16 @@ def frame(t):
     lk = sum(ease_out(sn(i) / 1.0) for i in range(18, 23)) / 5
     if lk > 0:
         band = np.exp(-((X1 - ((t * 110) % 1700 - 300)) / 260) ** 2) * .5 + .5
-        out = screen(out, np.array([1, .8, .45]), (gold * band * lk * .3)[..., None])
+        out = screen(out, np.array([1, .8, .45]), (gold * band * lk * .6)[..., None])
     # 23-28 golden motes rise softly from the clouds
     for k, i in enumerate(range(23, 29)):
         if sn(i) > 0:
-            out = screen(out, 1, motes(t, 8, 70 + k, (clouds > .5) * (Y1 < 1400), tl.taps[i - 1], col=(1, .85, .55), rise=14) * .6)
+            out = screen(out, 1, motes(t, 18, 70 + k, (clouds > .5) * (Y1 < 1400), tl.taps[i - 1], col=(1, .85, .55), rise=14, size=(3, 6)) * 1.4)
     # 29-30 the horizon glows warmer
     hk = sum(ease_out(sn(i) / 1.2) for i in (29, 30)) / 2
     if hk > 0:
-        out = screen(out, np.array([1, .82, .5]), (np.exp(-((Y1 - 1000) / 220) ** 2) * hk * (.22 + .03 * math.sin(t * .8)))[..., None])
-    # 31-33 peace settles
-    s = sn(31)
-    if s > 0:
-        pulse = math.exp(-((sn(33) - .5) / .6) ** 2) * .25 if sn(33) > 0 else 0
-        glow = gaussian_filter(np.clip(out - .6, 0, 1), (18, 18, 0))
-        out = screen(out, 1, glow * (min(1, s / 1.2) * .45 + pulse))
+        out = screen(out, np.array([1, .82, .5]), (np.exp(-((Y1 - 1000) / 220) ** 2) * hk * (.38 + .04 * math.sin(t * .8)))[..., None])
+    out = finale(out, t, tl, (1, .85, .55))
     return np.clip(out, 0, 1)
 
 

@@ -117,16 +117,11 @@ def frame(t):
     # 24-26 sun rays fall through the gap, 27-30 light motes drift
     ray = sum(ease_out(sn(i) / .8) for i in (24, 25, 26)) / 3
     if ray > 0:
-        out = screen(out, np.array([1, .95, .78]), rays[..., None] * ray * (.28 + .05 * math.sin(t * .8)))
+        out = screen(out, np.array([1, .95, .78]), rays[..., None] * ray * (.45 + .05 * math.sin(t * .8)))
     for gi, i in enumerate(range(27, 31)):
         if sn(i) > 0:
-            out = screen(out, 1, motes(t, 10, 40 + gi, (layers['back'] + layers['moss'] > .5) * (Y1 > 300), tl.taps[i - 1], rise=10) * .7)
-    # 31-33 everything breathes brighter at the finish
-    s = sn(31)
-    if s > 0:
-        pulse = math.exp(-((sn(33) - .5) / .6) ** 2) * .3 if sn(33) > 0 else 0
-        glow = gaussian_filter(np.clip(out - .55, 0, 1), (16, 16, 0))
-        out = screen(out, 1, glow * (min(1, s / 1.2) * .5 + pulse))
+            out = screen(out, 1, motes(t, 22, 40 + gi, (layers['back'] + layers['moss'] > .5) * (Y1 > 300), tl.taps[i - 1], rise=10, size=(3, 6)) * 1.5)
+    out = finale(out, t, tl, (1, .95, .8))
     return np.clip(out, 0, 1)
 
 

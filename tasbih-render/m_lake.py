@@ -123,17 +123,12 @@ def frame(t):
     if mist_k > 0:
         off = int(t * 14 * D) % W
         mn = mistnoise[:, off:off + W]
-        out = screen(out, MIST, (mn * fband * mist_k * .32)[..., None])
+        out = screen(out, MIST, (mn * fband * mist_k * .6)[..., None])
     lk = sum(ease_out(sn(i) / 1.2) for i in (28, 29, 30)) / 3
     if lk > 0:
         g = np.exp(-((X1 - 560) ** 2 + (Y1 - 120) ** 2) / 380 ** 2)
-        out = screen(out, np.array([1, .97, .9]), (g * lk * (.22 + .03 * math.sin(t)))[..., None])
-    # 31-33 calm glow
-    s = sn(31)
-    if s > 0:
-        pulse = math.exp(-((sn(33) - .5) / .6) ** 2) * .25 if sn(33) > 0 else 0
-        glow = gaussian_filter(np.clip(out - .6, 0, 1), (16, 16, 0))
-        out = screen(out, 1, glow * (min(1, s / 1.2) * .4 + pulse))
+        out = screen(out, np.array([1, .97, .9]), (g * lk * (.42 + .04 * math.sin(t)))[..., None])
+    out = finale(out, t, tl, (.9, .97, 1))
     return np.clip(out, 0, 1)
 
 

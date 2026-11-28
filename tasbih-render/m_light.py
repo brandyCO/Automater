@@ -81,17 +81,12 @@ def frame(t):
     mk = sum(ease_out(sn(i) / 1.2) for i in range(24, 29)) / 5
     if mk > 0:
         off = int(t * 12 * D) % W
-        out = screen(out, np.array([1, .96, .9]), (mist[:, off:off + W] * hills * mk * .22)[..., None])
+        out = screen(out, np.array([1, .96, .9]), (mist[:, off:off + W] * hills * mk * .45)[..., None])
     # 29-30 warm light catches the forest's crown
     rk = sum(ease_out(sn(i) / 1.0) for i in (29, 30)) / 2
     if rk > 0:
-        out = screen(out, np.array([1, .8, .5]), (ridge_rim * rk * .35)[..., None])
-    # 31-33 the light breathes
-    s = sn(31)
-    if s > 0:
-        pulse = math.exp(-((sn(33) - .5) / .6) ** 2) * .25 if sn(33) > 0 else 0
-        glow = gaussian_filter(np.clip(out - .6, 0, 1), (20, 20, 0))
-        out = screen(out, 1, glow * (min(1, s / 1.2) * .5 + pulse))
+        out = screen(out, np.array([1, .8, .5]), (ridge_rim * rk * .8)[..., None])
+    out = finale(out, t, tl, (1, .93, .78))
     return np.clip(out, 0, 1)
 
 
