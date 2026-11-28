@@ -85,7 +85,8 @@ def ease_back(u, s=1.6):
 def since(i, t): return t - t_tap[i]
 
 dark = np.array([4, 5, 12], np.float32) / 255
-F = '/usr/share/fonts/opentype/inter/'
+import os
+F = os.environ.get('FONT_DIR', '/usr/share/fonts/opentype/inter/')
 fnt = ImageFont.truetype(F + 'Inter-SemiBold.otf', 44); fs = ImageFont.truetype(F + 'Inter-Medium.otf', 20); fl = ImageFont.truetype(F + 'Inter-SemiBold.otf', 28)
 tw_phase = np.random.default_rng(3).uniform(0, 6.28, (H, W)).astype(np.float32)
 tw_phase = gaussian_filter(tw_phase, 1.5)
