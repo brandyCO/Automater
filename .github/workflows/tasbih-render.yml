@@ -1,0 +1,63 @@
+# Render a tasbih picture preview video on GitHub's free runners, split across SLICES machines.
+# Edit tasbih-render/job.env on the thread branch and push: the finished mp4 is committed to tasbih-pictures/videos/.
+name: Render tasbih preview
+
+on:
+  push:
+    branches: ['claude/project-thread-wy1r0p']
+    paths: ['tasbih-render/job.env']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tasbih-render
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        slice: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config > /dev/null
+          pip install -q numpy scipy pillow pycairo
+      - name: Render slice
+        working-directory: tasbih-render
+        run: |
+          set -a; source job.env; set +a
+          export SLICE=${{ matrix.slice }} SLICES=12 FONT_DIR=$PWD/fonts/
+          python3 puzzle3d.py "$PHOTO" "$N" "$LABEL" seg-$(printf %02d $SLICE).mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ matrix.slice }}
+          path: tasbih-render/seg-*.mp4
+          retention-days: 1
+
+  finish:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seg-*
+          merge-multiple: true
+          path: segs
+      - name: Join and commit
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          source tasbih-render/job.env
+          ls segs/*.mp4 | sort | sed "s/^/file '/; s/$/'/" | sed "s|file '|file '$PWD/|" > list.txt
+          mkdir -p tasbih-pictures/videos
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy -movflags +faststart tasbih-pictures/videos/$NAME.mp4
+          git config user.name "tasbih-render"; git config user.email "actions@users.noreply.github.com"
+          git add tasbih-pictures/videos/$NAME.mp4
+          git commit -m "Render $NAME"
+          for i in 1 2 3 4; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i*5)); done
