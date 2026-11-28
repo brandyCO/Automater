@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config libraqm0 libfribidi0 libharfbuzz0b > /dev/null
           pip install -q numpy scipy pillow pycairo
       - name: Render slice
         working-directory: tasbih-render
