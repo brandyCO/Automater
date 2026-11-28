@@ -32,7 +32,8 @@ jobs:
         run: |
           set -a; source job.env; set +a
           export SLICE=${{ matrix.slice }} SLICES=12 FONT_DIR=$PWD/fonts/
-          python3 puzzle3d.py "$PHOTO" "$N" "$LABEL" seg-$(printf %02d $SLICE).mp4
+          SEG=seg-$(printf %02d $SLICE).mp4
+          if [ -n "$SCRIPT" ]; then python3 "$SCRIPT" "$PHOTO" "$SEG"; else python3 puzzle3d.py "$PHOTO" "$N" "$LABEL" "$SEG"; fi
       - uses: actions/upload-artifact@v4
         with:
           name: seg-${{ matrix.slice }}
