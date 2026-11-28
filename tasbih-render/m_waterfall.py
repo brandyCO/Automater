@@ -29,8 +29,6 @@ for k, m in [('fall', fall), ('rocks', rocks), ('river', river), ('canL', canL),
 layers['back'] = rest
 
 # cliff behind the falling water (shown before the water reaches it)
-def nblur(a, m, sg):
-    return gaussian_filter(a * m[..., None], (sg, sg, 0)) / (gaussian_filter(m, sg)[..., None] + 1e-4)
 cliff = nblur(img, layers['back'] * (1 - fall_poly), 10)
 river_fill = nblur(img, layers['river'], 34)
 edge_noise = gaussian_filter(np.random.default_rng(5).normal(0, 1, (H, W)).astype(np.float32), 18); edge_noise /= edge_noise.std()
@@ -67,7 +65,7 @@ def frame(t):
     if s1 > 0:
         rad = ease_out(s1 / 1.0) * S(260) + (ease_out(s2 / 1.4) * S(1500) if s2 > 0 else 0)
         rev = np.clip((rad - dgap) / S(160), 0, 1)
-        out = comp(out, img, layers['back'] * rev)
+        out = lay(out, img, layers['back'] * rev)
         out = comp(out, cliff, layers['fall'] * rev)
         out = screen(out, np.array([1, .97, .85]), haze[..., None] * .35 * math.exp(-max(0, s1 - .4) / 1.5))
     # 3-6 waterfall pours, its front falling in four steps
@@ -107,7 +105,7 @@ def frame(t):
         s = sn(i)
         if s <= 0: continue
         top = 1120 - ease_out(s / 1.0) * 380
-        out = comp(out, img, layers['moss'] * sm(side, 8) * np.clip((Y1 - top) / 60, 0, 1))
+        out = lay(out, img, layers['moss'] * sm(side, 8) * np.clip((Y1 - top) / 60, 0, 1))
     # 16-23 canopies grow branch by branch from the edges, then sway
     for name, ax_, ay_, taps, ph in (('canL', 0, 300, (16, 18, 20, 22), 0), ('canR', 1080, 250, (17, 19, 21, 23), 1.7)):
         g = sum(ease_out(sn(i) / .7) for i in taps) / 4
@@ -115,7 +113,7 @@ def frame(t):
         d = np.hypot(X1 - ax_, (Y1 - ay_) * .8) + edge_noise * 70
         rev = np.clip((g * 760 - d) / 90, 0, 1)
         sway = np.sin(t * .9 + ph + Y1 * .004) * np.clip(d / 500, 0, 1) * 2.2 * D
-        out = comp(out, warp(img, sway, 0), warp(layers[name] * rev, sway, 0))
+        out = lay(out, warp(img, sway, 0), warp(layers[name] * rev, sway, 0))
     # 24-26 sun rays fall through the gap, 27-30 light motes drift
     ray = sum(ease_out(sn(i) / .8) for i in (24, 25, 26)) / 3
     if ray > 0:

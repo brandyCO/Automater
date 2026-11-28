@@ -118,3 +118,12 @@ def render(frame_fn, tl, label, outp, stills=None):
         t = f / FPS
         p.stdin.write(np.asarray(overlay(frame_fn(t), tl.count(t), tl.n, label, tl.press(t))).tobytes())
     p.stdin.close(); p.wait()
+
+
+def lay(out, src, a):
+    """Add one piece of a partition on top of the dark base (soft seams between pieces stay exact)."""
+    return out + (src - DARK) * np.clip(a, 0, 1)[..., None]
+
+
+def nblur(a, m, s):
+    return gaussian_filter(a * m[..., None], (s, s, 0)) / (gaussian_filter(m, s)[..., None] + 1e-4)
