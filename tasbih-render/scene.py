@@ -10,6 +10,11 @@ X1, Y1 = XX / D, YY / D
 sm = lambda m, s=3: gaussian_filter(np.asarray(m, np.float32), s)
 
 
+def _lay(sc, out, src, a):
+    if getattr(sc, '_base', None) is None: return lay(out, src, a)
+    return out + (src - sc._base) * np.clip(a, 0, 1)[..., None]
+
+
 def lumof(img): return img @ np.array([.3, .55, .15], np.float32)
 
 
@@ -38,6 +43,12 @@ class Scene:
         for e in elements:
             a = np.clip(e['mask'], 0, 1) * rest; rest = rest - a
             e = dict(e); e['m'] = a
+            if e.get('fill') == 'dark':
+                e['fillimg'] = img * .14
+            elif e.get('fill'):
+                keep = np.clip(1 - sm(a, 6) * 3, 0, 1)
+                wn = np.clip(gaussian_filter(keep, 30) * 3, 0, 1)[..., None]
+                e['fillimg'] = nblur(img, keep, 30) * wn + nblur(img, keep, 160) * (1 - wn)
             parts = e.get('parts')
             if parts:  # split this element into per-tap parts
                 e['pm'] = strips(a, *parts) if isinstance(parts, tuple) else [a * p for p in parts]
@@ -51,7 +62,12 @@ class Scene:
     def frame(self, t):
         img, out = self.img, np.broadcast_to(DARK, (H, W, 3)).copy()
         for e in self.els:
+            if e.get('fill'):
+                s0 = self.tl.since(e.get('fill_tap', 1), t)
+                if s0 > 0: out = _lay(self, out, e['fillimg'], e['m'] * ease_out(s0 / 1.0))
+        for e in self.els:
             fx, taps = e['fx'], e['taps']
+            self._base = e['fillimg'] if e.get('fill') and self.tl.since(e.get('fill_tap', 1), t) > 0 else None
             src = img
             if e.get('sway'):
                 src = warp(img, np.sin(t * e.get('sway_f', 1) + X1 * .01 + Y1 * .004) * e['sway'] * D * e.get('sway_w', 1), 0)
@@ -68,17 +84,17 @@ class Scene:
             m = e['m']
             if fx == 'grow':
                 y0, y1 = e.get('span', (1920, 0)); front = y0 + (y1 - y0) * p
-                out = lay(out, src, m * np.clip((Y1 - front) / e.get('soft', 80), 0, 1))
+                out = _lay(self, out, src, m * np.clip((Y1 - front) / e.get('soft', 80), 0, 1))
             elif fx == 'drop':
                 y0, y1 = e.get('span', (0, 1920)); front = y0 + (y1 - y0) * p
-                out = lay(out, src, m * np.clip((front - Y1) / e.get('soft', 80), 0, 1))
+                out = _lay(self, out, src, m * np.clip((front - Y1) / e.get('soft', 80), 0, 1))
             elif fx in ('sweepL', 'sweepR'):
                 front = (p * 1300 - 110) if fx == 'sweepR' else (1190 - p * 1300)
                 d = (front - X1) if fx == 'sweepR' else (X1 - front)
-                out = lay(out, src, m * np.clip(d / e.get('soft', 160), 0, 1))
+                out = _lay(self, out, src, m * np.clip(d / e.get('soft', 160), 0, 1))
             elif fx == 'radial':
                 cx, cy = e['at']; d = np.hypot(X1 - cx, (Y1 - cy) * e.get('sq', 1))
-                out = lay(out, src, m * np.clip((p * e.get('reach', 2000) - d) / e.get('soft', 150), 0, 1))
+                out = _lay(self, out, src, m * np.clip((p * e.get('reach', 2000) - d) / e.get('soft', 150), 0, 1))
             else:
                 out = self._one(out, src, m, fx, self.tl.since(taps[0], t), e, p)
         for x in self.extras:
@@ -89,30 +105,30 @@ class Scene:
         if fx == 'rise':
             u = ease_back(s / e.get('dur', 1.1), 1.1); dy = (1 - u) * S(e.get('dist', 200))
             a = ease_out(s / .5)
-            if abs(dy) < .05: return lay(out, src, m * a)
-            return lay(out, warp(src, 0, -dy), warp(m, 0, -dy) * a)
+            if abs(dy) < .05: return _lay(self, out, src, m * a)
+            return _lay(self, out, warp(src, 0, -dy), warp(m, 0, -dy) * a)
         if fx == 'fall':
             u = ease_back(s / e.get('dur', 1.0), 1.0); dy = (1 - u) * S(e.get('dist', 120))
             a = ease_out(s / .5)
-            if abs(dy) < .05: return lay(out, src, m * a)
-            return lay(out, warp(src, 0, dy), warp(m, 0, dy) * a)
+            if abs(dy) < .05: return _lay(self, out, src, m * a)
+            return _lay(self, out, warp(src, 0, dy), warp(m, 0, dy) * a)
         if fx in ('slideL', 'slideR'):
             sg = 1 if fx == 'slideR' else -1
             dx = sg * (1 - ease_out(s / e.get('dur', 1.4))) * S(e.get('dist', 200))
-            if abs(dx) < .05: return lay(out, src, m * ease_out(s / .7))
-            return lay(out, warp(src, -dx, 0), warp(m, -dx, 0) * ease_out(s / .7))
+            if abs(dx) < .05: return _lay(self, out, src, m * ease_out(s / .7))
+            return _lay(self, out, warp(src, -dx, 0), warp(m, -dx, 0) * ease_out(s / .7))
         if fx == 'bloom':  # scale up from its own centre
             ys, xs = np.nonzero(m > .3)
             if len(xs) == 0: return out
             cx, cy = xs.mean(), ys.mean(); u = ease_back(s / e.get('dur', .9), 1.4); sc = .55 + .45 * u
-            if abs(1 - sc) < .002: return lay(out, src, m * ease_out(s / .4))
+            if abs(1 - sc) < .002: return _lay(self, out, src, m * ease_out(s / .4))
             dx = (XX - cx) * (1 / sc - 1); dy = (YY - cy) * (1 / sc - 1)
-            return lay(out, warp(src, dx, dy), warp(m, dx, dy) * ease_out(s / .4))
+            return _lay(self, out, warp(src, dx, dy), warp(m, dx, dy) * ease_out(s / .4))
         if fx == 'ignite':  # light up: fade in with a warm flash
             a = ease_out(s / .5); fl = math.exp(-((s - .15) / .15) ** 2) * e.get('flash', .8)
-            out = lay(out, src, m * a)
+            out = _lay(self, out, src, m * a)
             return screen(out, np.array(e.get('fcol', (1, .85, .5))), gaussian_filter(m, 10)[..., None] * fl)
-        return lay(out, src, m * ease_out(s / e.get('dur', .9)))  # 'fade'
+        return _lay(self, out, src, m * ease_out(s / e.get('dur', .9)))  # 'fade'
 
 
 # ---------- living extras (each is f(scene, out, t) -> out) ----------
@@ -169,12 +185,21 @@ def rays(taps, at, angles, col=(1, .93, .75), k=.35, width=.04):
     return f
 
 
-def shimmer(taps, mask, col=(1, 1, 1), k=.25, freq=.08):
+def shimmer(taps, mask, col=(1, 1, 1), k=.25, freq=None, n=900, seed=7):
+    """Glints that twinkle on and off across a region (frost, water, petals); each tap adds more."""
+    rng = np.random.default_rng(seed)
+    ys, xs = np.nonzero(mask > .4)
+    pick = rng.choice(len(xs), min(n, len(xs)), replace=False) if len(xs) else []
+    pts = [(ys[j], xs[j], rng.uniform(0, 6.3), rng.uniform(1.5, 4)) for j in pick]
     def f(sc, out, t):
         p = sc.prog(taps, t, 1.0)
         if p <= 0: return out
-        w = np.clip(np.sin(X1 * freq + t * 1.7) * np.sin(Y1 * freq * 1.3 - t * 1.1), 0, 1) ** 3
-        return screen(out, np.array(col), (w * mask * k * p)[..., None])
+        cv = np.zeros((H, W), np.float32); N = int(len(pts) * p)
+        for y, x, ph, sp in pts[:N]:
+            v = math.sin(t * sp + ph)
+            if v > .4: cv[y, x] += (v - .4) * 2.5
+        g = gaussian_filter(cv, .9) * 4 + gaussian_filter(cv, 3) * 2
+        return screen(out, np.array(col), (np.clip(g, 0, 1) * k * 2)[..., None])
     return f
 
 
