@@ -11,8 +11,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: tasbih-render
-  cancel-in-progress: true
+  group: tasbih-render-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   render:
