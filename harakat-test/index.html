@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harakat Phone Test</title>
+<style>
+:root { --bg:#f5f7f6; --card:#ffffff; --fg:#12201b; --mute:#5b6b65; --line:#dfe6e3; --accent:#0a6e55; --good:#1f8a4c; --warn:#b7791f; --bad:#c0392b; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0b1310; --card:#121d19; --fg:#e7efec; --mute:#93a59e; --line:#22322c; --accent:#3dd1ad; --good:#4cc47f; --warn:#e5a93a; --bad:#ef6a5b; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)); }
+main { max-width: 560px; margin: 0 auto; display: grid; gap: 14px; }
+h1 { font-size: 1.4rem; margin: 6px 0 0; text-wrap: balance; }
+p { margin: 0; }
+.sub { color: var(--mute); font-size: .95rem; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 10px; }
+h2 { font-size: 1.05rem; margin: 0; display: flex; gap: 8px; align-items: center; }
+h2 b { background: var(--accent); color: var(--card); border-radius: 99px; width: 24px; height: 24px; display: inline-grid; place-items: center; font-size: .85rem; }
+button { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 12px 16px; background: var(--accent); color: var(--card); cursor: pointer; }
+button.alt { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.res { font-variant-numeric: tabular-nums; }
+.good { color: var(--good); font-weight: 700; } .warn { color: var(--warn); font-weight: 700; } .bad { color: var(--bad); font-weight: 700; }
+.ar { font-size: 1.6rem; line-height: 2.2; direction: rtl; text-align: right; font-family: "Geeza Pro","Noto Naskh Arabic","Amiri",serif; background: var(--bg); border-radius: 10px; padding: 8px 12px; min-height: 3em; word-wrap: break-word; }
+pre { white-space: pre-wrap; word-break: break-word; font-size: .8rem; background: var(--bg); border-radius: 10px; padding: 10px; margin: 0; color: var(--mute); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Harakat check on your phone</h1>
+  <p class="sub">A test for Ayah Studio: does the Quran model run fast enough on this phone? Nothing you record leaves the phone.</p>
+
+  <section>
+    <h2><b>1</b> Download the model</h2>
+    <p class="sub">About 241 MB, once. Use Wi-Fi. Keep this page open until it finishes.</p>
+    <div class="row"><button id="dl">Download</button></div>
+    <div class="bar"><i id="dlbar"></i></div>
+    <p id="dlmsg" class="sub res"></p>
+  </section>
+
+  <section>
+    <h2><b>2</b> Speed test</h2>
+    <p class="sub">Checks 10 seconds of sample sound and times it. Try both if you can.</p>
+    <div class="row"><button id="cpu" disabled>Test with the processor</button><button id="gpu" class="alt" disabled>Test with the graphics chip</button></div>
+    <p id="speed" class="res"></p>
+  </section>
+
+  <section>
+    <h2><b>3</b> Recite to it</h2>
+    <p class="sub">Tap, recite an ayah (up to 15 seconds), then tap Stop. It shows what the model heard, with harakat.</p>
+    <div class="row"><button id="rec" disabled>Start reciting</button></div>
+    <p id="recmsg" class="sub res"></p>
+    <div id="heard" class="ar" lang="ar"></div>
+  </section>
+
+  <section>
+    <h2><b>4</b> Send me the results</h2>
+    <div class="row"><button id="copy" class="alt">Copy results</button></div>
+    <pre id="log"></pre>
+  </section>
+</main>
+<script src="./ort.webgpu.min.js"></script>
+<script>
+const VOCAB = {"-": 5, "</s>": 2, "<pad>": 0, "<s>": 1, "<unk>": 3, "|": 4, "ء": 6, "آ": 7, "أ": 8, "ؤ": 9, "إ": 10, "ئ": 11, "ا": 12, "ب": 13, "ة": 14, "ت": 15, "ث": 16, "ج": 17, "ح": 18, "خ": 19, "د": 20, "ذ": 21, "ر": 22, "ز": 23, "س": 24, "ش": 25, "ص": 26, "ض": 27, "ط": 28, "ظ": 29, "ع": 30, "غ": 31, "ـ": 32, "ف": 33, "ق": 34, "ك": 35, "ل": 36, "م": 37, "ن": 38, "ه": 39, "و": 40, "ى": 41, "ي": 42, "ً": 43, "ٌ": 44, "ٍ": 45, "َ": 46, "ُ": 47, "ِ": 48, "ّ": 49, "ْ": 50, "ٓ": 53, "ٰ": 52, "ٱ": 51, "ۥ": 54, "ۦ": 55};
+const MODEL = new URLSearchParams(location.search).get('model') || 'https://huggingface.co/mostafanewir70/quran-recitation-ctc-onnx/resolve/f90650aac5d9dcff15230a19998c0027f45b33f1/onnx/model_q4.onnx';
+const SIZE = 241230289;
+const $ = (id) => document.getElementById(id);
+const ID = {}; for (const [k, v] of Object.entries(VOCAB)) ID[v] = k;
+const BLANK = VOCAB['<pad>'];
+const lines = [];
+const log = (s) => { lines.push(s); $('log').textContent = lines.join('\n'); };
+
+// Several cores need cross-origin isolation: a small service worker adds the headers, then the page reloads once.
+if (!crossOriginIsolated && 'serviceWorker' in navigator && !sessionStorage.getItem('coiTried')) {
+  sessionStorage.setItem('coiTried', '1');
+  navigator.serviceWorker.register('./coi-sw.js').then(() => navigator.serviceWorker.ready).then(() => location.reload());
+}
+
+const cores = navigator.hardwareConcurrency || 1;
+const threads = crossOriginIsolated ? Math.min(4, cores) : 1;
+log(`Device: ${navigator.userAgent}`);
+log(`Cores: ${cores}, memory: ${navigator.deviceMemory ?? '?'} GB, threads used: ${threads}, WebGPU: ${'gpu' in navigator ? 'yes' : 'no'}`);
+ort.env.wasm.numThreads = threads;
+ort.env.wasm.wasmPaths = { mjs: new URL('./ort-wasm-simd-threaded.jsep.mjs', location.href).href, wasm: 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort-wasm-simd-threaded.jsep.wasm' };
+if (!('gpu' in navigator)) $('gpu').hidden = true;
+
+let modelBytes = null;
+const sessions = {};
+
+async function cached() {
+  try { const c = await caches.open('harakat-model'); const r = await c.match(MODEL); if (r) return new Uint8Array(await r.arrayBuffer()); } catch {}
+  return null;
+}
+async function download() {
+  $('dl').disabled = true;
+  $('dlmsg').textContent = 'Starting…';
+  try {
+    const res = await fetch(MODEL, { mode: 'cors' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const reader = res.body.getReader();
+    const buf = new Uint8Array(SIZE);
+    let got = 0; const t0 = performance.now();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (got + value.length > buf.length) throw new Error('unexpected size');
+      buf.set(value, got); got += value.length;
+      $('dlbar').style.width = (got / SIZE * 100).toFixed(1) + '%';
+      $('dlmsg').textContent = `${(got / 1e6).toFixed(0)} of ${(SIZE / 1e6).toFixed(0)} MB`;
+    }
+    modelBytes = buf;
+    log(`Download: ${((performance.now() - t0) / 1000).toFixed(0)} s`);
+    try { const c = await caches.open('harakat-model'); await c.put(MODEL, new Response(buf)); } catch { log('Could not keep the model on the phone (it will download again next time).'); }
+    ready();
+  } catch (e) {
+    $('dlmsg').textContent = 'Download failed: ' + e.message + '. Tap Download to try again.';
+    $('dl').disabled = false;
+  }
+}
+function ready() {
+  $('dlbar').style.width = '100%';
+  $('dlmsg').textContent = 'Model ready on this phone.';
+  $('dl').disabled = true; $('cpu').disabled = false; $('gpu').disabled = false; $('rec').disabled = false;
+}
+$('dl').onclick = download;
+cached().then((b) => { if (b) { modelBytes = b; ready(); } });
+
+async function session(kind) {
+  if (sessions[kind]) return sessions[kind];
+  const t0 = performance.now();
+  const s = await ort.InferenceSession.create(modelBytes, { executionProviders: kind === 'gpu' ? ['webgpu'] : ['wasm'], graphOptimizationLevel: 'all' });
+  log(`${kind === 'gpu' ? 'Graphics chip' : 'Processor'}: model loaded in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+  return (sessions[kind] = s);
+}
+function normalise(a) {
+  let m = 0; for (const x of a) m += x; m /= a.length;
+  let v = 0; for (const x of a) v += (x - m) ** 2;
+  const sd = Math.sqrt(v / a.length) + 1e-7;
+  const o = new Float32Array(a.length); for (let i = 0; i < a.length; i++) o[i] = (a[i] - m) / sd;
+  return o;
+}
+async function run(kind, audio) {
+  const s = await session(kind);
+  const x = normalise(audio);
+  const out = await s.run({ [s.inputNames[0]]: new ort.Tensor('float32', x, [1, x.length]) });
+  return out[s.outputNames[0]];
+}
+function sample(sec) {
+  const n = 16000 * sec, a = new Float32Array(n);
+  for (let i = 0; i < n; i++) a[i] = 0.3 * Math.sin(i / 16000 * 2 * Math.PI * (180 + 40 * Math.sin(i / 8000))) + (Math.random() - .5) * .05;
+  return a;
+}
+function verdict(ratio) {
+  if (ratio <= 0.5) return ['good', 'Fast enough: the check keeps up easily while reciting.'];
+  if (ratio <= 1) return ['warn', 'Usable: the check keeps up, with a short wait at the end.'];
+  return ['bad', 'Too slow in the browser here. The app itself can be several times faster.'];
+}
+let best = 'cpu';
+const times = {};
+async function speed(kind) {
+  $('cpu').disabled = $('gpu').disabled = true;
+  $('speed').textContent = 'Loading the model… (this can take a little while the first time)';
+  try {
+    await run(kind, sample(1)); // warm up
+    $('speed').textContent = 'Checking 10 seconds of sound…';
+    const t0 = performance.now();
+    await run(kind, sample(10));
+    const sec = (performance.now() - t0) / 1000;
+    times[kind] = sec;
+    if (!times[best] || sec < times[best]) best = kind;
+    const [cls, msg] = verdict(sec / 10);
+    $('speed').innerHTML = Object.entries(times).map(([k, t]) => `${k === 'gpu' ? 'Graphics chip' : 'Processor'}: <b>${t.toFixed(1)} s</b> for 10 s of recitation`).join('<br>') + `<br><span class="${cls}">${msg}</span>`;
+    log(`${kind === 'gpu' ? 'Graphics chip' : 'Processor'} (${kind === 'gpu' ? 'WebGPU' : threads + ' thread(s)'}): ${sec.toFixed(2)} s for 10 s of audio (${(sec / 10).toFixed(2)}x real time)`);
+  } catch (e) {
+    $('speed').textContent = 'That one did not work here: ' + (e.message || e);
+    log(`${kind}: failed: ${e.message || e}`);
+  }
+  $('cpu').disabled = $('gpu').disabled = false;
+}
+$('cpu').onclick = () => speed('cpu');
+$('gpu').onclick = () => speed('gpu');
+
+function decode(t) {
+  const [, T, V] = t.dims, d = t.data; let out = '', prev = -1;
+  for (let i = 0; i < T; i++) {
+    let k = 0, m = -Infinity;
+    for (let j = 0; j < V; j++) { const x = d[i * V + j]; if (x > m) { m = x; k = j; } }
+    if (k !== prev && k !== BLANK) out += ID[k];
+    prev = k;
+  }
+  return out.replace(/\|/g, ' ').trim();
+}
+
+let recording = null;
+$('rec').onclick = async () => {
+  if (recording) { recording.stop(); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }); }
+  catch (e) { $('recmsg').textContent = 'The microphone was not allowed: ' + e.message; return; }
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const src = ctx.createMediaStreamSource(stream);
+  const proc = ctx.createScriptProcessor(4096, 1, 1);
+  const chunks = []; let n = 0;
+  proc.onaudioprocess = (e) => { const c = e.inputBuffer.getChannelData(0); chunks.push(new Float32Array(c)); n += c.length; };
+  src.connect(proc); proc.connect(ctx.destination);
+  const t0 = performance.now();
+  const timer = setInterval(() => { const s = (performance.now() - t0) / 1000; $('recmsg').textContent = `Listening… ${s.toFixed(0)} s`; if (s >= 15) recording.stop(); }, 250);
+  $('rec').textContent = 'Stop';
+  recording = { stop: async () => {
+    clearInterval(timer); recording = null;
+    src.disconnect(); proc.disconnect(); stream.getTracks().forEach((t) => t.stop());
+    const rate = ctx.sampleRate; await ctx.close();
+    $('rec').textContent = 'Start reciting'; $('rec').disabled = true;
+    const all = new Float32Array(n); let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
+    // resample to 16 kHz
+    const len = Math.floor(all.length * 16000 / rate);
+    const off = new OfflineAudioContext(1, len, 16000);
+    const b = off.createBuffer(1, all.length, rate); b.copyToChannel(all, 0);
+    const s = off.createBufferSource(); s.buffer = b; s.connect(off.destination); s.start();
+    const a16 = (await off.startRendering()).getChannelData(0);
+    const secs = a16.length / 16000;
+    $('recmsg').textContent = `Checking ${secs.toFixed(1)} s…`;
+    try {
+      const c0 = performance.now();
+      const out = await run(best, a16);
+      const took = (performance.now() - c0) / 1000;
+      const text = decode(out);
+      $('heard').textContent = text || '(nothing clear was heard)';
+      $('recmsg').textContent = `Checked ${secs.toFixed(1)} s of recitation in ${took.toFixed(1)} s.`;
+      log(`Recited ${secs.toFixed(1)} s, checked in ${took.toFixed(2)} s (${best}). Heard: ${text}`);
+    } catch (e) { $('recmsg').textContent = 'The check failed: ' + (e.message || e); log('Recite: failed: ' + (e.message || e)); }
+    $('rec').disabled = false;
+  } };
+};
+
+$('copy').onclick = () => {
+  const t = lines.join('\n');
+  navigator.clipboard?.writeText(t).then(() => { $('copy').textContent = 'Copied'; }, () => { const r = document.createRange(); r.selectNodeContents($('log')); getSelection().removeAllRanges(); getSelection().addRange(r); });
+};
+</script>
+</body>
+</html>
