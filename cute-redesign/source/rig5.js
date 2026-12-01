@@ -109,6 +109,7 @@ function hand(h, ang, type, S, sd) {
     const base = [x - Math.cos(ang) * 10, y - Math.sin(ang) * 10];
     return [-62, -24, 10, 44].map((a, i) => { const aa = ang + a * Math.PI / 180 * -sd, L = [30, 40, 40, 32][i]; return cap([base, [base[0] + Math.cos(aa) * L, base[1] + Math.sin(aa) * L]], 17.5, S); }).join('');
   }
+  if (type === 'cup') return `<g transform="translate(${f(x)},${f(y)}) rotate(${f(sd * 8)})"><path d="M-23,-9 Q-23,-13 -19,-13 L19,-13 Q23,-13 23,-9 Q23,15 0,15 Q-23,15 -23,-9 Z" fill="${S}"/></g>`;   // a cupped palm for du'a
   if (type === 'palm') return `<g transform="translate(${f(x)},${f(y - 6)}) rotate(${f(-sd * 10)})">${rr(-31, -10, 62, 20, 10, S)}</g>`;   // flat, palm up
   if (type === 'thumb') { // fist + thumb capsule pointing up, a little toward the body
     const tx = x - sd * 5;
@@ -131,17 +132,18 @@ function plan(who) {
 }
 
 // IK for a two-segment arm (equal segments). Returns [shoulder, elbow?, wrist(sleeve end), hand, ang]
-function armPts(S0, H, bend, sd, elbowIn) {
+function armPts(S0, H, bend, sd, elbowIn, EL) {
   // bend 0 = one straight capsule (it may stretch); bend > 0 = two equal capsules sharing one elbow,
   // the elbow pushed out sideways by bend x half the reach (away from the body unless elbowIn)
   const dx = H[0] - S0[0], dy = H[1] - S0[1], d = Math.hypot(dx, dy) || 1;
   let px = -dy / d, py = dx / d;
   if (((px * sd + py * .2) < 0) !== !!elbowIn) { px = -px; py = -py; }
-  const E = [(S0[0] + H[0]) / 2 + px * bend * d / 2, (S0[1] + H[1]) / 2 + py * bend * d / 2];
-  const from = bend > .01 ? E : S0;
+  const E = EL || [(S0[0] + H[0]) / 2 + px * bend * d / 2, (S0[1] + H[1]) / 2 + py * bend * d / 2];   // EL = an elbow placed by hand
+  const bent = !!EL || bend > .01;
+  const from = bent ? E : S0;
   const fx = H[0] - from[0], fy = H[1] - from[1], fd = Math.hypot(fx, fy) || 1;
   const wrist = [H[0] - fx / fd * 34, H[1] - fy / fd * 34];
-  return { pts: bend > .01 ? [S0, E, wrist] : [S0, wrist], ang: Math.atan2(fy, fx) };
+  return { pts: bent ? [S0, E, wrist] : [S0, wrist], ang: Math.atan2(fy, fx) };
 }
 
 // ---------- the character
@@ -166,12 +168,18 @@ function character(spec, pose = {}) {
   const tw = (pose.twist || 0);
   const shoulder = sd => [sd * P.sh[0] + tw * 5 - sd * Math.abs(tw) * (Math.sign(tw) === sd ? 4 : -1), P.sh[1]];
   const armSpec = sd => (sd < 0 ? pose.armL : pose.armR) || {};
-  const drawArm = sd => {
+  // part 'fore' = only the forearm (elbow to hand): a hijab's cape covers the upper arm, the forearm lies over the cape
+  const drawArm = (sd, part = 'all') => {
     const a = armSpec(sd);
     const H = [a.x != null ? a.x : sd * P.rest[0], a.y != null ? a.y : P.rest[1]];
-    const A = armPts(shoulder(sd), H, a.bend || 0, sd, a.elbowIn);
+    const A = armPts(shoulder(sd), H, a.bend || 0, sd, a.elbowIn, a.elbow);
+    if (part === 'fore') { if (A.pts.length < 3) return ''; A.pts = A.pts.slice(1); }
     let g = '';
     const ht = a.hand || 'fist';
+    if (a.front && part !== 'fore') { // an arm across the body casts one shade step onto it, so a white sleeve still reads on a white thobe
+      const cid = 'a' + (uid++);
+      g += `<clipPath id="${cid}"><path d="${torsoD}" transform="translate(0,${P.top + 30}) skewX(${f(hemSk)}) translate(0,${-(P.top + 30)})"/></clipPath><g clip-path="url(#${cid})">${cap(A.pts, 48, O.d)}</g>`;
+    }
     if (ht !== 'wave') g += hand(H, A.ang, ht, S, sd);
     g += cap(A.pts, 38, a.behind ? O.d : O.c);
     if (O.cuff) { // cuff band at the sleeve end
@@ -196,12 +204,16 @@ function character(spec, pose = {}) {
   s += `<path d="${torsoD}" fill="${O.c}"/><clipPath id="${tid}"><path d="${torsoD}"/></clipPath><g clip-path="url(#${tid})">`;
   s += `<g transform="translate(${f(tw * 10)},0)">` + outfitDetail(spec.outfit, O, P, female) + `</g>`;
   s += `</g></g>`;
+  if (pose.chest) s += pose.chest;   // extra pieces worn on the body, under the head (a scarf, a badge)
+  // front arms on a hijab go under the cape first (the shoulder is hidden), then the forearm comes out over it
+  const hj = spec.head === 'hijab';
+  if (hj) [-1, 1].forEach(sd => { if (armSpec(sd).front) s += drawArm(sd); });
   // ---- head
   s += `<g transform="translate(${f((pose.headX || 0) + (pose.turn || 0) * 3 + tw * 2)},${f(pose.headY || 0)}) rotate(${f(pose.tilt || 0)} 0 54)">`;
   s += head(spec, pose, th, S, Sd, F, Hc, Hd, P, female);
   s += `</g>`;
   // arms in front
-  [-1, 1].forEach(sd => { if (armSpec(sd).front) s += drawArm(sd); });
+  [-1, 1].forEach(sd => { if (armSpec(sd).front) s += drawArm(sd, hj ? 'fore' : 'all'); });
   s += `</g></g>`;
   return s;
 }
