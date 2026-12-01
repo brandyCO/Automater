@@ -157,6 +157,8 @@ h1{font-size:46px;font-weight:900;margin:0 0 6px;letter-spacing:-.5px}
 const body = `<h1>Every season has one big symbol</h1>
 <p class="sub">The symbol is the star of the season: it is on the launch screen, the room, the frame, the chest and the stickers,<br>and the character plays its part with it. Worship days stay calm; celebration is for Eid.</p>
 <div class="grid">${C.map(c => `<div class="card"><svg viewBox="${VB}" width="300" height="420">${c.svg}</svg><div class="t"><em>${c.symbol}</em><b>${c.name}</b><span>${c.when}</span><i>${c.what}</i></div></div>`).join('')}</div>`;
+module.exports = { masjid, fanous, date, gift, lid, kaaba, mountArafah, ram, page, confetti, stars, star, dot, octa };
+if (require.main === module) {
 fs.writeFileSync(dir + '/season2.html', `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body><div class="wrap">${body}</div></body></html>`);
 (async () => {
   const br = await chromium.launch();
@@ -165,3 +167,4 @@ fs.writeFileSync(dir + '/season2.html', `<!doctype html><html><head><meta charse
   await p.screenshot({ path: dir + '/season2.png', fullPage: true });
   await br.close();
 })();
+}

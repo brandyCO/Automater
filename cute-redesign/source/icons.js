@@ -93,6 +93,8 @@ const body = `<h1>The app icon, redrawn as the new character</h1>
 <div class="sec">Does it still read when it's tiny?</div><p class="note">The sizes a phone really shows: home screen, Spotlight and Settings, the notification icon</p>
 <div class="sizes">${[180, 120, 76, 60, 40, 29].map(s => `<div>${tile(optA(), s)}A ${s}px</div>`).join('')}<div style="width:20px"></div>${[76, 40, 29].map(s => `<div>${tile(optB(), s)}B ${s}</div>`).join('')}<div style="width:20px"></div>${[76, 40, 29].map(s => `<div>${tile(optD(), s)}D ${s}</div>`).join('')}</div>
 <div class="phones">${home(optA(), 'Option A on a dark wallpaper')}${home(optD(), 'Option D on a dark wallpaper')}<div class="phone light">${home(optA(), 'Option A on a light wallpaper').replace('<div class="phone">', '').replace(/<\/div>$/, '')}</div></div>`;
+module.exports = { TIERS, octa, star4, tile, optA, MAN, WOMAN, VIOLET, VIOLET2, leaf, home, smile };
+if (require.main === module) {
 fs.writeFileSync(dir + '/icons.html', `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body><div class="wrap">${body}</div></body></html>`);
 (async () => {
   const br = await chromium.launch();
@@ -101,3 +103,4 @@ fs.writeFileSync(dir + '/icons.html', `<!doctype html><html><head><meta charset=
   await p.screenshot({ path: dir + '/icons.png', fullPage: true });
   await br.close();
 })();
+}
