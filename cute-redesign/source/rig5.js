@@ -39,38 +39,39 @@ const HEADPATH = 'M-50,-16 A50,50 0 0 1 50,-16 L50,12 Q50,54 8,54 L-8,54 Q-50,54
 // ---------- eyes
 function eye(cx, cy, sx, side, e, S, F) {
   // side -1 = character's eye on the viewer's left
-  const w = 30 * sx, h = 40, x = cx - w / 2, y = cy - h / 2;
-  const lid = clamp(Math.max(e.lid || 0, e.blink || 0), 0, 1);
+  const w = 30 * sx, H0 = 40, x = cx - w / 2;
+  const lid = clamp(e.lid || 0, 0, 1), bl = clamp(e.blink || 0, 0, 1);
   const wink = e.wink && e.wink === side;
-  if (e.closed || wink || lid > .9) {
-    const k = wink ? 'happy' : e.closed || 'calm';
-    const d = k === 'happy' ? `M${f(cx - 12 * sx)},${cy + 5} Q${f(cx)},${cy - 9} ${f(cx + 12 * sx)},${cy + 5}`
-      : k === 'squeeze' ? `M${f(cx - 11 * sx * side)},${cy - 8} L${f(cx + 9 * sx * side)},${cy} L${f(cx - 11 * sx * side)},${cy + 8}`
-        : `M${f(cx - 12 * sx)},${cy + 3} Q${f(cx)},${cy + 8} ${f(cx + 12 * sx)},${cy + 3}`;
+  if (e.closed || wink || bl > .8 || lid > .86) {
+    const k = wink ? 'happy' : e.closed || 'calm', yc = cy + (e.closed || wink ? 0 : 6);
+    const d = k === 'happy' ? `M${f(cx - 12 * sx)},${yc + 5} Q${f(cx)},${yc - 9} ${f(cx + 12 * sx)},${yc + 5}`
+      : k === 'squeeze' ? `M${f(cx - 11 * sx * side)},${yc - 8} L${f(cx + 9 * sx * side)},${yc} L${f(cx - 11 * sx * side)},${yc + 8}`
+        : `M${f(cx - 12 * sx)},${yc + 1} Q${f(cx)},${yc + 6} ${f(cx + 12 * sx)},${yc + 1}`;
     return `<path d="${d}" fill="none" stroke="${F}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
+  // a blink squashes the eye toward its lower third (no lid sliding over a ghost of the white)
+  const h = H0 * (1 - bl * .9), top = cy - H0 / 2 + (H0 - h) * .65, bot = top + h;
   const id = 'e' + (uid++);
   const ps = e.pupil || 1;
-  const pw = 13 * ps * Math.max(.55, sx), ph = 20 * ps;
-  const pcx = cx + clamp(e.lookX || 0, -1, 1) * (w / 2 - pw / 2 - 2.5), pcy = cy - 6 + clamp(e.lookY || 0, -1, 1) * 8;
-  let g = rr(x, y, w, h, w / 2, EYE);
-  g += rr(pcx - pw / 2, pcy - ph / 2, pw, ph, pw / 2, PUPIL);
-  g += `<circle cx="${f(pcx + 3.4 * sx)}" cy="${f(pcy - 5.5 * ps)}" r="${f(3.3 * ps)}" fill="#fff"/>`;
-  if (e.sparkle) g += `<circle cx="${f(pcx - 3 * sx)}" cy="${f(pcy + 5)}" r="1.8" fill="#fff"/>`;
-  // top lid: skin cut across the top; tilt > 0 droops toward the outside (sad), < 0 toward the inside (cross)
+  const pw = 13 * ps * Math.max(.55, sx), ph = 20 * ps * (h / H0);
+  const pcx = cx + clamp(e.lookX || 0, -1, 1) * (w / 2 - pw / 2 - 2.5), pcy = top + h / 2 + (-6 + clamp(e.lookY || 0, -1, 1) * 8) * (h / H0);
+  let g = rr(x, top, w, h, Math.min(w, h) / 2, EYE);
+  let inner = rr(pcx - pw / 2, pcy - ph / 2, pw, ph, pw / 2, PUPIL);
+  inner += `<circle cx="${f(pcx + 3.4 * sx)}" cy="${f(pcy - 5.5 * ps * (h / H0))}" r="${f(3.3 * ps * Math.min(1, h / H0 + .2))}" fill="#fff"/>`;
+  if (e.sparkle) inner += `<circle cx="${f(pcx - 3 * sx)}" cy="${f(pcy + 5 * (h / H0))}" r="1.8" fill="#fff"/>`;
+  g += `<clipPath id="${id}"><rect x="${f(x)}" y="${f(top)}" width="${f(w)}" height="${f(h)}" rx="${f(Math.min(w, h) / 2)}"/></clipPath><g clip-path="url(#${id})">${inner}</g>`;
+  // lid and cheek are skin shapes laid over the eye with a margin, so no rim of white shows round them
   if (lid > .02) {
-    const ly = y - 2 + (h + 4) * lid, t = (e.lidTilt || 0) * 10;
-    const yo = ly + t, yi = ly - t;                       // outer / inner ends
-    const xl = x - 3, xr = x + w + 3;
+    const ly = top - 1 + (h + 2) * lid, t = (e.lidTilt || 0) * 10;
+    const yo = ly + t, yi = ly - t, xl = x - 3, xr = x + w + 3;
     const yl = side < 0 ? yo : yi, yr = side < 0 ? yi : yo;
-    g += `<path d="M${f(xl)},${y - 30} L${f(xr)},${y - 30} L${f(xr)},${f(yr)} L${f(xl)},${f(yl)} Z" fill="${S}"/>`;
+    g += `<path d="M${f(xl)},${f(top - 3)} L${f(xr)},${f(top - 3)} L${f(xr)},${f(yr)} L${f(xl)},${f(yl)} Z" fill="${S}"/>`;
   }
-  // cheek cut from below (happy)
   if ((e.cheek || 0) > .02) {
-    const cyy = y + h - h * .5 * e.cheek;
-    g += `<path d="M${f(x - 3)},${y + h + 4} L${f(x - 3)},${f(cyy + 7)} Q${f(cx)},${f(cyy - 9 * e.cheek)} ${f(x + w + 3)},${f(cyy + 7)} L${f(x + w + 3)},${y + h + 4} Z" fill="${S}"/>`;
+    const cyy = bot - h * .5 * e.cheek;
+    g += `<path d="M${f(x - 3)},${f(bot + 3)} L${f(x - 3)},${f(cyy + 7)} Q${f(cx)},${f(cyy - 9 * e.cheek)} ${f(x + w + 3)},${f(cyy + 7)} L${f(x + w + 3)},${f(bot + 3)} Z" fill="${S}"/>`;
   }
-  return `<clipPath id="${id}"><rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${h}" rx="${f(w / 2)}"/></clipPath><g clip-path="url(#${id})">${g}</g>`;
+  return g;
 }
 
 // ---------- mouth (pulled to one side: side = +1 means the right corner is higher and further out)
@@ -162,7 +163,8 @@ function character(spec, pose = {}) {
   // shoes (the hem covers their tops)
   s += rr(-P.shoeW - 4, G - 15, P.shoeW, 16, 8, '#6B4530') + rr(4, G - 15, P.shoeW, 16, 8, '#6B4530');
   s += `<g transform="rotate(${f(pose.lean || 0)} 0 ${P.hem - 10})">`;
-  const shoulder = sd => [sd * P.sh[0], P.sh[1]];
+  const tw = (pose.twist || 0);
+  const shoulder = sd => [sd * P.sh[0] + tw * 5 - sd * Math.abs(tw) * (Math.sign(tw) === sd ? 4 : -1), P.sh[1]];
   const armSpec = sd => (sd < 0 ? pose.armL : pose.armR) || {};
   const drawArm = sd => {
     const a = armSpec(sd);
@@ -192,10 +194,10 @@ function character(spec, pose = {}) {
   s += `<g transform="translate(0,${P.top + 30}) skewX(${f(hemSk)}) translate(0,${-(P.top + 30)})">`;
   const tid = 't' + (uid++);
   s += `<path d="${torsoD}" fill="${O.c}"/><clipPath id="${tid}"><path d="${torsoD}"/></clipPath><g clip-path="url(#${tid})">`;
-  s += outfitDetail(spec.outfit, O, P, female);
+  s += `<g transform="translate(${f(tw * 10)},0)">` + outfitDetail(spec.outfit, O, P, female) + `</g>`;
   s += `</g></g>`;
   // ---- head
-  s += `<g transform="translate(${f(pose.headX || 0)},${f(pose.headY || 0)}) rotate(${f(pose.tilt || 0)} 0 54)">`;
+  s += `<g transform="translate(${f((pose.headX || 0) + (pose.turn || 0) * 3 + tw * 2)},${f(pose.headY || 0)}) rotate(${f(pose.tilt || 0)} 0 54)">`;
   s += head(spec, pose, th, S, Sd, F, Hc, Hd, P, female);
   s += `</g>`;
   // arms in front
@@ -244,16 +246,20 @@ function head(spec, pose, th, S, Sd, F, Hc, Hd, P, female) {
   if (hidIJ) {
     const [C, Cd] = HIJAB[spec.headC || 0];
     const sway = pose.cape || 0;
-    s += `<path d="M-64,-8 A64,68 0 0 1 64,-8 L66,40 Q${70 + sway},86 ${86 + sway},108 Q${90 + sway},124 ${70 + sway},126 L${-70 + sway},126 Q${-90 + sway},124 ${-86 + sway},108 Q${-70 + sway},86 -66,40 Z" fill="${C}"/>`;
+    const hx = 5 * Math.sin(th);
+    s += `<path d="M${f(-64 + hx)},-8 A64,68 0 0 1 ${f(64 + hx)},-8 L${f(66 + hx * .6)},40 Q${70 + sway},86 ${86 + sway},108 Q${90 + sway},124 ${70 + sway},126 L${-70 + sway},126 Q${-90 + sway},124 ${-86 + sway},108 Q${-70 + sway},86 ${f(-66 + hx * .6)},40 Z" fill="${C}"/>`;
     faceCx = 44 * .42 * Math.sin(th);
     const fw = 44 * (1 - .18 * Math.abs(Math.sin(th)));
     // the cloth just round the face is one step darker (it sits behind the face)
-    s += `<path d="${capsule(faceCx, fw + 5, -44, 58)}" fill="${Cd}"/>`;
+    s += `<path d="${capsule(faceCx + 3 * Math.sin(th), fw + 5 + 3 * Math.abs(Math.sin(th)), -44, 58)}" fill="${Cd}"/>`;
     s += `<path d="${capsule(faceCx, fw, -40, 52)}" fill="${S}"/>`;
+    // on a turn the far cheek rounds out past the face outline (three-quarter view)
+    if (Math.abs(th) > .02) { const sg = Math.sign(th), k = Math.abs(Math.sin(th)); s += `<circle cx="${f(faceCx + sg * (fw - 15 + 9 * k))}" cy="26" r="${f(15)}" fill="${S}"/>`; }
     s += `<clipPath id="${hid}"><path d="${capsule(faceCx, fw, -40, 52)}"/></clipPath>`;
     faceR = 44;
   } else {
     s += `<path d="${HEADPATH}" fill="${S}"/><clipPath id="${hid}"><path d="${HEADPATH}"/></clipPath>`;
+    if (Math.abs(th) > .02 && !(spec.beard && !female && spec.who !== 'boy')) { const sg = Math.sign(th), k = Math.abs(Math.sin(th)); s += `<circle cx="${f(sg * (50 - 16 + 10 * k))}" cy="24" r="17" fill="${S}"/>`; }
   }
   const X = dx => (hidIJ ? faceCx + hp(dx, th, faceR).x * (1 - .18 * Math.abs(Math.sin(th))) : hp(dx, th, 50).x);
   const SC = dx => hp(dx, th, faceR).s;
@@ -264,7 +270,6 @@ function head(spec, pose, th, S, Sd, F, Hc, Hd, P, female) {
       return `<path d="M${f(xout)},-44 L${f(xin)},-44 L${f(xin)},${8 + nod * .4} L${f(xout)},${8 + nod * .4} Z" fill="${Hc}"/>`;
     }).join('') + `</g>`;
   }
-  if (!hidIJ && hd === 'none') s += hairTop(spec, th, Hc, Hd, X, hid, nod);
   // ---- beard: one shape turned point by point with the head (points round the back stay on the edge)
   const beard = spec.beard && !female && spec.who !== 'boy';
   if (beard) {
@@ -285,6 +290,8 @@ function head(spec, pose, th, S, Sd, F, Hc, Hd, P, female) {
   let fe = '';
   [-1, 1].forEach(d => { fe += eye(X(d * 19.5), ey, SC(d * 19.5), d, E, S, F); });
   s += `<g clip-path="url(#${hid})">${fe}</g>`;
+  // bare hair goes over the eyes' layer, so the lids never cut into the fringe
+  if (!hidIJ && hd === 'none') s += hairTop(spec, th, Hc, Hd, X, hid, nod);
   // nose: a rounded rect; on a turn it leads (it sticks out) and can break the outline
   const nx = hidIJ ? X(0) + 4 * Math.sin(th) : hp(0, th, 56).x;
   s += mouth(X(5 * (M.side || 1)), my, SC(5), M, F, beard ? S : null);
