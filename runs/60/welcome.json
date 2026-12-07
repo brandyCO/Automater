@@ -1,0 +1,203 @@
+{
+ "timeline": [
+  {
+   "i": 0,
+   "ms": 1318,
+   "welcome": false,
+   "continueLit": false,
+   "pulled": null
+  },
+  {
+   "i": 1,
+   "ms": 6613,
+   "welcome": true,
+   "continueLit": false,
+   "pulled": null
+  },
+  {
+   "i": 2,
+   "ms": 19036,
+   "welcome": true,
+   "continueLit": true,
+   "pulled": 9973
+  },
+  {
+   "i": 3,
+   "ms": 24989,
+   "welcome": true,
+   "continueLit": true,
+   "pulled": 9973
+  }
+ ],
+ "earlyTap": null,
+ "stayed": null,
+ "raw": {
+  "ev": [
+   [
+    0,
+    "ok",
+    false
+   ],
+   [
+    776,
+    "syncing",
+    true
+   ],
+   [
+    9973,
+    "syncing",
+    false
+   ],
+   [
+    18355,
+    "ok",
+    false
+   ],
+   [
+    27494,
+    "syncing",
+    false
+   ]
+  ],
+  "docs": [
+   [
+    "pull",
+    237108
+   ],
+   [
+    "pull",
+    243263
+   ],
+   [
+    "push",
+    246544
+   ],
+   [
+    "pull",
+    263809
+   ],
+   [
+    "pull",
+    267012
+   ]
+  ],
+  "t0": 236303.4,
+  "calls": [
+   [
+    "NativeUi",
+    "show",
+    628
+   ],
+   [
+    "Stage",
+    "barOff",
+    858
+   ],
+   [
+    "NativeUi",
+    "art",
+    6487
+   ],
+   [
+    "NativeUi",
+    "art",
+    6990
+   ],
+   [
+    "NativeUi",
+    "update",
+    10520
+   ],
+   [
+    "Stage",
+    "actor",
+    11063
+   ],
+   [
+    "Stage",
+    "show",
+    11083
+   ],
+   [
+    "Stage",
+    "move",
+    11640
+   ],
+   [
+    "NativeUi",
+    "art",
+    17019
+   ],
+   [
+    "Stage",
+    "parts",
+    17515
+   ],
+   [
+    "NativeUi",
+    "update",
+    18211
+   ],
+   [
+    "NativeUi",
+    "update",
+    21101
+   ],
+   [
+    "Widgets",
+    "update",
+    22171
+   ],
+   [
+    "LocalNotifications",
+    "cancel",
+    22205
+   ],
+   [
+    "PlaybackService",
+    "show",
+    22207
+   ],
+   [
+    "NativeUi",
+    "update",
+    22216
+   ],
+   [
+    "Widgets",
+    "status",
+    22558
+   ],
+   [
+    "NativeUi",
+    "update",
+    24092
+   ],
+   [
+    "Stage",
+    "parts",
+    27854
+   ],
+   [
+    "Stage",
+    "track",
+    27872
+   ],
+   [
+    "Stage",
+    "act",
+    27889
+   ],
+   [
+    "Stage",
+    "parts",
+    30942
+   ],
+   [
+    "Stage",
+    "parts",
+    32037
+   ]
+  ]
+ }
+}

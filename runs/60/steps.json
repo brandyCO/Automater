@@ -1,0 +1,159 @@
+[
+ {
+  "name": "player-start",
+  "phase": "lesson",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 15480,
+  "showMs": 12586,
+  "alive": true,
+  "a": {
+   "frames": 710,
+   "reactMs": 0,
+   "switchMs": 1000,
+   "settleMs": 4267
+  }
+ },
+ {
+  "name": "path-open-playing",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 16304,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 667,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "lesson-open",
+  "phase": "lesson",
+  "kind": "missing",
+  "want": [
+   "START",
+   "Start",
+   "Continue",
+   "CONTINUE"
+  ]
+ },
+ {
+  "name": "welcome-goals",
+  "phase": "welcome",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 12920,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 503,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "welcome-clear-later-0",
+  "phase": "welcome",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 2223,
+  "uiMs": 4820,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 256,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "welcome-back",
+  "phase": "welcome",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:welcome-back",
+  "timeline": 4,
+  "uiMs": 28983,
+  "showMs": 1384,
+  "alive": true,
+  "a": {
+   "frames": 988,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5967
+  }
+ },
+ {
+  "name": "welcome-shows",
+  "phase": "welcome",
+  "kind": "check",
+  "ok": true,
+  "note": "the welcome is up 6613 ms after the sign-in round began"
+ },
+ {
+  "name": "welcome-ready-after-pull",
+  "phase": "welcome",
+  "kind": "check",
+  "ok": true,
+  "note": "first pull done at 9973 ms; the push (8 s) started at 10241 ms (pull 2 x 3 s)"
+ },
+ {
+  "name": "welcome-continue-dead-while-waiting",
+  "phase": "welcome",
+  "kind": "check",
+  "ok": true,
+  "note": "Continue was not lit while the pull ran"
+ },
+ {
+  "name": "welcome-waiting-says-so",
+  "phase": "welcome",
+  "kind": "check",
+  "ok": true,
+  "note": "while the pull ran: \"Bringing your progress\" shown"
+ },
+ {
+  "name": "welcome-continue-unlocked",
+  "phase": "welcome",
+  "kind": "check",
+  "ok": true,
+  "note": "after the pull: Continue lit"
+ },
+ {
+  "name": "welcome-continue",
+  "phase": "welcome",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2188,
+  "uiMs": 5667,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 325,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 700
+  }
+ },
+ {
+  "name": "welcome-continue-closes",
+  "phase": "welcome",
+  "kind": "check",
+  "ok": true,
+  "note": "Continue after the pull closes the welcome"
+ }
+]

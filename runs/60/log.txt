@@ -1,0 +1,20 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+lesson player-start: ui 15480 ms, show 12586 ms
+lesson path-open-playing: ui 16304 ms, show - ms
+?? lesson lesson-open: none of ["START","Start","Continue","CONTINUE"] on screen (ocr/lesson-open.txt)
+welcome welcome-goals: ui 12920 ms, show - ms
+welcome welcome-clear-later-0: ui 4820 ms, show - ms
+welcome welcome-back: ui 28983 ms, show 1384 ms
+welcome timeline [{"i":0,"ms":1318,"welcome":false,"continueLit":false,"pulled":null},{"i":1,"ms":6613,"welcome":true,"continueLit":false,"pulled":null},{"i":2,"ms":19036,"welcome":true,"continueLit":true,"pulled":9973},{"i":3,"ms":24989,"welcome":true,"continueLit":true,"pulled":9973}]
+PASS welcome welcome-shows: the welcome is up 6613 ms after the sign-in round began
+PASS welcome welcome-ready-after-pull: first pull done at 9973 ms; the push (8 s) started at 10241 ms (pull 2 x 3 s)
+PASS welcome welcome-continue-dead-while-waiting: Continue was not lit while the pull ran
+PASS welcome welcome-waiting-says-so: while the pull ran: "Bringing your progress" shown
+PASS welcome welcome-continue-unlocked: after the pull: Continue lit
+welcome welcome-continue: ui 5667 ms, show - ms
+PASS welcome welcome-continue-closes: Continue after the pull closes the welcome
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
