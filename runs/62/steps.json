@@ -1,0 +1,484 @@
+[
+ {
+  "name": "goals-open",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 9186,
+  "showMs": 7808,
+  "alive": true,
+  "a": {
+   "frames": 509,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-top-read",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 10383,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 432,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "Read"
+  ]
+ },
+ {
+  "name": "goals-top-count",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 634,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-count",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "Count"
+  ]
+ },
+ {
+  "name": "goals-top-go",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 657,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-go",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "Go"
+  ]
+ },
+ {
+  "name": "goals-before-moments",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 4993,
+  "showMs": 2453,
+  "alive": true,
+  "a": {
+   "frames": 296,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1700,
+   "settleMs": 2033
+  }
+ },
+ {
+  "name": "duel-sheet",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 1056,
+  "showMs": 690,
+  "alive": true,
+  "a": {
+   "frames": 224,
+   "reactMs": 0,
+   "switchMs": 567,
+   "settleMs": 567
+  }
+ },
+ {
+  "name": "duel-quest-pages",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 509,
+  "y": 1668,
+  "uiMs": 1026,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 172,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 800
+  }
+ },
+ {
+  "name": "duel-quest-pages-goes",
+  "phase": "moments",
+  "kind": "check",
+  "ok": true,
+  "note": "\"pages\" (pages): #/goals -> #/s/1/1 [Mushaf.paper Mushaf.draw Mushaf.arm Mushaf.draw Mushaf.arm Mushaf.draw]"
+ },
+ {
+  "name": "duel-reopen",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 531,
+  "showMs": 137,
+  "alive": true,
+  "a": {
+   "frames": 148,
+   "reactMs": 0,
+   "switchMs": 100,
+   "settleMs": 533
+  }
+ },
+ {
+  "name": "duel-quest-listen",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 1944,
+  "uiMs": 697,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 178,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1600
+  }
+ },
+ {
+  "name": "duel-quest-listen-goes",
+  "phase": "moments",
+  "kind": "check",
+  "ok": false,
+  "note": "\"Listen\" (listen): #/s/1/1 -> #/s/1/1 [NativeUi.update NativeUi.move Mushaf.paper Mushaf.draw Mushaf.draw Mushaf.draw]"
+ },
+ {
+  "name": "duel-reopen",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 504,
+  "showMs": 192,
+  "alive": true,
+  "a": {
+   "frames": 148,
+   "reactMs": 0,
+   "switchMs": 100,
+   "settleMs": 533
+  }
+ },
+ {
+  "name": "duel-close",
+  "phase": "moments",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1101,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 110,
+   "reactMs": 0,
+   "switchMs": 300,
+   "settleMs": 300
+  }
+ },
+ {
+  "name": "streak-moment",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:streak",
+  "uiMs": 0,
+  "showMs": 1957,
+  "alive": true,
+  "a": {
+   "frames": 421,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 3933,
+   "blank": "44 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "streak-close",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 539,
+  "y": 2164,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 108,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "gift-calendar",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:week-gifts",
+  "uiMs": 0,
+  "showMs": 185,
+  "alive": true,
+  "a": {
+   "frames": 708,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "gift-calendar-close",
+  "phase": "moments",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 452,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "harvest-moment",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:harvest",
+  "uiMs": 0,
+  "showMs": 1910,
+  "alive": true,
+  "a": {
+   "frames": 474,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 3067
+  }
+ },
+ {
+  "name": "harvest-continue",
+  "phase": "moments",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Collect",
+   "COLLECT",
+   "Claim",
+   "CLAIM"
+  ]
+ },
+ {
+  "name": "medal-moment",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:medal",
+  "uiMs": 0,
+  "showMs": 2467,
+  "alive": true,
+  "a": {
+   "frames": 702,
+   "reactMs": 0,
+   "switchMs": 1700,
+   "settleMs": 5833
+  }
+ },
+ {
+  "name": "medal-close",
+  "phase": "moments",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "streak-moment-2",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:streak",
+  "uiMs": 0,
+  "showMs": 3088,
+  "alive": true,
+  "a": {
+   "frames": 736,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4533,
+   "blank": "60 frames, first at +4533 ms"
+  }
+ },
+ {
+  "name": "streak-close-2",
+  "phase": "moments",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "goals-before-chests",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2968,
+  "showMs": 2447,
+  "alive": true,
+  "a": {
+   "frames": 220,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1367,
+   "settleMs": 1367
+  }
+ },
+ {
+  "name": "chest-1-show",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:chest",
+  "uiMs": 0,
+  "showMs": 2198,
+  "alive": true,
+  "a": {
+   "frames": 678,
+   "reactMs": 0,
+   "switchMs": 333,
+   "settleMs": 2700
+  }
+ },
+ {
+  "name": "chest-1-taps",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 830,
+  "uiMs": 13811,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 676,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5500
+  }
+ },
+ {
+  "name": "chest-1-continue",
+  "phase": "moments",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "chest-2-show",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:chest",
+  "uiMs": 3710,
+  "showMs": 1059,
+  "alive": true,
+  "a": {
+   "frames": 365,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 4233
+  }
+ },
+ {
+  "name": "chest-2-taps",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 739,
+  "uiMs": 10171,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 570,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5533
+  }
+ },
+ {
+  "name": "chest-2-continue",
+  "phase": "moments",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ }
+]

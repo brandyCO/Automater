@@ -1,0 +1,39 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+goals goals-open: ui 9186 ms, show 7808 ms
+goals goals-top-read: ui 10383 ms, show - ms
+?? goals goals-read: none of ["Read"] after scrolling
+goals goals-top-count: ui - ms, show - ms
+?? goals goals-count: none of ["Count"] after scrolling
+goals goals-top-go: ui - ms, show - ms
+?? goals goals-go: none of ["Go"] after scrolling
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+(reader bars hidden before the goals tab: page tap to show them)
+moments goals-before-moments: ui 4993 ms, show 2453 ms
+moments duel-sheet: ui 1056 ms, show 690 ms
+moments duel-quest-pages: ui 1026 ms, show - ms
+PASS moments duel-quest-pages-goes: "pages" (pages): #/goals -> #/s/1/1 [Mushaf.paper Mushaf.draw Mushaf.arm Mushaf.draw Mushaf.arm Mushaf.draw]
+moments duel-reopen: ui 531 ms, show 137 ms
+moments duel-quest-listen: ui 697 ms, show - ms
+FAIL moments duel-quest-listen-goes: "Listen" (listen): #/s/1/1 -> #/s/1/1 [NativeUi.update NativeUi.move Mushaf.paper Mushaf.draw Mushaf.draw Mushaf.draw]
+moments duel-reopen: ui 504 ms, show 192 ms
+moments duel-close: ui 1101 ms, show - ms
+moments streak-moment: ui - ms, show 1957 ms
+moments streak-close: ui - ms, show - ms
+moments gift-calendar: ui - ms, show 185 ms
+moments gift-calendar-close: ui - ms, show - ms
+moments harvest-moment: ui - ms, show 1910 ms
+?? moments harvest-continue: none of ["Continue","CONTINUE","Collect","COLLECT","Claim","CLAIM"] on screen (ocr/harvest-continue.txt)
+moments medal-moment: ui - ms, show 2467 ms
+moments streak-moment-2: ui - ms, show 3088 ms
+(reader bars hidden before the goals tab: page tap to show them)
+moments goals-before-chests: ui 2968 ms, show 2447 ms
+moments chest-1-show: ui - ms, show 2198 ms
+moments chest-1-taps: ui 13811 ms, show - ms
+?? moments chest-1-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/chest-1-continue.txt)
+moments chest-2-show: ui 3710 ms, show 1059 ms
+moments chest-2-taps: ui 10171 ms, show - ms
+?? moments chest-2-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/chest-2-continue.txt)
+done
