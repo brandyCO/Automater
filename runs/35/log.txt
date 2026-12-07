@@ -1,0 +1,23 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+welcome welcome-goals: ui - ms, show - ms
+welcome welcome-back: ui 92367 ms, show 12862 ms
+PASS welcome welcome-ready-after-pull: progress ready 0 ms after the round began; the push (8 s) started at 14227 ms (pull 2 x 3 s)
+FAIL welcome welcome-continue-unlocked: after the pull: Continue shown and no "Bringing your progress"
+FAIL welcome welcome-continue-dead-while-waiting: Continue tapped while waiting: the welcome stays
+?? welcome welcome-continue: none of ["Continue","CONTINUE"] on screen (ocr/welcome-continue.txt)
+decor room-open: ui 28405 ms, show 6129 ms
+decor room-place-rug: ui 3648 ms, show 710 ms
+decor room-place-rug-close: ui 2320 ms, show - ms
+decor room-place-seat: ui 1063 ms, show 253 ms
+decor room-place-seat-close: ui 596 ms, show - ms
+builder builder-room: ui - ms, show - ms
+?? builder builder-open: none of ["Dress","DRESS"] on screen (ocr/builder-open.txt)
+builder persona-path: ui 1645 ms, show 459 ms
+builder persona-room: ui 1622 ms, show 1454 ms
+builder persona-goals: ui 1025 ms, show 410 ms
+builder persona-me: ui 1549 ms, show 928 ms
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done

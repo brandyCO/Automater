@@ -1,0 +1,276 @@
+[
+ {
+  "name": "welcome-goals",
+  "phase": "welcome",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 208,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0,
+   "blank": "165 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "welcome-back",
+  "phase": "welcome",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:welcome-back",
+  "continueAt": null,
+  "uiMs": 92367,
+  "showMs": 12862,
+  "alive": true,
+  "a": {
+   "frames": 2517,
+   "reactMs": 0,
+   "switchMs": 2533,
+   "settleMs": 2533,
+   "blank": "369 frames, first at +2533 ms"
+  }
+ },
+ {
+  "name": "welcome-ready-after-pull",
+  "phase": "welcome",
+  "kind": "check",
+  "ok": true,
+  "note": "progress ready 0 ms after the round began; the push (8 s) started at 14227 ms (pull 2 x 3 s)"
+ },
+ {
+  "name": "welcome-continue-unlocked",
+  "phase": "welcome",
+  "kind": "check",
+  "ok": false,
+  "note": "after the pull: Continue shown and no \"Bringing your progress\""
+ },
+ {
+  "name": "welcome-continue-dead-while-waiting",
+  "phase": "welcome",
+  "kind": "check",
+  "ok": false,
+  "note": "Continue tapped while waiting: the welcome stays"
+ },
+ {
+  "name": "welcome-continue",
+  "phase": "welcome",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE"
+  ]
+ },
+ {
+  "name": "room-open",
+  "phase": "decor",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 28405,
+  "showMs": 6129,
+  "alive": true,
+  "a": {
+   "frames": 1011,
+   "reactMs": 0,
+   "switchMs": 7867,
+   "settleMs": 0,
+   "blank": "122 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "room-place-wall",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Wall"
+  ]
+ },
+ {
+  "name": "room-place-floor",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Floor"
+  ]
+ },
+ {
+  "name": "room-place-view",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Window",
+   "view"
+  ]
+ },
+ {
+  "name": "room-place-rug",
+  "phase": "decor",
+  "kind": "tap",
+  "rate": 6,
+  "x": 736,
+  "y": 2070,
+  "uiMs": 3648,
+  "showMs": 710,
+  "alive": true,
+  "a": {
+   "frames": 302,
+   "finger": true,
+   "reactMs": 1867,
+   "switchMs": 1867,
+   "settleMs": 3300
+  }
+ },
+ {
+  "name": "room-place-rug-close",
+  "phase": "decor",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 2320,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 185,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 1933
+  }
+ },
+ {
+  "name": "room-place-seat",
+  "phase": "decor",
+  "kind": "tap",
+  "rate": 6,
+  "x": 520,
+  "y": 2069,
+  "uiMs": 1063,
+  "showMs": 253,
+  "alive": true,
+  "a": {
+   "frames": 143,
+   "finger": true,
+   "reactMs": 800,
+   "switchMs": 800,
+   "settleMs": 1667
+  }
+ },
+ {
+  "name": "room-place-seat-close",
+  "phase": "decor",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 596,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 64,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 300
+  }
+ },
+ {
+  "name": "builder-room",
+  "phase": "builder",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 473,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "builder-open",
+  "phase": "builder",
+  "kind": "missing",
+  "want": [
+   "Dress",
+   "DRESS"
+  ]
+ },
+ {
+  "name": "persona-path",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1645,
+  "showMs": 459,
+  "alive": true,
+  "a": {
+   "frames": 790,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "persona-room",
+  "phase": "builder",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 1622,
+  "showMs": 1454,
+  "alive": true,
+  "a": {
+   "frames": 1256,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1100,
+   "blank": "23 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "persona-goals",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1025,
+  "showMs": 410,
+  "alive": true,
+  "a": {
+   "frames": 858,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 533
+  }
+ },
+ {
+  "name": "persona-me",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1549,
+  "showMs": 928,
+  "alive": true,
+  "a": {
+   "frames": 815,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2233,
+   "blank": "3 frames, first at -100 ms"
+  }
+ }
+]
