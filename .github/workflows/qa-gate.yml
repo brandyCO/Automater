@@ -49,6 +49,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
+          cache-dependency-path: |
+            app/android/**/*.gradle*
+            app/android/gradle/wrapper/gradle-wrapper.properties
       - name: Tools (OCR, video)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr ffmpeg >/dev/null
@@ -58,8 +62,10 @@ jobs:
         working-directory: app
       - run: npm run build && rm -rf dist/data/words && npx cap sync android
         working-directory: app
-      - run: ./gradlew assembleDebug --no-daemon
+      - name: Build the APK (retries, Maven Central sometimes answers 429)
         working-directory: app/android
+        run: |
+          for i in 1 2 3 4; do ./gradlew assembleDebug --no-daemon && exit 0; echo "gradle failed (try $i), waiting"; sleep $((i * 45)); done; exit 1
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
