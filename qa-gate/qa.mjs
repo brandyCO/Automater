@@ -578,7 +578,7 @@ if (!ONLY.length || ONLY.includes(phase)) {
   log(`reader cold hash: ${await run('location.hash')}`);
   const seq = [], mom = [], P = '540 1250';
   // A reward moment can play over the reader on its own (about 20 s after a start): shots under one don't count.
-  const momentOn = () => run(`(() => { const t = performance.now(); return (window.__calls || []).some((c) => c[0] === 'Moment' && t - c[2] < 12000); })()`);
+  const momentOn = () => run(`(() => { const t = performance.now(); return (window.__calls || []).some((c) => c[0] === 'Moment' && c[1] === 'play' && t - c[2] < 12000); })()`);
   const snap = async (label) => { await sleep(2200); mom.push(!!(await momentOn())); seq.push(shot(`reader-${String(seq.length).padStart(2, '0')}-${label}${mom[mom.length - 1] ? '-moment' : ''}`)); };
   const r = recStart('reader-taps');
   await sleep(1500);
