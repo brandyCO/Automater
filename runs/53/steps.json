@@ -1,0 +1,994 @@
+[
+ {
+  "name": "cold-start-1",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 6,
+  "attachMs": 2585,
+  "a": {
+   "frames": 356,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5667,
+   "blank": "130 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "cold-start-2",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 6,
+  "attachMs": 1806,
+  "a": {
+   "frames": 453,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5867,
+   "blank": "147 frames, first at +233 ms"
+  }
+ },
+ {
+  "name": "cold-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 4251,
+  "showMs": 2940,
+  "alive": true,
+  "a": {
+   "frames": 260,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 733,
+   "settleMs": 733
+  }
+ },
+ {
+  "name": "cold-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 3254,
+  "showMs": 3451,
+  "alive": true,
+  "a": {
+   "frames": 781,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cold-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1556,
+  "showMs": 1155,
+  "alive": true,
+  "a": {
+   "frames": 203,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 333,
+   "blank": "3 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "cold-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1379,
+  "showMs": 1196,
+  "alive": true,
+  "a": {
+   "frames": 178,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 433
+  }
+ },
+ {
+  "name": "cold-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 3593,
+  "alive": true,
+  "a": {
+   "frames": 961,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1000
+  }
+ },
+ {
+  "name": "warm-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 3070,
+  "showMs": 2401,
+  "alive": true,
+  "a": {
+   "frames": 232,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1833,
+   "settleMs": 1833,
+   "blank": "6 frames, first at +1633 ms"
+  }
+ },
+ {
+  "name": "warm-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1796,
+  "showMs": 1590,
+  "alive": true,
+  "a": {
+   "frames": 202,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "3 frames, first at -100 ms",
+   "dark": "dark flash at -100 ms"
+  }
+ },
+ {
+  "name": "warm-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1760,
+  "showMs": 1650,
+  "alive": true,
+  "a": {
+   "frames": 219,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "3 frames, first at -100 ms",
+   "dark": "dark flash at -100 ms"
+  }
+ },
+ {
+  "name": "warm-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1986,
+  "showMs": 1609,
+  "alive": true,
+  "a": {
+   "frames": 224,
+   "finger": true,
+   "reactMs": 467,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 1981,
+  "alive": true,
+  "a": {
+   "frames": 198,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1100
+  }
+ },
+ {
+  "name": "goals-open",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 3286,
+  "showMs": 2481,
+  "alive": true,
+  "a": {
+   "frames": 243,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1500,
+   "settleMs": 1700
+  }
+ },
+ {
+  "name": "goals-top-read",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 6818,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 313,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 183,
+  "y": 625,
+  "uiMs": 3249,
+  "showMs": 0,
+  "alive": true,
+  "text": "Read",
+  "a": {
+   "frames": 252,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read-goes",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "read: #/goals -> #/goals [NativeUi.update NativeUi.update NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.update Widgets.]"
+ },
+ {
+  "name": "goals-read-back",
+  "phase": "goals",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1254,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 182,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 300,
+   "blank": "9 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "goals-read-back-to-goals",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "read + back -> #/s/1/1"
+ },
+ {
+  "name": "goals-top-count",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 849,
+  "showMs": 146,
+  "alive": true,
+  "a": {
+   "frames": 138,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 667
+  }
+ },
+ {
+  "name": "goals-count",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "Count"
+  ]
+ },
+ {
+  "name": "goals-top-go",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 503,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-go",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "Go"
+  ]
+ },
+ {
+  "name": "ranks-open",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2233,
+  "showMs": 1458,
+  "alive": true,
+  "a": {
+   "frames": 218,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "3 frames, first at -100 ms",
+   "dark": "dark flash at -100 ms"
+  }
+ },
+ {
+  "name": "ranks-tab-friends",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 362,
+  "y": 358,
+  "uiMs": 1264,
+  "showMs": 0,
+  "alive": true,
+  "text": "Friends",
+  "a": {
+   "frames": 162,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-tab-global",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 565,
+  "y": 358,
+  "uiMs": 1519,
+  "showMs": 0,
+  "alive": true,
+  "text": "Global",
+  "a": {
+   "frames": 105,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-tab-boards",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 231,
+  "y": 736,
+  "uiMs": 1077,
+  "showMs": 0,
+  "alive": true,
+  "text": "Boards",
+  "a": {
+   "frames": 147,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-tab-league",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 149,
+  "y": 362,
+  "uiMs": 1374,
+  "showMs": 0,
+  "alive": true,
+  "text": "League",
+  "a": {
+   "frames": 181,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-own-row",
+  "phase": "ranks",
+  "kind": "missing",
+  "want": [
+   "Amina"
+  ]
+ },
+ {
+  "name": "ranks-own-back",
+  "phase": "ranks",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 1452,
+  "alive": true,
+  "a": {
+   "frames": 178,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1500,
+   "blank": "10 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "me-open",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 2910,
+  "showMs": 2367,
+  "alive": true,
+  "a": {
+   "frames": 231,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1467,
+   "settleMs": 1800
+  }
+ },
+ {
+  "name": "me-room",
+  "phase": "me",
+  "kind": "missing",
+  "want": [
+   "Room",
+   "room"
+  ]
+ },
+ {
+  "name": "me-room-route",
+  "phase": "me",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 1231,
+  "showMs": 709,
+  "alive": true,
+  "a": {
+   "frames": 118,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0,
+   "blank": "18 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "me-room-back",
+  "phase": "me",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 621,
+  "showMs": 135,
+  "alive": true,
+  "a": {
+   "frames": 150,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 100
+  }
+ },
+ {
+  "name": "me-open-w",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 600,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "me-wardrobe",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 214,
+  "y": 1421,
+  "uiMs": 2115,
+  "showMs": 1593,
+  "alive": true,
+  "text": "Wardrobe,wardrobe,Outfits",
+  "a": {
+   "frames": 155,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 300,
+   "settleMs": 833,
+   "blank": "9 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "me-wardrobe-back",
+  "phase": "me",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 802,
+  "showMs": 154,
+  "alive": true,
+  "a": {
+   "frames": 140,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 467
+  }
+ },
+ {
+  "name": "news-open",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1714,
+  "showMs": 918,
+  "alive": true,
+  "a": {
+   "frames": 207,
+   "reactMs": 0,
+   "switchMs": 600,
+   "settleMs": 600,
+   "blank": "6 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "notifications-open",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/notifications",
+  "uiMs": 2480,
+  "showMs": 2304,
+  "alive": true,
+  "a": {
+   "frames": 166,
+   "reactMs": 0,
+   "switchMs": 1467,
+   "settleMs": 2967,
+   "blank": "20 frames, first at +1567 ms"
+  }
+ },
+ {
+  "name": "notifications-back",
+  "phase": "news",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 945,
+  "showMs": 270,
+  "alive": true,
+  "a": {
+   "frames": 108,
+   "reactMs": 0,
+   "switchMs": 1233,
+   "settleMs": 1433
+  }
+ },
+ {
+  "name": "notifications-cold",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/notifications",
+  "uiMs": 2604,
+  "showMs": 135,
+  "alive": true,
+  "a": {
+   "frames": 232,
+   "reactMs": 0,
+   "switchMs": 2300,
+   "settleMs": 2200,
+   "blank": "32 frames, first at +1133 ms"
+  }
+ },
+ {
+  "name": "news-cold",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1026,
+  "showMs": 228,
+  "alive": true,
+  "a": {
+   "frames": 106,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "offline-cold-start",
+  "phase": "offline",
+  "kind": "launch",
+  "rate": 6,
+  "a": {
+   "frames": 397,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5933,
+   "blank": "178 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "offline-tab-goals",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 4008,
+  "showMs": 3873,
+  "alive": true,
+  "a": {
+   "frames": 254,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2800,
+   "settleMs": 3033,
+   "blank": "33 frames, first at +1700 ms"
+  }
+ },
+ {
+  "name": "offline-tab-learn",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1712,
+  "showMs": 1116,
+  "alive": true,
+  "a": {
+   "frames": 204,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "offline-tab-ranks",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2010,
+  "showMs": 962,
+  "alive": true,
+  "a": {
+   "frames": 227,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 200
+  }
+ },
+ {
+  "name": "offline-tab-me",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1925,
+  "showMs": 1600,
+  "alive": true,
+  "a": {
+   "frames": 203,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 333
+  }
+ },
+ {
+  "name": "offline-tab-read",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 1806,
+  "alive": true,
+  "a": {
+   "frames": 156,
+   "finger": true,
+   "reactMs": 1400,
+   "switchMs": null,
+   "settleMs": 1467
+  }
+ },
+ {
+  "name": "offline-news",
+  "phase": "offline",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1679,
+  "showMs": 285,
+  "alive": true,
+  "a": {
+   "frames": 112,
+   "reactMs": 0,
+   "switchMs": 867,
+   "settleMs": 1800,
+   "blank": "5 frames, first at +233 ms"
+  }
+ },
+ {
+  "name": "offline-shop",
+  "phase": "offline",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 1729,
+  "showMs": 922,
+  "alive": true,
+  "a": {
+   "frames": 237,
+   "reactMs": 0,
+   "switchMs": 333,
+   "settleMs": 1067
+  }
+ },
+ {
+  "name": "offline-shop-back",
+  "phase": "offline",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1233,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 184,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 667
+  }
+ },
+ {
+  "name": "lite-cold-start",
+  "phase": "lite",
+  "kind": "launch",
+  "rate": 6,
+  "a": {
+   "frames": 390,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5567,
+   "blank": "164 frames, first at +100 ms"
+  }
+ },
+ {
+  "name": "lite-tab-goals",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 3349,
+  "showMs": 2707,
+  "alive": true,
+  "a": {
+   "frames": 241,
+   "finger": true,
+   "reactMs": 67,
+   "switchMs": 967,
+   "settleMs": 1467,
+   "blank": "10 frames, first at +1133 ms"
+  }
+ },
+ {
+  "name": "lite-tab-learn",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2324,
+  "showMs": 1788,
+  "alive": true,
+  "a": {
+   "frames": 249,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "lite-tab-ranks",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2116,
+  "showMs": 1608,
+  "alive": true,
+  "a": {
+   "frames": 207,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "lite-tab-me",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 2043,
+  "showMs": 1158,
+  "alive": true,
+  "a": {
+   "frames": 205,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 467
+  }
+ },
+ {
+  "name": "lite-tab-read",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 1028,
+  "alive": true,
+  "a": {
+   "frames": 165,
+   "finger": true,
+   "reactMs": 833,
+   "switchMs": null,
+   "settleMs": 933
+  }
+ },
+ {
+  "name": "lite-path",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 3074,
+  "showMs": 2422,
+  "alive": true,
+  "a": {
+   "frames": 238,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1633,
+   "settleMs": 1700
+  }
+ },
+ {
+  "name": "lite-path-scroll",
+  "phase": "lite",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 860,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5267
+  }
+ },
+ {
+  "name": "lite-chest",
+  "phase": "lite",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:chest",
+  "uiMs": 0,
+  "showMs": 2321,
+  "alive": true,
+  "a": {
+   "frames": 624,
+   "reactMs": 0,
+   "switchMs": 300,
+   "settleMs": 2833
+  }
+ },
+ {
+  "name": "lite-chest-tap",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1300,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 710,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 4767
+  }
+ }
+]

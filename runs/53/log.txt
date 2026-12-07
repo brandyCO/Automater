@@ -1,0 +1,69 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+(reader bars hidden before the goals tab: page tap to show them)
+cold cold-tab-goals: ui 4251 ms, show 2940 ms
+cold cold-tab-learn: ui 3254 ms, show 3451 ms
+cold cold-tab-ranks: ui 1556 ms, show 1155 ms
+cold cold-tab-me: ui 1379 ms, show 1196 ms
+cold cold-tab-read: ui - ms, show 3593 ms
+(reader bars hidden before the goals tab: page tap to show them)
+cold warm-tab-goals: ui 3070 ms, show 2401 ms
+cold warm-tab-learn: ui 1796 ms, show 1590 ms
+cold warm-tab-ranks: ui 1760 ms, show 1650 ms
+cold warm-tab-me: ui 1986 ms, show 1609 ms
+cold warm-tab-read: ui - ms, show 1981 ms
+(reader bars hidden before the goals tab: page tap to show them)
+goals goals-open: ui 3286 ms, show 2481 ms
+goals goals-top-read: ui 6818 ms, show - ms
+goals goals-read: ui 3249 ms, show - ms
+FAIL goals goals-read-goes: read: #/goals -> #/goals [NativeUi.update NativeUi.update NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.update Widgets.]
+goals goals-read-back: ui 1254 ms, show - ms
+FAIL goals goals-read-back-to-goals: read + back -> #/s/1/1
+goals goals-top-count: ui 849 ms, show 146 ms
+?? goals goals-count: none of ["Count"] after scrolling
+goals goals-top-go: ui - ms, show - ms
+?? goals goals-go: none of ["Go"] after scrolling
+ranks ranks-open: ui 2233 ms, show 1458 ms
+ranks ranks-tab-friends: ui 1264 ms, show - ms
+ranks ranks-tab-global: ui 1519 ms, show - ms
+ranks ranks-tab-boards: ui 1077 ms, show - ms
+ranks ranks-tab-league: ui 1374 ms, show - ms
+?? ranks ranks-own-row: none of ["Amina"] on screen (ocr/ranks-own-row.txt)
+ranks ranks-own-back: ui - ms, show 1452 ms
+(reader bars hidden before the me tab: page tap to show them)
+me me-open: ui 2910 ms, show 2367 ms
+?? me me-room: none of ["Room","room"] after scrolling
+me me-room-route: ui 1231 ms, show 709 ms
+me me-room-back: ui 621 ms, show 135 ms
+me me-open-w: ui - ms, show - ms
+me me-wardrobe: ui 2115 ms, show 1593 ms
+me me-wardrobe-back: ui 802 ms, show 154 ms
+news news-open: ui 1714 ms, show 918 ms
+news notifications-open: ui 2480 ms, show 2304 ms
+news notifications-back: ui 945 ms, show 270 ms
+news notifications-cold: ui 2604 ms, show 135 ms
+news news-cold: ui 1026 ms, show 228 ms
+(reader bars hidden before the goals tab: page tap to show them)
+offline offline-tab-goals: ui 4008 ms, show 3873 ms
+offline offline-tab-learn: ui 1712 ms, show 1116 ms
+offline offline-tab-ranks: ui 2010 ms, show 962 ms
+offline offline-tab-me: ui 1925 ms, show 1600 ms
+offline offline-tab-read: ui - ms, show 1806 ms
+offline offline-news: ui 1679 ms, show 285 ms
+offline offline-shop: ui 1729 ms, show 922 ms
+offline offline-shop-back: ui 1233 ms, show - ms
+(reader bars hidden before the goals tab: page tap to show them)
+lite lite-tab-goals: ui 3349 ms, show 2707 ms
+lite lite-tab-learn: ui 2324 ms, show 1788 ms
+lite lite-tab-ranks: ui 2116 ms, show 1608 ms
+lite lite-tab-me: ui 2043 ms, show 1158 ms
+lite lite-tab-read: ui - ms, show 1028 ms
+(reader bars hidden before the learn tab: page tap to show them)
+lite lite-path: ui 3074 ms, show 2422 ms
+lite lite-path-scroll: ui - ms, show - ms
+lite lite-chest: ui - ms, show 2321 ms
+lite lite-chest-tap: ui - ms, show - ms
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
