@@ -62,6 +62,7 @@ async function start(r = rate, wait = 0) {
   shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
   await attach(r);
   if (wait) await sleep(wait);
+  unblock();
   await run(HOOK);
 }
 const shot = (name) => { const f = `${OUT}/shots/${name}.png`; try { fs.writeFileSync(f, execSync('adb exec-out screencap -p', { maxBuffer: 64 << 20 })); } catch { /* none */ } return f; };
@@ -97,10 +98,23 @@ async function firstShow(t0Perf, ms = 8000) { // the first kit screen / moment h
   }
   return 0;
 }
+/** The slow emulator's "X isn't responding" dialog (it covered every screen of run 2): our app -> Wait, others -> Close app. */
+function unblock() {
+  for (let k = 0; k < 3; k++) {
+    const f = shq('adb shell dumpsys window | grep mCurrentFocus');
+    if (!/Not Responding|isn.t responding/i.test(f)) return;
+    const xml = shq('adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml');
+    const ours = /ayahstudio|Ayamo/i.test(f + xml);
+    const m = new RegExp(`text="${ours ? 'Wait' : 'Close app'}"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`).exec(xml);
+    fs.appendFileSync(`${OUT}/anr.txt`, `${phase}/${cur}: ${f.trim()}\n`);
+    if (m) shq(`adb shell input tap ${(+m[1] + +m[3]) >> 1} ${(+m[2] + +m[4]) >> 1}`); else shq('adb shell input keyevent KEYCODE_ENTER');
+  }
+}
 /** One recorded step: `act` does it (a tap, an address, a hook), then the screen is left to settle. */
 async function step(name, kind, act, o = {}) {
   if (ONLY.length && !ONLY.includes(phase)) return;
   cur = name;
+  unblock();
   const r = recStart(name);
   await sleep(1600);
   await run('globalThis.__uiAt = 0');
@@ -126,6 +140,7 @@ const swipe = (x1, y1, x2, y2, ms = 600) => shq(`adb shell input swipe ${x1} ${y
 
 // —— reading the screen: tesseract on the picture and on its negative ——
 function ocr(name) {
+  unblock();
   const f = shot(`ocr-${name}`), neg = `${OUT}/ocr/${name}-neg.png`;
   shq(`ffmpeg -loglevel error -y -i ${f} -vf format=gray,negate ${neg}`);
   const words = [];
@@ -233,6 +248,8 @@ const logcat = spawn('sh', ['-c', `adb logcat -c; adb logcat -v time NativeUiChe
 phase = 'setup';
 for (const s of ['system show_touches 1', 'global window_animation_scale 1', 'global transition_animation_scale 1', 'global animator_duration_scale 1', 'global hide_error_dialogs 1']) shq(`adb shell settings put ${s}`);
 shq('adb shell svc power stayon true');
+log('launcher off: ' + shq('adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher'));
+shq('adb shell settings put global anr_show_background 0');
 await start(1);
 await run(`(() => { for (const [k, v] of Object.entries(${JSON.stringify({ ...FLAGS, uiLang: 'en' })})) localStorage.setItem(k, v); localStorage.removeItem('obProgress'); })()`);
 await start(1, 45000); // the first start after install: everything made once
@@ -264,7 +281,7 @@ for (const k of [1, 2]) {
   shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
   const t0 = Date.now(); await attach(rate); const att = Date.now() - t0;
   await run(HOOK);
-  await sleep(9000); await recStop(r); shot(cur);
+  await sleep(9000); unblock(); await recStop(r); shot(cur);
   steps.push({ name: cur, phase, kind: 'launch', rate, attachMs: att }); save();
 }
 const ORDER = ['goals', 'learn', 'ranks', 'me', 'read'];
@@ -442,7 +459,7 @@ if (!ONLY.length || ONLY.includes(phase)) {
   cur = 'offline-cold-start';
   const r = recStart(cur); await sleep(1600);
   shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
-  await attach(rate); await run(HOOK); await sleep(9000); await recStop(r); shot(cur);
+  await attach(rate); await run(HOOK); await sleep(9000); unblock(); await recStop(r); shot(cur);
   steps.push({ name: cur, phase, kind: 'launch', rate }); save();
   for (const t of ORDER) await step(`offline-tab-${t}`, 'tap', tap(...TAB[t]));
   await step('offline-news', 'route', route('#/news'));
@@ -474,7 +491,7 @@ if (!ONLY.length || ONLY.includes(phase)) {
   cur = 'lite-cold-start';
   const r = recStart(cur); await sleep(1600);
   shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
-  await attach(rate); await run(HOOK); await sleep(9000); await recStop(r); shot(cur);
+  await attach(rate); await run(HOOK); await sleep(9000); unblock(); await recStop(r); shot(cur);
   steps.push({ name: cur, phase, kind: 'launch', rate }); save();
   for (const t of ORDER) await step(`lite-tab-${t}`, 'tap', tap(...TAB[t]));
   await step('lite-path', 'tap', tap(...TAB.learn));
