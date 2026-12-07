@@ -1,0 +1,14 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,816,"tab-btn read on"],[111.19791793823242,816,"tab-btn goals"],[180.0000114440918,816,"tab-btn learn"],[248.8020896911621,816,"tab-btn ranks"],[317.6041679382324,816,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[127.18750476837158,2576],"goals":[333.59375381469727,2576],"learn":[540.0000343322754,2576],"ranks":[746.4062690734863,2576],"me":[952.8125038146973,2576]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+reader cold hash: #/s/1/1
+FAIL reader reader-no-moment-while-tapping: a reward moment played during the taps: ....MMMMM
+FAIL reader reader-bars-together: bars.py failed
+FAIL reader reader-bars-together-playing: bars.py failed
+mediatheme mt-play: ui - ms, show - ms
+PASS mediatheme appearance-light-same-place: light: #/s/1/1 -> #/s/1/1
+PASS mediatheme appearance-system-same-place: system: #/s/1/1 -> #/s/1/1
+PASS mediatheme appearance-dark-same-place: dark: #/s/1/1 -> #/s/1/1
+done
