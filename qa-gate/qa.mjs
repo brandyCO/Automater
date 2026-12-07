@@ -329,8 +329,10 @@ log(`geometry ${JSON.stringify({ geo, off, TAB, BACK })}`);
 fs.writeFileSync(`${OUT}/geometry.json`, JSON.stringify({ geo, off, TAB, BACK }, null, 1));
 
 // 1. Cold starts, then every tab right after a start (cold) and again (warm), with real taps on the tab bar.
+// Setup ran at 1x: from here every step runs at the asked rate, also when the cold phase is skipped (runs 21, 22, 24 ran at 1x).
+rate = RATE; await send('Emulation.setCPUThrottlingRate', { rate });
 phase = 'cold';
-log(`state before cold: ${await run(flagState)}`);
+log(`state before cold: ${await run(flagState)}, CPU ${rate}x`);
 for (const k of [1, 2]) {
   if (ONLY.length && !ONLY.includes(phase)) break;
   cur = `cold-start-${k}`;
@@ -489,7 +491,7 @@ if (await tapText('lesson-open', ['START', 'Start', 'Continue', 'CONTINUE'])) {
       let sentOk = false;
       if (reason) {
         await step(`lesson-${k}-report-reason`, 'tap', tap(...reason), { wait: 1200 });
-        const sb = find(ocr(`lesson-${k}-report-ready`), 'Send');
+        const sb = find(ocr(`lesson-${k}-report-ready`), 'Send') || find(ocr(`lesson-${k}-report-ready2`), 'SEND') || greenBtn(`lesson-${k}-report-btn`, 1500, 2300, 'accent');
         if (sb) { await step(`lesson-${k}-report-send`, 'tap', tap(...sb), { wait: 2500 }); sentOk = !!(await run(`(window.__qaSent || []).filter((u) => /send_report/.test(u)).length`)); }
         check(`lesson-${k}-report-sent`, sentOk, sentOk ? 'Send reached send_report' : 'no send_report call after Send');
       }
