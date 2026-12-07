@@ -1,0 +1,99 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+shop me-open-2: ui 7325 ms, show - ms
+?? shop shop-open: none of ["Shop","shop"] on screen (ocr/shop-open.txt)
+shop shop-open-hook: ui 4160 ms, show 1577 ms
+shop shop-scroll: ui 22835 ms, show - ms
+shop shop-back-button: ui 1975 ms, show 2042 ms
+shop shop-open-again: ui 3871 ms, show 4090 ms
+shop shop-back-key: ui 1316 ms, show - ms
+back back-goals: ui 1808 ms, show - ms
+back back-sheet-open: ui 1958 ms, show - ms
+back back-sheet-close: ui 1036 ms, show 707 ms
+PASS back back-sheet: Goals -> duel sheet -> back -> #/goals
+?? back back-tasbih-open: none of ["Count","COUNT"] after scrolling
+back back-pushed-open: ui 1226 ms, show - ms
+back back-pushed-back: ui 13234 ms, show 1233 ms
+FAIL back back-pushed: Goals -> streak screen -> back -> #/me
+back back-from-ranks-open: ui 16353 ms, show 15812 ms
+back back-from-ranks: ui - ms, show 7018 ms
+PASS back back-from-ranks-home: ranks + back -> #/s/1/1 (expected the home tab)
+(reader bars hidden before the me tab: page tap to show them)
+back back-from-me-open: ui 3834 ms, show 2542 ms
+back back-from-me: ui - ms, show 1565 ms
+PASS back back-from-me-home: me + back -> #/s/1/1 (expected the home tab)
+(reader bars hidden before the learn tab: page tap to show them)
+back back-from-learn-open: ui 2986 ms, show 2465 ms
+back back-from-learn: ui - ms, show 1369 ms
+PASS back back-from-learn-home: learn + back -> #/s/1/1 (expected the home tab)
+(reader bars hidden before the goals tab: page tap to show them)
+back back-from-goals-open: ui 3387 ms, show 2419 ms
+back back-from-goals: ui - ms, show 1408 ms
+PASS back back-from-goals-home: goals + back -> #/s/1/1 (expected the home tab)
+(reader bars hidden before the goals tab: page tap to show them)
+back back-switch-goals: ui 3375 ms, show 2413 ms
+back back-switch-ranks: ui 2302 ms, show 1295 ms
+back back-switch-me: ui 976 ms, show 789 ms
+back back-switch-learn: ui 2005 ms, show 1314 ms
+back back-switch-ranks: ui 1931 ms, show 1341 ms
+back back-after-switches: ui - ms, show 2458 ms
+PASS back back-no-walk-through-tabs: 5 tab switches + back -> #/s/1/1
+back back-home-exit: ui - ms, show - ms
+PASS back back-home-leaves-app: home + back -> focus mCurrentFocus=Window{5e6d081 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mCurrentFocus=Window{d613fd9 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+(reader bars hidden before the learn tab: page tap to show them)
+path path-open: ui 4538 ms, show 2656 ms
+path path-scroll: ui 38615 ms, show - ms
+path path-course-guidebook: ui 2671 ms, show 2092 ms
+PASS path path-course-guidebook-opens: book button -> guidebook sheet
+path path-course-guidebook-close: ui 665 ms, show 175 ms
+path path-course-picker: ui 1690 ms, show 1234 ms
+path path-course-picker-topics-tap: ui 1694 ms, show 1436 ms
+PASS path path-course-picker-topics-opens: Topics row -> #/learn/c/arbain/topics
+path path-course-picker-back: ui 514 ms, show 121 ms
+?? path path-course-jump: none of ["Jump","JUMP"] on screen (ocr/path-course-jump.txt)
+path path-course-jump-back: ui - ms, show 1329 ms
+?? path path-jump-leave: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/path-jump-leave.txt)
+path path-memorise: ui 656 ms, show 145 ms
+path path-memorise-guidebook: ui - ms, show 1011 ms
+PASS path path-memorise-guidebook-opens: book button -> guidebook sheet
+path path-memorise-guidebook-close: ui - ms, show - ms
+path path-memorise-picker: ui 1128 ms, show 909 ms
+PASS path path-memorise-picker-no-topics: no Topics row on Memorise
+path path-memorise-picker-back: ui 490 ms, show 124 ms
+path path-memorise-scroll: ui - ms, show - ms
+path path-memorise-jump: ui 1421 ms, show - ms
+path path-memorise-jump-back: ui - ms, show 1595 ms
+?? path path-memorise-jump-leave: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/path-memorise-jump-leave.txt)
+lesson player-start: ui - ms, show 2588 ms
+lesson path-open-playing: ui 1917 ms, show 1024 ms
+lesson lesson-open: ui 11224 ms, show - ms
+PASS lesson lesson-1-coachmark-button-clear: the coachmark button is fully visible
+lesson lesson-1-intro-continue: ui 1529 ms, show - ms
+PASS lesson lesson-2-coachmark-button-clear: the coachmark button is fully visible
+lesson lesson-2-intro-continue: ui 1631 ms, show - ms
+lesson lesson-3-option: ui 10909 ms, show - ms
+lesson lesson-4-green-button: ui 1020 ms, show - ms
+lesson lesson-5-option: ui 9317 ms, show - ms
+lesson lesson-6-green-button: ui 2586 ms, show - ms
+lesson lesson-7-option: ui 7453 ms, show - ms
+lesson lesson-8-option: ui 2832 ms, show - ms
+lesson lesson-9-option: ui - ms, show - ms
+lesson lesson-10-option: ui 8891 ms, show - ms
+lesson lesson-11-option: ui 7915 ms, show - ms
+lesson lesson-12-option: ui 9331 ms, show - ms
+lesson lesson-13-option: ui 12766 ms, show - ms
+lesson lesson-14-option: ui 10362 ms, show - ms
+lesson lesson-15-option: ui 2099 ms, show - ms
+lesson lesson-16-option: ui 5374 ms, show - ms
+lesson lesson-leave: ui - ms, show 1279 ms
+?? lesson lesson-leave-confirm: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/lesson-leave-confirm.txt)
+notes goals-for-notes: ui 1599 ms, show 530 ms
+notes note-short: ui 10143 ms, show - ms
+notes note-continue: ui 10957 ms, show - ms
+notes note-long: ui 6238 ms, show - ms
+notes note-long-continue: ui 919 ms, show - ms
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
