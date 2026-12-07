@@ -1,0 +1,47 @@
+[
+ {
+  "name": "player-start",
+  "phase": "lesson",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 35358,
+  "showMs": 33737,
+  "alive": true,
+  "a": {
+   "frames": 1304,
+   "reactMs": 0,
+   "switchMs": 1733,
+   "settleMs": 1733
+  }
+ },
+ {
+  "name": "path-open-playing",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 24391,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1416,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2433
+  }
+ },
+ {
+  "name": "lesson-open",
+  "phase": "lesson",
+  "kind": "missing",
+  "want": [
+   "START",
+   "Start",
+   "Continue",
+   "CONTINUE"
+  ]
+ }
+]
