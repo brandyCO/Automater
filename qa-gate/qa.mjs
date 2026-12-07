@@ -238,8 +238,8 @@ async function questNav(name, back) {
 async function guidebook(name) {
   if (ONLY.length && !ONLY.includes(phase)) return;
   const w = ocr(name).find((x) => x.y < 900 && /^(SURAH|UNIT|PART|SECTION|LEVEL)$/i.test(x.t));
-  if (!w) { check(`${name}-found`, false, 'unit card kicker not read; book button not tapped'); return; }
-  await step(name, 'tap', tap(915, w.y + w.h / 2 + 90), { wait: 2500 });
+  // The card's words are white on green (OCR often misses them): its book button sits at the card's right, near (855, 420).
+  await step(name, 'tap', w ? tap(915, w.y + w.h / 2 + 90) : tap(855, 420), { wait: 2500 });
   const g = ocr(`${name}-open`);
   check(`${name}-opens`, !!(find(g, 'GUIDEBOOK') || find(g, 'Guidebook')), 'book button -> guidebook sheet');
   await step(`${name}-close`, 'key', key('KEYCODE_BACK'));
