@@ -1,3 +1,4 @@
+# (REF: a branch or a FULL commit sha; actions/checkout cannot fetch a short sha)
 # QA gate for the Ayamo app (brandyCO/ayah-studio): before a build reaches the owner, a test copy of the app is driven
 # on an Android emulator the way he uses his phone (WebView CPU slowed 6x, 12x spot checks, cold / warm / offline,
 # English + Arabic), every step recorded with the finger shown. Started by a push of qa-gate/trigger.env (REF = the
