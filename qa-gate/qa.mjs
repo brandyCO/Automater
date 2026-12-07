@@ -329,8 +329,8 @@ const off = wv ? [+wv[1], +wv[2]] : [0, 128]; // the WebView sits under the stat
 const dpr = geo?.dpr || 3;
 const ids = ['read', 'goals', 'learn', 'ranks', 'me'];
 const TAB = {};
-if (geo?.tabs?.length === 5 && off[1] + geo.tabs[0][1] * dpr > 1800) geo.tabs.forEach((t, i) => { TAB[ids[i]] = [off[0] + t[0] * dpr, off[1] + t[1] * dpr]; });
-else if (geo?.tabs?.length === 5) geo.tabs.forEach((t, i) => { TAB[ids[i]] = [t[0] * dpr, 2400 - (geo.h - t[1]) * dpr]; });
+if (process.env.QA_WEB_TABS === '1' && geo?.tabs?.length === 5 && off[1] + geo.tabs[0][1] * dpr > 1800 && off[1] + geo.tabs[0][1] * dpr < 2380) geo.tabs.forEach((t, i) => { TAB[ids[i]] = [off[0] + t[0] * dpr, off[1] + t[1] * dpr]; });
+else if (process.env.QA_WEB_TABS === '1' && geo?.tabs?.length === 5) geo.tabs.forEach((t, i) => { TAB[ids[i]] = [t[0] * dpr, 2400 - (geo.h - t[1]) * dpr]; });
 else ids.forEach((k, i) => { TAB[k] = [1080 * (i + 0.5) / 5, 2400 - 150]; });
 const BACK = [off[0] + 36 * dpr, off[1] + (Math.max(10, geo?.safeTop || 0) + 20) * dpr];
 log(`geometry ${JSON.stringify({ geo, off, TAB, BACK })}`);
