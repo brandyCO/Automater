@@ -1,0 +1,32 @@
+[
+ {
+  "name": "reader-bars-together",
+  "phase": "reader",
+  "kind": "check",
+  "ok": false,
+  "note": "first tap toggles both: true; per shot top/bottom: AA BB AA AA ?B AB ?B AA ?B"
+ },
+ {
+  "name": "reader-bars-together-playing",
+  "phase": "reader",
+  "kind": "check",
+  "ok": false,
+  "note": "listening: first tap toggles both: false; per shot top/bottom: AA AB ?? A? ??"
+ },
+ {
+  "name": "mt-play",
+  "phase": "mediatheme",
+  "kind": "hook",
+  "rate": 1,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 72,
+  "alive": true,
+  "a": {
+   "frames": 265,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ }
+]
