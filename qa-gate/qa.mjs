@@ -567,7 +567,14 @@ await noteContinue('note-long-continue');
 // the calendar first, the teaser only after it closes and the screen is quiet again.
 phase = 'popups';
 if (ONLY.includes(phase)) {
+  // Both pop up by themselves once (calendar: once a day, weekGiftPopped; teaser: once a year, seasonTeaserYear), and both sync
+  // to the account: make them due again, newer than the synced rows, then a cold start (owner 7 Dec).
+  const keys = `JSON.stringify({ weekGiftPopped: localStorage.weekGiftPopped ?? null, seasonTeaserYear: localStorage.seasonTeaserYear ?? null, weekGift: localStorage.weekGift ?? null })`;
+  log(`popups state before: ${await run(keys)}`);
+  await run(`localStorage.removeItem('weekGiftPopped'); localStorage.removeItem('seasonTeaserYear')`);
+  await sleep(9000);
   await start(rate, 2000);
+  log(`popups state after restart: ${await run(keys)}`);
   await step('popups-goals', 'route', route('#/goals'), { wait: 500 });
   const seen = []; let closedAt = null;
   const t0 = Date.now();
@@ -582,6 +589,7 @@ if (ONLY.includes(phase)) {
     if (closedAt != null && ram && i > closedAt + 1) break;
   }
   log(`popups timeline ${JSON.stringify(seen)}`);
+  log(`popups state at the end: ${await run(keys)}`);
   fs.writeFileSync(`${OUT}/popups.json`, JSON.stringify({ seen, closedAt }, null, 1));
   const both = seen.filter((x) => x.gifts && x.ramadan);
   check('popups-one-at-a-time', !both.length, both.length ? `gift calendar and Ramadan teaser on screen together at ${both.map((x) => x.s + ' s').join(', ')}` : 'never both on screen');
