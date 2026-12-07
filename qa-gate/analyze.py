@@ -125,6 +125,11 @@ def analyse(st):
 steps = json.load(open(f'{OUT}/steps.json'))
 rows, flags = [], []
 for st in steps:
+    if st.get('kind') == 'check':
+        rows.append(f"| {st['phase']} | {st['name']} | check | | | | | | {'ok' if st['ok'] else '⚠ FAIL'}: {st['note']} |")
+        if not st['ok']:
+            flags.append(f"- **{st['phase']} {st['name']}**: FAIL, {st['note']}")
+        continue
     if st.get('kind') == 'missing':
         rows.append(f"| {st['phase']} | {st['name']} | not found on screen: {', '.join(st['want'])} | | | | | | ⚠ |")
         flags.append(f"- {st['phase']} {st['name']}: could not find {st['want']} on screen")

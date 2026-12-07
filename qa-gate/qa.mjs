@@ -160,6 +160,33 @@ async function tapText(name, wants, o = {}) {
   return false;
 }
 
+
+let picked = false;
+function check(name, ok, note) { if (ONLY.length && !ONLY.includes(phase)) return; steps.push({ name, phase, kind: 'check', ok, note }); save(); log(`${ok ? 'PASS' : 'FAIL'} ${phase} ${name}: ${note}`); }
+/** Median vertical move of the words seen in both readings, inside a band of the screen. */
+function moved(a, b, ymin, ymax) {
+  const d = [];
+  for (const w of a) { if (w.y < ymin || w.y > ymax || w.t.length < 4) continue; const m = b.filter((x) => x.t === w.t && Math.abs(x.x - w.x) < 30); if (m.length === 1) d.push(m[0].y - w.y); }
+  d.sort((x, y) => x - y);
+  return d.length ? d[d.length >> 1] : null;
+}
+/** Swipes inside the hadith, then inside the options; what else moved with each. */
+async function layoutCheck(name, w0) {
+  const q = w0.find((w) => /hadith/i.test(w.t)) ?? { y: 400 };
+  const btn = find(w0, 'CHECK') || find(w0, 'Check') || [540, 2150];
+  const hy = q.y + 380, oy = btn[1] - 260;
+  await step(`${name}-scroll-hadith`, 'swipe', async () => { swipe(540, hy + 250, 540, hy - 100, 500); return {}; }, { wait: 1200 });
+  const w1 = ocr(`${name}-after-hadith-swipe`);
+  const top = moved(w0, w1, 0, q.y + 40), low = moved(w0, w1, oy - 200, btn[1] - 60), mid = moved(w0, w1, q.y + 80, hy + 300);
+  check(`${name}-hadith-scrolls-alone`, top === 0 && (low === 0 || low === null) && (mid ?? 0) !== 0,
+    `swipe in the hadith: question/bar moved ${top ?? '?'} px, hadith moved ${mid ?? '?'} px, options moved ${low ?? '?'} px`);
+  await step(`${name}-scroll-options`, 'swipe', async () => { swipe(540, oy, 540, oy - 300, 500); return {}; }, { wait: 1200 });
+  const w2 = ocr(`${name}-after-options-swipe`);
+  const top2 = moved(w1, w2, 0, q.y + 40), mid2 = moved(w1, w2, q.y + 80, hy + 200);
+  check(`${name}-options-scroll-alone`, top2 === 0 && (mid2 === 0 || mid2 === null),
+    `swipe in the options: question/bar moved ${top2 ?? '?'} px, hadith moved ${mid2 ?? '?'} px`);
+}
+
 // ———————————————————————————— the run ————————————————————————————
 const FLAGS = { onboarded: '1', guideSeen: '1', tourSeen: '1', seasonTeaser: '1', mushafAsked: '1', mushafHint: '1', welcomed: '1', welcomeSeen: '1', obDone: '1',
   whyHere: '[]', comebackSeen: '9999-12-31', appCheck: '1', qaFake: '1' };
@@ -262,13 +289,50 @@ phase = 'lesson';
 await step('player-start', 'hook', hook('qa:play'), { wait: 6000 });
 await step('path-open-playing', 'tap', tap(...TAB.learn));
 if (await tapText('lesson-open', ['START', 'Start', 'Continue', 'CONTINUE'])) {
-  for (let k = 1; k <= 8; k++) {
+  let layoutDone = false, fullDone = false, reported = false;
+  for (let k = 1; k <= 16; k++) {
     const words = ocr(`lesson-${k}`);
-    const c = find(words, 'Continue', { ymin: 1500 }) || find(words, 'CONTINUE', { ymin: 1500 }) || find(words, 'Check', { ymin: 1500 }) || find(words, 'CHECK', { ymin: 1500 });
-    if (c) { await step(`lesson-${k}-button`, 'tap', tap(...c)); continue; }
-    const opt = words.filter((w) => w.y > 900 && w.y < 1900 && w.t.length > 1);
+    const all = words.map((w) => w.t).join(' ');
+    // Marwan 7 Dec: progress bar, character and question stay put; a long hadith scrolls on its own, the options on their own.
+    if (!layoutDone && /hadith/i.test(all) && /\?/.test(all) && words.filter((w) => w.y > 500 && w.y < 2000).length > 40) { layoutDone = true; await layoutCheck(`lesson-${k}`, words); continue; }
+    const rep = find(words, 'Report', { ymin: 1200 });
+    if (rep && !reported) {
+      reported = true;
+      await step(`lesson-${k}-report`, 'tap', tap(...rep), { wait: 3000 });
+      const sw = ocr(`lesson-${k}-report-sheet`);
+      const opened = !!(find(sw, 'wrong?') || find(sw, 'Send') || find(sw, 'accepted'));
+      check(`lesson-${k}-report-opens`, opened, opened ? 'the report sheet opened' : 'Report tapped: no sheet on screen (see shots)');
+      const reason = find(sw, 'accepted') || find(sw, 'Other');
+      let sentOk = false;
+      if (reason) {
+        await step(`lesson-${k}-report-reason`, 'tap', tap(...reason), { wait: 1200 });
+        const sb = find(ocr(`lesson-${k}-report-ready`), 'Send');
+        if (sb) { await step(`lesson-${k}-report-send`, 'tap', tap(...sb), { wait: 2500 }); sentOk = !!(await run(`(window.__qaSent || []).filter((u) => /send_report/.test(u)).length`)); }
+        check(`lesson-${k}-report-sent`, sentOk, sentOk ? 'Send reached send_report' : 'no send_report call after Send');
+      }
+      if (opened && !sentOk) await step(`lesson-${k}-report-close`, 'key', key('KEYCODE_BACK'));
+      continue;
+    }
+    const full = find(words, 'full', { ymin: 300 });
+    if (full && !fullDone) {
+      fullDone = true;
+      await step(`lesson-${k}-full-hadith`, 'tap', tap(...full), { wait: 2000 });
+      const fw = ocr(`lesson-${k}-full-open`);
+      const ar = find(fw, 'AR') || find(fw, 'ع') || find(fw, 'Arabic');
+      if (ar) { await step(`lesson-${k}-full-ar`, 'tap', tap(...ar), { wait: 2000 }); const en = find(ocr(`lesson-${k}-full-ar-on`), 'EN'); if (en) await step(`lesson-${k}-full-en`, 'tap', tap(...en), { wait: 2000 }); }
+      check(`lesson-${k}-full-toggle`, !!ar, ar ? 'AR switch found and tapped' : 'no AR switch found in the full hadith');
+      continue;
+    }
+    const cont = find(words, 'Continue', { ymin: 1500 }) || find(words, 'CONTINUE', { ymin: 1500 }) || find(words, 'Got', { ymin: 1500 });
+    const chk = find(words, 'Check', { ymin: 1500 }) || find(words, 'CHECK', { ymin: 1500 });
+    if (cont) { picked = false; await step(`lesson-${k}-continue`, 'tap', tap(...cont)); continue; }
+    if (chk && picked) { picked = false; await step(`lesson-${k}-check`, 'tap', tap(...chk), { wait: 2000 }); continue; }
+    // an option: the last one on screen (often a wrong answer, so the Report button shows too)
+    const opt = words.filter((w) => w.y > 900 && w.y < (chk ? chk[1] - 80 : 2000) && w.t.length > 1);
     if (!opt.length) { log(`lesson ${k}: nothing to tap`); break; }
-    await step(`lesson-${k}-option`, 'tap', tap(opt[0].x + opt[0].w / 2, opt[0].y + opt[0].h / 2));
+    const o = opt.reduce((x, y) => (y.y > x.y ? y : x));
+    picked = true;
+    await step(`lesson-${k}-option`, 'tap', tap(o.x + o.w / 2, o.y + o.h / 2), { wait: 1500 });
   }
   await step('lesson-leave', 'key', key('KEYCODE_BACK'));
   await tapText('lesson-leave-confirm', ['Quit', 'Leave', 'End', 'QUIT', 'LEAVE', 'END'], { ymin: 1000 });

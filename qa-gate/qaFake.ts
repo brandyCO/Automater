@@ -29,6 +29,7 @@ try {
       const url = typeof input === 'string' ? input : input?.url ?? String(input);
       if (!url.startsWith(SB)) return real(input, init);
       const p = new URL(url).pathname;
+      ((window as any).__qaSent ??= []).push(p);
       if (p.endsWith('/auth/v1/user')) return json(user);
       if (p.startsWith('/auth/')) return json({});
       const m = /\/rpc\/([a-z_]+)/.exec(p);
