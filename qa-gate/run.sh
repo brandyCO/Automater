@@ -6,6 +6,7 @@ adb wait-for-device
 adb shell wm size 1080x2400
 adb shell wm density 480   # 360 dp wide, like the owner's phone
 adb install -r "$APK"
+adb shell pm grant com.brandyco.ayahstudio android.permission.POST_NOTIFICATIONS || true  # the media card needs it on Android 13
 adb shell settings put global hide_error_dialogs 1
 sleep 30
 # host + guest memory every 5 s (the emulator died in runs 9-12 once the signed-in app was up)

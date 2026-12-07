@@ -531,6 +531,46 @@ await step('medal-moment', 'hook', hook('moment:medal'), { wait: 4000 });
 await step('medal-close', 'key', key('KEYCODE_BACK'));
 
 // 10. Mushaf while listening: tab bar stays, a page tap hides / shows both bars together, media notification, away bar.
+// 10a. Read cold, the reader first (20141e62): 10 taps on the page at 6x (single, fast doubles, one mid page turn);
+// the title bar and the tab bar must come and go together every time (bars.py compares the bands).
+phase = 'reader';
+if (!ONLY.length || ONLY.includes(phase)) {
+  await start(rate, 15000);
+  log(`reader cold hash: ${await run('location.hash')}`);
+  const seq = [], P = '540 1250';
+  const snap = async (label) => { await sleep(2200); seq.push(shot(`reader-${String(seq.length).padStart(2, '0')}-${label}`)); };
+  const r = recStart('reader-taps');
+  await sleep(1500);
+  await snap('start');
+  shq(`adb shell input tap ${P}`); await snap('tap1');
+  shq(`adb shell input tap ${P}`); await snap('tap2');
+  shq(`adb shell "input tap ${P} & sleep 0.12; input tap ${P}"`); await snap('double1');
+  shq(`adb shell input tap ${P}`); await snap('tap3');
+  shq(`adb shell "input tap ${P} & sleep 0.12; input tap ${P}"`); await snap('double2');
+  shq(`adb shell "input swipe 950 1250 150 1250 500 & sleep 0.2; input tap ${P}"`); await snap('mid-swipe');
+  shq(`adb shell input tap ${P}`); await snap('after-swipe');
+  shq(`adb shell input tap ${P}`); await snap('tap4');
+  await recStop(r);
+  const res = shq(`python3 ${new URL('.', import.meta.url).pathname}bars.py ${Math.round(TAB.read[1])} ${seq.join(' ')}`);
+  fs.writeFileSync(`${OUT}/reader-bars.json`, res || 'null');
+  let j = null; try { j = JSON.parse(res); } catch { /* none */ }
+  check('reader-bars-together', !!j && j.allTogether && j.firstTapToggles, j ? `first tap toggles both: ${j.firstTapToggles}; per shot top/bottom: ${j.rows.map((x) => `${x.top}${x.bottom}`).join(' ')}` : 'bars.py failed');
+}
+
+// 10b. The media card follows the theme (20141e62): play, the shade; another theme; day; night with a third theme.
+phase = 'mediatheme';
+if (!ONLY.length || ONLY.includes(phase)) {
+  const shade = async (name) => { shq('adb shell cmd statusbar expand-notifications'); await sleep(2500); shot(name); shq('adb shell cmd statusbar collapse'); await sleep(1200); };
+  await step('mt-play', 'hook', hook('qa:play'), { wait: 6000 });
+  await shade('media-theme-1-default-dark');
+  await run(`globalThis.__check.run('qa:theme-gold')`); await sleep(5000); await shade('media-theme-2-gold-dark');
+  await run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: 'light' })`); await sleep(6000); await shade('media-theme-3-gold-light');
+  shot('app-gold-light');
+  await run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: 'dark' })`); await sleep(4000);
+  await run(`globalThis.__check.run('qa:theme-ocean')`); await sleep(5000); await shade('media-theme-4-ocean-dark');
+  await run(`globalThis.__check.run('qa:theme-default')`); await sleep(2000);
+}
+
 phase = 'mushaf';
 await step('mushaf-open', 'route', route('#/s/2'), { wait: 4000 });
 await step('mushaf-play', 'hook', hook('qa:play'), { wait: 6000 });
