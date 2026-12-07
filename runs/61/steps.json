@@ -1,0 +1,33 @@
+[
+ {
+  "name": "popups-goals",
+  "phase": "popups",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 4310,
+  "showMs": 20,
+  "alive": true,
+  "a": {
+   "frames": 210,
+   "reactMs": 0,
+   "switchMs": 967,
+   "settleMs": 4800,
+   "blank": "19 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "popups-one-at-a-time",
+  "phase": "popups",
+  "kind": "check",
+  "ok": true,
+  "note": "never both on screen"
+ },
+ {
+  "name": "popups-gifts-first",
+  "phase": "popups",
+  "kind": "check",
+  "ok": false,
+  "note": "no gift calendar seen"
+ }
+]
