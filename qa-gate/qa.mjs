@@ -189,6 +189,71 @@ function find(words, want, o = {}) {
   return [h.x + h.w / 2, h.y + h.h / 2];
 }
 // Close app-open popups that are up (Ramadan teaser "Later", gift calendar X) so a phase starts from a clear screen.
+async function lessonRun(p) {
+  let layoutDone = false, fullDone = false, reported = false;
+  for (let k = 1; k <= 16; k++) {
+    const words = ocr(`${p}-${k}`);
+    const all = words.map((w) => w.t).join(' ');
+    // Marwan 7 Dec: progress bar, character and question stay put; a long hadith scrolls on its own, the options on their own.
+    // The lesson's intro (goal, the character's lines) and any coachmark: their Continue (OCR misses white on green).
+    if (/Goal|questions in this|This is your path|This card shows/i.test(all) && !find(words, 'Check', { ymin: 1500 })) {
+      if (/This is your path|This card shows/i.test(all)) { shot(`${p}-${k}-coachmark`); const cb = greenBtn(`${p}-${k}-coach-btn`, 900, 2150); check(`${p}-${k}-coachmark-button-clear`, !!cb, cb ? 'the coachmark button is fully visible' : 'the coachmark button is not visible as a whole (under the player bar?)'); }
+      const gb = find(words, 'CONTINUE') || find(words, 'Continue') || greenBtn(`${p}-${k}-btn`, 900);
+      if (gb) { await step(`${p}-${k}-intro-continue`, 'tap', tap(...gb), { wait: 2000 }); continue; }
+    }
+    // The path's pinned START LESSON card (the coin's START bubble only selects the lesson).
+    // OCR misses its white-on-green text: while the path is up (the coin's START bubble), tap the green card above the player.
+    const sl = (/START LESSON/i.test(all) && find(words, 'LESSON', { ymin: 1500 })) || (find(words, 'START', { ymax: 1100 }) && !/Goal|questions in this|Check|CONTINUE|Continue|grouped|Topics lists/i.test(all) ? greenBtn(`${p}-${k}-start-card-btn`, 1550, 1990, 'accent') : null);
+    if (sl && !/Goal|questions in this/i.test(all)) { await step(`${p}-${k}-start-card`, 'tap', tap(...sl), { wait: 3500 }); continue; }
+    if (!layoutDone && !/Goal|questions in this/i.test(all) && /hadith/i.test(all) && /\?/.test(all) && words.filter((w) => w.y > 500 && w.y < 2000).length > 40) { layoutDone = true; await layoutCheck(`${p}-${k}`, words); continue; }
+    const rep = find(words, 'Report', { ymin: 1200 });
+    if (rep && !reported) {
+      reported = true;
+      await step(`${p}-${k}-report`, 'tap', tap(...rep), { wait: 3000 });
+      const sw = ocr(`${p}-${k}-report-sheet`);
+      const opened = !!(find(sw, 'wrong?') || find(sw, 'Send') || find(sw, 'accepted'));
+      check(`${p}-${k}-report-opens`, opened, opened ? 'the report sheet opened' : 'Report tapped: no sheet on screen (see shots)');
+      const reason = find(sw, 'accepted') || find(sw, 'Other');
+      let sentOk = false;
+      if (reason) {
+        await step(`${p}-${k}-report-reason`, 'tap', tap(...reason), { wait: 1200 });
+        const sb = find(ocr(`${p}-${k}-report-ready`), 'Send') || find(ocr(`${p}-${k}-report-ready2`), 'SEND') || greenBtn(`${p}-${k}-report-btn`, 1500, 2300, 'accent');
+        if (sb) { await step(`${p}-${k}-report-send`, 'tap', tap(...sb), { wait: 2500 }); sentOk = !!(await run(`(window.__qaSent || []).filter((u) => /send_report/.test(u)).length`)); }
+        check(`${p}-${k}-report-sent`, sentOk, sentOk ? 'Send reached send_report' : 'no send_report call after Send');
+      }
+      if (opened && !sentOk) await step(`${p}-${k}-report-close`, 'key', key('KEYCODE_BACK'));
+      continue;
+    }
+    const full = find(words, 'full', { ymin: 300 });
+    if (full && !fullDone) {
+      fullDone = true;
+      await step(`${p}-${k}-full-hadith`, 'tap', tap(...full), { wait: 2000 });
+      const fw = ocr(`${p}-${k}-full-open`);
+      const ar = find(fw, 'AR') || find(fw, 'ع') || find(fw, 'Arabic');
+      if (ar) { await step(`${p}-${k}-full-ar`, 'tap', tap(...ar), { wait: 2000 }); const en = find(ocr(`${p}-${k}-full-ar-on`), 'EN'); if (en) await step(`${p}-${k}-full-en`, 'tap', tap(...en), { wait: 2000 }); }
+      check(`${p}-${k}-full-toggle`, !!ar, ar ? 'AR switch found and tapped' : 'no AR switch found in the full hadith');
+      continue;
+    }
+    const cont = find(words, 'Continue', { ymin: 1500 }) || find(words, 'CONTINUE', { ymin: 1500 }) || find(words, 'Got', { ymin: 1500 });
+    const chk = find(words, 'Check', { ymin: 1500 }) || find(words, 'CHECK', { ymin: 1500 });
+    if (cont) { picked = false; await step(`${p}-${k}-continue`, 'tap', tap(...cont)); continue; }
+    const gbtn = !chk && picked ? greenBtn(`${p}-${k}-btn`, 1500) : null;
+    if (gbtn) { picked = false; await step(`${p}-${k}-green-button`, 'tap', tap(...gbtn), { wait: 2000 }); continue; }
+    if (chk && picked) { picked = false; await step(`${p}-${k}-check`, 'tap', tap(...chk), { wait: 2000 }); continue; }
+    // an option: the last one on screen (often a wrong answer, so the Report button shows too)
+    const opt = words.filter((w) => w.y > 900 && w.y < (chk ? chk[1] - 80 : 2000) && w.t.length > 1);
+    if (!opt.length) { log(`lesson ${k}: nothing to tap`); break; }
+    const o = opt.reduce((x, y) => (y.y > x.y ? y : x));
+    picked = true;
+    await step(`${p}-${k}-option`, 'tap', tap(o.x + o.w / 2, o.y + o.h / 2), { wait: 1500 });
+  }
+  // Back in the middle of a lesson asks first ("Wait, don't go"); Back again keeps going; then leave for real.
+  await step(`${p}-leave`, 'key', key('KEYCODE_BACK'), { wait: 2000 });
+  const lw = ocr(`${p}-leave-sheet`); const lt = lw.map((w) => w.t).join(' ');
+  check(`${p}-back-asks`, /wait|don.?t go|lose|quit/i.test(lt), /wait|don.?t go|lose|quit/i.test(lt) ? 'Back mid-lesson shows the quit sheet' : 'Back mid-lesson: no quit sheet (left at once?)');
+  const endB = find(lw, 'End', { ymin: 1000 }) || find(lw, 'END', { ymin: 1000 }) || find(lw, 'Quit', { ymin: 1000 }) || find(lw, 'QUIT', { ymin: 1000 }) || find(lw, 'Leave', { ymin: 1000 }) || find(lw, 'LEAVE', { ymin: 1000 });
+  if (endB) await step(`${p}-leave-confirm`, 'tap', tap(...endB), { wait: 2500 });
+}
 async function clearPopups(name) {
   for (let i = 0; i < 3; i++) {
     const w = ocr(`${name}-${i}`);
@@ -494,67 +559,9 @@ await step('player-start', 'hook', hook('qa:play'), { wait: 6000 });
 await clearPopups('lesson-clear0');
 await step('path-open-playing', 'tap', tab('learn'));
 await clearPopups('lesson-clear');
-if (await tapText('lesson-open', ['START', 'Start', 'Continue', 'CONTINUE'])) {
-  let layoutDone = false, fullDone = false, reported = false;
-  for (let k = 1; k <= 16; k++) {
-    const words = ocr(`lesson-${k}`);
-    const all = words.map((w) => w.t).join(' ');
-    // Marwan 7 Dec: progress bar, character and question stay put; a long hadith scrolls on its own, the options on their own.
-    // The lesson's intro (goal, the character's lines) and any coachmark: their Continue (OCR misses white on green).
-    if (/Goal|questions in this|This is your path|This card shows/i.test(all) && !find(words, 'Check', { ymin: 1500 })) {
-      if (/This is your path|This card shows/i.test(all)) { shot(`lesson-${k}-coachmark`); const cb = greenBtn(`lesson-${k}-coach-btn`, 900, 2150); check(`lesson-${k}-coachmark-button-clear`, !!cb, cb ? 'the coachmark button is fully visible' : 'the coachmark button is not visible as a whole (under the player bar?)'); }
-      const gb = find(words, 'CONTINUE') || find(words, 'Continue') || greenBtn(`lesson-${k}-btn`, 900);
-      if (gb) { await step(`lesson-${k}-intro-continue`, 'tap', tap(...gb), { wait: 2000 }); continue; }
-    }
-    // The path's pinned START LESSON card (the coin's START bubble only selects the lesson).
-    // OCR misses its white-on-green text: while the path is up (the coin's START bubble), tap the green card above the player.
-    const sl = (/START LESSON/i.test(all) && find(words, 'LESSON', { ymin: 1500 })) || (find(words, 'START', { ymax: 1100 }) && !/Goal|questions in this|Check|CONTINUE|Continue|grouped|Topics lists/i.test(all) ? greenBtn(`lesson-${k}-start-card-btn`, 1550, 1990, 'accent') : null);
-    if (sl && !/Goal|questions in this/i.test(all)) { await step(`lesson-${k}-start-card`, 'tap', tap(...sl), { wait: 3500 }); continue; }
-    if (!layoutDone && !/Goal|questions in this/i.test(all) && /hadith/i.test(all) && /\?/.test(all) && words.filter((w) => w.y > 500 && w.y < 2000).length > 40) { layoutDone = true; await layoutCheck(`lesson-${k}`, words); continue; }
-    const rep = find(words, 'Report', { ymin: 1200 });
-    if (rep && !reported) {
-      reported = true;
-      await step(`lesson-${k}-report`, 'tap', tap(...rep), { wait: 3000 });
-      const sw = ocr(`lesson-${k}-report-sheet`);
-      const opened = !!(find(sw, 'wrong?') || find(sw, 'Send') || find(sw, 'accepted'));
-      check(`lesson-${k}-report-opens`, opened, opened ? 'the report sheet opened' : 'Report tapped: no sheet on screen (see shots)');
-      const reason = find(sw, 'accepted') || find(sw, 'Other');
-      let sentOk = false;
-      if (reason) {
-        await step(`lesson-${k}-report-reason`, 'tap', tap(...reason), { wait: 1200 });
-        const sb = find(ocr(`lesson-${k}-report-ready`), 'Send') || find(ocr(`lesson-${k}-report-ready2`), 'SEND') || greenBtn(`lesson-${k}-report-btn`, 1500, 2300, 'accent');
-        if (sb) { await step(`lesson-${k}-report-send`, 'tap', tap(...sb), { wait: 2500 }); sentOk = !!(await run(`(window.__qaSent || []).filter((u) => /send_report/.test(u)).length`)); }
-        check(`lesson-${k}-report-sent`, sentOk, sentOk ? 'Send reached send_report' : 'no send_report call after Send');
-      }
-      if (opened && !sentOk) await step(`lesson-${k}-report-close`, 'key', key('KEYCODE_BACK'));
-      continue;
-    }
-    const full = find(words, 'full', { ymin: 300 });
-    if (full && !fullDone) {
-      fullDone = true;
-      await step(`lesson-${k}-full-hadith`, 'tap', tap(...full), { wait: 2000 });
-      const fw = ocr(`lesson-${k}-full-open`);
-      const ar = find(fw, 'AR') || find(fw, 'ع') || find(fw, 'Arabic');
-      if (ar) { await step(`lesson-${k}-full-ar`, 'tap', tap(...ar), { wait: 2000 }); const en = find(ocr(`lesson-${k}-full-ar-on`), 'EN'); if (en) await step(`lesson-${k}-full-en`, 'tap', tap(...en), { wait: 2000 }); }
-      check(`lesson-${k}-full-toggle`, !!ar, ar ? 'AR switch found and tapped' : 'no AR switch found in the full hadith');
-      continue;
-    }
-    const cont = find(words, 'Continue', { ymin: 1500 }) || find(words, 'CONTINUE', { ymin: 1500 }) || find(words, 'Got', { ymin: 1500 });
-    const chk = find(words, 'Check', { ymin: 1500 }) || find(words, 'CHECK', { ymin: 1500 });
-    if (cont) { picked = false; await step(`lesson-${k}-continue`, 'tap', tap(...cont)); continue; }
-    const gbtn = !chk && picked ? greenBtn(`lesson-${k}-btn`, 1500) : null;
-    if (gbtn) { picked = false; await step(`lesson-${k}-green-button`, 'tap', tap(...gbtn), { wait: 2000 }); continue; }
-    if (chk && picked) { picked = false; await step(`lesson-${k}-check`, 'tap', tap(...chk), { wait: 2000 }); continue; }
-    // an option: the last one on screen (often a wrong answer, so the Report button shows too)
-    const opt = words.filter((w) => w.y > 900 && w.y < (chk ? chk[1] - 80 : 2000) && w.t.length > 1);
-    if (!opt.length) { log(`lesson ${k}: nothing to tap`); break; }
-    const o = opt.reduce((x, y) => (y.y > x.y ? y : x));
-    picked = true;
-    await step(`lesson-${k}-option`, 'tap', tap(o.x + o.w / 2, o.y + o.h / 2), { wait: 1500 });
-  }
-  await step('lesson-leave', 'key', key('KEYCODE_BACK'));
-  await tapText('lesson-leave-confirm', ['Quit', 'Leave', 'End', 'QUIT', 'LEAVE', 'END'], { ymin: 1000 });
-}
+if (await tapText('lesson-open', ['START', 'Start', 'Continue', 'CONTINUE'])) await lessonRun('lesson');
+// A long hadith (Arba'in unit a1, hadith 2, Jibril; courses thread 7 Dec): the hadith scrolls on its own, options stay.
+if (!ONLY.length || ONLY.includes(phase)) { await step('long-open', 'route', route('#/learn/c/arbain/a1/1'), { wait: 5000 }); await clearPopups('long-clear'); await lessonRun('long'); }
 
 // 8. Notes (the one pop-up that replaced toasts): call to first frame, a long one, Continue.
 phase = 'notes';
