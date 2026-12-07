@@ -1,0 +1,71 @@
+[
+ {
+  "name": "cold-start-1",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 1,
+  "attachMs": 30480
+ },
+ {
+  "name": "cold-start-2",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 1,
+  "attachMs": 30481
+ },
+ {
+  "name": "cold-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 334,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": false
+ },
+ {
+  "name": "cold-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 540,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": false
+ },
+ {
+  "name": "cold-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 746,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": false
+ },
+ {
+  "name": "cold-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 953,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": false
+ },
+ {
+  "name": "cold-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 127,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": false
+ }
+]
