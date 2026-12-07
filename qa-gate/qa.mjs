@@ -70,7 +70,7 @@ async function start(r = rate, wait = 0) {
 const shot = (name) => { const f = `${OUT}/shots/${name}.png`; try { fs.writeFileSync(f, execSync('adb exec-out screencap -p', { maxBuffer: 64 << 20 })); } catch { /* none */ } return f; };
 function recStart(name) {
   const file = `/sdcard/qa-${name}.mp4`;
-  const p = spawn('adb', ['shell', 'screenrecord', '--size', '720x1600', '--bit-rate', '6000000', '--time-limit', '90', file]);
+  const p = spawn('adb', ['shell', 'screenrecord', '--size', '576x1280', '--bit-rate', '4000000', '--time-limit', '90', file]);
   return { p, file, name };
 }
 async function recStop(r) {
@@ -279,8 +279,9 @@ const geo = await run(`(() => { const p = document.createElement('div'); p.style
   return { dpr: devicePixelRatio, w: innerWidth, h: innerHeight, safeTop: t, tabs, theme: document.documentElement.className + ' ' + (document.documentElement.dataset.theme || ''), lsTheme: localStorage.getItem('theme') }; })()`);
 const ui = shq('adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml');
 fs.writeFileSync(`${OUT}/uiautomator.xml`, ui);
-const wv = /class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(ui);
-const off = wv ? [+wv[1], +wv[2]] : [0, 0];
+const top = shq('adb shell dumpsys activity top');
+const wv = /class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(ui) || /WebView\{[^}]*?\s(-?\d+),(-?\d+)-(-?\d+),(-?\d+)/.exec(top);
+const off = wv ? [+wv[1], +wv[2]] : [0, 128]; // the WebView sits under the status bar (128 px on this emulator)
 const dpr = geo?.dpr || 3;
 const ids = ['read', 'goals', 'learn', 'ranks', 'me'];
 const TAB = {};
@@ -355,6 +356,32 @@ await step('news-open', 'route', route('#/news'));
 await step('notifications-open', 'route', route('#/notifications'));
 await step('notifications-back', 'key', key('KEYCODE_BACK'));
 if (!ONLY.length || ONLY.includes(phase)) { await start(rate, 2500); await step('notifications-cold', 'route', route('#/notifications')); await step('news-cold', 'route', route('#/news')); }
+
+// 5b. Android back, step by step (Marwan 7 Dec): a sheet closes and the screen stays; a pushed screen goes back to its
+// tab; a main tab goes to home; home goes to the background; tab switches are never walked back through.
+phase = 'back';
+if (!ONLY.length || ONLY.includes(phase)) {
+  const hash = () => run('location.hash');
+  const focus = () => shq('adb shell dumpsys window | grep mCurrentFocus');
+  await step('back-goals', 'tap', tap(...TAB.goals));
+  await step('back-sheet-open', 'hook', hook('sheet:tasbih'), { wait: 2500 });
+  await step('back-sheet-close', 'key', key('KEYCODE_BACK'));
+  let h = await hash(); check('back-sheet', /goals/.test(h ?? '') && /ayahstudio/.test(focus()), `sheet + back -> ${h}`);
+  await step('back-pushed-open', 'route', route('#/me/streak'), { wait: 2500 });
+  await step('back-pushed-back', 'key', key('KEYCODE_BACK'));
+  h = await hash(); check('back-pushed', /goals/.test(h ?? ''), `Goals -> streak screen -> back -> ${h}`);
+  for (const t of ['ranks', 'me', 'learn', 'goals']) {
+    await step(`back-from-${t}-open`, 'tap', tap(...TAB[t]));
+    await step(`back-from-${t}`, 'key', key('KEYCODE_BACK'));
+    h = await hash(); check(`back-from-${t}-home`, /^#\/s\/|^#\/?$|^#\/learn$/.test(h ?? '') && /ayahstudio/.test(focus()), `${t} + back -> ${h}`);
+  }
+  for (const t of ['goals', 'ranks', 'me', 'learn', 'ranks']) await step(`back-switch-${t}`, 'tap', tap(...TAB[t]), { wait: 1200 });
+  await step('back-after-switches', 'key', key('KEYCODE_BACK'));
+  h = await hash(); check('back-no-walk-through-tabs', !/ranks|me|goals/.test(h ?? 'x') && /ayahstudio/.test(focus()), `5 tab switches + back -> ${h}`);
+  await step('back-home-exit', 'key', key('KEYCODE_BACK'));
+  const f = focus(); check('back-home-leaves-app', !/ayahstudio/.test(f), `home + back -> focus ${f.trim()}`);
+  await start(rate, 6000);
+}
 
 // 6. Learn path: top (START centred, no Level/Download row), the pinned unit card across units both ways.
 phase = 'path';

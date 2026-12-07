@@ -8,5 +8,8 @@ adb shell wm density 480   # 360 dp wide, like the owner's phone
 adb install -r "$APK"
 adb shell settings put global hide_error_dialogs 1
 sleep 30
+# host + guest memory every 5 s (the emulator died in runs 9-12 once the signed-in app was up)
+( while true; do echo "== $(date +%T)"; free -m | sed -n 2p; ps -eo rss,comm --sort=-rss | head -3; adb shell dumpsys meminfo com.brandyco.ayahstudio 2>/dev/null | grep -E 'TOTAL PSS|TOTAL RSS|Graphics|GL mtrack|EGL mtrack' | head -4; sleep 5; done > "$OUT/mem.txt" 2>&1 ) &
 node qa/qa-gate/qa.mjs "$OUT" || echo "qa.mjs exited with $?"
+adb devices >> "$OUT/mem.txt" 2>&1
 exit 0

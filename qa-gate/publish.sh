@@ -17,7 +17,7 @@ cd res
 D=runs/$N; mkdir -p "$D"
 cp -r "$GITHUB_WORKSPACE/$OUT/sheets" "$D/" 2>/dev/null
 cp -r "$GITHUB_WORKSPACE/$OUT/jpg" "$D/shots"; cp -r "$GITHUB_WORKSPACE/$OUT/ocr" "$D/" 2>/dev/null; rm -f "$D"/ocr/*.png
-for f in report.md steps.json log.txt errors.txt crashes.txt logcat.txt logcat-full.txt geometry.json; do [ -e "$GITHUB_WORKSPACE/$OUT/$f" ] && cp "$GITHUB_WORKSPACE/$OUT/$f" "$D/"; done
+for f in report.md steps.json log.txt errors.txt crashes.txt logcat.txt logcat-full.txt geometry.json mem.txt dmesg.txt anr.txt vibrations.txt; do [ -e "$GITHUB_WORKSPACE/$OUT/$f" ] && cp "$GITHUB_WORKSPACE/$OUT/$f" "$D/"; done
 echo "app $SHA" > "$D/APP_COMMIT"
 git config user.name "qa-gate"; git config user.email "qa-gate@users.noreply.github.com"
 git add -A && git commit -qm "QA gate run $N (app $SHA)"
