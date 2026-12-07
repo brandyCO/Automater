@@ -163,6 +163,23 @@ async function tapText(name, wants, o = {}) {
 
 let picked = false;
 function check(name, ok, note) { if (ONLY.length && !ONLY.includes(phase)) return; steps.push({ name, phase, kind: 'check', ok, note }); save(); log(`${ok ? 'PASS' : 'FAIL'} ${phase} ${name}: ${note}`); }
+/** Taps every quest row it can read on this screen; each must open where the quest is done (never stay on Goals). */
+async function questNav(name, back) {
+  if (ONLY.length && !ONLY.includes(phase)) return;
+  const words = ocr(name), seen = new Set();
+  for (const w of words) {
+    const k = /page/i.test(w.t) ? 'pages' : /listen/i.test(w.t) ? 'listen' : /lesson/i.test(w.t) ? 'lessons' : /adhkar/i.test(w.t) ? 'adhkar' : /dhikr|tasbih/i.test(w.t) ? 'dhikr' : '';
+    if (!k || seen.has(k) || w.y < 350 || w.y > 2150) continue;
+    seen.add(k);
+    const before = await run('location.hash');
+    await step(`${name}-${k}`, 'tap', tap(w.x + w.w / 2, w.y + w.h / 2), { wait: 2500 });
+    const after = await run('location.hash');
+    const sheet = await run(`(window.__calls || []).slice(-6).map((c) => c[0] + '.' + c[1]).join(' ')`);
+    check(`${name}-${k}-goes`, after !== before || /show/.test(sheet ?? ''), `"${w.t}" (${k}): ${before} -> ${after} [${sheet ?? ''}]`);
+    await back();
+  }
+  if (!seen.size) check(`${name}-found`, false, 'no quest rows read on this screen');
+}
 /** Median vertical move of the words seen in both readings, inside a band of the screen. */
 function moved(a, b, ymin, ymax) {
   const d = [];
@@ -239,18 +256,20 @@ await step('goals-open', 'tap', tap(...TAB.goals));
 await tapText('goals-week', ['week', 'Week']);
 await tapText('goals-challenges', ['Challenges', 'Challenge']);
 shot('goals-challenges-view');
-await tapText('goals-quest', ['pages', 'Read', 'Listen', 'lessons'], { ymin: 700, ymax: 2050 });
-await step('goals-back-from-quest', 'key', key('KEYCODE_BACK'));
+const toChallenges = async () => { await step('goals-reopen', 'tap', tap(...TAB.goals)); await tapText('goals-challenges-again', ['Challenges', 'Challenge']); };
+await questNav('goals-challenge-quest', toChallenges);
 await step('goals-open-2', 'tap', tap(...TAB.goals));
 await tapText('goals-today', ['Today']);
 await tapText('goals-hifz-plus', ['+3', '+1', '+2', '+4', '+5'], { ymin: 400, ymax: 2050 });
 if (!ONLY.length || ONLY.includes(phase)) { for (let i = 1; i <= 3; i++) { swipe(540, 1800, 540, 900); await sleep(1500); shot(`goals-scrolled-${i}`); } }
+await questNav('goals-today-quest', async () => { await step('goals-reopen-today', 'tap', tap(...TAB.goals)); });
 
 // 3. Ranks: its tabs, then the own row (must open the same profile as Me).
 phase = 'ranks';
 await step('ranks-open', 'tap', tap(...TAB.ranks));
-await tapText('ranks-tab-2', ['Friends', 'Following', 'All', 'Hall'], { ymax: 1100 });
-await tapText('ranks-tab-1', ['League', 'Week', 'Weekly'], { ymax: 1100 });
+for (const [n, w] of [['friends', ['Friends']], ['global', ['Global', 'World', 'All']], ['boards', ['Boards', 'Groups', 'Circles']], ['league', ['League', 'Week', 'Weekly']]]) {
+  if (await tapText(`ranks-tab-${n}`, w, { ymax: 1200 }) && (!ONLY.length || ONLY.includes(phase))) { swipe(540, 1900, 540, 1000); await sleep(1500); shot(`ranks-${n}-scrolled`); swipe(540, 800, 540, 2000, 300); await sleep(1000); }
+}
 await tapText('ranks-own-row', ['Amina'], { ymin: 300 });
 await step('ranks-own-back', 'key', key('KEYCODE_BACK'));
 
@@ -354,6 +373,8 @@ await step('chest-1-show', 'hook', hook('moment:chest'), { wait: 1500 });
 await step('chest-1-tap', 'tap', tap(540, 1300), { wait: 4000 });
 await tapText('chest-1-continue', ['Continue', 'CONTINUE', 'Claim', 'CLAIM', 'Collect', 'COLLECT']);
 await step('duel-sheet', 'hook', hook('sheet:duel'), { wait: 3000 });
+if (!ONLY.length || ONLY.includes(phase)) { swipe(540, 1900, 540, 1100); await sleep(1500); shot('duel-sheet-scrolled'); swipe(540, 900, 540, 2000, 300); await sleep(800); }
+await questNav('duel-quest', async () => { await step('duel-reopen', 'hook', hook('sheet:duel'), { wait: 2500 }); });
 await step('duel-close', 'key', key('KEYCODE_BACK'));
 await step('chest-2-show', 'hook', hook('moment:chest'), { wait: 1500 });
 await step('chest-2-tap', 'tap', tap(540, 1300), { wait: 4000 });

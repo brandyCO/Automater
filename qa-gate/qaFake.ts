@@ -20,9 +20,18 @@ try {
     const status = { name: me.name, tier: 2, avatar: 1, frame: 0, figure: null, bestTier: 2, bestPlace: 3, wins: 1, prizes: 2, private: false, total: 2900, week: 340, weekPlace: rows.indexOf(me) + 1, weekPlayers: rows.length, allPlace: 420, allPlayers: 9000,
       quest: { kind: 'pages', target: 50, done: 18, bonus: 50, complete: null }, rival: { ...rival, gap: 25, act: { pages: 6, listen: 12, lessons: 2, at: new Date().toISOString() } }, last: { score: 410, tier: 1, size: 15, place: 2 }, weekStart: day };
     const end = new Date(Date.now() + 3 * 864e5).toISOString();
-    const duel = { on: true, duel: { id: 'd1', week: day, end, day: 3, me: 340, them: 365, rival }, quests: [{ kind: 'pages', target: 10, done: true }, { kind: 'listen', target: 15, done: false }, { kind: 'lessons', target: 3, done: false }], last: null };
+    const duel = { on: true, duel: { id: 'd1', week: day, end, day: 3, me: 340, them: 365, rival }, quests: [{ kind: 'pages', target: 10, done: true }, { kind: 'listen', target: 15, done: false }, { kind: 'lessons', target: 3, done: false }, { kind: 'adhkar', target: 1, done: false }, { kind: 'dhikr', target: 100, done: false }], last: null };
     const profile = { ...me, relation: 'me', show: 255, bestTier: 2, week: 340, streak: 12, trophies: 2, pages: 140, listen: 300, follow: { on: false, back: false, followers: 7, following: 9 }, badges: { top: [], n: 6 }, cups: [] };
-    const answers: Record<string, unknown> = { rank_league: { tier: 2, players: rows }, rank_status: status, rank_my_duel: duel, rank_profile: profile };
+    const friend = (r: any, i: number) => ({ ...r, score: undefined, streak: 3 + i, meToday: true, themToday: i % 2 === 0, since: '2026-11-20', week: r.score, live: i === 0 ? 'read' : null });
+    const friends = { friends: rows.filter((r) => !r.me).slice(0, 6).map(friend), asks: [], sent: [] };
+    const ago = (d: number) => new Date(Date.now() - d * 864e5).toISOString();
+    const challenges = [
+      { id: 'c1', code: null, start: null, end: null, waiting: true, expired: false, day: null, over: false, claimed: false, me: null, them: null, friend: rows[2], kind: 'pages', asked: true, incoming: false },
+      { id: 'c2', code: null, start: ago(4), end: null, waiting: true, expired: true, day: null, over: false, claimed: false, me: null, them: null, friend: rows[4], kind: 'listen', asked: true, incoming: false },
+    ];
+    const boards = [{ id: 'b1', name: 'Fath Makkah learners circle of the masjid', code: 'FATH12', mine: true, members: rows.length }];
+    const answers: Record<string, unknown> = { rank_league: { tier: 2, players: rows }, rank_status: status, rank_my_duel: duel, rank_profile: profile,
+      rank_global: rows, rank_board: rows, rank_my_boards: boards, rank_my_friends: friends, rank_my_challenges: challenges };
     const real = window.fetch.bind(window);
     const json = (o: unknown) => new Response(JSON.stringify(o), { status: 200, headers: { 'content-type': 'application/json' } });
     window.fetch = (async (input: any, init?: any) => {
