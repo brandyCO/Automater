@@ -188,6 +188,16 @@ function find(words, want, o = {}) {
   const h = o.last ? hits[hits.length - 1] : hits[0];
   return [h.x + h.w / 2, h.y + h.h / 2];
 }
+// Close app-open popups that are up (Ramadan teaser "Later", gift calendar X) so a phase starts from a clear screen.
+async function clearPopups(name) {
+  for (let i = 0; i < 3; i++) {
+    const w = ocr(`${name}-${i}`);
+    const later = find(w, 'Later', { ymin: 1500 }); const seven = find(w, 'Seven', { ymax: 900 });
+    if (later) await step(`${name}-later-${i}`, 'tap', tap(...later), { wait: 2000 });
+    else if (seven) await step(`${name}-x-${i}`, 'tap', tap(964, Math.max(150, Math.round(seven[1] - 124))), { wait: 2000 });
+    else return;
+  }
+}
 async function tapText(name, wants, o = {}) {
   if (ONLY.length && !ONLY.includes(phase)) return false;
   const words = ocr(name);
@@ -475,6 +485,7 @@ if (!ONLY.length || ONLY.includes(phase)) await run(`localStorage.setItem('cours
 phase = 'lesson';
 await step('player-start', 'hook', hook('qa:play'), { wait: 6000 });
 await step('path-open-playing', 'tap', tab('learn'));
+await clearPopups('lesson-clear');
 if (await tapText('lesson-open', ['START', 'Start', 'Continue', 'CONTINUE'])) {
   let layoutDone = false, fullDone = false, reported = false;
   for (let k = 1; k <= 16; k++) {
@@ -561,6 +572,8 @@ if (ONLY.includes(phase)) {
     const f = shot(`popups-t${i}`); const w = ocr(`popups-t${i}`, f);
     const seven = find(w, 'Seven', { ymax: 1000 }); const ram = find(w, 'Ramadan');
     seen.push({ i, s: Math.round((Date.now() - t0) / 1000), gifts: !!seven, ramadan: !!ram });
+    const later = find(w, 'Later', { ymin: 1500 });
+    if (ram && later && seen.filter((x) => x.ramadan).length === 2) shq(`adb shell input tap ${later[0]} ${later[1]}`);
     if (seven && closedAt == null && seen.filter((x) => x.gifts).length >= 2) { shq(`adb shell input tap 964 ${Math.max(150, Math.round(seven[1] - 124))}`); closedAt = seen.length; }
     if (closedAt != null && ram && i > closedAt + 1) break;
   }
@@ -581,14 +594,7 @@ if (!ONLY.length || ONLY.includes(phase)) {
   const wbNow = async () => { try { return JSON.parse(await run(`(() => { const w = window.__wb || {}; const e = w.ev || []; const i = e.findIndex((x) => x[2] === true); const d = i < 0 ? null : e.slice(i + 1).find((x) => x[2] === false); return JSON.stringify({ ms: Math.round(performance.now() - (w.t0 || 0)), pulled: d ? d[0] : null }); })()`)); } catch { return { ms: null, pulled: null }; } };
   const tl = []; let earlyTap = null, stayed = null, waitWords = null;
   await step('welcome-goals', 'route', route('#/goals'), { wait: 1500 });
-  // Clear what is already up (Ramadan teaser "Later", the gift calendar's X) so the welcome is the only thing coming.
-  for (let i = 0; i < 3; i++) {
-    const w = ocr(`welcome-clear-${i}`);
-    const later = find(w, 'Later', { ymin: 1500 }); const seven = find(w, 'Seven', { ymax: 900 });
-    if (later) await step(`welcome-clear-later-${i}`, 'tap', tap(...later), { wait: 2000 });
-    else if (seven) await step(`welcome-clear-x-${i}`, 'tap', tap(964, Math.max(150, Math.round(seven[1] - 124))), { wait: 2000 });
-    else break;
-  }
+  await clearPopups('welcome-clear');
   await step('welcome-back', 'hook', async () => {
     hook('qa:welcome-back')();
     for (let i = 0; i < 16; i++) {
