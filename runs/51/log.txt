@@ -1,0 +1,56 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+reader cold hash: #/s/1/1
+PASS reader reader-no-moment-while-tapping: a reward moment played during the taps: .........
+PASS reader reader-bars-together: first tap toggles both: true; per shot top/bottom: AA BB AA AA BB BB BB AA BB
+PASS reader reader-bars-together-playing: listening: first tap toggles both: true; per shot top/bottom: AA BB AA BB AA
+mediatheme mt-play: ui - ms, show - ms
+PASS mediatheme appearance-light-same-place: light: #/s/1/1 -> #/s/1/1
+PASS mediatheme appearance-system-same-place: system: #/s/1/1 -> #/s/1/1
+PASS mediatheme appearance-dark-same-place: dark: #/s/1/1 -> #/s/1/1
+PASS mediatheme appearance-light-same-place: light: #/s/1/1 -> #/s/1/1
+PASS mediatheme appearance-dark-same-place: dark: #/s/1/1 -> #/s/1/1
+arabic ar-goals: ui 636 ms, show 414 ms
+arabic ar-learn: ui 2471 ms, show 395 ms
+arabic ar-ranks: ui 2175 ms, show 1785 ms
+arabic ar-me: ui 1766 ms, show 794 ms
+arabic ar-news: ui 1231 ms, show 991 ms
+arabic ar-notifications: ui 2315 ms, show 2213 ms
+arabic ar-read: ui - ms, show 721 ms
+arabic ar-room: ui 1368 ms, show 1016 ms
+arabic ar-wardrobe: ui 1109 ms, show 505 ms
+arabic ar-shop: ui 2078 ms, show 874 ms
+arabic ar-note: ui 300 ms, show - ms
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+(reader bars hidden before the goals tab: page tap to show them)
+moments goals-before-moments: ui 7401 ms, show 6963 ms
+moments duel-sheet: ui 67041 ms, show 67252 ms
+moments duel-quest-pages: ui 2650 ms, show - ms
+PASS moments duel-quest-pages-goes: "pages" (pages): #/goals -> #/s/2/1 [Mushaf.draw Mushaf.arm Mushaf.draw Mushaf.arm Mushaf.draw Mushaf.draw]
+moments duel-reopen: ui 600 ms, show 217 ms
+moments duel-quest-listen: ui 1336 ms, show - ms
+FAIL moments duel-quest-listen-goes: "Listen" (listen): #/s/2/1 -> #/s/2/1 [Mushaf.draw Mushaf.arm Mushaf.draw Mushaf.arm Mushaf.draw Mushaf.draw]
+moments duel-reopen: ui 597 ms, show 196 ms
+moments duel-quest-lessons: ui 1126 ms, show - ms
+PASS moments duel-quest-lessons-goes: "lessons" (lessons): #/s/2/1 -> #/s/2/1 [Stage.barState Mushaf.arm NativeUi.show Mushaf.paper NativeUi.update NativeUi.move]
+moments duel-reopen: ui 581 ms, show 196 ms
+moments duel-close: ui 1694 ms, show - ms
+moments streak-moment: ui - ms, show 2115 ms
+moments streak-close: ui - ms, show - ms
+moments gift-calendar: ui - ms, show 425 ms
+moments gift-calendar-close: ui - ms, show - ms
+moments harvest-moment: ui - ms, show 1900 ms
+?? moments harvest-continue: none of ["Continue","CONTINUE","Collect","COLLECT","Claim","CLAIM"] on screen (ocr/harvest-continue.txt)
+moments medal-moment: ui - ms, show 2467 ms
+moments streak-moment-2: ui - ms, show 2998 ms
+(reader bars hidden before the goals tab: page tap to show them)
+moments goals-before-chests: ui 3587 ms, show 3037 ms
+moments chest-1-show: ui - ms, show 2299 ms
+moments chest-1-taps: ui 5367 ms, show - ms
+?? moments chest-1-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/chest-1-continue.txt)
+moments chest-2-show: ui 15058 ms, show 909 ms
+moments chest-2-taps: ui 16802 ms, show - ms
+?? moments chest-2-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/chest-2-continue.txt)
+done

@@ -1,0 +1,686 @@
+[
+ {
+  "name": "reader-no-moment-while-tapping",
+  "phase": "reader",
+  "kind": "check",
+  "ok": true,
+  "note": "a reward moment played during the taps: ........."
+ },
+ {
+  "name": "reader-bars-together",
+  "phase": "reader",
+  "kind": "check",
+  "ok": true,
+  "note": "first tap toggles both: true; per shot top/bottom: AA BB AA AA BB BB BB AA BB"
+ },
+ {
+  "name": "reader-bars-together-playing",
+  "phase": "reader",
+  "kind": "check",
+  "ok": true,
+  "note": "listening: first tap toggles both: true; per shot top/bottom: AA BB AA BB AA"
+ },
+ {
+  "name": "mt-play",
+  "phase": "mediatheme",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 269,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1100
+  }
+ },
+ {
+  "name": "appearance-light-same-place",
+  "phase": "mediatheme",
+  "kind": "check",
+  "ok": true,
+  "note": "light: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "appearance-system-same-place",
+  "phase": "mediatheme",
+  "kind": "check",
+  "ok": true,
+  "note": "system: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "appearance-dark-same-place",
+  "phase": "mediatheme",
+  "kind": "check",
+  "ok": true,
+  "note": "dark: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "appearance-light-same-place",
+  "phase": "mediatheme",
+  "kind": "check",
+  "ok": true,
+  "note": "light: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "appearance-dark-same-place",
+  "phase": "mediatheme",
+  "kind": "check",
+  "ok": true,
+  "note": "dark: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "ar-goals",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 636,
+  "showMs": 414,
+  "alive": true,
+  "a": {
+   "frames": 190,
+   "reactMs": 0,
+   "switchMs": 500,
+   "settleMs": 500
+  }
+ },
+ {
+  "name": "ar-learn",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 2471,
+  "showMs": 395,
+  "alive": true,
+  "a": {
+   "frames": 1512,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 400
+  }
+ },
+ {
+  "name": "ar-ranks",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/ranks",
+  "uiMs": 2175,
+  "showMs": 1785,
+  "alive": true,
+  "a": {
+   "frames": 330,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ar-me",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me",
+  "uiMs": 1766,
+  "showMs": 794,
+  "alive": true,
+  "a": {
+   "frames": 343,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2667
+  }
+ },
+ {
+  "name": "ar-news",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1231,
+  "showMs": 991,
+  "alive": true,
+  "a": {
+   "frames": 197,
+   "reactMs": 0,
+   "switchMs": 400,
+   "settleMs": 1433,
+   "blank": "6 frames, first at +400 ms",
+   "dark": "dark flash at +400 ms"
+  }
+ },
+ {
+  "name": "ar-notifications",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/notifications",
+  "uiMs": 2315,
+  "showMs": 2213,
+  "alive": true,
+  "a": {
+   "frames": 209,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 1933,
+   "blank": "34 frames, first at +133 ms"
+  }
+ },
+ {
+  "name": "ar-read",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/2",
+  "uiMs": 0,
+  "showMs": 721,
+  "alive": true,
+  "a": {
+   "frames": 180,
+   "reactMs": 0,
+   "switchMs": 2400,
+   "settleMs": 2467
+  }
+ },
+ {
+  "name": "ar-room",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 1368,
+  "showMs": 1016,
+  "alive": true,
+  "a": {
+   "frames": 105,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 233,
+   "blank": "37 frames, first at +533 ms"
+  }
+ },
+ {
+  "name": "ar-wardrobe",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/wardrobe",
+  "uiMs": 1109,
+  "showMs": 505,
+  "alive": true,
+  "a": {
+   "frames": 138,
+   "reactMs": 0,
+   "switchMs": 1100,
+   "settleMs": 1367,
+   "blank": "24 frames, first at +300 ms"
+  }
+ },
+ {
+  "name": "ar-shop",
+  "phase": "arabic",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 2078,
+  "showMs": 874,
+  "alive": true,
+  "a": {
+   "frames": 240,
+   "reactMs": 0,
+   "switchMs": 67,
+   "settleMs": 3533
+  }
+ },
+ {
+  "name": "ar-note",
+  "phase": "arabic",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:toast",
+  "uiMs": 300,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 189,
+   "reactMs": 0,
+   "switchMs": 500,
+   "settleMs": 867
+  }
+ },
+ {
+  "name": "goals-before-moments",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 7401,
+  "showMs": 6963,
+  "alive": true,
+  "a": {
+   "frames": 370,
+   "finger": true,
+   "reactMs": 800,
+   "switchMs": 4467,
+   "settleMs": 4467,
+   "blank": "87 frames, first at +1567 ms"
+  }
+ },
+ {
+  "name": "duel-sheet",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 67041,
+  "showMs": 67252,
+  "alive": true,
+  "a": {
+   "frames": 2197,
+   "reactMs": 0,
+   "switchMs": 32967,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "duel-quest-pages",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 509,
+  "y": 1354,
+  "uiMs": 2650,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 517,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4500
+  }
+ },
+ {
+  "name": "duel-quest-pages-goes",
+  "phase": "moments",
+  "kind": "check",
+  "ok": true,
+  "note": "\"pages\" (pages): #/goals -> #/s/2/1 [Mushaf.draw Mushaf.arm Mushaf.draw Mushaf.arm Mushaf.draw Mushaf.draw]"
+ },
+ {
+  "name": "duel-reopen",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 600,
+  "showMs": 217,
+  "alive": true,
+  "a": {
+   "frames": 164,
+   "reactMs": 0,
+   "switchMs": 400,
+   "settleMs": 467
+  }
+ },
+ {
+  "name": "duel-quest-listen",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 1630,
+  "uiMs": 1336,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 195,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1833
+  }
+ },
+ {
+  "name": "duel-quest-listen-goes",
+  "phase": "moments",
+  "kind": "check",
+  "ok": false,
+  "note": "\"Listen\" (listen): #/s/2/1 -> #/s/2/1 [Mushaf.draw Mushaf.arm Mushaf.draw Mushaf.arm Mushaf.draw Mushaf.draw]"
+ },
+ {
+  "name": "duel-reopen",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 597,
+  "showMs": 196,
+  "alive": true,
+  "a": {
+   "frames": 164,
+   "reactMs": 0,
+   "switchMs": 400,
+   "settleMs": 467
+  }
+ },
+ {
+  "name": "duel-quest-lessons",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 625,
+  "y": 1916,
+  "uiMs": 1126,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 153,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "duel-quest-lessons-goes",
+  "phase": "moments",
+  "kind": "check",
+  "ok": true,
+  "note": "\"lessons\" (lessons): #/s/2/1 -> #/s/2/1 [Stage.barState Mushaf.arm NativeUi.show Mushaf.paper NativeUi.update NativeUi.move]"
+ },
+ {
+  "name": "duel-reopen",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 581,
+  "showMs": 196,
+  "alive": true,
+  "a": {
+   "frames": 164,
+   "reactMs": 0,
+   "switchMs": 400,
+   "settleMs": 467
+  }
+ },
+ {
+  "name": "duel-close",
+  "phase": "moments",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1694,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 138,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "streak-moment",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:streak",
+  "uiMs": 0,
+  "showMs": 2115,
+  "alive": true,
+  "a": {
+   "frames": 405,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 3933,
+   "blank": "43 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "streak-close",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 539,
+  "y": 2164,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 111,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 133
+  }
+ },
+ {
+  "name": "gift-calendar",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:week-gifts",
+  "uiMs": 0,
+  "showMs": 425,
+  "alive": true,
+  "a": {
+   "frames": 1876,
+   "reactMs": 0,
+   "switchMs": 300,
+   "settleMs": 300
+  }
+ },
+ {
+  "name": "gift-calendar-close",
+  "phase": "moments",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 143,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "harvest-moment",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:harvest",
+  "uiMs": 0,
+  "showMs": 1900,
+  "alive": true,
+  "a": {
+   "frames": 451,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 3333
+  }
+ },
+ {
+  "name": "harvest-continue",
+  "phase": "moments",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Collect",
+   "COLLECT",
+   "Claim",
+   "CLAIM"
+  ]
+ },
+ {
+  "name": "medal-moment",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:medal",
+  "uiMs": 0,
+  "showMs": 2467,
+  "alive": true,
+  "a": {
+   "frames": 666,
+   "reactMs": 0,
+   "switchMs": 1400,
+   "settleMs": 5833
+  }
+ },
+ {
+  "name": "medal-close",
+  "phase": "moments",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "streak-moment-2",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:streak",
+  "uiMs": 0,
+  "showMs": 2998,
+  "alive": true,
+  "a": {
+   "frames": 748,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5467,
+   "blank": "67 frames, first at +4000 ms"
+  }
+ },
+ {
+  "name": "streak-close-2",
+  "phase": "moments",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "goals-before-chests",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 3587,
+  "showMs": 3037,
+  "alive": true,
+  "a": {
+   "frames": 257,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2067,
+   "settleMs": 2067
+  }
+ },
+ {
+  "name": "chest-1-show",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:chest",
+  "uiMs": 0,
+  "showMs": 2299,
+  "alive": true,
+  "a": {
+   "frames": 724,
+   "reactMs": 0,
+   "switchMs": 333,
+   "settleMs": 2700
+  }
+ },
+ {
+  "name": "chest-1-taps",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 830,
+  "uiMs": 5367,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 412,
+   "finger": true,
+   "reactMs": 267,
+   "switchMs": null,
+   "settleMs": 5633
+  }
+ },
+ {
+  "name": "chest-1-continue",
+  "phase": "moments",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "chest-2-show",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:chest",
+  "uiMs": 15058,
+  "showMs": 909,
+  "alive": true,
+  "a": {
+   "frames": 707,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 4633
+  }
+ },
+ {
+  "name": "chest-2-taps",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 739,
+  "uiMs": 16802,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 766,
+   "finger": true,
+   "reactMs": 300,
+   "switchMs": null,
+   "settleMs": 5800
+  }
+ },
+ {
+  "name": "chest-2-continue",
+  "phase": "moments",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ }
+]
