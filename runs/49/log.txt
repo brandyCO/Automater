@@ -1,0 +1,98 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+shop me-open-2: ui 15825 ms, show - ms
+?? shop shop-open: none of ["Shop","shop"] on screen (ocr/shop-open.txt)
+shop shop-open-hook: ui 3995 ms, show 1804 ms
+shop shop-scroll: ui 15120 ms, show - ms
+shop shop-back-button: ui 1256 ms, show 1172 ms
+shop shop-open-again: ui 1727 ms, show - ms
+shop shop-back-key: ui 1573 ms, show - ms
+back back-goals: ui 1608 ms, show - ms
+back back-sheet-open: ui 1029 ms, show - ms
+back back-sheet-close: ui 2509 ms, show - ms
+PASS back back-sheet: Goals -> duel sheet -> back -> #/goals
+?? back back-tasbih-open: none of ["Count","COUNT"] after scrolling
+back back-pushed-open: ui 3266 ms, show - ms
+back back-pushed-back: ui 1030 ms, show 798 ms
+FAIL back back-pushed: Goals -> streak screen -> back -> #/me
+back back-from-ranks-open: ui 1310 ms, show 780 ms
+back back-from-ranks: ui - ms, show 1726 ms
+PASS back back-from-ranks-home: ranks + back -> #/s/1/1 (expected the home tab)
+(reader bars hidden before the me tab: page tap to show them)
+back back-from-me-open: ui 2990 ms, show 2460 ms
+back back-from-me: ui - ms, show 858 ms
+PASS back back-from-me-home: me + back -> #/s/1/1 (expected the home tab)
+(reader bars hidden before the learn tab: page tap to show them)
+back back-from-learn-open: ui 2886 ms, show 2420 ms
+back back-from-learn: ui - ms, show 1399 ms
+PASS back back-from-learn-home: learn + back -> #/s/1/1 (expected the home tab)
+(reader bars hidden before the goals tab: page tap to show them)
+back back-from-goals-open: ui 3254 ms, show 2491 ms
+back back-from-goals: ui - ms, show 1615 ms
+PASS back back-from-goals-home: goals + back -> #/s/1/1 (expected the home tab)
+(reader bars hidden before the goals tab: page tap to show them)
+back back-switch-goals: ui 3105 ms, show 2369 ms
+back back-switch-ranks: ui 1356 ms, show 835 ms
+back back-switch-me: ui 1480 ms, show 1145 ms
+back back-switch-learn: ui 1459 ms, show 907 ms
+back back-switch-ranks: ui 1034 ms, show 794 ms
+back back-after-switches: ui - ms, show 1446 ms
+PASS back back-no-walk-through-tabs: 5 tab switches + back -> #/s/1/1
+back back-home-exit: ui - ms, show - ms
+PASS back back-home-leaves-app: home + back -> focus mCurrentFocus=Window{cb0b775 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+(reader bars hidden before the learn tab: page tap to show them)
+path path-open: ui 2982 ms, show 2355 ms
+path path-scroll: ui 35975 ms, show - ms
+path path-course-guidebook: ui 1616 ms, show 1455 ms
+PASS path path-course-guidebook-opens: book button -> guidebook sheet
+path path-course-guidebook-close: ui 464 ms, show 117 ms
+path path-course-picker: ui 1197 ms, show 833 ms
+path path-course-picker-topics-tap: ui 1225 ms, show 908 ms
+PASS path path-course-picker-topics-opens: Topics row -> #/learn/c/arbain/topics
+path path-course-picker-back: ui 372 ms, show 123 ms
+?? path path-course-jump: none of ["Jump","JUMP"] on screen (ocr/path-course-jump.txt)
+path path-course-jump-back: ui - ms, show 1202 ms
+?? path path-jump-leave: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/path-jump-leave.txt)
+path path-memorise: ui 618 ms, show 83 ms
+path path-memorise-guidebook: ui - ms, show 894 ms
+PASS path path-memorise-guidebook-opens: book button -> guidebook sheet
+path path-memorise-guidebook-close: ui - ms, show - ms
+path path-memorise-picker: ui 1093 ms, show 682 ms
+PASS path path-memorise-picker-no-topics: no Topics row on Memorise
+path path-memorise-picker-back: ui 644 ms, show 136 ms
+path path-memorise-scroll: ui - ms, show - ms
+path path-memorise-jump: ui 1156 ms, show - ms
+path path-memorise-jump-back: ui - ms, show 1544 ms
+?? path path-memorise-jump-leave: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/path-memorise-jump-leave.txt)
+lesson player-start: ui - ms, show 2516 ms
+lesson path-open-playing: ui 1347 ms, show 618 ms
+lesson lesson-open: ui 5333 ms, show - ms
+PASS lesson lesson-1-coachmark-button-clear: the coachmark button is fully visible
+lesson lesson-1-intro-continue: ui 1123 ms, show - ms
+PASS lesson lesson-2-coachmark-button-clear: the coachmark button is fully visible
+lesson lesson-2-intro-continue: ui 1439 ms, show - ms
+lesson lesson-3-option: ui - ms, show - ms
+lesson lesson-4-green-button: ui 1366 ms, show - ms
+lesson lesson-5-option: ui 1695 ms, show - ms
+lesson lesson-6-green-button: ui 1427 ms, show - ms
+lesson lesson-7-option: ui 10613 ms, show - ms
+lesson lesson-8-option: ui 9606 ms, show - ms
+lesson lesson-9-option: ui - ms, show - ms
+lesson lesson-10-option: ui 3524 ms, show - ms
+lesson lesson-11-option: ui - ms, show - ms
+lesson lesson-12-option: ui 1678 ms, show - ms
+lesson lesson-13-option: ui 8202 ms, show - ms
+lesson lesson-14-option: ui - ms, show - ms
+lesson lesson-15-option: ui - ms, show - ms
+lesson lesson-16-option: ui 3200 ms, show - ms
+lesson lesson-leave: ui - ms, show 1231 ms
+?? lesson lesson-leave-confirm: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/lesson-leave-confirm.txt)
+notes goals-for-notes: ui 1196 ms, show 652 ms
+notes note-short: ui 5751 ms, show - ms
+notes note-continue: ui 3689 ms, show - ms
+notes note-long: ui 7562 ms, show - ms
+notes note-long-continue: ui 564 ms, show - ms
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
