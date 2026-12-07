@@ -617,6 +617,7 @@ if (!ONLY.length || ONLY.includes(phase)) {
   fs.writeFileSync(`${OUT}/reader-bars.json`, res || 'null');
   let j = null; try { j = JSON.parse(res); } catch { /* none */ }
   const ok = !!j && j.firstTapToggles && j.rows.every((x, i) => mom[i] || x.together);
+  check('reader-no-moment-while-tapping', !mom.some(Boolean), `a reward moment played during the taps: ${mom.map((m) => (m ? 'M' : '.')).join('')}`);
   check('reader-bars-together', ok, j ? `first tap toggles both: ${j.firstTapToggles}; per shot top/bottom: ${j.rows.map((x, i) => `${x.top}${x.bottom}${mom[i] ? '(moment)' : ''}`).join(' ')}` : 'bars.py failed');
   // The same while listening: four taps with the recitation playing.
   await run(`globalThis.__check.run('qa:play')`); await sleep(7000);
@@ -639,9 +640,17 @@ if (!ONLY.length || ONLY.includes(phase)) {
   await step('mt-play', 'hook', hook('qa:play'), { wait: 6000 });
   await shade('media-theme-1-default-dark');
   await run(`globalThis.__check.run('qa:theme-gold')`); await sleep(5000); await shade('media-theme-2-gold-dark');
-  await run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: 'light' })`); await sleep(6000); await shade('media-theme-3-gold-light');
-  shot('app-gold-light');
-  await run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: 'dark' })`); await sleep(4000);
+  // Day/night while the app runs (f58dee48: the activity is recreated in place on the same hash): re-attach after each.
+  const mode = async (m, name) => {
+    const h0 = await run('location.hash');
+    void run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: '${m}', hash: location.hash })`);
+    await sleep(7000); await attach(rate); await run(HOOK); await sleep(1500);
+    shot(`app-${name}`); const h1 = await run('location.hash');
+    check(`appearance-${m}-same-place`, h1 === h0, `${m}: ${h0} -> ${h1}`);
+  };
+  await mode('light', 'gold-light'); await shade('media-theme-3-gold-light');
+  await mode('system', 'gold-system'); await shade('media-theme-3b-gold-system');
+  await mode('dark', 'gold-dark');
   await run(`globalThis.__check.run('qa:theme-ocean')`); await sleep(5000); await shade('media-theme-4-ocean-dark');
   await run(`globalThis.__check.run('qa:theme-default')`); await sleep(2000);
 }
