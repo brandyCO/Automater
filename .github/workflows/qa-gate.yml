@@ -30,6 +30,8 @@ jobs:
           echo "ref=${REF:-claude/native-stage}" >> "$GITHUB_OUTPUT"
           echo "only=${QA_ONLY:-}" >> "$GITHUB_OUTPUT"
           echo "rate=${QA_RATE:-6}" >> "$GITHUB_OUTPUT"
+          echo "gpu=${QA_GPU:-swiftshader_indirect}" >> "$GITHUB_OUTPUT"
+          echo "api=${QA_API:-34}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           repository: brandyCO/ayah-studio
@@ -68,7 +70,7 @@ jobs:
           QA_ONLY: ${{ steps.t.outputs.only }}
           QA_RATE: ${{ steps.t.outputs.rate }}
         with:
-          api-level: 34
+          api-level: ${{ steps.t.outputs.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -76,13 +78,15 @@ jobs:
           ram-size: 4096M
           heap-size: 512M
           cores: 4
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          emulator-options: -no-window -gpu ${{ steps.t.outputs.gpu }} -no-snapshot -noaudio -no-boot-anim
           script: bash qa/qa-gate/run.sh app/android/app/build/outputs/apk/debug/app-debug.apk out
       - name: Measure
         if: always()
         run: |
           sudo dmesg | grep -iE 'oom|killed process|qemu|segfault' | tail -40 > out/dmesg.txt || true
           ls -la /tmp/android-runner/ 2>/dev/null >> out/dmesg.txt || true
+          find /tmp/android-runner -type f -newer qa/qa-gate/qa.mjs 2>/dev/null | head -20 >> out/dmesg.txt || true
+          echo "gpu ${{ steps.t.outputs.gpu }} api ${{ steps.t.outputs.api }}" >> out/dmesg.txt
           python3 qa/qa-gate/analyze.py out || true
       - name: Publish
         if: always()
