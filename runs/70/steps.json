@@ -1,0 +1,96 @@
+[
+ {
+  "name": "goals-open",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 22238,
+  "showMs": 12444,
+  "alive": true,
+  "a": {
+   "frames": 1739,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-clear-later-0",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 2223,
+  "uiMs": 11516,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 639,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-top-read",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 8248,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 381,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "Read"
+  ]
+ },
+ {
+  "name": "goals-top-count",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 2164,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 185,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-count",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "Count"
+  ]
+ },
+ {
+  "name": "goals-go",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "Go"
+  ]
+ }
+]
