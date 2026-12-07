@@ -17,7 +17,11 @@ cd res
 D=runs/$N; mkdir -p "$D"
 cp -r "$GITHUB_WORKSPACE/$OUT/sheets" "$D/" 2>/dev/null
 cp -r "$GITHUB_WORKSPACE/$OUT/jpg" "$D/shots"; cp -r "$GITHUB_WORKSPACE/$OUT/ocr" "$D/" 2>/dev/null; rm -f "$D"/ocr/*.png
-for f in report.md steps.json log.txt errors.txt crashes.txt logcat.txt logcat-full.txt geometry.json mem.txt dmesg.txt anr.txt vibrations.txt; do [ -e "$GITHUB_WORKSPACE/$OUT/$f" ] && cp "$GITHUB_WORKSPACE/$OUT/$f" "$D/"; done
+for f in report.md steps.json log.txt errors.txt crashes.txt logcat.txt logcat-full.txt geometry.json mem.txt dmesg.txt anr.txt vibrations.txt welcome.json reader-bars.json; do
+  s="$GITHUB_WORKSPACE/$OUT/$f"; [ -e "$s" ] || continue
+  # GitHub refuses files over 100 MB (run 19 lost every result to a 781 MB log): keep the last 20 MB of a big one
+  if [ "$(stat -c %s "$s")" -gt 40000000 ]; then tail -c 20000000 "$s" > "$D/$f"; else cp "$s" "$D/"; fi
+done
 echo "app $SHA" > "$D/APP_COMMIT"
 git config user.name "qa-gate"; git config user.email "qa-gate@users.noreply.github.com"
 git add -A && git commit -qm "QA gate run $N (app $SHA)"
