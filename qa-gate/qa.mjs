@@ -10,6 +10,7 @@ const RATE = Number(process.env.QA_RATE || 6);
 // The run ends by itself before anyone has to cancel it (a cancelled run 25 lost every result in its Measure step).
 const T_START = Date.now(), BUDGET = Number(process.env.QA_MINUTES || 40) * 60000;
 let overLogged = false;
+setTimeout(() => { try { fs.appendFileSync(`${OUT}/log.txt`, '!! watchdog: the driver ran 15 min past its budget and was stopped\n'); } catch { /* none */ } process.exit(5); }, Number(process.env.QA_MINUTES || 40) * 60000 + 15 * 60000).unref();
 const over = () => { if (Date.now() - T_START < BUDGET) return false; if (!overLogged) { overLogged = true; console.log('!! time budget reached: the remaining steps are skipped'); } return true; };
 const ONLY = (process.env.QA_ONLY || '').split(',').filter(Boolean);
 const PKG = 'com.brandyco.ayahstudio';
@@ -39,7 +40,7 @@ async function attach(r = rate) {
       shq(`adb forward tcp:9222 localabstract:webview_devtools_remote_${pid.split(' ')[0]}`);
       try {
         const page = (await (await fetch('http://127.0.0.1:9222/json')).json()).find((p) => p.type === 'page' && p.webSocketDebuggerUrl);
-        if (page) { const w = new WebSocket(page.webSocketDebuggerUrl); await new Promise((ok, no) => { w.onopen = ok; w.onerror = no; }); ws = w; }
+        if (page) { const w = new WebSocket(page.webSocketDebuggerUrl); await new Promise((ok, no) => { w.onopen = ok; w.onerror = no; setTimeout(() => no(new Error('ws open timeout')), 15000); }); ws = w; }
       } catch { /* not up yet */ }
     }
     if (!ws) await sleep(250);
@@ -74,7 +75,7 @@ async function start(r = rate, wait = 0) {
   unblock();
   await run(HOOK);
 }
-const shot = (name) => { const f = `${OUT}/shots/${name}.png`; try { fs.writeFileSync(f, execSync('adb exec-out screencap -p', { maxBuffer: 64 << 20 })); } catch { /* none */ } return f; };
+const shot = (name) => { const f = `${OUT}/shots/${name}.png`; try { fs.writeFileSync(f, execSync('adb exec-out screencap -p', { maxBuffer: 64 << 20, timeout: 30000 })); } catch { /* none */ } return f; };
 function recStart(name) {
   const file = `/sdcard/qa-${name}.mp4`;
   const p = spawn('adb', ['shell', 'screenrecord', '--size', '576x1280', '--bit-rate', '4000000', '--time-limit', '90', file]);
@@ -486,6 +487,9 @@ if (await tapText('lesson-open', ['START', 'Start', 'Continue', 'CONTINUE'])) {
       const gb = find(words, 'CONTINUE') || find(words, 'Continue') || greenBtn(`lesson-${k}-btn`, 900);
       if (gb) { await step(`lesson-${k}-intro-continue`, 'tap', tap(...gb), { wait: 2000 }); continue; }
     }
+    // The path's pinned START LESSON card (the coin's START bubble only selects the lesson).
+    const sl = /START LESSON/i.test(all) && find(words, 'LESSON', { ymin: 1500 });
+    if (sl && !/Goal|questions in this/i.test(all)) { await step(`lesson-${k}-start-card`, 'tap', tap(...sl), { wait: 3000 }); continue; }
     if (!layoutDone && !/Goal|questions in this/i.test(all) && /hadith/i.test(all) && /\?/.test(all) && words.filter((w) => w.y > 500 && w.y < 2000).length > 40) { layoutDone = true; await layoutCheck(`lesson-${k}`, words); continue; }
     const rep = find(words, 'Report', { ymin: 1200 });
     if (rep && !reported) {
