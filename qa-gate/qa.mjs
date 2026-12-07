@@ -555,6 +555,18 @@ if (!ONLY.length || ONLY.includes(phase)) {
   fs.writeFileSync(`${OUT}/reader-bars.json`, res || 'null');
   let j = null; try { j = JSON.parse(res); } catch { /* none */ }
   check('reader-bars-together', !!j && j.allTogether && j.firstTapToggles, j ? `first tap toggles both: ${j.firstTapToggles}; per shot top/bottom: ${j.rows.map((x) => `${x.top}${x.bottom}`).join(' ')}` : 'bars.py failed');
+  // The same while listening: four taps with the recitation playing.
+  await run(`globalThis.__check.run('qa:play')`); await sleep(7000);
+  const seq2 = [];
+  const snap2 = async (label) => { await sleep(2200); seq2.push(shot(`reader-play-${seq2.length}-${label}`)); };
+  const r2 = recStart('reader-taps-playing');
+  await sleep(1200); await snap2('start');
+  for (const k of ['tap1', 'tap2', 'tap3', 'tap4']) { shq(`adb shell input tap ${P}`); await snap2(k); }
+  await recStop(r2);
+  const res2 = shq(`python3 ${new URL('.', import.meta.url).pathname}bars.py ${Math.round(TAB.read[1])} ${seq2.join(' ')}`);
+  let j2 = null; try { j2 = JSON.parse(res2); } catch { /* none */ }
+  check('reader-bars-together-playing', !!j2 && j2.allTogether && j2.firstTapToggles, j2 ? `listening: first tap toggles both: ${j2.firstTapToggles}; per shot top/bottom: ${j2.rows.map((x) => `${x.top}${x.bottom}`).join(' ')}` : 'bars.py failed');
+  await run(`globalThis.__check.run('qa:stop')`);
 }
 
 // 10b. The media card follows the theme (20141e62): play, the shade; another theme; day; night with a third theme.
@@ -569,6 +581,79 @@ if (!ONLY.length || ONLY.includes(phase)) {
   await run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: 'dark' })`); await sleep(4000);
   await run(`globalThis.__check.run('qa:theme-ocean')`); await sleep(5000); await shade('media-theme-4-ocean-dark');
   await run(`globalThis.__check.run('qa:theme-default')`); await sleep(2000);
+}
+
+// 10c. Room > Decorate (77b49373): the first try-on of a piece in each place swaps in place, the room never blanks,
+// also after scrolling the list. Pieces are found by their price chips (numbers) in the sheet.
+const DIR = new URL('.', import.meta.url).pathname;
+const lum = (...f) => { try { return JSON.parse(shq(`python3 ${DIR}lum.py ${f.join(' ')}`)); } catch { return []; } };
+phase = 'decor';
+if (!ONLY.length || ONLY.includes(phase)) {
+  await step('room-open', 'route', route('#/me/room'), { wait: 4500 });
+  for (const [name, words] of [['wall', ['Wall']], ['floor', ['Floor']], ['view', ['Window', 'view']], ['rug', ['Rug']], ['seat', ['Seating']]]) {
+    let w = ocr(`room-dock-${name}`);
+    let at = null; for (const x of words) { at = find(w, x, { ymin: 1300 }); if (at) break; }
+    if (!at) { swipe(900, 2000, 200, 2000, 500); await sleep(1200); w = ocr(`room-dock-${name}-2`); for (const x of words) { at = find(w, x, { ymin: 1300 }); if (at) break; } }
+    if (!at) { steps.push({ name: `room-place-${name}`, phase, kind: 'missing', want: words }); save(); continue; }
+    await step(`room-place-${name}`, 'tap', tap(at[0], at[1]), { wait: 3000 });
+    const ws = ocr(`room-sheet-${name}`).filter((x) => x.y > 1100 && /^\d{2,4}$/.test(x.t)).sort((a, b) => a.y - b.y || a.x - b.x);
+    let n = 0;
+    for (const p of ws.slice(0, 6)) {
+      if (n >= 2) break;
+      await step(`room-try-${name}-${++n}`, 'tap', tap(p.x + p.w / 2, p.y - 70), { wait: 2500 });
+    }
+    if (ws.length) { // after scrolling the list
+      swipe(900, Math.round(ws[0].y - 60), 200, Math.round(ws[0].y - 60), 500); await sleep(1500);
+      const w3 = ocr(`room-sheet-${name}-scrolled`).filter((x) => x.y > 1100 && /^\d{2,4}$/.test(x.t));
+      if (w3[1]) await step(`room-try-${name}-scrolled`, 'tap', tap(w3[1].x + w3[1].w / 2, w3[1].y - 70), { wait: 2500 });
+    }
+    await step(`room-place-${name}-close`, 'key', key('KEYCODE_BACK'), { wait: 1500 });
+  }
+}
+
+// 10d. Dress up > Personality (77b49373): each one tapped, no dim, the list scrolls at once; the wardrobe's chips.
+phase = 'builder';
+if (!ONLY.length || ONLY.includes(phase)) {
+  await step('builder-room', 'route', route('#/me/room'), { wait: 3500 });
+  if (await tapText('builder-open', ['Dress', 'DRESS'], { ymin: 1300, wait: 4000 })) {
+    let w = ocr('builder-tabs'), at = find(w, 'Personality');
+    for (let k = 0; !at && k < 6; k++) {
+      const strip = find(w, 'Who') || find(w, 'Skin') || find(w, 'Hair') || find(w, 'Pose') || find(w, 'Outfit');
+      if (!strip) break;
+      swipe(950, Math.round(strip[1]), 150, Math.round(strip[1]), 400); await sleep(1300);
+      w = ocr(`builder-tabs-${k}`); at = find(w, 'Personality');
+    }
+    if (at) {
+      await step('builder-persona', 'tap', tap(at[0], at[1]), { wait: 2500 });
+      for (const p of ['Calm', 'Cheerful', 'Thoughtful', 'Playful']) {
+        const before = shot(`persona-${p}-before`);
+        const pw = ocr(`persona-${p}`), pa = find(pw, p, { ymin: 300 });
+        if (!pa) { steps.push({ name: `persona-${p}`, phase, kind: 'missing', want: [p] }); save(); continue; }
+        await step(`persona-${p}`, 'tap', tap(pa[0], pa[1]), { wait: 1500 });
+        const after = shot(`persona-${p}-after`);
+        swipe(540, 1900, 540, 1200, 400); await sleep(900);
+        const scrolled = shot(`persona-${p}-scrolled`);
+        swipe(540, 1100, 540, 1900, 300); await sleep(700);
+        const [b, a, s] = lum(before, after, scrolled);
+        check(`persona-${p}-no-dim`, b != null && a != null && a > b * 0.85, `brightness before ${b}, after the tap ${a}`);
+        const d = shq(`python3 -c "import numpy as n;from PIL import Image as I;a=n.asarray(I.open('${after}').convert('L'),dtype=n.int16);b=n.asarray(I.open('${scrolled}').convert('L'),dtype=n.int16);print(round(float(n.abs(a[300:-200]-b[300:-200]).mean()),1))"`);
+        check(`persona-${p}-scrolls`, Number(d) > 3, `screen change after a swipe right after the tap: ${d}`);
+      }
+    } else steps.push({ name: 'builder-persona', phase, kind: 'missing', want: ['Personality'] });
+    save();
+    const ww = ocr('builder-tabs-wardrobe'); let wa = find(ww, 'Wardrobe');
+    for (let k = 0; !wa && k < 6; k++) { const strip = find(ww, 'Personality') || find(ww, 'Pose') || find(ww, 'Who'); if (!strip) break; swipe(150, Math.round(strip[1]), 950, Math.round(strip[1]), 400); await sleep(1300); wa = find(ocr(`builder-tabs-w${k}`), 'Wardrobe'); }
+    if (wa) {
+      await step('builder-wardrobe', 'tap', tap(wa[0], wa[1]), { wait: 2500 });
+      for (let i = 1; i <= 3; i++) { swipe(540, 1900, 540, 1100, 600); await sleep(1500); shot(`builder-wardrobe-${i}`); }
+    } else { steps.push({ name: 'builder-wardrobe', phase, kind: 'missing', want: ['Wardrobe'] }); save(); }
+    await step('builder-close', 'key', key('KEYCODE_BACK'), { wait: 2000 });
+  }
+  // The picked personality at rest and its move every 14-22 s: 25 s on the path, in the room, Goals and Me.
+  await step('persona-path', 'tap', tap(...TAB.learn), { wait: 25000 });
+  await step('persona-room', 'route', route('#/me/room'), { wait: 25000 });
+  await step('persona-goals', 'tap', tap(...TAB.goals), { wait: 25000 });
+  await step('persona-me', 'tap', tap(...TAB.me), { wait: 25000 });
 }
 
 phase = 'mushaf';

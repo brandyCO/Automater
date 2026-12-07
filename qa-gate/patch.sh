@@ -27,6 +27,7 @@ Object.assign(CHECKS, {
   'qa:theme-gold': () => import('./ui/theme').then((m) => m.setTheme('gold')),
   'qa:theme-ocean': () => import('./ui/theme').then((m) => m.setTheme('ocean')),
   'qa:theme-default': () => import('./ui/theme').then((m) => { localStorage.removeItem('brandTheme'); m.setTheme(m.themeId()); }),
+  'qa:stop': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).stop()),
   'qa:play': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).playFrom(2, 1)),
 });
 TS
