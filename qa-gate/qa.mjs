@@ -183,7 +183,7 @@ function ocr(name, have) {
 const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}+]/gu, '');
 function find(words, want, o = {}) {
   const w = norm(want);
-  const hits = words.filter((x) => norm(x.t) === w && (o.ymin == null || x.y >= o.ymin) && (o.ymax == null || x.y <= o.ymax));
+  const hits = words.filter((x) => norm(x.t) === w && (o.ymin == null || x.y >= o.ymin) && (o.ymax == null || x.y <= o.ymax) && (o.xmin == null || x.x >= o.xmin));
   if (!hits.length) return null;
   const h = o.last ? hits[hits.length - 1] : hits[0];
   return [h.x + h.w / 2, h.y + h.h / 2];
@@ -379,7 +379,11 @@ for (const [k, words] of [['read', ['Read']], ['count', ['Count']], ['go', ['Go'
   await step(`goals-top-${k}`, 'route', route('#/goals'), { wait: 1500 });
   swipe(540, 800, 540, 2000, 200); swipe(540, 800, 540, 2000, 200); await sleep(1000);
   const before = await run('location.hash'), c0 = await run('(window.__calls || []).length');
-  if (await scrollTap(`goals-${k}`, words, { ymin: 300, ymax: 2100, wait: 2500 })) {
+  // The row's own button (right side), not its label ("Read 1 page"); then wait up to 8 s for the screen to change.
+  if (await scrollTap(`goals-${k}`, words, { ymin: 300, ymax: 2100, xmin: 480, wait: 1000 })) {
+    const tq = Date.now(); let hq = before; while (Date.now() - tq < 8000 && (hq = await run('location.hash')) === before) await sleep(250);
+    log(`goals-${k}: screen ${hq !== before ? 'changed after ' + (Date.now() - tq + 1000) + ' ms' : 'unchanged after 9 s'}`);
+    await sleep(1500);
     const after = await run('location.hash'), calls = await run(`(window.__calls || []).slice(${c0 ?? 0}).map((c) => c[0] + '.' + c[1]).join(' ')`);
     check(`goals-${k}-goes`, after !== before || /show|play/.test(calls ?? ''), `${k}: ${before} -> ${after} [${(calls ?? '').slice(0, 160)}]`);
     if (k === 'count') { shot('goals-tasbih'); ocr('goals-tasbih'); }
