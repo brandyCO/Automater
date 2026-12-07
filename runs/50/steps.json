@@ -1,0 +1,361 @@
+[
+ {
+  "name": "welcome-goals",
+  "phase": "welcome",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 19628,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 903,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3433
+  }
+ },
+ {
+  "name": "welcome-back",
+  "phase": "welcome",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:welcome-back",
+  "timeline": 16,
+  "uiMs": 113709,
+  "showMs": 5348,
+  "alive": true,
+  "a": {
+   "frames": 2703,
+   "note": "nothing changed on screen",
+   "reactMs": 62767,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "welcome-shows",
+  "phase": "welcome",
+  "kind": "check",
+  "ok": false,
+  "note": "no welcome on screen within the timeline"
+ },
+ {
+  "name": "welcome-ready-after-pull",
+  "phase": "welcome",
+  "kind": "check",
+  "ok": true,
+  "note": "first pull done at 7843 ms; the push (8 s) started at 8005 ms (pull 2 x 3 s)"
+ },
+ {
+  "name": "welcome-continue-dead-while-waiting",
+  "phase": "welcome",
+  "kind": "check",
+  "ok": true,
+  "note": "Continue was not lit while the pull ran"
+ },
+ {
+  "name": "welcome-continue-unlocked",
+  "phase": "welcome",
+  "kind": "check",
+  "ok": true,
+  "note": "the welcome had already closed"
+ },
+ {
+  "name": "room-open",
+  "phase": "decor",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 73854,
+  "showMs": 7649,
+  "alive": true,
+  "a": {
+   "frames": 2467,
+   "reactMs": 0,
+   "switchMs": 9067,
+   "settleMs": 0,
+   "blank": "141 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "room-place-wall",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Wall"
+  ]
+ },
+ {
+  "name": "room-place-floor",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Floor"
+  ]
+ },
+ {
+  "name": "room-place-view",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Window",
+   "view"
+  ]
+ },
+ {
+  "name": "room-place-rug",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Rug"
+  ]
+ },
+ {
+  "name": "room-place-seat",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Seating"
+  ]
+ },
+ {
+  "name": "builder-room",
+  "phase": "builder",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/wardrobe",
+  "uiMs": 1335,
+  "showMs": 401,
+  "alive": true,
+  "a": {
+   "frames": 117,
+   "reactMs": 0,
+   "switchMs": 1733,
+   "settleMs": 1733
+  }
+ },
+ {
+  "name": "builder-open",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 544,
+  "y": 1289,
+  "uiMs": 4425,
+  "showMs": 2833,
+  "alive": true,
+  "text": "Dress",
+  "a": {
+   "frames": 349,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1300
+  }
+ },
+ {
+  "name": "builder-persona",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 693,
+  "y": 1390,
+  "uiMs": 2078,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 304,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "persona-Calm",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 372,
+  "y": 1576,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 802,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "persona-Calm-no-dim",
+  "phase": "builder",
+  "kind": "check",
+  "ok": true,
+  "note": "brightness before 73.1, after the tap 75.3"
+ },
+ {
+  "name": "persona-Calm-scrolls",
+  "phase": "builder",
+  "kind": "check",
+  "ok": true,
+  "note": "screen change after a swipe right after the tap: 19.5"
+ },
+ {
+  "name": "persona-Cheerful",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 795,
+  "y": 1539,
+  "uiMs": 2493,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 217,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 3067
+  }
+ },
+ {
+  "name": "persona-Cheerful-no-dim",
+  "phase": "builder",
+  "kind": "check",
+  "ok": true,
+  "note": "brightness before 76.2, after the tap 77.4"
+ },
+ {
+  "name": "persona-Cheerful-scrolls",
+  "phase": "builder",
+  "kind": "check",
+  "ok": false,
+  "note": "screen change after a swipe right after the tap: 2.3"
+ },
+ {
+  "name": "persona-Thoughtful",
+  "phase": "builder",
+  "kind": "missing",
+  "want": [
+   "Thoughtful"
+  ]
+ },
+ {
+  "name": "persona-Playful",
+  "phase": "builder",
+  "kind": "missing",
+  "want": [
+   "Playful"
+  ]
+ },
+ {
+  "name": "builder-wardrobe",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 383,
+  "y": 1309,
+  "uiMs": 4033,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 268,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "builder-close",
+  "phase": "builder",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 388,
+   "reactMs": 0,
+   "switchMs": 3700,
+   "settleMs": 3800
+  }
+ },
+ {
+  "name": "persona-path",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2975,
+  "showMs": 415,
+  "alive": true,
+  "a": {
+   "frames": 904,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 133
+  }
+ },
+ {
+  "name": "persona-room",
+  "phase": "builder",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 1955,
+  "showMs": 1729,
+  "alive": true,
+  "a": {
+   "frames": 457,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4433,
+   "blank": "17 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "persona-goals",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 4193,
+  "showMs": 353,
+  "alive": true,
+  "a": {
+   "frames": 935,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "persona-me",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1292,
+  "showMs": 984,
+  "alive": true,
+  "a": {
+   "frames": 891,
+   "finger": true,
+   "reactMs": 233,
+   "switchMs": null,
+   "settleMs": 300
+  }
+ }
+]
