@@ -363,29 +363,44 @@ phase = 'back';
 if (!ONLY.length || ONLY.includes(phase)) {
   const hash = () => run('location.hash');
   const focus = () => shq('adb shell dumpsys window | grep mCurrentFocus');
+  const inApp = () => /ayahstudio/.test(focus());
+  // When a back press leaves the app, note it and bring the app back to Goals, so the next item is not tapped on the launcher.
+  const back = async (name) => { await step(name, 'key', key('KEYCODE_BACK')); const ok = inApp(); const h = ok ? await hash() : 'LEFT THE APP'; if (!ok) { await start(rate, 6000); await step(`${name}-relaunch`, 'tap', tap(...TAB.goals)); } return h; };
   await step('back-goals', 'tap', tap(...TAB.goals));
-  await step('back-sheet-open', 'hook', hook('sheet:tasbih'), { wait: 2500 });
-  await step('back-sheet-close', 'key', key('KEYCODE_BACK'));
-  let h = await hash(); check('back-sheet', /goals/.test(h ?? '') && /ayahstudio/.test(focus()), `sheet + back -> ${h}`);
+  await step('back-sheet-open', 'hook', hook('sheet:duel'), { wait: 2500 });
+  let h = await back('back-sheet-close');
+  check('back-sheet', /goals/.test(h), `Goals -> duel sheet -> back -> ${h}`);
+  // Tasbih the way a user opens it: the dhikr goal's Count on Goals.
+  if (await tapText('back-tasbih-open', ['Count', 'COUNT'], { ymin: 300 })) {
+    await sleep(2000); shot('back-tasbih-screen'); ocr('back-tasbih-screen');
+    h = await back('back-tasbih-close');
+    check('back-tasbih', /goals/.test(h), `Goals -> tasbih (Count) -> back -> ${h}`);
+  }
   await step('back-pushed-open', 'route', route('#/me/streak'), { wait: 2500 });
-  await step('back-pushed-back', 'key', key('KEYCODE_BACK'));
-  h = await hash(); check('back-pushed', /goals/.test(h ?? ''), `Goals -> streak screen -> back -> ${h}`);
+  h = await back('back-pushed-back');
+  check('back-pushed', /goals/.test(h), `Goals -> streak screen -> back -> ${h}`);
   for (const t of ['ranks', 'me', 'learn', 'goals']) {
     await step(`back-from-${t}-open`, 'tap', tap(...TAB[t]));
-    await step(`back-from-${t}`, 'key', key('KEYCODE_BACK'));
-    h = await hash(); check(`back-from-${t}-home`, /^#\/s\/|^#\/?$|^#\/learn$/.test(h ?? '') && /ayahstudio/.test(focus()), `${t} + back -> ${h}`);
+    h = await back(`back-from-${t}`);
+    check(`back-from-${t}-home`, /^#\/s\/|^#\/?$|^#\/read/.test(h), `${t} + back -> ${h} (expected the home tab)`);
   }
   for (const t of ['goals', 'ranks', 'me', 'learn', 'ranks']) await step(`back-switch-${t}`, 'tap', tap(...TAB[t]), { wait: 1200 });
-  await step('back-after-switches', 'key', key('KEYCODE_BACK'));
-  h = await hash(); check('back-no-walk-through-tabs', !/ranks|me|goals/.test(h ?? 'x') && /ayahstudio/.test(focus()), `5 tab switches + back -> ${h}`);
-  await step('back-home-exit', 'key', key('KEYCODE_BACK'));
-  const f = focus(); check('back-home-leaves-app', !/ayahstudio/.test(f), `home + back -> focus ${f.trim()}`);
+  h = await back('back-after-switches');
+  check('back-no-walk-through-tabs', !/ranks|me|goals|LEFT/.test(h), `5 tab switches + back -> ${h}`);
+  if (inApp()) {
+    const hh = await hash();
+    if (!/^#\/s\/|^#\/?$|^#\/read/.test(hh ?? '')) await step('back-home-tab', 'tap', tap(...TAB.read));
+    await step('back-home-exit', 'key', key('KEYCODE_BACK'));
+    const f = focus(); check('back-home-leaves-app', !/ayahstudio/.test(f), `home + back -> focus ${f.trim()}`);
+  }
   await start(rate, 6000);
 }
 
 // 6. Learn path: top (START centred, no Level/Download row), the pinned unit card across units both ways.
 phase = 'path';
 await step('path-open', 'tap', tap(...TAB.learn));
+// The first-open path coachmark ("This is your path ... CONTINUE"): note it, then dismiss it.
+if (!ONLY.length || ONLY.includes(phase)) { await sleep(1500); const w = ocr('path-coach'); if (find(w, 'path') && find(w, 'CONTINUE')) { shot('path-coachmark'); await tapText('path-coach-continue', ['CONTINUE']); await sleep(1500); const w2 = ocr('path-coach-after'); if (find(w2, 'path') && find(w2, 'CONTINUE')) await tapText('path-coach-continue-2', ['CONTINUE']); } }
 await step('path-scroll', 'swipe', async () => { for (let i = 0; i < 8; i++) { swipe(540, 1900, 540, 1150, 700); await sleep(1300); } for (let i = 0; i < 8; i++) { swipe(540, 1100, 540, 1850, 700); await sleep(1300); } return {}; }, { wait: 1000 });
 shot('path-top-after-scroll');
 await guidebook('path-course-guidebook');

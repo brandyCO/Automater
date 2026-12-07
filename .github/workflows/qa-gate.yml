@@ -31,7 +31,7 @@ jobs:
           echo "only=${QA_ONLY:-}" >> "$GITHUB_OUTPUT"
           echo "rate=${QA_RATE:-6}" >> "$GITHUB_OUTPUT"
           echo "gpu=${QA_GPU:-swiftshader_indirect}" >> "$GITHUB_OUTPUT"
-          echo "api=${QA_API:-34}" >> "$GITHUB_OUTPUT"
+          echo "api=${QA_API:-33}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           repository: brandyCO/ayah-studio
