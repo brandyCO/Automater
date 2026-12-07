@@ -1,0 +1,44 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+goals goals-open: ui 29515 ms, show 527 ms
+goals goals-top-read: ui 5451 ms, show - ms
+goals goals-read: ui 5375 ms, show - ms
+FAIL goals goals-read-goes: read: #/goals -> #/goals [NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update ]
+goals goals-read-back: ui - ms, show 2121 ms
+FAIL goals goals-read-back-to-goals: read + back -> #/s/1/1
+goals goals-top-count: ui 503 ms, show 121 ms
+?? goals goals-count: none of ["Count"] after scrolling
+goals goals-top-go: ui - ms, show - ms
+?? goals goals-go: none of ["Go"] after scrolling
+lesson player-start: ui 22813 ms, show 11745 ms
+lesson lesson-clear0-toast-0: ui 5068 ms, show - ms
+lesson path-open-playing: ui 2547 ms, show 1082 ms
+lesson lesson-open: ui 4083 ms, show - ms
+PASS lesson lesson-1-coachmark-button-clear: the coachmark button is fully visible
+lesson lesson-1-intro-continue: ui 1904 ms, show - ms
+PASS lesson lesson-2-coachmark-button-clear: the coachmark button is fully visible
+lesson lesson-2-intro-continue: ui 1510 ms, show - ms
+lesson lesson-3-option: ui 12395 ms, show - ms
+lesson lesson-4-green-button: ui 2213 ms, show - ms
+lesson lesson-5-option: ui 13186 ms, show - ms
+lesson lesson-6-green-button: ui 1836 ms, show - ms
+lesson lesson-7-start-card: ui 2897 ms, show 1723 ms
+lesson lesson-8-intro-continue: ui - ms, show - ms
+lesson lesson-9-option: ui - ms, show - ms
+lesson lesson-10-green-button: ui - ms, show - ms
+lesson lesson-11-option: ui - ms, show - ms
+lesson lesson-12-green-button: ui - ms, show - ms
+lesson lesson-13-report: ui - ms, show - ms
+PASS lesson lesson-13-report-opens: the report sheet opened
+lesson lesson-13-report-reason: ui - ms, show - ms
+lesson lesson-13-report-send: ui - ms, show - ms
+PASS lesson lesson-13-report-sent: Send reached send_report
+lesson lesson-14-option: ui - ms, show - ms
+lesson lesson-15-green-button: ui - ms, show - ms
+lesson lesson-16-option: ui - ms, show - ms
+lesson lesson-leave: ui 806 ms, show 187 ms
+?? lesson lesson-leave-confirm: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/lesson-leave-confirm.txt)
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
