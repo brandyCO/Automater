@@ -262,12 +262,14 @@ log(`origin ${await ready()}`);
 for (let k = 0; k < 3; k++) {
   await sleep(3000);
   await run(setFlags);
+  await sleep(9000); // Chromium commits localStorage to disk seconds later: a force-stop before that loses it
   await start(1); await ready(); await sleep(4000);
   const st = await run(flagState);
   log(`flags after restart ${k + 1}: ${st}`);
   if (/^1\|1\|1\|sb-/.test(st ?? '')) break;
 }
 await sleep(40000); // the first start after install: everything made once
+await run(`location.hash = '#/goals'`); await sleep(5000);
 shot('setup-first-screen');
 const geo = await run(`(() => { const p = document.createElement('div'); p.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top)'; document.body.append(p); const t = parseFloat(getComputedStyle(p).paddingTop) || 0; p.remove();
   const bars = [...document.querySelectorAll('nav.tabbar')].filter((n) => !n.closest('.screen-kept, .screen-warm') && n.getClientRects().length);
@@ -280,7 +282,8 @@ const off = wv ? [+wv[1], +wv[2]] : [0, 0];
 const dpr = geo?.dpr || 3;
 const ids = ['read', 'goals', 'learn', 'ranks', 'me'];
 const TAB = {};
-if (geo?.tabs?.length === 5) geo.tabs.forEach((t, i) => { TAB[ids[i]] = [off[0] + t[0] * dpr, off[1] + t[1] * dpr]; });
+if (geo?.tabs?.length === 5 && off[1] + geo.tabs[0][1] * dpr > 1800) geo.tabs.forEach((t, i) => { TAB[ids[i]] = [off[0] + t[0] * dpr, off[1] + t[1] * dpr]; });
+else if (geo?.tabs?.length === 5) geo.tabs.forEach((t, i) => { TAB[ids[i]] = [t[0] * dpr, 2400 - (geo.h - t[1]) * dpr]; });
 else ids.forEach((k, i) => { TAB[k] = [1080 * (i + 0.5) / 5, 2400 - 150]; });
 const BACK = [off[0] + 36 * dpr, off[1] + (Math.max(10, geo?.safeTop || 0) + 20) * dpr];
 log(`geometry ${JSON.stringify({ geo, off, TAB, BACK })}`);
@@ -503,7 +506,7 @@ if (!ONLY.length || ONLY.includes(phase)) {
 // 12b. Lite mode (old-phone mode on): a fresh start, every tab, the path, a chest.
 phase = 'lite';
 if (!ONLY.length || ONLY.includes(phase)) {
-  await run(`localStorage.setItem('liteMode', 'on')`);
+  await run(`localStorage.setItem('liteMode', 'on')`); await sleep(9000);
   shq(`adb shell am force-stop ${PKG}`); await sleep(3000);
   cur = 'lite-cold-start';
   const r = recStart(cur); await sleep(1600);
@@ -515,14 +518,14 @@ if (!ONLY.length || ONLY.includes(phase)) {
   await step('lite-path-scroll', 'swipe', async () => { for (let i = 0; i < 5; i++) { swipe(540, 1900, 540, 1150, 700); await sleep(1300); } return {}; }, { wait: 1000 });
   await step('lite-chest', 'hook', hook('moment:chest'), { wait: 1500 });
   await step('lite-chest-tap', 'tap', tap(540, 1300), { wait: 4000 });
-  await run(`localStorage.setItem('liteMode', 'off')`);
+  await run(`localStorage.setItem('liteMode', 'off')`); await sleep(9000);
 }
 
 // 13. Arabic: every main screen (cut text is logged by the kit: logcat NativeUiCheck "cut").
 phase = 'arabic';
 if (!ONLY.length || ONLY.includes(phase)) {
   await start(rate, 3000);
-  await run(`localStorage.setItem('uiLang', 'ar')`);
+  await run(`localStorage.setItem('uiLang', 'ar')`); await sleep(9000);
   await start(rate, 20000);
   for (const [n, h] of [['goals', '#/goals'], ['learn', '#/learn'], ['ranks', '#/ranks'], ['me', '#/me'], ['news', '#/news'], ['notifications', '#/notifications'], ['read', '#/s/2'], ['room', '#/me/room'], ['wardrobe', '#/me/wardrobe']]) await step(`ar-${n}`, 'route', route(h));
   await step('ar-shop', 'hook', hook('sheet:shop'));
