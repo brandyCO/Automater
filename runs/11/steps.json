@@ -1,0 +1,209 @@
+[
+ {
+  "name": "cold-start-1",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 1,
+  "attachMs": 1621,
+  "a": {
+   "frames": 484,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 133,
+   "blank": "420 frames, first at +133 ms"
+  }
+ },
+ {
+  "name": "cold-start-2",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 1,
+  "attachMs": 1870,
+  "a": {
+   "frames": 490,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 200,
+   "blank": "421 frames, first at +33 ms"
+  }
+ },
+ {
+  "name": "cold-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 334,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 57,
+  "alive": false,
+  "a": {
+   "note": "no recording"
+  }
+ },
+ {
+  "name": "cold-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 540,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": false,
+  "a": {
+   "note": "no recording"
+  }
+ },
+ {
+  "name": "cold-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 746,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": false,
+  "a": {
+   "note": "no recording"
+  }
+ },
+ {
+  "name": "cold-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 953,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": false,
+  "a": {
+   "note": "no recording"
+  }
+ },
+ {
+  "name": "cold-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 127,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": false,
+  "a": {
+   "note": "no recording"
+  }
+ },
+ {
+  "name": "warm-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 334,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": false,
+  "a": {
+   "note": "no recording"
+  }
+ },
+ {
+  "name": "warm-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 540,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": false,
+  "a": {
+   "note": "no recording"
+  }
+ },
+ {
+  "name": "warm-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 746,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": false,
+  "a": {
+   "note": "no recording"
+  }
+ },
+ {
+  "name": "warm-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 953,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": false,
+  "a": {
+   "note": "no recording"
+  }
+ },
+ {
+  "name": "warm-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 127,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": false,
+  "a": {
+   "note": "no recording"
+  }
+ },
+ {
+  "name": "goals-open",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 1,
+  "x": 334,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": false,
+  "a": {
+   "note": "no recording"
+  }
+ },
+ {
+  "name": "goals-week",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "week",
+   "Week"
+  ]
+ },
+ {
+  "name": "goals-challenges",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "Challenges",
+   "Challenge"
+  ]
+ },
+ {
+  "name": "goals-challenge-quest-found",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "no quest rows read on this screen"
+ }
+]

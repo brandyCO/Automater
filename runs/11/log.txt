@@ -1,0 +1,42 @@
+origin https://localhost
+flags after restart 1: undefined
+flags after restart 2: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[127.18750476837158,2234],"goals":[333.59375381469727,2234],"learn":[540.0000343322754,2234],"ranks":[746.4062690734863,2234],"me":[952.8125038146973,2234]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+!! cold-tab-goals: the app is not running (crash?)
+!! no DevTools socket
+cold cold-tab-goals: ui - ms, show 57 ms CRASH
+!! cold-tab-learn: the app is not running (crash?)
+!! no DevTools socket
+cold cold-tab-learn: ui - ms, show - ms CRASH
+!! cold-tab-ranks: the app is not running (crash?)
+!! no DevTools socket
+cold cold-tab-ranks: ui - ms, show - ms CRASH
+!! cold-tab-me: the app is not running (crash?)
+!! no DevTools socket
+cold cold-tab-me: ui - ms, show - ms CRASH
+!! cold-tab-read: the app is not running (crash?)
+!! no DevTools socket
+cold cold-tab-read: ui - ms, show - ms CRASH
+!! warm-tab-goals: the app is not running (crash?)
+!! no DevTools socket
+cold warm-tab-goals: ui - ms, show - ms CRASH
+!! warm-tab-learn: the app is not running (crash?)
+!! no DevTools socket
+cold warm-tab-learn: ui - ms, show - ms CRASH
+!! warm-tab-ranks: the app is not running (crash?)
+!! no DevTools socket
+cold warm-tab-ranks: ui - ms, show - ms CRASH
+!! warm-tab-me: the app is not running (crash?)
+!! no DevTools socket
+cold warm-tab-me: ui - ms, show - ms CRASH
+!! warm-tab-read: the app is not running (crash?)
+!! no DevTools socket
+cold warm-tab-read: ui - ms, show - ms CRASH
+!! goals-open: the app is not running (crash?)
+!! no DevTools socket
+goals goals-open: ui - ms, show - ms CRASH
+?? goals goals-week: none of ["week","Week"] on screen (ocr/goals-week.txt)
+?? goals goals-challenges: none of ["Challenges","Challenge"] on screen (ocr/goals-challenges.txt)
+FAIL goals goals-challenge-quest-found: no quest rows read on this screen
+!! goals-open-2: the app is not running (crash?)
