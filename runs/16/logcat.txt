@@ -1,0 +1,31 @@
+--------- beginning of main
+12-07 13:40:30.220 W/NativeUiCheck( 9586): cut 91px: Khadija Bint Khuwaylid
+12-07 13:40:30.223 W/NativeUiCheck( 9586): cut 89px: Yusuf Abdullah-Rahman
+12-07 13:40:30.228 W/NativeUiCheck( 9586): cut 190px: 25 XP to pass Yusuf Abdullah-Rahman · about 3 pages
+12-07 13:40:30.230 W/NativeUiCheck( 9586): cut 78px: Fatima Az-Zahra
+--------- beginning of crash
+12-07 13:44:16.719 E/AndroidRuntime( 1174): FATAL EXCEPTION: com.google.android.googlequicksearchbox
+12-07 13:44:16.719 E/AndroidRuntime( 1174): Process: com.google.android.apps.nexuslauncher, PID: 1174
+12-07 13:44:16.719 E/AndroidRuntime( 1174): java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+12-07 13:44:16.719 E/AndroidRuntime( 1174): 	at y1.u0.a(Unknown Source:3)
+12-07 13:44:16.719 E/AndroidRuntime( 1174): 	at B0.I.run(Unknown Source:59)
+12-07 13:44:16.719 E/AndroidRuntime( 1174): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-07 13:44:16.719 E/AndroidRuntime( 1174): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-07 13:44:16.719 E/AndroidRuntime( 1174): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-07 13:44:16.719 E/AndroidRuntime( 1174): 	at android.os.Looper.loop(Looper.java:288)
+12-07 13:44:16.719 E/AndroidRuntime( 1174): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-07 13:44:17.151 E/AndroidRuntime( 1875): FATAL EXCEPTION: aiai-echo-search-5
+12-07 13:44:17.151 E/AndroidRuntime( 1875): Process: com.google.android.as, PID: 1875
+12-07 13:44:17.151 E/AndroidRuntime( 1875): java.lang.IllegalArgumentException: No enum constant fdw.WEB_SUGGEST
+12-07 13:44:17.151 E/AndroidRuntime( 1875): 	at java.lang.Enum.valueOf(Enum.java:259)
+12-07 13:44:17.151 E/AndroidRuntime( 1875): 	at fdw.a(Unknown Source:2)
+12-07 13:44:17.151 E/AndroidRuntime( 1875): 	at fjm.b(PG:10)
+12-07 13:44:17.151 E/AndroidRuntime( 1875): 	at ocw.e(PG:4)
+12-07 13:44:17.151 E/AndroidRuntime( 1875): 	at oix.run(PG:8)
+12-07 13:44:17.151 E/AndroidRuntime( 1875): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+12-07 13:44:17.151 E/AndroidRuntime( 1875): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-07 13:44:17.151 E/AndroidRuntime( 1875): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+12-07 13:44:17.151 E/AndroidRuntime( 1875): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-07 13:44:17.151 E/AndroidRuntime( 1875): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-07 13:44:17.151 E/AndroidRuntime( 1875): 	at dum.run(PG:65)
+12-07 13:44:17.151 E/AndroidRuntime( 1875): 	at java.lang.Thread.run(Thread.java:1012)

@@ -1,0 +1,44 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+cold cold-tab-goals: ui - ms, show 17645 ms
+cold cold-tab-learn: ui - ms, show - ms
+cold cold-tab-ranks: ui 2344 ms, show 554 ms
+cold cold-tab-me: ui 979 ms, show 375 ms
+cold cold-tab-read: ui - ms, show - ms
+cold warm-tab-goals: ui - ms, show 38 ms
+cold warm-tab-learn: ui 734 ms, show 53 ms
+cold warm-tab-ranks: ui 705 ms, show 323 ms
+cold warm-tab-me: ui 752 ms, show 364 ms
+cold warm-tab-read: ui - ms, show - ms
+back back-goals: ui - ms, show 36 ms
+back back-sheet-open: ui 1326 ms, show 89 ms
+back back-sheet-close: ui - ms, show - ms
+FAIL back back-sheet: sheet + back -> #/s/1/1
+back back-pushed-open: ui 217 ms, show 97 ms
+back back-pushed-back: ui - ms, show - ms
+FAIL back back-pushed: Goals -> streak screen -> back -> #/me/streak
+back back-from-ranks-open: ui - ms, show - ms
+back back-from-ranks: ui - ms, show - ms
+FAIL back back-from-ranks-home: ranks + back -> #/me/streak
+back back-from-me-open: ui - ms, show - ms
+back back-from-me: ui - ms, show - ms
+FAIL back back-from-me-home: me + back -> #/me/streak
+back back-from-learn-open: ui - ms, show - ms
+back back-from-learn: ui - ms, show - ms
+FAIL back back-from-learn-home: learn + back -> #/me/streak
+back back-from-goals-open: ui - ms, show - ms
+back back-from-goals: ui - ms, show - ms
+FAIL back back-from-goals-home: goals + back -> #/me/streak
+back back-switch-goals: ui - ms, show - ms
+back back-switch-ranks: ui - ms, show - ms
+back back-switch-me: ui - ms, show - ms
+back back-switch-learn: ui - ms, show - ms
+back back-switch-ranks: ui - ms, show - ms
+back back-after-switches: ui - ms, show - ms
+FAIL back back-no-walk-through-tabs: 5 tab switches + back -> #/me/streak
+back back-home-exit: ui - ms, show - ms
+PASS back back-home-leaves-app: home + back -> focus mCurrentFocus=Window{fbb9da9 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
