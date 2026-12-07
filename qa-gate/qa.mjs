@@ -631,7 +631,9 @@ if (!ONLY.length || ONLY.includes(phase)) {
   await mode('system', 'gold-system'); await shade('media-theme-3b-gold-system');
   await mode('dark', 'gold-dark');
   await run(`globalThis.__check.run('qa:theme-ocean')`); await sleep(5000); await shade('media-theme-4-ocean-dark');
-  await run(`globalThis.__check.run('qa:theme-default')`); await sleep(2000);
+  await run(`globalThis.__check.run('qa:theme-default')`); await sleep(3000);
+  await mode('light', 'default-light'); await shade('media-theme-5-default-light');
+  await mode('dark', 'default-dark');
 }
 
 // 10c. Room > Decorate (77b49373): the first try-on of a piece in each place swaps in place, the room never blanks,
