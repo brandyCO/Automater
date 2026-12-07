@@ -1,0 +1,36 @@
+[
+ {
+  "name": "goals-before-moments",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 1,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 2346,
+  "alive": true,
+  "a": {
+   "frames": 1644,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 12700,
+   "settleMs": 4867
+  }
+ },
+ {
+  "name": "chest-1-show",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 1,
+  "hook": "moment:chest",
+  "uiMs": 0,
+  "showMs": 1966,
+  "alive": true,
+  "a": {
+   "frames": 1387,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5600
+  }
+ }
+]
