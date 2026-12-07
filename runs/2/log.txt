@@ -1,0 +1,104 @@
+geometry {"off":[0,0],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,90]}
+cold cold-tab-goals: ui - ms, show - ms
+cold cold-tab-learn: ui - ms, show - ms
+cold cold-tab-ranks: ui - ms, show - ms
+cold cold-tab-me: ui - ms, show - ms
+cold cold-tab-read: ui - ms, show - ms
+cold warm-tab-goals: ui - ms, show - ms
+cold warm-tab-learn: ui - ms, show - ms
+cold warm-tab-ranks: ui - ms, show - ms
+cold warm-tab-me: ui - ms, show - ms
+cold warm-tab-read: ui - ms, show - ms
+goals goals-open: ui - ms, show - ms
+?? goals goals-week: none of ["week","Week"] on screen (ocr/goals-week.txt)
+?? goals goals-challenges: none of ["Challenges","Challenge"] on screen (ocr/goals-challenges.txt)
+FAIL goals goals-challenge-quest-found: no quest rows read on this screen
+goals goals-open-2: ui - ms, show - ms
+?? goals goals-today: none of ["Today"] on screen (ocr/goals-today.txt)
+?? goals goals-hifz-plus: none of ["+3","+1","+2","+4","+5"] on screen (ocr/goals-hifz-plus.txt)
+FAIL goals goals-today-quest-found: no quest rows read on this screen
+ranks ranks-open: ui - ms, show - ms
+?? ranks ranks-tab-friends: none of ["Friends"] on screen (ocr/ranks-tab-friends.txt)
+?? ranks ranks-tab-global: none of ["Global","World","All"] on screen (ocr/ranks-tab-global.txt)
+?? ranks ranks-tab-boards: none of ["Boards","Groups","Circles"] on screen (ocr/ranks-tab-boards.txt)
+?? ranks ranks-tab-league: none of ["League","Week","Weekly"] on screen (ocr/ranks-tab-league.txt)
+?? ranks ranks-own-row: none of ["Amina"] on screen (ocr/ranks-own-row.txt)
+ranks ranks-own-back: ui - ms, show - ms
+me me-open: ui - ms, show - ms
+?? me me-room: none of ["Room","room"] on screen (ocr/me-room.txt)
+me me-room-route: ui 731 ms, show 446 ms
+me me-room-back: ui - ms, show - ms
+?? me me-wardrobe: none of ["Wardrobe","wardrobe","Outfits"] on screen (ocr/me-wardrobe.txt)
+me me-wardrobe-route: ui 720 ms, show 500 ms
+me me-wardrobe-back: ui - ms, show - ms
+shop me-open-2: ui - ms, show - ms
+?? shop shop-open: none of ["Shop","shop"] on screen (ocr/shop-open.txt)
+shop shop-open-hook: ui - ms, show - ms
+shop shop-scroll: ui - ms, show - ms
+shop shop-back-button: ui - ms, show - ms
+shop shop-open-again: ui - ms, show - ms
+shop shop-back-key: ui - ms, show - ms
+news news-open: ui 877 ms, show 760 ms
+news notifications-open: ui 942 ms, show 693 ms
+news notifications-back: ui - ms, show - ms
+news notifications-cold: ui 345 ms, show - ms
+news news-cold: ui 2202 ms, show 1751 ms
+path path-open: ui - ms, show - ms
+path path-scroll: ui - ms, show - ms
+lesson player-start: ui - ms, show - ms
+lesson path-open-playing: ui - ms, show - ms
+?? lesson lesson-open: none of ["START","Start","Continue","CONTINUE"] on screen (ocr/lesson-open.txt)
+notes goals-for-notes: ui - ms, show - ms
+notes note-short: ui - ms, show - ms
+?? notes note-continue: none of ["Continue","CONTINUE"] on screen (ocr/note-continue.txt)
+notes note-long: ui - ms, show - ms
+?? notes note-long-continue: none of ["Continue","CONTINUE"] on screen (ocr/note-long-continue.txt)
+moments goals-before-moments: ui - ms, show - ms
+moments chest-1-show: ui - ms, show - ms
+moments chest-1-tap: ui - ms, show - ms
+?? moments chest-1-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/chest-1-continue.txt)
+moments duel-sheet: ui - ms, show - ms
+FAIL moments duel-quest-found: no quest rows read on this screen
+moments duel-close: ui - ms, show - ms
+moments chest-2-show: ui - ms, show - ms
+moments chest-2-tap: ui - ms, show - ms
+?? moments chest-2-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/chest-2-continue.txt)
+moments streak-moment: ui - ms, show - ms
+moments streak-close: ui - ms, show - ms
+moments gift-calendar: ui - ms, show - ms
+moments gift-calendar-close: ui - ms, show - ms
+moments medal-moment: ui - ms, show - ms
+moments medal-close: ui - ms, show - ms
+mushaf mushaf-open: ui - ms, show - ms
+mushaf mushaf-play: ui - ms, show - ms
+mushaf mushaf-tap-hide: ui - ms, show - ms
+mushaf mushaf-tap-show: ui - ms, show - ms
+mushaf player-away-goals: ui 830 ms, show - ms
+mushaf back-to-recitation: ui - ms, show - ms
+offline offline-tab-goals: ui 1211 ms, show - ms
+offline offline-tab-learn: ui - ms, show - ms
+offline offline-tab-ranks: ui - ms, show - ms
+offline offline-tab-me: ui - ms, show - ms
+offline offline-tab-read: ui - ms, show - ms
+offline offline-news: ui 1042 ms, show 694 ms
+offline offline-shop: ui - ms, show - ms
+offline offline-shop-back: ui - ms, show - ms
+x12 x12-tab-goals: ui 1228 ms, show - ms
+x12 x12-tab-learn: ui - ms, show - ms
+x12 x12-tab-ranks: ui - ms, show - ms
+x12 x12-tab-me: ui - ms, show - ms
+x12 x12-tab-read: ui - ms, show - ms
+x12 x12-shop: ui - ms, show - ms
+x12 x12-shop-back: ui - ms, show - ms
+arabic ar-goals: ui 27480 ms, show 23966 ms
+arabic ar-learn: ui 2171 ms, show 402 ms
+arabic ar-ranks: ui 5690 ms, show 307 ms
+arabic ar-me: ui 3841 ms, show 2769 ms
+arabic ar-news: ui 1740 ms, show 1229 ms
+arabic ar-notifications: ui 1562 ms, show 1124 ms
+arabic ar-read: ui - ms, show - ms
+arabic ar-room: ui 1157 ms, show 919 ms
+arabic ar-wardrobe: ui 2198 ms, show 1574 ms
+arabic ar-shop: ui - ms, show - ms
+arabic ar-note: ui - ms, show - ms
+done
