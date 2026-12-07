@@ -1,0 +1,57 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+reader cold hash: #/s/1/1
+PASS reader reader-no-moment-while-tapping: a reward moment played during the taps: .........
+FAIL reader reader-bars-together: first tap toggles both: true; per shot top/bottom: AA BB AA AA BB AB BB AA BB
+PASS reader reader-bars-together-playing: listening: first tap toggles both: true; per shot top/bottom: AA BB AA BB AA
+mediatheme mt-play: ui - ms, show - ms
+!! no DevTools socket
+FAIL mediatheme appearance-light-same-place: light: #/s/1/1 -> undefined
+!! no DevTools socket
+PASS mediatheme appearance-system-same-place: system: undefined -> undefined
+!! no DevTools socket
+PASS mediatheme appearance-dark-same-place: dark: undefined -> undefined
+!! no DevTools socket
+PASS mediatheme appearance-light-same-place: light: undefined -> undefined
+!! no DevTools socket
+PASS mediatheme appearance-dark-same-place: dark: undefined -> undefined
+arabic ar-goals: ui - ms, show - ms
+arabic ar-learn: ui 21283 ms, show 20088 ms
+arabic ar-ranks: ui 23663 ms, show 22300 ms
+arabic ar-me: ui 1201 ms, show 343 ms
+arabic ar-news: ui 16856 ms, show 16200 ms
+arabic ar-notifications: ui 2918 ms, show 2670 ms
+arabic ar-read: ui - ms, show 45924 ms
+arabic ar-room: ui 778 ms, show 357 ms
+arabic ar-wardrobe: ui 1435 ms, show 589 ms
+arabic ar-shop: ui 3820 ms, show 973 ms
+arabic ar-note: ui 2729 ms, show - ms
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+moments goals-before-moments: ui - ms, show 28895 ms
+moments duel-sheet: ui 3210 ms, show 2870 ms
+moments duel-quest-pages: ui 6275 ms, show - ms
+FAIL moments duel-quest-pages-goes: "pages" (pages): #/s/2/1 -> #/s/2/1 [NativeUi.art Stage.barState Mushaf.off NativeUi.gone Stage.barState NativeUi.art]
+moments duel-reopen: ui 746 ms, show 336 ms
+moments duel-quest-listen: ui 781 ms, show - ms
+PASS moments duel-quest-listen-goes: "Listen" (listen): #/s/2/1 -> #/s/2/1 [NativeUi.gone Mushaf.off NativeUi.gone Stage.barState NativeUi.show Mushaf.arm]
+moments duel-reopen: ui 757 ms, show 363 ms
+moments duel-close: ui 1587 ms, show - ms
+moments streak-moment: ui - ms, show 2676 ms
+moments gift-calendar: ui - ms, show 1159 ms
+moments gift-calendar-close: ui - ms, show - ms
+moments harvest-moment: ui - ms, show 2495 ms
+?? moments harvest-continue: none of ["Continue","CONTINUE","Collect","COLLECT","Claim","CLAIM"] on screen (ocr/harvest-continue.txt)
+moments medal-moment: ui - ms, show 3308 ms
+moments streak-moment-2: ui - ms, show 1061 ms
+(reader bars hidden before the goals tab: page tap to show them)
+!! goals-before-chests: the app is not running (crash?)
+moments goals-before-chests: ui - ms, show - ms CRASH
+moments chest-1-show: ui - ms, show - ms
+moments chest-1-taps: ui - ms, show - ms
+?? moments chest-1-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/chest-1-continue.txt)
+moments chest-2-show: ui - ms, show 981 ms
+moments chest-2-taps: ui - ms, show - ms
+?? moments chest-2-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/chest-2-continue.txt)
+done
