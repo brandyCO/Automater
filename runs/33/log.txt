@@ -1,0 +1,33 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+(reader bars hidden before the goals tab: page tap to show them)
+moments goals-before-moments: ui 7655 ms, show 5940 ms
+moments duel-sheet: ui 34384 ms, show 4245 ms
+moments duel-quest-pages: ui 1167 ms, show - ms
+PASS moments duel-quest-pages-goes: "pages" (pages): #/goals -> #/s/1/1 [NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art]
+moments duel-reopen: ui 567 ms, show 378 ms
+moments duel-quest-listen: ui 797 ms, show - ms
+FAIL moments duel-quest-listen-goes: "Listen" (listen): #/s/1/1 -> #/s/1/1 [NativeUi.art Mushaf.paper Mushaf.paper Mushaf.draw Mushaf.draw Mushaf.draw]
+moments duel-reopen: ui 410 ms, show 204 ms
+moments duel-close: ui - ms, show - ms
+moments streak-moment: ui - ms, show 1392 ms
+moments streak-close: ui - ms, show - ms
+moments gift-calendar: ui - ms, show 355 ms
+moments gift-calendar-close: ui - ms, show - ms
+moments harvest-moment: ui - ms, show 1634 ms
+?? moments harvest-continue: none of ["Continue","CONTINUE","Collect","COLLECT","Claim","CLAIM"] on screen (ocr/harvest-continue.txt)
+moments medal-moment: ui - ms, show 2128 ms
+moments streak-moment-2: ui - ms, show 2992 ms
+moments streak-close-2: ui - ms, show - ms
+(reader bars hidden before the goals tab: page tap to show them)
+moments goals-before-chests: ui 9750 ms, show 6941 ms
+moments chest-1-show: ui 61962 ms, show 45762 ms
+moments chest-1-taps: ui 13752 ms, show - ms
+?? moments chest-1-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/chest-1-continue.txt)
+moments chest-2-show: ui 804 ms, show - ms
+moments chest-2-taps: ui 6315 ms, show - ms
+?? moments chest-2-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/chest-2-continue.txt)
+done
