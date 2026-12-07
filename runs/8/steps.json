@@ -1,0 +1,309 @@
+[
+ {
+  "name": "cold-start-1",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 1,
+  "attachMs": 3598,
+  "a": {
+   "frames": 449,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "319 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "cold-start-2",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 1,
+  "attachMs": 1997,
+  "a": {
+   "frames": 431,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "283 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "cold-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 334,
+  "y": 374,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 280,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cold-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 540,
+  "y": 374,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1127,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cold-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 746,
+  "y": 374,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 418,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cold-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 953,
+  "y": 374,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 247,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cold-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 127,
+  "y": 374,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 244,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 334,
+  "y": 374,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 269,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 540,
+  "y": 374,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 240,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 746,
+  "y": 374,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 249,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 953,
+  "y": 374,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 266,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 127,
+  "y": 374,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 264,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-open",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 1,
+  "x": 334,
+  "y": 374,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 262,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-week",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "week",
+   "Week"
+  ]
+ },
+ {
+  "name": "goals-challenges",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "Challenges",
+   "Challenge"
+  ]
+ },
+ {
+  "name": "goals-challenge-quest-found",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "no quest rows read on this screen"
+ },
+ {
+  "name": "goals-open-2",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 1,
+  "x": 334,
+  "y": 374,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 260,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-today",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "Today"
+  ]
+ },
+ {
+  "name": "goals-hifz-plus",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "+3",
+   "+1",
+   "+2",
+   "+4",
+   "+5"
+  ]
+ },
+ {
+  "name": "goals-today-quest-found",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "no quest rows read on this screen"
+ }
+]

@@ -1,0 +1,27 @@
+launcher off: Package com.google.android.apps.nexuslauncher new state: disabled-user
+origin https://localhost
+flags after restart 1: ||||
+flags after restart 2: ||||
+flags after restart 3: ||||
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,82,"tab-btn read on"],[111.19791793823242,82,"tab-btn goals"],[180.0000114440918,82,"tab-btn learn"],[248.8020896911621,82,"tab-btn ranks"],[317.6041679382324,82,"tab-btn me"]],"theme":"lite emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[127.18750476837158,374],"goals":[333.59375381469727,374],"learn":[540.0000343322754,374],"ranks":[746.4062690734863,374],"me":[952.8125038146973,374]},"BACK":[108,218]}
+state before cold: ||||
+cold cold-tab-goals: ui - ms, show - ms
+cold cold-tab-learn: ui - ms, show - ms
+cold cold-tab-ranks: ui - ms, show - ms
+cold cold-tab-me: ui - ms, show - ms
+cold cold-tab-read: ui - ms, show - ms
+cold warm-tab-goals: ui - ms, show - ms
+cold warm-tab-learn: ui - ms, show - ms
+cold warm-tab-ranks: ui - ms, show - ms
+cold warm-tab-me: ui - ms, show - ms
+cold warm-tab-read: ui - ms, show - ms
+goals goals-open: ui - ms, show - ms
+?? goals goals-week: none of ["week","Week"] on screen (ocr/goals-week.txt)
+?? goals goals-challenges: none of ["Challenges","Challenge"] on screen (ocr/goals-challenges.txt)
+FAIL goals goals-challenge-quest-found: no quest rows read on this screen
+goals goals-open-2: ui - ms, show - ms
+?? goals goals-today: none of ["Today"] on screen (ocr/goals-today.txt)
+?? goals goals-hifz-plus: none of ["+3","+1","+2","+4","+5"] on screen (ocr/goals-hifz-plus.txt)
+FAIL goals goals-today-quest-found: no quest rows read on this screen
+state before moments: ||||
+done
