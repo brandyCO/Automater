@@ -597,8 +597,10 @@ phase = 'reader';
 if (!ONLY.length || ONLY.includes(phase)) {
   await start(rate, 15000);
   log(`reader cold hash: ${await run('location.hash')}`);
-  const seq = [], P = '540 1250';
-  const snap = async (label) => { await sleep(2200); seq.push(shot(`reader-${String(seq.length).padStart(2, '0')}-${label}`)); };
+  const seq = [], mom = [], P = '540 1250';
+  // A reward moment can play over the reader on its own (about 20 s after a start): shots under one don't count.
+  const momentOn = () => run(`(() => { const t = performance.now(); return (window.__calls || []).some((c) => c[0] === 'Moment' && t - c[2] < 12000); })()`);
+  const snap = async (label) => { await sleep(2200); mom.push(!!(await momentOn())); seq.push(shot(`reader-${String(seq.length).padStart(2, '0')}-${label}${mom[mom.length - 1] ? '-moment' : ''}`)); };
   const r = recStart('reader-taps');
   await sleep(1500);
   await snap('start');
@@ -614,7 +616,8 @@ if (!ONLY.length || ONLY.includes(phase)) {
   const res = shq(`python3 ${new URL('.', import.meta.url).pathname}bars.py ${Math.round(TAB.read[1])} ${seq.join(' ')}`);
   fs.writeFileSync(`${OUT}/reader-bars.json`, res || 'null');
   let j = null; try { j = JSON.parse(res); } catch { /* none */ }
-  check('reader-bars-together', !!j && j.allTogether && j.firstTapToggles, j ? `first tap toggles both: ${j.firstTapToggles}; per shot top/bottom: ${j.rows.map((x) => `${x.top}${x.bottom}`).join(' ')}` : 'bars.py failed');
+  const ok = !!j && j.firstTapToggles && j.rows.every((x, i) => mom[i] || x.together);
+  check('reader-bars-together', ok, j ? `first tap toggles both: ${j.firstTapToggles}; per shot top/bottom: ${j.rows.map((x, i) => `${x.top}${x.bottom}${mom[i] ? '(moment)' : ''}`).join(' ')}` : 'bars.py failed');
   // The same while listening: four taps with the recitation playing.
   await run(`globalThis.__check.run('qa:play')`); await sleep(7000);
   const seq2 = [];
