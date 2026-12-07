@@ -32,6 +32,7 @@ jobs:
           echo "rate=${QA_RATE:-6}" >> "$GITHUB_OUTPUT"
           echo "gpu=${QA_GPU:-swiftshader_indirect}" >> "$GITHUB_OUTPUT"
           echo "api=${QA_API:-33}" >> "$GITHUB_OUTPUT"
+          echo "minutes=${QA_MINUTES:-40}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           repository: brandyCO/ayah-studio
@@ -69,6 +70,7 @@ jobs:
         env:
           QA_ONLY: ${{ steps.t.outputs.only }}
           QA_RATE: ${{ steps.t.outputs.rate }}
+          QA_MINUTES: ${{ steps.t.outputs.minutes }}
         with:
           api-level: ${{ steps.t.outputs.api }}
           target: google_apis

@@ -7,6 +7,10 @@ import fs from 'node:fs';
 
 const OUT = process.argv[2] ?? 'out';
 const RATE = Number(process.env.QA_RATE || 6);
+// The run ends by itself before anyone has to cancel it (a cancelled run 25 lost every result in its Measure step).
+const T_START = Date.now(), BUDGET = Number(process.env.QA_MINUTES || 40) * 60000;
+let overLogged = false;
+const over = () => { if (Date.now() - T_START < BUDGET) return false; if (!overLogged) { overLogged = true; console.log('!! time budget reached: the remaining steps are skipped'); } return true; };
 const ONLY = (process.env.QA_ONLY || '').split(',').filter(Boolean);
 const PKG = 'com.brandyco.ayahstudio';
 for (const d of ['clips', 'shots', 'ocr']) fs.mkdirSync(`${OUT}/${d}`, { recursive: true });
@@ -61,6 +65,7 @@ const HOOK = `(() => { const C = window.Capacitor; if (!C || C.__qa) return; C._
 
 // —— the phone ——
 async function start(r = rate, wait = 0) {
+  if (over()) return;
   shq(`adb shell am force-stop ${PKG}`);
   await sleep(1500);
   shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
@@ -122,6 +127,7 @@ function unblock() {
 /** One recorded step: `act` does it (a tap, an address, a hook), then the screen is left to settle. */
 async function step(name, kind, act, o = {}) {
   if (ONLY.length && !ONLY.includes(phase)) return;
+  if (over()) return;
   cur = name;
   unblock();
   const r = recStart(name);
@@ -157,6 +163,7 @@ const swipe = (x1, y1, x2, y2, ms = 600) => shq(`adb shell input swipe ${x1} ${y
 
 // —— reading the screen: tesseract on the picture and on its negative ——
 function ocr(name, have) {
+  if (over()) return [];
   if (!have) unblock();
   const f = have || shot(`ocr-${name}`), neg = `${OUT}/ocr/${name}-neg.png`;
   shq(`ffmpeg -loglevel error -y -i ${f} -vf format=gray,negate ${neg}`);
