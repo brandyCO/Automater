@@ -549,27 +549,42 @@ await noteContinue('note-long-continue');
 // once the PULL is done (2 x 2 s here), not after the 8 s push.
 phase = 'welcome';
 if (!ONLY.length || ONLY.includes(phase)) {
-  let still = [];
+  // A timeline: every ~1 s, is the welcome up (its purple), is a lit white Continue there, has the first pull finished?
+  // While the pull runs, a lit Continue is tapped once: the welcome must stay (Continue dead until the pull is done).
+  const purple = (f) => Number(shq(`python3 -c "import numpy as n;from PIL import Image as I;a=n.asarray(I.open('${f}').convert('RGB'),dtype=n.int16);m=a[600:1400,100:980];r,g,b=m[...,0],m[...,1],m[...,2];print(round(float(((b>r+30)&(b>g+60)&(r>50)).mean()),2))"`)) > 0.35;
+  const wbNow = async () => { try { return JSON.parse(await run(`(() => { const w = window.__wb || {}; const e = w.ev || []; const i = e.findIndex((x) => x[2] === true); const d = i < 0 ? null : e.slice(i + 1).find((x) => x[2] === false); return JSON.stringify({ ms: Math.round(performance.now() - (w.t0 || 0)), pulled: d ? d[0] : null }); })()`)); } catch { return { ms: null, pulled: null }; } };
+  const tl = []; let earlyTap = null, stayed = null, waitWords = null;
   await step('welcome-goals', 'route', route('#/goals'), { wait: 1500 });
   await step('welcome-back', 'hook', async () => {
     hook('qa:welcome-back')();
-    await sleep(900); const f1 = shot('welcome-wait-1');
-    const w = ocr('welcome-wait-1', f1);
-    const c = find(w, 'Continue') || find(w, 'CONTINUE');
-    if (c) shq(`adb shell input tap ${Math.round(c[0])} ${Math.round(c[1])}`);
-    await sleep(700); still = ocr('welcome-wait-after-tap', shot('welcome-wait-after-tap'));
-    return { hook: 'qa:welcome-back', continueAt: c };
-  }, { wait: 9000, uiWait: 500 });
+    for (let i = 0; i < 16; i++) {
+      await sleep(700);
+      const f = shot(`welcome-t${i}`); const st = await wbNow(); const up = purple(f);
+      const btn = up ? greenBtn(`welcome-t${i}-btn`, 1700, 2340, 'white') : null;
+      tl.push({ i, ms: st.ms, welcome: up, continueLit: !!btn, pulled: st.pulled });
+      if (up && st.pulled == null && !waitWords) waitWords = ocr(`welcome-t${i}`, f);
+      if (up && btn && st.pulled == null && !earlyTap) { shq(`adb shell input tap ${btn[0]} ${btn[1]}`); earlyTap = st.ms; await sleep(1500); stayed = purple(shot('welcome-wait-after-tap')); }
+      if (up && st.pulled != null && i > 2) break;
+    }
+    return { hook: 'qa:welcome-back', timeline: tl.length };
+  }, { wait: 1000, uiWait: 500 });
+  log(`welcome timeline ${JSON.stringify(tl)}`);
   const wb = await run('JSON.stringify({ ev: (window.__wb || {}).ev, docs: window.__qaDocs, t0: (window.__wb || {}).t0, calls: (window.__calls || []).filter((c) => c[2] >= ((window.__wb || {}).t0 || 0)).map((c) => [c[0], c[1], Math.round(c[2] - window.__wb.t0)]).slice(0, 40) })');
-  fs.writeFileSync(`${OUT}/welcome.json`, wb ?? 'null');
-  let ready = null, pushAt = null;
-  try { const j = JSON.parse(wb); const e = (j.ev || []).find((x) => x[2] === false); ready = e ? e[0] : null; const p = (j.docs || []).find((x) => x[0] === 'push'); pushAt = p ? Math.round(p[1] - j.t0) : null; } catch { /* none */ }
-  check('welcome-ready-after-pull', ready != null && (pushAt == null || ready <= pushAt + 300), `progress ready ${ready} ms after the round began; the push (8 s) started at ${pushAt} ms (pull 2 x 3 s)`);
-  const w2 = ocr('welcome-ready', shot('welcome-ready'));
-  check('welcome-continue-unlocked', !!(find(w2, 'Continue') || find(w2, 'CONTINUE')) && !find(w2, 'Bringing'), 'after the pull: Continue shown and no "Bringing your progress"');
-  check('welcome-continue-dead-while-waiting', !!find(still, 'Bringing') || !!find(still, 'progress'), 'Continue tapped while waiting: the welcome stays');
+  fs.writeFileSync(`${OUT}/welcome.json`, JSON.stringify({ timeline: tl, earlyTap, stayed, raw: (() => { try { return JSON.parse(wb); } catch { return null; } })() }, null, 1));
+  let pushAt = null; const pulled = tl.map((x) => x.pulled).find((x) => x != null) ?? null;
+  try { const j = JSON.parse(wb); const p = (j.docs || []).find((x) => x[0] === 'push'); pushAt = p ? Math.round(p[1] - j.t0) : null; } catch { /* none */ }
+  const firstUp = tl.find((x) => x.welcome);
+  check('welcome-shows', !!firstUp, firstUp ? `the welcome is up ${firstUp.ms} ms after the sign-in round began` : 'no welcome on screen within the timeline');
+  check('welcome-ready-after-pull', pulled != null && (pushAt == null || pulled <= pushAt + 300), `first pull done at ${pulled} ms; the push (8 s) started at ${pushAt} ms (pull 2 x 3 s)`);
+  const litEarly = tl.filter((x) => x.welcome && x.continueLit && x.pulled == null);
+  check('welcome-continue-dead-while-waiting', earlyTap == null || stayed === true, earlyTap == null ? 'Continue was not lit while the pull ran' : (stayed ? `Continue lit at ${earlyTap} ms (pull not done) but a tap kept the welcome` : `Continue lit and tapped at ${earlyTap} ms, before the pull finished: the welcome closed`));
+  if (waitWords) check('welcome-waiting-says-so', !!(find(waitWords, 'Bringing') || find(waitWords, 'progress')), `while the pull ran: ${litEarly.length ? 'Continue lit, ' : ''}"Bringing your progress" ${find(waitWords, 'Bringing') ? 'shown' : 'not shown'}`);
   await run('window.__qaDelay = null');
-  await tapText('welcome-continue', ['Continue', 'CONTINUE']);
+  await sleep(2500);
+  { const f = shot('welcome-ready'); const wbtn = purple(f) ? greenBtn('welcome-ready-btn', 1700, 2340, 'white') : null;
+    check('welcome-continue-unlocked', !purple(f) || !!wbtn, wbtn ? 'after the pull: Continue lit' : (purple(f) ? 'after the pull: the welcome is up without a lit Continue' : 'the welcome had already closed'));
+    if (wbtn) await step('welcome-continue', 'tap', tap(...wbtn), { wait: 3000 });
+    if (wbtn) check('welcome-continue-closes', !purple(shot('welcome-after-continue')), 'Continue after the pull closes the welcome'); }
 }
 
 // 9. Moments: a chest opened by a tap, the duel, a second chest in the same session, streak, gift calendar.
@@ -673,8 +688,11 @@ if (!ONLY.length || ONLY.includes(phase)) {
 // 10d. Dress up > Personality (77b49373): each one tapped, no dim, the list scrolls at once; the wardrobe's chips.
 phase = 'builder';
 if (!ONLY.length || ONLY.includes(phase)) {
-  await step('builder-room', 'route', route('#/me/room'), { wait: 3500 });
-  if (await tapText('builder-open', ['Dress', 'DRESS'], { ymin: 1300, wait: 4000 })) {
+  // The builder now opens from the wardrobe's own button ("Change clothes" / "Dress up").
+  await step('builder-room', 'route', route('#/me/wardrobe'), { wait: 3500 });
+  let bOpen = await tapText('builder-open', ['Dress', 'DRESS', 'Change', 'clothes'], { ymin: 900, wait: 4000 });
+  if (!bOpen) { const bb = greenBtn('builder-btn', 900, 1800, 'accent'); if (bb) { await step('builder-open-btn', 'tap', tap(...bb), { wait: 4000 }); bOpen = true; } }
+  if (bOpen) {
     let w = ocr('builder-tabs'), at = find(w, 'Personality');
     for (let k = 0; !at && k < 6; k++) {
       const strip = find(w, 'Who') || find(w, 'Skin') || find(w, 'Hair') || find(w, 'Pose') || find(w, 'Outfit');
