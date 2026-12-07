@@ -163,6 +163,10 @@ cut = [l for l in open(f'{OUT}/logcat.txt', encoding='utf-8', errors='replace')]
 cut = [l.strip() for l in cut if 'NativeUiCheck' in l]
 if cut:
     extra += "\n## Text cut by the kit (logcat NativeUiCheck)\n\n```\n" + '\n'.join(sorted(set(c.split(': ', 1)[-1] for c in cut))[:80]) + "\n```\n"
+vp = f'{OUT}/vibrations.txt'
+if os.path.exists(vp):
+    vib = [l.strip() for l in open(vp, encoding='utf-8', errors='replace') if 'ayahstudio' in l]
+    extra += f"\n## Vibrations asked for by the app ({len(vib)} in dumpsys vibrator_manager)\n\n```\n" + '\n'.join(vib[:40]) + "\n```\n"
 open(f'{OUT}/report.md', 'w').write(
     "# QA gate run\n\nTimes from the screen recording (30 fps, ±33 ms) on an Android 14 emulator with a software GPU; the WebView's CPU "
     "slowed as shown. react = first change after the finger lands, switch = new screen/sheet mostly drawn, settle = screen stops "

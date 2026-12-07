@@ -206,7 +206,7 @@ async function layoutCheck(name, w0) {
 
 // ———————————————————————————— the run ————————————————————————————
 const FLAGS = { onboarded: '1', guideSeen: '1', tourSeen: '1', seasonTeaser: '1', mushafAsked: '1', mushafHint: '1', welcomed: '1', welcomeSeen: '1', obDone: '1',
-  whyHere: '[]', comebackSeen: '9999-12-31', appCheck: '1', qaFake: '1' };
+  whyHere: '[]', comebackSeen: '9999-12-31', appCheck: '1', qaFake: '1', liteMode: 'off', courseNow: 'arbain' };
 const logcat = spawn('sh', ['-c', `adb logcat -c; adb logcat -v time NativeUiCheck:W AndroidRuntime:E DEBUG:F *:S > ${OUT}/logcat.txt`]);
 
 phase = 'setup';
@@ -302,6 +302,15 @@ phase = 'path';
 await step('path-open', 'tap', tap(...TAB.learn));
 await step('path-scroll', 'swipe', async () => { for (let i = 0; i < 8; i++) { swipe(540, 1900, 540, 1150, 700); await sleep(1300); } for (let i = 0; i < 8; i++) { swipe(540, 1100, 540, 1850, 700); await sleep(1300); } return {}; }, { wait: 1000 });
 shot('path-top-after-scroll');
+await tapText('path-course-jump', ['Jump', 'JUMP'], { ymin: 300 });
+await step('path-course-jump-back', 'key', key('KEYCODE_BACK'));
+await tapText('path-jump-leave', ['Quit', 'Leave', 'End', 'QUIT', 'LEAVE', 'END'], { ymin: 1000 });
+await step('path-memorise', 'route', async () => { await run(`localStorage.setItem('courseNow', 'memorise'); dispatchEvent(new Event('course-changed')); location.hash = '#/goals'; setTimeout(() => { location.hash = '#/learn'; }, 400)`); return { route: 'memorise path' }; }, { wait: 3500 });
+await step('path-memorise-scroll', 'swipe', async () => { for (let i = 0; i < 6; i++) { swipe(540, 1900, 540, 1150, 700); await sleep(1300); } return {}; }, { wait: 1000 });
+await tapText('path-memorise-jump', ['Jump', 'JUMP'], { ymin: 300 });
+await step('path-memorise-jump-back', 'key', key('KEYCODE_BACK'));
+await tapText('path-memorise-jump-leave', ['Quit', 'Leave', 'End', 'QUIT', 'LEAVE', 'END'], { ymin: 1000 });
+if (!ONLY.length || ONLY.includes(phase)) await run(`localStorage.setItem('courseNow', 'arbain'); dispatchEvent(new Event('course-changed'))`);
 
 // 7. A lesson while the player is on (Continue above the player bar), its answers and feedback.
 phase = 'lesson';
@@ -383,6 +392,8 @@ await step('streak-moment', 'hook', hook('moment:streak'), { wait: 4000 });
 await step('streak-close', 'key', key('KEYCODE_BACK'));
 await step('gift-calendar', 'hook', hook('sheet:week-gifts'), { wait: 3000 });
 await step('gift-calendar-close', 'key', key('KEYCODE_BACK'));
+await step('harvest-moment', 'hook', hook('qa:harvest'), { wait: 5000 });
+await tapText('harvest-continue', ['Continue', 'CONTINUE', 'Collect', 'COLLECT', 'Claim', 'CLAIM']);
 await step('medal-moment', 'hook', hook('moment:medal'), { wait: 4000 });
 await step('medal-close', 'key', key('KEYCODE_BACK'));
 
@@ -430,6 +441,24 @@ if (!ONLY.length || ONLY.includes(phase)) {
   rate = RATE;
 }
 
+// 12b. Lite mode (old-phone mode on): a fresh start, every tab, the path, a chest.
+phase = 'lite';
+if (!ONLY.length || ONLY.includes(phase)) {
+  await run(`localStorage.setItem('liteMode', 'on')`);
+  shq(`adb shell am force-stop ${PKG}`); await sleep(3000);
+  cur = 'lite-cold-start';
+  const r = recStart(cur); await sleep(1600);
+  shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+  await attach(rate); await run(HOOK); await sleep(9000); await recStop(r); shot(cur);
+  steps.push({ name: cur, phase, kind: 'launch', rate }); save();
+  for (const t of ORDER) await step(`lite-tab-${t}`, 'tap', tap(...TAB[t]));
+  await step('lite-path', 'tap', tap(...TAB.learn));
+  await step('lite-path-scroll', 'swipe', async () => { for (let i = 0; i < 5; i++) { swipe(540, 1900, 540, 1150, 700); await sleep(1300); } return {}; }, { wait: 1000 });
+  await step('lite-chest', 'hook', hook('moment:chest'), { wait: 1500 });
+  await step('lite-chest-tap', 'tap', tap(540, 1300), { wait: 4000 });
+  await run(`localStorage.setItem('liteMode', 'off')`);
+}
+
 // 13. Arabic: every main screen (cut text is logged by the kit: logcat NativeUiCheck "cut").
 phase = 'arabic';
 if (!ONLY.length || ONLY.includes(phase)) {
@@ -442,6 +471,7 @@ if (!ONLY.length || ONLY.includes(phase)) {
   await run(`localStorage.setItem('uiLang', 'en')`);
 }
 
+fs.writeFileSync(`${OUT}/vibrations.txt`, shq('adb shell dumpsys vibrator_manager'));
 fs.writeFileSync(`${OUT}/logcat-full.txt`, shq('adb logcat -d -v time | grep -iE "AndroidRuntime|FATAL|NativeUi|Moment|Stage|chromium" | tail -800'));
 logcat.kill();
 save();
