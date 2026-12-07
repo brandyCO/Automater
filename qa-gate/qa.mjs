@@ -432,7 +432,7 @@ if (!ONLY.length || ONLY.includes(phase)) {
   }
   await step('back-pushed-open', 'route', route('#/me/streak'), { wait: 2500 });
   h = await back('back-pushed-back');
-  check('back-pushed', /goals/.test(h), `Goals -> streak screen -> back -> ${h}`);
+  check('back-pushed', /goals|\/me$/.test(h), `Me -> streak screen -> back -> ${h}`);
   for (const t of ['ranks', 'me', 'learn', 'goals']) {
     await step(`back-from-${t}-open`, 'tap', tab(t));
     h = await back(`back-from-${t}`);
@@ -488,8 +488,9 @@ if (await tapText('lesson-open', ['START', 'Start', 'Continue', 'CONTINUE'])) {
       if (gb) { await step(`lesson-${k}-intro-continue`, 'tap', tap(...gb), { wait: 2000 }); continue; }
     }
     // The path's pinned START LESSON card (the coin's START bubble only selects the lesson).
-    const sl = /START LESSON/i.test(all) && find(words, 'LESSON', { ymin: 1500 });
-    if (sl && !/Goal|questions in this/i.test(all)) { await step(`lesson-${k}-start-card`, 'tap', tap(...sl), { wait: 3000 }); continue; }
+    // OCR misses its white-on-green text: while the path is up (the coin's START bubble), tap the green card above the player.
+    const sl = (/START LESSON/i.test(all) && find(words, 'LESSON', { ymin: 1500 })) || (find(words, 'START', { ymax: 1100 }) && !/Goal|questions in this|Check|CONTINUE|Continue|grouped|Topics lists/i.test(all) ? greenBtn(`lesson-${k}-start-card-btn`, 1550, 1990, 'accent') : null);
+    if (sl && !/Goal|questions in this/i.test(all)) { await step(`lesson-${k}-start-card`, 'tap', tap(...sl), { wait: 3500 }); continue; }
     if (!layoutDone && !/Goal|questions in this/i.test(all) && /hadith/i.test(all) && /\?/.test(all) && words.filter((w) => w.y > 500 && w.y < 2000).length > 40) { layoutDone = true; await layoutCheck(`lesson-${k}`, words); continue; }
     const rep = find(words, 'Report', { ymin: 1200 });
     if (rep && !reported) {
@@ -555,6 +556,14 @@ if (!ONLY.length || ONLY.includes(phase)) {
   const wbNow = async () => { try { return JSON.parse(await run(`(() => { const w = window.__wb || {}; const e = w.ev || []; const i = e.findIndex((x) => x[2] === true); const d = i < 0 ? null : e.slice(i + 1).find((x) => x[2] === false); return JSON.stringify({ ms: Math.round(performance.now() - (w.t0 || 0)), pulled: d ? d[0] : null }); })()`)); } catch { return { ms: null, pulled: null }; } };
   const tl = []; let earlyTap = null, stayed = null, waitWords = null;
   await step('welcome-goals', 'route', route('#/goals'), { wait: 1500 });
+  // Clear what is already up (Ramadan teaser "Later", the gift calendar's X) so the welcome is the only thing coming.
+  for (let i = 0; i < 3; i++) {
+    const w = ocr(`welcome-clear-${i}`);
+    const later = find(w, 'Later', { ymin: 1500 }); const seven = find(w, 'Seven', { ymax: 900 });
+    if (later) await step(`welcome-clear-later-${i}`, 'tap', tap(...later), { wait: 2000 });
+    else if (seven) await step(`welcome-clear-x-${i}`, 'tap', tap(964, Math.max(150, Math.round(seven[1] - 124))), { wait: 2000 });
+    else break;
+  }
   await step('welcome-back', 'hook', async () => {
     hook('qa:welcome-back')();
     for (let i = 0; i < 16; i++) {
