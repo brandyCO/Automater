@@ -1,0 +1,42 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,816,"tab-btn read on"],[111.19791793823242,816,"tab-btn goals"],[180.0000114440918,816,"tab-btn learn"],[248.8020896911621,816,"tab-btn ranks"],[317.6041679382324,816,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[127.18750476837158,2576],"goals":[333.59375381469727,2576],"learn":[540.0000343322754,2576],"ranks":[746.4062690734863,2576],"me":[952.8125038146973,2576]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+goals goals-open: ui 12841 ms, show 10169 ms
+goals goals-top-read: ui 31987 ms, show - ms
+goals goals-read: ui 7450 ms, show - ms
+FAIL goals goals-read-goes: read: #/goals -> #/goals [NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.update NativeUi.art NativeUi.art N]
+goals goals-read-back: ui - ms, show 4937 ms
+FAIL goals goals-read-back-to-goals: read + back -> #/s/1/1
+goals goals-top-count: ui 729 ms, show 120 ms
+?? goals goals-count: none of ["Count"] after scrolling
+goals goals-top-go: ui - ms, show - ms
+?? goals goals-go: none of ["Go"] after scrolling
+me me-open: ui - ms, show - ms
+?? me me-room: none of ["Room","room"] after scrolling
+me me-room-route: ui 1225 ms, show 678 ms
+me me-room-back: ui 1126 ms, show 234 ms
+me me-open-w: ui - ms, show - ms
+me me-wardrobe: ui 1080 ms, show 925 ms
+me me-wardrobe-back: ui 567 ms, show 156 ms
+shop me-open-2: ui - ms, show - ms
+?? shop shop-open: none of ["Shop","shop"] on screen (ocr/shop-open.txt)
+shop shop-open-hook: ui 2958 ms, show 2271 ms
+shop shop-scroll: ui 14605 ms, show - ms
+shop shop-back-button: ui 847 ms, show 688 ms
+shop shop-open-again: ui 802 ms, show - ms
+shop shop-back-key: ui 974 ms, show - ms
+back back-goals: ui 1506 ms, show - ms
+back back-sheet-open: ui 879 ms, show - ms
+back back-sheet-close: ui 2639 ms, show - ms
+FAIL back back-sheet: Goals -> duel sheet -> back -> #/me
+?? back back-tasbih-open: none of ["Count","COUNT"] after scrolling
+FAIL back back-pushed: Goals -> streak screen -> back -> #/me
+FAIL back back-from-ranks-home: ranks + back -> #/me (expected the home tab)
+FAIL back back-from-me-home: me + back -> #/me (expected the home tab)
+FAIL back back-from-learn-home: learn + back -> #/me (expected the home tab)
+FAIL back back-from-goals-home: goals + back -> #/me (expected the home tab)
+FAIL back back-no-walk-through-tabs: 5 tab switches + back -> #/me
+FAIL back back-home-leaves-app: home + back -> focus mCurrentFocus=Window{1cb3741 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done

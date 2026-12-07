@@ -1,0 +1,495 @@
+[
+ {
+  "name": "goals-open",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 334,
+  "y": 2576,
+  "uiMs": 12841,
+  "showMs": 10169,
+  "alive": true,
+  "a": {
+   "frames": 545,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "3 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "goals-top-read",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 31987,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1169,
+   "reactMs": 0,
+   "switchMs": 2800,
+   "settleMs": 5833
+  }
+ },
+ {
+  "name": "goals-read",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 183,
+  "y": 560,
+  "uiMs": 7450,
+  "showMs": 0,
+  "alive": true,
+  "text": "Read",
+  "a": {
+   "frames": 306,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read-goes",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "read: #/goals -> #/goals [NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.update NativeUi.art NativeUi.art N]"
+ },
+ {
+  "name": "goals-read-back",
+  "phase": "goals",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 4937,
+  "alive": true,
+  "a": {
+   "frames": 241,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 433,
+   "blank": "13 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "goals-read-back-to-goals",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "read + back -> #/s/1/1"
+ },
+ {
+  "name": "goals-top-count",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 729,
+  "showMs": 120,
+  "alive": true,
+  "a": {
+   "frames": 115,
+   "reactMs": 0,
+   "switchMs": 300,
+   "settleMs": 600,
+   "blank": "5 frames, first at +133 ms"
+  }
+ },
+ {
+  "name": "goals-count",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "Count"
+  ]
+ },
+ {
+  "name": "goals-top-go",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 284,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-go",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "Go"
+  ]
+ },
+ {
+  "name": "me-open",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 953,
+  "y": 2576,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 326,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "me-room",
+  "phase": "me",
+  "kind": "missing",
+  "want": [
+   "Room",
+   "room"
+  ]
+ },
+ {
+  "name": "me-room-route",
+  "phase": "me",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 1225,
+  "showMs": 678,
+  "alive": true,
+  "a": {
+   "frames": 103,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "20 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "me-room-back",
+  "phase": "me",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1126,
+  "showMs": 234,
+  "alive": true,
+  "a": {
+   "frames": 149,
+   "reactMs": 0,
+   "switchMs": 1033,
+   "settleMs": 2533,
+   "blank": "8 frames, first at +767 ms"
+  }
+ },
+ {
+  "name": "me-open-w",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 953,
+  "y": 2576,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 328,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": 433,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "me-wardrobe",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 214,
+  "y": 1864,
+  "uiMs": 1080,
+  "showMs": 925,
+  "alive": true,
+  "text": "Wardrobe,wardrobe,Outfits",
+  "a": {
+   "frames": 94,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 200
+  }
+ },
+ {
+  "name": "me-wardrobe-back",
+  "phase": "me",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 567,
+  "showMs": 156,
+  "alive": true,
+  "a": {
+   "frames": 129,
+   "reactMs": 0,
+   "switchMs": 67,
+   "settleMs": 200
+  }
+ },
+ {
+  "name": "me-open-2",
+  "phase": "shop",
+  "kind": "tap",
+  "rate": 6,
+  "x": 953,
+  "y": 2576,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 345,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "shop-open",
+  "phase": "shop",
+  "kind": "missing",
+  "want": [
+   "Shop",
+   "shop"
+  ]
+ },
+ {
+  "name": "shop-open-hook",
+  "phase": "shop",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 2958,
+  "showMs": 2271,
+  "alive": true,
+  "a": {
+   "frames": 263,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "shop-scroll",
+  "phase": "shop",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 14605,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 724,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5700
+  }
+ },
+ {
+  "name": "shop-back-button",
+  "phase": "shop",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 218,
+  "uiMs": 847,
+  "showMs": 688,
+  "alive": true,
+  "a": {
+   "frames": 174,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "shop-open-again",
+  "phase": "shop",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 802,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 199,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 33
+  }
+ },
+ {
+  "name": "shop-back-key",
+  "phase": "shop",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 974,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 263,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-goals",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 334,
+  "y": 2576,
+  "uiMs": 1506,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 207,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-sheet-open",
+  "phase": "back",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 879,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 232,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-sheet-close",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 2639,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 306,
+   "reactMs": 0,
+   "switchMs": 4533,
+   "settleMs": 4533
+  }
+ },
+ {
+  "name": "back-sheet",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "Goals -> duel sheet -> back -> #/me"
+ },
+ {
+  "name": "back-tasbih-open",
+  "phase": "back",
+  "kind": "missing",
+  "want": [
+   "Count",
+   "COUNT"
+  ]
+ },
+ {
+  "name": "back-pushed",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "Goals -> streak screen -> back -> #/me"
+ },
+ {
+  "name": "back-from-ranks-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "ranks + back -> #/me (expected the home tab)"
+ },
+ {
+  "name": "back-from-me-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "me + back -> #/me (expected the home tab)"
+ },
+ {
+  "name": "back-from-learn-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "learn + back -> #/me (expected the home tab)"
+ },
+ {
+  "name": "back-from-goals-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "goals + back -> #/me (expected the home tab)"
+ },
+ {
+  "name": "back-no-walk-through-tabs",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "5 tab switches + back -> #/me"
+ },
+ {
+  "name": "back-home-leaves-app",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "home + back -> focus mCurrentFocus=Window{1cb3741 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}"
+ },
+ {
+  "name": "note-continue",
+  "phase": "notes",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "note-long-continue",
+  "phase": "notes",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ }
+]
