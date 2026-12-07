@@ -1,0 +1,74 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[127.18750476837158,2234],"goals":[333.59375381469727,2234],"learn":[540.0000343322754,2234],"ranks":[746.4062690734863,2234],"me":[952.8125038146973,2234]},"BACK":[108,218]}
+state before cold: undefined
+(reader bars hidden before the goals tab: page tap to show them)
+cold cold-tab-goals: ui 5226 ms, show 2565 ms
+cold cold-tab-learn: ui 4503 ms, show - ms
+cold cold-tab-ranks: ui 9496 ms, show 603 ms
+cold cold-tab-me: ui 1142 ms, show 424 ms
+cold cold-tab-read: ui - ms, show - ms
+(reader bars hidden before the goals tab: page tap to show them)
+cold warm-tab-goals: ui 2607 ms, show 556 ms
+cold warm-tab-learn: ui 1218 ms, show 484 ms
+cold warm-tab-ranks: ui 880 ms, show 497 ms
+cold warm-tab-me: ui 1129 ms, show 618 ms
+cold warm-tab-read: ui - ms, show - ms
+(reader bars hidden before the goals tab: page tap to show them)
+goals goals-open: ui 2604 ms, show 533 ms
+?? goals goals-week: none of ["week","Week"] on screen (ocr/goals-week.txt)
+?? goals goals-challenges: none of ["Challenges","Challenge"] on screen (ocr/goals-challenges.txt)
+FAIL goals goals-challenge-quest-found: no quest rows read on this screen
+goals goals-open-2: ui - ms, show - ms
+?? goals goals-today: none of ["Today"] on screen (ocr/goals-today.txt)
+?? goals goals-hifz-plus: none of ["+3","+1","+2","+4","+5"] on screen (ocr/goals-hifz-plus.txt)
+goals goals-today-quest-pages: ui 1283 ms, show - ms
+FAIL goals goals-today-quest-pages-goes: "pages" (pages): #/goals -> #/goals [NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art]
+goals goals-reopen-today: ui - ms, show - ms
+goals goals-today-quest-dhikr: ui - ms, show - ms
+FAIL goals goals-today-quest-dhikr-goes: "dhikr" (dhikr): #/goals -> #/goals [NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.update]
+goals goals-reopen-today: ui 8023 ms, show - ms
+goals goals-today-quest-adhkar: ui - ms, show - ms
+FAIL goals goals-today-quest-adhkar-goes: "adhkar" (adhkar): #/goals -> #/goals [NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.update NativeUi.update]
+goals goals-reopen-today: ui 6555 ms, show - ms
+ranks ranks-open: ui 1059 ms, show 696 ms
+ranks ranks-tab-friends: ui 1227 ms, show - ms
+ranks ranks-tab-global: ui 619 ms, show - ms
+ranks ranks-tab-boards: ui 672 ms, show - ms
+ranks ranks-tab-league: ui 588 ms, show - ms
+?? ranks ranks-own-row: none of ["Amina"] on screen (ocr/ranks-own-row.txt)
+ranks ranks-own-back: ui - ms, show - ms
+(reader bars hidden before the me tab: page tap to show them)
+me me-open: ui 2659 ms, show 544 ms
+?? me me-room: none of ["Room","room"] on screen (ocr/me-room.txt)
+me me-room-route: ui 796 ms, show 559 ms
+me me-room-back: ui 381 ms, show 82 ms
+?? me me-wardrobe: none of ["Wardrobe","wardrobe","Outfits"] on screen (ocr/me-wardrobe.txt)
+me me-wardrobe-route: ui 719 ms, show 490 ms
+me me-wardrobe-back: ui 464 ms, show 76 ms
+shop me-open-2: ui - ms, show - ms
+?? shop shop-open: none of ["Shop","shop"] on screen (ocr/shop-open.txt)
+shop shop-open-hook: ui 3437 ms, show 1190 ms
+shop shop-scroll: ui 20776 ms, show - ms
+shop shop-back-button: ui 800 ms, show - ms
+shop shop-open-again: ui 592 ms, show 296 ms
+shop shop-back-key: ui 770 ms, show - ms
+notes goals-for-notes: ui 762 ms, show 592 ms
+notes note-short: ui - ms, show - ms
+notes note-continue: ui - ms, show - ms
+notes note-long: ui - ms, show - ms
+?? notes note-long-continue: none of ["Continue","CONTINUE"] on screen (ocr/note-long-continue.txt)
+welcome welcome-back: ui 65510 ms, show 439 ms
+FAIL welcome welcome-ready-after-pull: progress ready 1209679 ms after the round began; the push (8 s) started at 8128 ms (pull 2 x 3 s)
+FAIL welcome welcome-continue-unlocked: after the pull: Continue shown and no "Bringing your progress"
+FAIL welcome welcome-continue-dead-while-waiting: Continue tapped while waiting: the welcome stays
+?? welcome welcome-continue: none of ["Continue","CONTINUE"] on screen (ocr/welcome-continue.txt)
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+decor room-open: ui 974 ms, show 604 ms
+builder builder-room: ui - ms, show - ms
+?? builder builder-open: none of ["Dress","DRESS"] on screen (ocr/builder-open.txt)
+builder persona-path: ui 572 ms, show 221 ms
+builder persona-room: ui 662 ms, show 529 ms
+builder persona-goals: ui 615 ms, show 248 ms
+builder persona-me: ui 934 ms, show 574 ms
+done

@@ -1,0 +1,1041 @@
+[
+ {
+  "name": "cold-start-1",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 1,
+  "attachMs": 2170,
+  "a": {
+   "frames": 409,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 33,
+   "blank": "263 frames, first at +33 ms"
+  }
+ },
+ {
+  "name": "cold-start-2",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 1,
+  "attachMs": 1907,
+  "a": {
+   "frames": 373,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 67,
+   "blank": "275 frames, first at +67 ms"
+  }
+ },
+ {
+  "name": "cold-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 334,
+  "y": 2234,
+  "uiMs": 5226,
+  "showMs": 2565,
+  "alive": true,
+  "a": {
+   "frames": 266,
+   "finger": true,
+   "reactMs": 667,
+   "switchMs": 3300,
+   "settleMs": 3300
+  }
+ },
+ {
+  "name": "cold-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 540,
+  "y": 2234,
+  "uiMs": 4503,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 294,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cold-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 746,
+  "y": 2234,
+  "uiMs": 9496,
+  "showMs": 603,
+  "alive": true,
+  "a": {
+   "frames": 541,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2600,
+   "settleMs": 2600
+  }
+ },
+ {
+  "name": "cold-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 953,
+  "y": 2234,
+  "uiMs": 1142,
+  "showMs": 424,
+  "alive": true,
+  "a": {
+   "frames": 163,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 500
+  }
+ },
+ {
+  "name": "cold-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 127,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 359,
+   "finger": true,
+   "reactMs": 2033,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 334,
+  "y": 2234,
+  "uiMs": 2607,
+  "showMs": 556,
+  "alive": true,
+  "a": {
+   "frames": 178,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1667,
+   "settleMs": 1667,
+   "blank": "3 frames, first at +1567 ms",
+   "dark": "dark flash at +1567 ms"
+  }
+ },
+ {
+  "name": "warm-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 540,
+  "y": 2234,
+  "uiMs": 1218,
+  "showMs": 484,
+  "alive": true,
+  "a": {
+   "frames": 143,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 746,
+  "y": 2234,
+  "uiMs": 880,
+  "showMs": 497,
+  "alive": true,
+  "a": {
+   "frames": 135,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 953,
+  "y": 2234,
+  "uiMs": 1129,
+  "showMs": 618,
+  "alive": true,
+  "a": {
+   "frames": 155,
+   "finger": true,
+   "reactMs": 200,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 1,
+  "x": 127,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 97,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-open",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 1,
+  "x": 334,
+  "y": 2234,
+  "uiMs": 2604,
+  "showMs": 533,
+  "alive": true,
+  "a": {
+   "frames": 198,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1733,
+   "settleMs": 1800
+  }
+ },
+ {
+  "name": "goals-week",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "week",
+   "Week"
+  ]
+ },
+ {
+  "name": "goals-challenges",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "Challenges",
+   "Challenge"
+  ]
+ },
+ {
+  "name": "goals-challenge-quest-found",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "no quest rows read on this screen"
+ },
+ {
+  "name": "goals-open-2",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 1,
+  "x": 334,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 336,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-today",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "Today"
+  ]
+ },
+ {
+  "name": "goals-hifz-plus",
+  "phase": "goals",
+  "kind": "missing",
+  "want": [
+   "+3",
+   "+1",
+   "+2",
+   "+4",
+   "+5"
+  ]
+ },
+ {
+  "name": "goals-today-quest-pages",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 1,
+  "x": 322,
+  "y": 523,
+  "uiMs": 1283,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 156,
+   "finger": true,
+   "reactMs": 967,
+   "switchMs": 967,
+   "settleMs": 967
+  }
+ },
+ {
+  "name": "goals-today-quest-pages-goes",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "\"pages\" (pages): #/goals -> #/goals [NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art]"
+ },
+ {
+  "name": "goals-reopen-today",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 1,
+  "x": 334,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 255,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-today-quest-dhikr",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 1,
+  "x": 858,
+  "y": 515,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 336,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-today-quest-dhikr-goes",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "\"dhikr\" (dhikr): #/goals -> #/goals [NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.update]"
+ },
+ {
+  "name": "goals-reopen-today",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 1,
+  "x": 334,
+  "y": 2234,
+  "uiMs": 8023,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 255,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-today-quest-adhkar",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 1,
+  "x": 537,
+  "y": 566,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 332,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-today-quest-adhkar-goes",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "\"adhkar\" (adhkar): #/goals -> #/goals [NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.update NativeUi.update]"
+ },
+ {
+  "name": "goals-reopen-today",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 1,
+  "x": 334,
+  "y": 2234,
+  "uiMs": 6555,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 255,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-open",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 1,
+  "x": 746,
+  "y": 2234,
+  "uiMs": 1059,
+  "showMs": 696,
+  "alive": true,
+  "a": {
+   "frames": 132,
+   "finger": true,
+   "reactMs": 633,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-tab-friends",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 1,
+  "x": 362,
+  "y": 356,
+  "uiMs": 1227,
+  "showMs": 0,
+  "alive": true,
+  "text": "Friends",
+  "a": {
+   "frames": 211,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-tab-global",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 1,
+  "x": 565,
+  "y": 356,
+  "uiMs": 619,
+  "showMs": 0,
+  "alive": true,
+  "text": "Global",
+  "a": {
+   "frames": 226,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-tab-boards",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 1,
+  "x": 231,
+  "y": 816,
+  "uiMs": 672,
+  "showMs": 0,
+  "alive": true,
+  "text": "Boards",
+  "a": {
+   "frames": 132,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-tab-league",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 1,
+  "x": 149,
+  "y": 360,
+  "uiMs": 588,
+  "showMs": 0,
+  "alive": true,
+  "text": "League",
+  "a": {
+   "frames": 142,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-own-row",
+  "phase": "ranks",
+  "kind": "missing",
+  "want": [
+   "Amina"
+  ]
+ },
+ {
+  "name": "ranks-own-back",
+  "phase": "ranks",
+  "kind": "key",
+  "rate": 1,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 100,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 233,
+   "blank": "7 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "me-open",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 1,
+  "x": 953,
+  "y": 2234,
+  "uiMs": 2659,
+  "showMs": 544,
+  "alive": true,
+  "a": {
+   "frames": 194,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1600,
+   "settleMs": 1600
+  }
+ },
+ {
+  "name": "me-room",
+  "phase": "me",
+  "kind": "missing",
+  "want": [
+   "Room",
+   "room"
+  ]
+ },
+ {
+  "name": "me-room-route",
+  "phase": "me",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/me/room",
+  "uiMs": 796,
+  "showMs": 559,
+  "alive": true,
+  "a": {
+   "frames": 84,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "14 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "me-room-back",
+  "phase": "me",
+  "kind": "key",
+  "rate": 1,
+  "key": "KEYCODE_BACK",
+  "uiMs": 381,
+  "showMs": 82,
+  "alive": true,
+  "a": {
+   "frames": 141,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "me-wardrobe",
+  "phase": "me",
+  "kind": "missing",
+  "want": [
+   "Wardrobe",
+   "wardrobe",
+   "Outfits"
+  ]
+ },
+ {
+  "name": "me-wardrobe-route",
+  "phase": "me",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/me/wardrobe",
+  "uiMs": 719,
+  "showMs": 490,
+  "alive": true,
+  "a": {
+   "frames": 89,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 533,
+   "blank": "6 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "me-wardrobe-back",
+  "phase": "me",
+  "kind": "key",
+  "rate": 1,
+  "key": "KEYCODE_BACK",
+  "uiMs": 464,
+  "showMs": 76,
+  "alive": true,
+  "a": {
+   "frames": 113,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "me-open-2",
+  "phase": "shop",
+  "kind": "tap",
+  "rate": 1,
+  "x": 953,
+  "y": 2234,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 351,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": 500,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "shop-open",
+  "phase": "shop",
+  "kind": "missing",
+  "want": [
+   "Shop",
+   "shop"
+  ]
+ },
+ {
+  "name": "shop-open-hook",
+  "phase": "shop",
+  "kind": "hook",
+  "rate": 1,
+  "hook": "sheet:shop",
+  "uiMs": 3437,
+  "showMs": 1190,
+  "alive": true,
+  "a": {
+   "frames": 225,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 200
+  }
+ },
+ {
+  "name": "shop-scroll",
+  "phase": "shop",
+  "kind": "swipe",
+  "rate": 1,
+  "uiMs": 20776,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1088,
+   "reactMs": 0,
+   "switchMs": 11433,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "shop-back-button",
+  "phase": "shop",
+  "kind": "tap",
+  "rate": 1,
+  "x": 108,
+  "y": 218,
+  "uiMs": 800,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 137,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "shop-open-again",
+  "phase": "shop",
+  "kind": "hook",
+  "rate": 1,
+  "hook": "sheet:shop",
+  "uiMs": 592,
+  "showMs": 296,
+  "alive": true,
+  "a": {
+   "frames": 151,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "shop-back-key",
+  "phase": "shop",
+  "kind": "key",
+  "rate": 1,
+  "key": "KEYCODE_BACK",
+  "uiMs": 770,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 135,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-for-notes",
+  "phase": "notes",
+  "kind": "tap",
+  "rate": 1,
+  "x": 334,
+  "y": 2234,
+  "uiMs": 762,
+  "showMs": 592,
+  "alive": true,
+  "a": {
+   "frames": 133,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "note-short",
+  "phase": "notes",
+  "kind": "hook",
+  "rate": 1,
+  "hook": "qa:toast",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 346,
+   "reactMs": 0,
+   "switchMs": 467,
+   "settleMs": 500
+  }
+ },
+ {
+  "name": "note-continue",
+  "phase": "notes",
+  "kind": "tap",
+  "rate": 1,
+  "x": 540,
+  "y": 2215,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "text": "Continue",
+  "a": {
+   "frames": 344,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 167
+  }
+ },
+ {
+  "name": "note-long",
+  "phase": "notes",
+  "kind": "hook",
+  "rate": 1,
+  "hook": "qa:toast-long",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 331,
+   "reactMs": 0,
+   "switchMs": 300,
+   "settleMs": 400
+  }
+ },
+ {
+  "name": "note-long-continue",
+  "phase": "notes",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE"
+  ]
+ },
+ {
+  "name": "welcome-back",
+  "phase": "welcome",
+  "kind": "hook",
+  "rate": 1,
+  "hook": "qa:welcome-back",
+  "continueAt": null,
+  "uiMs": 65510,
+  "showMs": 439,
+  "alive": true,
+  "a": {
+   "frames": 2279,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5233
+  }
+ },
+ {
+  "name": "welcome-ready-after-pull",
+  "phase": "welcome",
+  "kind": "check",
+  "ok": false,
+  "note": "progress ready 1209679 ms after the round began; the push (8 s) started at 8128 ms (pull 2 x 3 s)"
+ },
+ {
+  "name": "welcome-continue-unlocked",
+  "phase": "welcome",
+  "kind": "check",
+  "ok": false,
+  "note": "after the pull: Continue shown and no \"Bringing your progress\""
+ },
+ {
+  "name": "welcome-continue-dead-while-waiting",
+  "phase": "welcome",
+  "kind": "check",
+  "ok": false,
+  "note": "Continue tapped while waiting: the welcome stays"
+ },
+ {
+  "name": "welcome-continue",
+  "phase": "welcome",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE"
+  ]
+ },
+ {
+  "name": "room-open",
+  "phase": "decor",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/me/room",
+  "uiMs": 974,
+  "showMs": 604,
+  "alive": true,
+  "a": {
+   "frames": 90,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 400,
+   "blank": "18 frames, first at +400 ms"
+  }
+ },
+ {
+  "name": "room-place-wall",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Wall"
+  ]
+ },
+ {
+  "name": "room-place-floor",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Floor"
+  ]
+ },
+ {
+  "name": "room-place-view",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Window",
+   "view"
+  ]
+ },
+ {
+  "name": "room-place-rug",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Rug"
+  ]
+ },
+ {
+  "name": "room-place-seat",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Seating"
+  ]
+ },
+ {
+  "name": "builder-room",
+  "phase": "builder",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/me/room",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 307,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "builder-open",
+  "phase": "builder",
+  "kind": "missing",
+  "want": [
+   "Dress",
+   "DRESS"
+  ]
+ },
+ {
+  "name": "persona-path",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 1,
+  "x": 540,
+  "y": 2234,
+  "uiMs": 572,
+  "showMs": 221,
+  "alive": true,
+  "a": {
+   "frames": 765,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "3 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "persona-room",
+  "phase": "builder",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/me/room",
+  "uiMs": 662,
+  "showMs": 529,
+  "alive": true,
+  "a": {
+   "frames": 1376,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "1308 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "persona-goals",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 1,
+  "x": 334,
+  "y": 2234,
+  "uiMs": 615,
+  "showMs": 248,
+  "alive": true,
+  "a": {
+   "frames": 795,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "persona-me",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 1,
+  "x": 953,
+  "y": 2234,
+  "uiMs": 934,
+  "showMs": 574,
+  "alive": true,
+  "a": {
+   "frames": 792,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ }
+]
