@@ -1,0 +1,25 @@
+Vibrator Manager Service:
+  mVibrationSettings:
+    VibrationSettings{mVibratorConfig=VibrationConfig{mHapticChannelMaxVibrationAmplitude=0.0, mRampStepDurationMs=5, mRampDownDurationMs=0, mDefaultAlarmIntensity=2, mDefaultHapticFeedbackIntensity=2, mDefaultMediaIntensity=2, mDefaultNotificationIntensity=2, mDefaultRingIntensity=2}, mVibrateInputDevices=false, mBatterySaverMode=false, mVibrateOn=true, mVibrationIntensities={UNKNOWN=(MEDIUM,default:MEDIUM), ALARM=(MEDIUM,default:MEDIUM), TOUCH=(MEDIUM,default:MEDIUM), MEDIA=(MEDIUM,default:MEDIUM), RINGTONE=(MEDIUM,default:MEDIUM), PHYSICAL_EMULATION=(MEDIUM,default:MEDIUM), NOTIFICATION=(MEDIUM,default:MEDIUM), HARDWARE_FEEDBACK=(MEDIUM,default:MEDIUM), COMMUNICATION_REQUEST=(MEDIUM,default:MEDIUM), ACCESSIBILITY=(MEDIUM,default:MEDIUM), }, mProcStatesCache={1001=0, 1002=0, 1068=0, 1073=0, 10069=19, 10107=19, 10108=19, 10111=5, 10114=0, 10115=5, 10118=5, 10119=5, 10120=5, 10124=19, 10135=7, 10141=19, 10145=19, 10151=19, 10153=5, 10157=0, 10159=0, 10161=5, 10163=19, 10174=2, 99002=3}}
+
+  mVibratorControllers:
+    VibratorController{mVibratorInfo=VibratorInfo{mId=1, mCapabilities=[ON_CALLBACK, PERFORM_CALLBACK, COMPOSE_EFFECTS, COMPOSE_PWLE_EFFECTS, ALWAYS_ON_CONTROL, AMPLITUDE_CONTROL, FREQUENCY_CONTROL, EXTERNAL_CONTROL, EXTERNAL_AMPLITUDE_CONTROL], mCapabilities flags=11111111111, mSupportedEffects=[CLICK, TICK], mSupportedBraking=[NONE, CLAB], mSupportedPrimitives=[PRIMITIVE_NOOP(0ms), PRIMITIVE_CLICK(100ms), PRIMITIVE_THUD(100ms), PRIMITIVE_SPIN(100ms), PRIMITIVE_QUICK_RISE(100ms), PRIMITIVE_SLOW_RISE(100ms), PRIMITIVE_QUICK_FALL(100ms), PRIMITIVE_TICK(100ms), PRIMITIVE_LOW_TICK(100ms)], mPrimitiveDelayMax=1000, mCompositionSizeMax=256, mPwlePrimitiveDurationMax=16383, mPwleSizeMax=126, mQFactor=11.0, mFrequencyProfile=FrequencyProfile{mFrequencyRange=[140.0, 160.0], mMinFrequency=140.0, mResonantFrequency=150.0, mFrequencyResolution=1.0, mMaxAmplitudes count=21}}, mVibratorInfoLoadSuccessful=true, mIsVibrating=false, mCurrentAmplitude=0.0, mIsUnderExternalControl=false, mVibratorStateListeners count=0}
+
+  mCurrentVibration:
+    null
+
+  mNextVibration:
+    null
+
+  mCurrentExternalVibration:
+    null
+
+
+  Previous vibrations for usage TOUCH:
+    createTime: 12-07 19:58:56.186, startTime: 12-07 19:58:56.189, endTime: 12-07 19:58:56.320, durationMs: 134, status: finished, effect: Mono{mEffect=Composed{segments=[Prebaked{effect=CLICK, strength=MEDIUM, fallback=true}], repeat=-1}}, originalEffect: null, scale: 0.00, attrs: VibrationAttributes: Usage=TOUCH Audio Usage= USAGE_UNKNOWN Flags=0, uid: 10174, displayId: 0, opPkg: com.brandyco.ayahstudio, reason: null
+    createTime: 12-07 19:59:49.589, startTime: 12-07 19:59:49.590, endTime: 12-07 19:59:49.692, durationMs: 103, status: finished, effect: Mono{mEffect=Composed{segments=[Prebaked{effect=CLICK, strength=MEDIUM, fallback=true}], repeat=-1}}, originalEffect: null, scale: 0.00, attrs: VibrationAttributes: Usage=TOUCH Audio Usage= USAGE_UNKNOWN Flags=0, uid: 10174, displayId: 0, opPkg: com.brandyco.ayahstudio, reason: null
+    createTime: 12-07 20:01:15.855, startTime: 12-07 20:01:15.858, endTime: 12-07 20:01:15.966, durationMs: 111, status: finished, effect: Mono{mEffect=Composed{segments=[Prebaked{effect=CLICK, strength=MEDIUM, fallback=true}], repeat=-1}}, originalEffect: null, scale: 0.00, attrs: VibrationAttributes: Usage=TOUCH Audio Usage= USAGE_UNKNOWN Flags=0, uid: 10174, displayId: 0, opPkg: com.brandyco.ayahstudio, reason: null
+    createTime: 12-07 20:03:31.940, startTime: 12-07 20:03:31.940, endTime: 12-07 20:03:32.043, durationMs: 103, status: finished, effect: Mono{mEffect=Composed{segments=[Prebaked{effect=CLICK, strength=MEDIUM, fallback=true}], repeat=-1}}, originalEffect: null, scale: 0.00, attrs: VibrationAttributes: Usage=TOUCH Audio Usage= USAGE_UNKNOWN Flags=0, uid: 10174, displayId: 0, opPkg: com.brandyco.ayahstudio, reason: null
+    createTime: 12-07 20:05:22.432, startTime: 12-07 20:05:22.432, endTime: 12-07 20:05:22.533, durationMs: 101, status: finished, effect: Mono{mEffect=Composed{segments=[Prebaked{effect=CLICK, strength=MEDIUM, fallback=true}], repeat=-1}}, originalEffect: null, scale: 0.00, attrs: VibrationAttributes: Usage=TOUCH Audio Usage= USAGE_UNKNOWN Flags=0, uid: 10174, displayId: 0, opPkg: com.brandyco.ayahstudio, reason: null
+
+  Previous external vibrations:

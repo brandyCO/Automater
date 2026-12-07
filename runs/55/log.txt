@@ -1,0 +1,31 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+welcome welcome-goals: ui 12536 ms, show - ms
+welcome welcome-back: ui 68244 ms, show 485 ms
+welcome timeline [{"i":0,"ms":10495,"welcome":false,"continueLit":false,"pulled":null},{"i":1,"ms":15691,"welcome":false,"continueLit":false,"pulled":15522},{"i":2,"ms":21397,"welcome":false,"continueLit":false,"pulled":15522},{"i":3,"ms":24042,"welcome":false,"continueLit":false,"pulled":15522},{"i":4,"ms":27062,"welcome":false,"continueLit":false,"pulled":15522},{"i":5,"ms":30472,"welcome":false,"continueLit":false,"pulled":15522},{"i":6,"ms":33951,"welcome":false,"continueLit":false,"pulled":15522},{"i":7,"ms":37123,"welcome":false,"continueLit":false,"pulled":15522},{"i":8,"ms":41458,"welcome":false,"continueLit":false,"pulled":15522},{"i":9,"ms":44299,"welcome":false,"continueLit":false,"pulled":15522},{"i":10,"ms":48729,"welcome":false,"continueLit":false,"pulled":15522},{"i":11,"ms":52655,"welcome":false,"continueLit":false,"pulled":15522},{"i":12,"ms":56956,"welcome":false,"continueLit":false,"pulled":15522},{"i":13,"ms":60002,"welcome":false,"continueLit":false,"pulled":15522},{"i":14,"ms":63612,"welcome":false,"continueLit":false,"pulled":15522},{"i":15,"ms":66127,"welcome":false,"continueLit":false,"pulled":15522}]
+FAIL welcome welcome-shows: no welcome on screen within the timeline
+PASS welcome welcome-ready-after-pull: first pull done at 15522 ms; the push (8 s) started at 15744 ms (pull 2 x 3 s)
+PASS welcome welcome-continue-dead-while-waiting: Continue was not lit while the pull ran
+PASS welcome welcome-continue-unlocked: the welcome had already closed
+decor room-open: ui 2097 ms, show 1273 ms
+decor room-place-rug: ui 1161 ms, show 389 ms
+decor room-place-rug-close: ui 1019 ms, show - ms
+builder builder-room: ui 862 ms, show 263 ms
+builder builder-open: ui 3437 ms, show 2208 ms
+builder builder-persona: ui 1324 ms, show - ms
+builder persona-Calm: ui - ms, show - ms
+PASS builder persona-Calm-no-dim: brightness before 75.3, after the tap 75.3
+PASS builder persona-Calm-scrolls: screen change after a swipe right after the tap: 21.0
+builder persona-Cheerful: ui 3359 ms, show - ms
+PASS builder persona-Cheerful-no-dim: brightness before 75.3, after the tap 76.5
+PASS builder persona-Cheerful-scrolls: screen change after a swipe right after the tap: 18.9
+builder builder-wardrobe: ui 2447 ms, show - ms
+builder builder-close: ui - ms, show - ms
+builder persona-path: ui 2219 ms, show 394 ms
+builder persona-room: ui 1554 ms, show 966 ms
+builder persona-goals: ui 4096 ms, show 392 ms
+builder persona-me: ui 2316 ms, show 1384 ms
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
