@@ -180,6 +180,27 @@ async function questNav(name, back) {
   }
   if (!seen.size) check(`${name}-found`, false, 'no quest rows read on this screen');
 }
+/** The unit card's book (Guidebook) button: right end of the pinned card, found from the card's kicker text. */
+async function guidebook(name) {
+  if (ONLY.length && !ONLY.includes(phase)) return;
+  const w = ocr(name).find((x) => x.y < 900 && /^(SURAH|UNIT|PART|SECTION|LEVEL)$/i.test(x.t));
+  if (!w) { check(`${name}-found`, false, 'unit card kicker not read; book button not tapped'); return; }
+  await step(name, 'tap', tap(915, w.y + w.h / 2 + 90), { wait: 2500 });
+  const g = ocr(`${name}-open`);
+  check(`${name}-opens`, !!(find(g, 'GUIDEBOOK') || find(g, 'Guidebook')), 'book button -> guidebook sheet');
+  await step(`${name}-close`, 'key', key('KEYCODE_BACK'));
+}
+/** The course picker (the flag): a Topics row for a hadith course that opens its topics; none for Memorise. */
+async function picker(name, wantTopics) {
+  if (ONLY.length && !ONLY.includes(phase)) return;
+  await step(name, 'route', route('#/learn/courses'), { wait: 2500 });
+  const w = ocr(`${name}-read`);
+  const t = find(w, 'Topics', { ymax: 1200 });
+  if (!wantTopics) { check(`${name}-no-topics`, !t, t ? 'Memorise shows a Topics row' : 'no Topics row on Memorise'); }
+  else if (!t) check(`${name}-topics`, false, 'no Topics row at the top of the picker');
+  else { await step(`${name}-topics-tap`, 'tap', tap(...t), { wait: 2500 }); const h = await run('location.hash'); check(`${name}-topics-opens`, /topics/.test(h ?? ''), `Topics row -> ${h}`); }
+  await step(`${name}-back`, 'route', route('#/learn'), { wait: 2000 });
+}
 /** Median vertical move of the words seen in both readings, inside a band of the screen. */
 function moved(a, b, ymin, ymax) {
   const d = [];
@@ -302,10 +323,14 @@ phase = 'path';
 await step('path-open', 'tap', tap(...TAB.learn));
 await step('path-scroll', 'swipe', async () => { for (let i = 0; i < 8; i++) { swipe(540, 1900, 540, 1150, 700); await sleep(1300); } for (let i = 0; i < 8; i++) { swipe(540, 1100, 540, 1850, 700); await sleep(1300); } return {}; }, { wait: 1000 });
 shot('path-top-after-scroll');
+await guidebook('path-course-guidebook');
+await picker('path-course-picker', true);
 await tapText('path-course-jump', ['Jump', 'JUMP'], { ymin: 300 });
 await step('path-course-jump-back', 'key', key('KEYCODE_BACK'));
 await tapText('path-jump-leave', ['Quit', 'Leave', 'End', 'QUIT', 'LEAVE', 'END'], { ymin: 1000 });
 await step('path-memorise', 'route', async () => { await run(`localStorage.setItem('courseNow', 'memorise'); dispatchEvent(new Event('course-changed')); location.hash = '#/goals'; setTimeout(() => { location.hash = '#/learn'; }, 400)`); return { route: 'memorise path' }; }, { wait: 3500 });
+await guidebook('path-memorise-guidebook');
+await picker('path-memorise-picker', false);
 await step('path-memorise-scroll', 'swipe', async () => { for (let i = 0; i < 6; i++) { swipe(540, 1900, 540, 1150, 700); await sleep(1300); } return {}; }, { wait: 1000 });
 await tapText('path-memorise-jump', ['Jump', 'JUMP'], { ymin: 300 });
 await step('path-memorise-jump-back', 'key', key('KEYCODE_BACK'));
