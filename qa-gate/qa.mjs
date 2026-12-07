@@ -18,6 +18,8 @@ const steps = [];
 let phase = '', cur = '';
 const save = () => fs.writeFileSync(`${OUT}/steps.json`, JSON.stringify(steps, null, 1));
 const alive = () => !!shq(`adb shell pidof ${PKG}`);
+process.on('uncaughtException', (e) => { log(`!! uncaught: ${e?.stack ?? e}`); });
+process.on('unhandledRejection', (e) => { log(`!! unhandled: ${e?.stack ?? e}`); });
 
 // —— the WebView over DevTools ——
 let ws = null, id = 0, rate = RATE;
@@ -120,7 +122,8 @@ async function step(name, kind, act, o = {}) {
   await run('globalThis.__uiAt = 0');
   const p0 = await run('performance.now()');
   const t0 = Date.now();
-  const info = (await act()) ?? {};
+  let info = {};
+  try { info = (await act()) ?? {}; } catch (e) { log(`!! ${name}: ${e}`); }
   const ui = await waitUi(t0, o.uiWait ?? 3000);
   const show = p0 != null ? await run(`(() => { const h = (window.__calls || []).find((c) => c[2] >= ${p0} && ((c[0] === 'NativeUi' && c[1] === 'show') || (c[0] === 'Moment' && c[1] === 'play'))); return h ? Math.round(h[2] - ${p0}) : 0; })()`) : 0;
   await sleep(o.wait ?? 2500);
@@ -132,10 +135,10 @@ async function step(name, kind, act, o = {}) {
   save();
   log(`${phase} ${name}: ui ${ui || '-'} ms, show ${show || '-'} ms${ok ? '' : ' CRASH'}`);
 }
-const tap = (x, y) => () => { sh(`adb shell input tap ${Math.round(x)} ${Math.round(y)}`); return { x: Math.round(x), y: Math.round(y) }; };
+const tap = (x, y) => () => { shq(`adb shell input tap ${Math.round(x)} ${Math.round(y)}`); return { x: Math.round(x), y: Math.round(y) }; };
 const route = (h) => () => { void run(`location.hash = '${h}'`); return { route: h }; };
 const hook = (n) => () => { void run(`globalThis.__check && globalThis.__check.run(${JSON.stringify(n)})`); return { hook: n }; };
-const key = (k) => () => { sh(`adb shell input keyevent ${k}`); return { key: k }; };
+const key = (k) => () => { shq(`adb shell input keyevent ${k}`); return { key: k }; };
 const swipe = (x1, y1, x2, y2, ms = 600) => shq(`adb shell input swipe ${x1} ${y1} ${x2} ${y2} ${ms}`);
 
 // —— reading the screen: tesseract on the picture and on its negative ——
@@ -248,7 +251,6 @@ const logcat = spawn('sh', ['-c', `adb logcat -c; adb logcat -v time NativeUiChe
 phase = 'setup';
 for (const s of ['system show_touches 1', 'global window_animation_scale 1', 'global transition_animation_scale 1', 'global animator_duration_scale 1', 'global hide_error_dialogs 1']) shq(`adb shell settings put ${s}`);
 shq('adb shell svc power stayon true');
-log('launcher off: ' + shq('adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher'));
 shq('adb shell settings put global anr_show_background 0');
 /** The app's own page is up (not the WebView's first blank page): localStorage written before this goes nowhere. */
 async function ready(ms = 40000) {
