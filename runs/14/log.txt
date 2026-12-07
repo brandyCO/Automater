@@ -1,0 +1,49 @@
+origin https://localhost
+flags after restart 1: undefined
+flags after restart 2: undefined
+flags after restart 3: undefined
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[127.18750476837158,2234],"goals":[333.59375381469727,2234],"learn":[540.0000343322754,2234],"ranks":[746.4062690734863,2234],"me":[952.8125038146973,2234]},"BACK":[108,218]}
+state before cold: undefined
+!! cold-tab-goals: the app is not running (crash?)
+cold cold-tab-goals: ui - ms, show - ms CRASH
+!! cold-tab-learn: the app is not running (crash?)
+cold cold-tab-learn: ui - ms, show - ms CRASH
+cold cold-tab-ranks: ui - ms, show 2186 ms
+cold cold-tab-me: ui - ms, show - ms
+cold cold-tab-read: ui - ms, show - ms
+cold warm-tab-goals: ui - ms, show 69 ms
+cold warm-tab-learn: ui 280 ms, show 50 ms
+cold warm-tab-ranks: ui 1141 ms, show 385 ms
+cold warm-tab-me: ui 1350 ms, show 532 ms
+cold warm-tab-read: ui - ms, show - ms
+back back-goals: ui - ms, show 37 ms
+back back-sheet-open: ui 1608 ms, show 93 ms
+back back-sheet-close: ui - ms, show - ms
+FAIL back back-sheet: sheet + back -> #/s/1/1
+back back-pushed-open: ui 218 ms, show 66 ms
+back back-pushed-back: ui - ms, show - ms
+FAIL back back-pushed: Goals -> streak screen -> back -> #/me/streak
+back back-from-ranks-open: ui - ms, show - ms
+back back-from-ranks: ui - ms, show - ms
+FAIL back back-from-ranks-home: ranks + back -> #/me/streak
+back back-from-me-open: ui - ms, show - ms
+back back-from-me: ui - ms, show - ms
+FAIL back back-from-me-home: me + back -> #/me/streak
+back back-from-learn-open: ui - ms, show - ms
+back back-from-learn: ui - ms, show - ms
+FAIL back back-from-learn-home: learn + back -> #/me/streak
+back back-from-goals-open: ui - ms, show - ms
+back back-from-goals: ui - ms, show - ms
+FAIL back back-from-goals-home: goals + back -> #/me/streak
+back back-switch-goals: ui - ms, show - ms
+back back-switch-ranks: ui - ms, show - ms
+back back-switch-me: ui - ms, show - ms
+back back-switch-learn: ui - ms, show - ms
+back back-switch-ranks: ui - ms, show - ms
+back back-after-switches: ui - ms, show - ms
+FAIL back back-no-walk-through-tabs: 5 tab switches + back -> #/me/streak
+back back-home-exit: ui - ms, show - ms
+FAIL back back-home-leaves-app: home + back -> focus mCurrentFocus=Window{2868c76 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}
+  mCurrentFocus=Window{8420571 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+state before moments: undefined
+done
