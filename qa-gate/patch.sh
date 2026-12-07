@@ -19,10 +19,10 @@ Object.assign(CHECKS, {
     (window as any).__qaDelay = { pull: 3000, push: 8000 };
     const s = await import('./cloud/sync');
     const f = await import('./ui/firstScreen');
-    const wb: any = ((window as any).__wb = { t0: 0, ev: [] as unknown[] });
+    const wb: any = ((window as any).__wb = { t0: performance.now(), ev: [] as unknown[] });
     s.onSyncStatus((st: any) => wb.ev.push([Math.round(performance.now() - wb.t0), st.state, st.first]));
     void f.welcomeBack();
-    setTimeout(() => { wb.t0 = performance.now(); void s.syncNow(); }, 300);
+    setTimeout(() => void s.syncNow(), 300);
   },
   'qa:theme-gold': () => import('./ui/theme').then((m) => m.setTheme('gold')),
   'qa:theme-ocean': () => import('./ui/theme').then((m) => m.setTheme('ocean')),

@@ -147,7 +147,7 @@ const tab = (t) => async () => {
   if (/^#\/s\//.test(h ?? '') && !barsUp()) { log(`(reader bars hidden before the ${t} tab: page tap to show them)`); shq('adb shell input tap 540 1250'); await sleep(1800); }
   return tap(...TAB[t])();
 };
-const greenBtn = (name, ymin, ymax) => { const f = shot(name); const v = shq(`python3 ${new URL('.', import.meta.url).pathname}greenbtn.py ${f} ${ymin ?? ''} ${ymax ?? ''}`).trim().split(' ').map(Number); return v.length === 2 && v[1] ? v : null; };
+const greenBtn = (name, ymin, ymax, mode = 'green') => { const f = shot(name); const v = shq(`python3 ${new URL('.', import.meta.url).pathname}greenbtn.py ${f} ${ymin ?? 1440} ${ymax ?? 2340} ${mode}`).trim().split(' ').map(Number); return v.length === 2 && v[1] ? v : null; };
 const barsUp = () => { const f = shot('_bars'); const v = shq(`python3 -c "import numpy as n;from PIL import Image as I;a=n.asarray(I.open('${f}').convert('L'),dtype=n.float32);y=${Math.round(TAB.read?.[1] ?? 2234)};print(round(float(a[y-60:y+60,40:-40].std()),1))"`); return Number(v) > 15; };
 const tap = (x, y) => () => { shq(`adb shell input tap ${Math.round(x)} ${Math.round(y)}`); return { x: Math.round(x), y: Math.round(y) }; };
 const route = (h) => () => { void run(`location.hash = '${h}'`); return { route: h }; };
@@ -194,6 +194,28 @@ async function tapText(name, wants, o = {}) {
 
 
 let picked = false;
+const inApp = () => /ayahstudio/.test(shq('adb shell dumpsys window | grep mCurrentFocus'));
+async function scrollFind(name, wants, o = {}) {
+  for (let i = 0; i <= (o.swipes ?? 4); i++) {
+    const w = ocr(`${name}-${i}`);
+    for (const want of [].concat(wants)) { const at = find(w, want, o); if (at) return at; }
+    swipe(540, 1800, 540, 1000, 500); await sleep(1300);
+  }
+  return null;
+}
+async function scrollTap(name, wants, o = {}) {
+  if (ONLY.length && !ONLY.includes(phase)) return false;
+  const at = await scrollFind(name, wants, o);
+  if (!at) { steps.push({ name, phase, kind: 'missing', want: wants }); save(); log(`?? ${phase} ${name}: none of ${JSON.stringify(wants)} after scrolling`); return false; }
+  await step(name, 'tap', tap(...at), o); steps[steps.length - 1].text = String(wants); save(); return true;
+}
+// A note's Continue (white on teal: OCR misses it): by words, else by the colour of the button.
+async function noteContinue(name) {
+  if (ONLY.length && !ONLY.includes(phase)) return false;
+  const w = ocr(name), at = find(w, 'CONTINUE', { ymin: 1500 }) || find(w, 'Continue', { ymin: 1500 }) || greenBtn(`${name}-btn`, 1900, 2340, 'accent');
+  if (!at) { steps.push({ name, phase, kind: 'missing', want: ['Continue'] }); save(); return false; }
+  await step(name, 'tap', tap(...at)); return true;
+}
 function check(name, ok, note) { if (ONLY.length && !ONLY.includes(phase)) return; steps.push({ name, phase, kind: 'check', ok, note }); save(); log(`${ok ? 'PASS' : 'FAIL'} ${phase} ${name}: ${note}`); }
 /** Taps every quest row it can read on this screen; each must open where the quest is done (never stay on Goals). */
 async function questNav(name, back) {
@@ -327,16 +349,23 @@ for (const t of ORDER) await step(`warm-tab-${t}`, 'tap', tab(t));
 // 2. Goals: the three sides, today's hifz +N, the rival card, a quest.
 phase = 'goals';
 await step('goals-open', 'tap', tab('goals'));
-await tapText('goals-week', ['week', 'Week']);
-await tapText('goals-challenges', ['Challenges', 'Challenge']);
-shot('goals-challenges-view');
-const toChallenges = async () => { await step('goals-reopen', 'tap', tab('goals')); await tapText('goals-challenges-again', ['Challenges', 'Challenge']); };
-await questNav('goals-challenge-quest', toChallenges);
-await step('goals-open-2', 'tap', tab('goals'));
-await tapText('goals-today', ['Today']);
-await tapText('goals-hifz-plus', ['+3', '+1', '+2', '+4', '+5'], { ymin: 400, ymax: 2050 });
 if (!ONLY.length || ONLY.includes(phase)) { for (let i = 1; i <= 3; i++) { swipe(540, 1800, 540, 900); await sleep(1500); shot(`goals-scrolled-${i}`); } }
-await questNav('goals-today-quest', async () => { await step('goals-reopen-today', 'tap', tab('goals')); });
+// Each goal's button opens where the goal is done (Read -> the mushaf, Count -> tasbih, Go -> new ayat), and back returns.
+for (const [k, words] of [['read', ['Read']], ['count', ['Count']], ['go', ['Go']]]) {
+  if (ONLY.length && !ONLY.includes(phase)) break;
+  await step(`goals-top-${k}`, 'route', route('#/goals'), { wait: 1500 });
+  swipe(540, 800, 540, 2000, 200); swipe(540, 800, 540, 2000, 200); await sleep(1000);
+  const before = await run('location.hash'), c0 = await run('(window.__calls || []).length');
+  if (await scrollTap(`goals-${k}`, words, { ymin: 300, ymax: 2100, wait: 2500 })) {
+    const after = await run('location.hash'), calls = await run(`(window.__calls || []).slice(${c0 ?? 0}).map((c) => c[0] + '.' + c[1]).join(' ')`);
+    check(`goals-${k}-goes`, after !== before || /show|play/.test(calls ?? ''), `${k}: ${before} -> ${after} [${(calls ?? '').slice(0, 160)}]`);
+    if (k === 'count') { shot('goals-tasbih'); ocr('goals-tasbih'); }
+    await step(`goals-${k}-back`, 'key', key('KEYCODE_BACK'), { wait: 2000 });
+    const h = inApp() ? await run('location.hash') : 'LEFT THE APP';
+    check(`goals-${k}-back-to-goals`, /goals/.test(h ?? ''), `${k} + back -> ${h}`);
+    if (!inApp()) await start(rate, 6000);
+  }
+}
 
 // 3. Ranks: its tabs, then the own row (must open the same profile as Me).
 phase = 'ranks';
@@ -351,9 +380,10 @@ await step('ranks-own-back', 'key', key('KEYCODE_BACK'));
 phase = 'me';
 await step('me-open', 'tap', tab('me'));
 if (!ONLY.length || ONLY.includes(phase)) { for (let i = 1; i <= 2; i++) { swipe(540, 1800, 540, 900); await sleep(1500); shot(`me-scrolled-${i}`); } swipe(540, 700, 540, 2000, 300); swipe(540, 700, 540, 2000, 300); await sleep(1000); }
-if (!await tapText('me-room', ['Room', 'room'])) await step('me-room-route', 'route', route('#/me/room'));
+if (!await scrollTap('me-room', ['Room', 'room'], { ymin: 300, ymax: 2100 })) await step('me-room-route', 'route', route('#/me/room'));
 await step('me-room-back', 'key', key('KEYCODE_BACK'));
-if (!await tapText('me-wardrobe', ['Wardrobe', 'wardrobe', 'Outfits'])) await step('me-wardrobe-route', 'route', route('#/me/wardrobe'));
+await step('me-open-w', 'tap', tab('me'));
+if (!await scrollTap('me-wardrobe', ['Wardrobe', 'wardrobe', 'Outfits'], { ymin: 300, ymax: 2100 })) await step('me-wardrobe-route', 'route', route('#/me/wardrobe'));
 await step('me-wardrobe-back', 'key', key('KEYCODE_BACK'));
 phase = 'shop';
 await step('me-open-2', 'tap', tab('me'));
@@ -385,7 +415,7 @@ if (!ONLY.length || ONLY.includes(phase)) {
   let h = await back('back-sheet-close');
   check('back-sheet', /goals/.test(h), `Goals -> duel sheet -> back -> ${h}`);
   // Tasbih the way a user opens it: the dhikr goal's Count on Goals.
-  if (await tapText('back-tasbih-open', ['Count', 'COUNT'], { ymin: 300 })) {
+  if (await scrollTap('back-tasbih-open', ['Count', 'COUNT'], { ymin: 300, ymax: 2100 })) {
     await sleep(2000); shot('back-tasbih-screen'); ocr('back-tasbih-screen');
     h = await back('back-tasbih-close');
     check('back-tasbih', /goals/.test(h), `Goals -> tasbih (Count) -> back -> ${h}`);
@@ -497,9 +527,9 @@ if (await tapText('lesson-open', ['START', 'Start', 'Continue', 'CONTINUE'])) {
 phase = 'notes';
 await step('goals-for-notes', 'tap', tab('goals'));
 await step('note-short', 'hook', hook('qa:toast'));
-await tapText('note-continue', ['Continue', 'CONTINUE']);
+await noteContinue('note-continue');
 await step('note-long', 'hook', hook('qa:toast-long'));
-await tapText('note-long-continue', ['Continue', 'CONTINUE']);
+await noteContinue('note-long-continue');
 
 // 8b. Welcome back after sign-in with the first sync pending (Marwan 7 Dec: it sat waiting). Shows at once (marker
 // breathing, star turning, "Bringing your progress"), Continue dim and dead, then their character + rows + Continue lit
@@ -507,6 +537,7 @@ await tapText('note-long-continue', ['Continue', 'CONTINUE']);
 phase = 'welcome';
 if (!ONLY.length || ONLY.includes(phase)) {
   let still = [];
+  await step('welcome-goals', 'route', route('#/goals'), { wait: 1500 });
   await step('welcome-back', 'hook', async () => {
     hook('qa:welcome-back')();
     await sleep(900); const f1 = shot('welcome-wait-1');
@@ -616,6 +647,8 @@ const DIR = new URL('.', import.meta.url).pathname;
 const lum = (...f) => { try { return JSON.parse(shq(`python3 ${DIR}lum.py ${f.join(' ')}`)); } catch { return []; } };
 phase = 'decor';
 if (!ONLY.length || ONLY.includes(phase)) {
+  await run(`localStorage.setItem('rankFigure', '02011010001000')`); await sleep(9000);
+  await start(rate, 10000);
   await step('room-open', 'route', route('#/me/room'), { wait: 4500 });
   for (const [name, words] of [['wall', ['Wall']], ['floor', ['Floor']], ['view', ['Window', 'view']], ['rug', ['Rug']], ['seat', ['Seating']]]) {
     let w = ocr(`room-dock-${name}`);
