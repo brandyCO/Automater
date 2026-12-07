@@ -1,0 +1,73 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[127.18750476837158,2234],"goals":[333.59375381469727,2234],"learn":[540.0000343322754,2234],"ranks":[746.4062690734863,2234],"me":[952.8125038146973,2234]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+path path-open: ui 11491 ms, show - ms
+path path-scroll: ui 36400 ms, show - ms
+path path-course-guidebook: ui 1336 ms, show 1256 ms
+FAIL path path-course-guidebook-opens: book button -> guidebook sheet
+path path-course-guidebook-close: ui 1533 ms, show 1399 ms
+path path-course-picker: ui 979 ms, show 832 ms
+path path-course-picker-topics-tap: ui 1505 ms, show 1226 ms
+PASS path path-course-picker-topics-opens: Topics row -> #/learn/c/arbain/topics
+path path-course-picker-back: ui 933 ms, show 108 ms
+?? path path-course-jump: none of ["Jump","JUMP"] on screen (ocr/path-course-jump.txt)
+path path-course-jump-back: ui - ms, show - ms
+?? path path-jump-leave: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/path-jump-leave.txt)
+path path-memorise: ui 332 ms, show 69 ms
+path path-memorise-guidebook: ui - ms, show 562 ms
+PASS path path-memorise-guidebook-opens: book button -> guidebook sheet
+path path-memorise-guidebook-close: ui - ms, show - ms
+path path-memorise-picker: ui 1548 ms, show 1183 ms
+PASS path path-memorise-picker-no-topics: no Topics row on Memorise
+path path-memorise-picker-back: ui 427 ms, show 113 ms
+path path-memorise-scroll: ui 13602 ms, show - ms
+path path-memorise-jump: ui 1288 ms, show - ms
+path path-memorise-jump-back: ui - ms, show - ms
+?? path path-memorise-jump-leave: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/path-memorise-jump-leave.txt)
+lesson player-start: ui - ms, show 2069 ms
+lesson path-open-playing: ui 1165 ms, show 727 ms
+lesson lesson-open: ui 6433 ms, show - ms
+FAIL lesson lesson-1-coachmark-button-clear: the coachmark button is not visible as a whole (under the player bar?)
+lesson lesson-1-option: ui 1093 ms, show - ms
+FAIL lesson lesson-2-coachmark-button-clear: the coachmark button is not visible as a whole (under the player bar?)
+lesson lesson-2-option: ui 882 ms, show - ms
+lesson lesson-3-option: ui 1067 ms, show - ms
+lesson lesson-4-option: ui 1168 ms, show - ms
+lesson lesson-5-option: ui 1446 ms, show 1021 ms
+lesson lesson-6-intro-continue: ui - ms, show - ms
+lesson lesson-7-green-button: ui - ms, show - ms
+lesson lesson-8-option: ui - ms, show - ms
+lesson lesson-9-green-button: ui - ms, show 1027 ms
+lesson lesson-10-report: ui - ms, show - ms
+PASS lesson lesson-10-report-opens: the report sheet opened
+lesson lesson-10-report-reason: ui - ms, show - ms
+lesson lesson-10-report-send: ui - ms, show - ms
+PASS lesson lesson-10-report-sent: Send reached send_report
+lesson lesson-11-option: ui - ms, show - ms
+lesson lesson-12-option: ui - ms, show - ms
+lesson lesson-13-option: ui - ms, show - ms
+lesson lesson-14-option: ui - ms, show - ms
+lesson lesson-15-option: ui - ms, show - ms
+lesson lesson-16-option: ui - ms, show - ms
+lesson lesson-leave: ui 496 ms, show 62 ms
+?? lesson lesson-leave-confirm: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/lesson-leave-confirm.txt)
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+(reader bars hidden before the goals tab: page tap to show them)
+moments goals-before-moments: ui 9142 ms, show 1419 ms
+moments duel-sheet: ui 13696 ms, show 13435 ms
+moments duel-quest-pages: ui 485 ms, show - ms
+PASS moments duel-quest-pages-goes: "pages" (pages): #/goals -> #/s/1/1 [Mushaf.arm Mushaf.fonts Mushaf.draw Mushaf.arm Mushaf.draw Mushaf.draw]
+moments duel-reopen: ui 551 ms, show 242 ms
+moments duel-quest-listen: ui - ms, show - ms
+FAIL moments duel-quest-listen-goes: "Listen" (listen): #/s/1/1 -> #/s/1/1 [Mushaf.paper Mushaf.arm Mushaf.draw Mushaf.arm Mushaf.draw Mushaf.draw]
+moments duel-reopen: ui 460 ms, show 286 ms
+moments duel-quest-lessons: ui - ms, show - ms
+FAIL moments duel-quest-lessons-goes: "lesson" (lessons): #/s/1/1 -> #/s/1/1 [Mushaf.arm Mushaf.paper Mushaf.paper Mushaf.draw Mushaf.draw Mushaf.draw]
+moments duel-reopen: ui 597 ms, show 395 ms
+moments duel-close: ui - ms, show - ms
+moments streak-moment: ui - ms, show 3032 ms
+moments streak-close: ui - ms, show - ms
+moments gift-calendar: ui - ms, show 926 ms
+moments gift-calendar-close: ui - ms, show - ms
+!! EMULATOR DOWN during moments/harvest-moment
