@@ -562,34 +562,6 @@ if (!ONLY.length || ONLY.includes(phase)) {
 }
 
 // 9. Moments: a chest opened by a tap, the duel, a second chest in the same session, streak, gift calendar.
-phase = 'moments';
-log(`state before moments: ${await run(flagState)}`);
-if (!ONLY.length || ONLY.includes(phase)) await start(rate, 12000);
-await step('goals-before-moments', 'tap', tab('goals'));
-async function chest(name) {
-  await step(`${name}-show`, 'hook', hook('moment:chest'), { wait: 6000 });
-  if (ONLY.length && !ONLY.includes(phase)) return;
-  const w = ocr(`${name}-hint`), at = find(w, 'chest') || find(w, 'tapping') || find(w, 'Keep') || find(w, 'Tap');
-  const y = at ? Math.max(450, Math.round(at[1] - 540)) : 830;
-  await step(`${name}-taps`, 'tap', async () => { for (let i = 0; i < 6; i++) { shq(`adb shell input tap 540 ${y}`); await sleep(300); } return { x: 540, y }; }, { wait: 6000 });
-  await tapText(`${name}-continue`, ['Continue', 'CONTINUE', 'Claim', 'CLAIM', 'Collect', 'COLLECT']);
-}
-// Every other moment first: opening a chest crashed the emulator's graphics process in runs 19 and 22, so chests go last.
-await step('duel-sheet', 'hook', hook('sheet:duel'), { wait: 3000 });
-if (!ONLY.length || ONLY.includes(phase)) { swipe(540, 1900, 540, 1100); await sleep(1500); shot('duel-sheet-scrolled'); swipe(540, 900, 540, 2000, 300); await sleep(800); }
-await questNav('duel-quest', async () => { await step('duel-reopen', 'hook', hook('sheet:duel'), { wait: 2500 }); });
-await step('duel-close', 'key', key('KEYCODE_BACK'));
-await step('streak-moment', 'hook', hook('moment:streak'), { wait: 4000 });
-await step('streak-close', 'key', key('KEYCODE_BACK'));
-await step('gift-calendar', 'hook', hook('sheet:week-gifts'), { wait: 3000 });
-await step('gift-calendar-close', 'key', key('KEYCODE_BACK'));
-await step('harvest-moment', 'hook', hook('qa:harvest'), { wait: 5000 });
-await tapText('harvest-continue', ['Continue', 'CONTINUE', 'Collect', 'COLLECT', 'Claim', 'CLAIM']);
-await step('medal-moment', 'hook', hook('moment:medal'), { wait: 4000 });
-await step('medal-close', 'key', key('KEYCODE_BACK'));
-await step('streak-moment-2', 'hook', hook('moment:streak'), { wait: 4000 });
-await step('streak-close-2', 'key', key('KEYCODE_BACK'));
-
 // 10. Mushaf while listening: tab bar stays, a page tap hides / shows both bars together, media notification, away bar.
 // 10a. Read cold, the reader first (20141e62): 10 taps on the page at 6x (single, fast doubles, one mid page turn);
 // the title bar and the tab bar must come and go together every time (bars.py compares the bands).
@@ -809,10 +781,40 @@ if (!ONLY.length || ONLY.includes(phase)) {
   for (const [n, h] of [['goals', '#/goals'], ['learn', '#/learn'], ['ranks', '#/ranks'], ['me', '#/me'], ['news', '#/news'], ['notifications', '#/notifications'], ['read', '#/s/2'], ['room', '#/me/room'], ['wardrobe', '#/me/wardrobe']]) await step(`ar-${n}`, 'route', route(h));
   await step('ar-shop', 'hook', hook('sheet:shop'));
   await step('ar-note', 'hook', hook('qa:toast'));
-  await run(`localStorage.setItem('uiLang', 'en')`);
+  await run(`localStorage.setItem('uiLang', 'en')`); await sleep(9000);
 }
 
 fs.writeFileSync(`${OUT}/vibrations.txt`, shq('adb shell dumpsys vibrator_manager'));
+// Moments near the end: the emulator's software GPU went down at native moments (runs 19, 22, 28).
+phase = 'moments';
+log(`state before moments: ${await run(flagState)}`);
+if (!ONLY.length || ONLY.includes(phase)) await start(rate, 12000);
+await step('goals-before-moments', 'tap', tab('goals'));
+async function chest(name) {
+  await step(`${name}-show`, 'hook', hook('moment:chest'), { wait: 6000 });
+  if (ONLY.length && !ONLY.includes(phase)) return;
+  const w = ocr(`${name}-hint`), at = find(w, 'chest') || find(w, 'tapping') || find(w, 'Keep') || find(w, 'Tap');
+  const y = at ? Math.max(450, Math.round(at[1] - 540)) : 830;
+  await step(`${name}-taps`, 'tap', async () => { for (let i = 0; i < 6; i++) { shq(`adb shell input tap 540 ${y}`); await sleep(300); } return { x: 540, y }; }, { wait: 6000 });
+  await tapText(`${name}-continue`, ['Continue', 'CONTINUE', 'Claim', 'CLAIM', 'Collect', 'COLLECT']);
+}
+// Every other moment first: opening a chest crashed the emulator's graphics process in runs 19 and 22, so chests go last.
+await step('duel-sheet', 'hook', hook('sheet:duel'), { wait: 3000 });
+if (!ONLY.length || ONLY.includes(phase)) { swipe(540, 1900, 540, 1100); await sleep(1500); shot('duel-sheet-scrolled'); swipe(540, 900, 540, 2000, 300); await sleep(800); }
+await questNav('duel-quest', async () => { await step('duel-reopen', 'hook', hook('sheet:duel'), { wait: 2500 }); });
+await step('duel-close', 'key', key('KEYCODE_BACK'));
+await step('streak-moment', 'hook', hook('moment:streak'), { wait: 4000 });
+await noteContinue('streak-close');
+await step('gift-calendar', 'hook', hook('sheet:week-gifts'), { wait: 3000 });
+await step('gift-calendar-close', 'key', key('KEYCODE_BACK'));
+await step('harvest-moment', 'hook', hook('qa:harvest'), { wait: 5000 });
+await tapText('harvest-continue', ['Continue', 'CONTINUE', 'Collect', 'COLLECT', 'Claim', 'CLAIM']);
+await step('medal-moment', 'hook', hook('moment:medal'), { wait: 4000 });
+await noteContinue('medal-close');
+await step('streak-moment-2', 'hook', hook('moment:streak'), { wait: 4000 });
+await noteContinue('streak-close-2');
+
+
 // Chests at the very end: opening one crashed the emulator's graphics process in runs 19 and 22.
 phase = 'moments';
 if ((!ONLY.length || ONLY.includes('moments')) && process.env.QA_CHESTS !== '0') { await start(rate, 8000); await step('goals-before-chests', 'tap', tab('goals')); await chest('chest-1'); await chest('chest-2'); }
