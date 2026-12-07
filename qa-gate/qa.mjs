@@ -250,9 +250,24 @@ for (const s of ['system show_touches 1', 'global window_animation_scale 1', 'gl
 shq('adb shell svc power stayon true');
 log('launcher off: ' + shq('adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher'));
 shq('adb shell settings put global anr_show_background 0');
+/** The app's own page is up (not the WebView's first blank page): localStorage written before this goes nowhere. */
+async function ready(ms = 40000) {
+  for (let i = 0; i < ms / 250; i++) { const v = await run(`location.protocol.startsWith('http') && document.readyState === 'complete' ? location.origin : ''`); if (v) return v; await sleep(250); }
+  return '';
+}
+const setFlags = `(() => { for (const [k, v] of Object.entries(${JSON.stringify({ ...FLAGS, uiLang: 'en' })})) localStorage.setItem(k, v); localStorage.removeItem('obProgress'); return 1; })()`;
+const flagState = `[localStorage.getItem('onboarded'), localStorage.getItem('qaFake'), localStorage.getItem('appCheck'), Object.keys(localStorage).filter((k) => k.startsWith('sb-')).join(','), localStorage.getItem('theme')].join('|')`;
 await start(1);
-await run(`(() => { for (const [k, v] of Object.entries(${JSON.stringify({ ...FLAGS, uiLang: 'en' })})) localStorage.setItem(k, v); localStorage.removeItem('obProgress'); })()`);
-await start(1, 45000); // the first start after install: everything made once
+log(`origin ${await ready()}`);
+for (let k = 0; k < 3; k++) {
+  await sleep(3000);
+  await run(setFlags);
+  await start(1); await ready(); await sleep(4000);
+  const st = await run(flagState);
+  log(`flags after restart ${k + 1}: ${st}`);
+  if (/^1\|1\|1\|sb-/.test(st ?? '')) break;
+}
+await sleep(40000); // the first start after install: everything made once
 shot('setup-first-screen');
 const geo = await run(`(() => { const p = document.createElement('div'); p.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top)'; document.body.append(p); const t = parseFloat(getComputedStyle(p).paddingTop) || 0; p.remove();
   const bars = [...document.querySelectorAll('nav.tabbar')].filter((n) => !n.closest('.screen-kept, .screen-warm') && n.getClientRects().length);
@@ -273,6 +288,7 @@ fs.writeFileSync(`${OUT}/geometry.json`, JSON.stringify({ geo, off, TAB, BACK },
 
 // 1. Cold starts, then every tab right after a start (cold) and again (warm), with real taps on the tab bar.
 phase = 'cold';
+log(`state before cold: ${await run(flagState)}`);
 for (const k of [1, 2]) {
   if (ONLY.length && !ONLY.includes(phase)) break;
   cur = `cold-start-${k}`;
@@ -418,6 +434,7 @@ await tapText('note-long-continue', ['Continue', 'CONTINUE']);
 
 // 9. Moments: a chest opened by a tap, the duel, a second chest in the same session, streak, gift calendar.
 phase = 'moments';
+log(`state before moments: ${await run(flagState)}`);
 if (!ONLY.length || ONLY.includes(phase)) await start(rate, 12000);
 await step('goals-before-moments', 'tap', tap(...TAB.goals));
 await step('chest-1-show', 'hook', hook('moment:chest'), { wait: 1500 });
