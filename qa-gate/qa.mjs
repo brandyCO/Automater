@@ -468,10 +468,19 @@ await step('mushaf-play', 'hook', hook('qa:play'), { wait: 6000 });
 await step('mushaf-tap-hide', 'tap', tap(540, 1250), { wait: 2000 });
 await step('mushaf-tap-show', 'tap', tap(540, 1250), { wait: 2000 });
 if (!ONLY.length || ONLY.includes(phase)) {
-  shq('adb shell cmd statusbar expand-notifications'); await sleep(2500); shot('media-notification'); shq('adb shell cmd statusbar collapse'); await sleep(1500);
+  shq('adb shell cmd statusbar expand-notifications'); await sleep(2500); shot('media-card-no-character'); shq('adb shell cmd statusbar collapse'); await sleep(1500);
 }
 await step('player-away-goals', 'tap', tap(...TAB.goals), { wait: 2500 });
 await tapText('back-to-recitation', ['recitation', 'Back', 'Return', 'page'], { ymin: 1500 });
+// The media card with the user's own character as its cover (92cc2477): a character saved, the app started again, Listen.
+if (!ONLY.length || ONLY.includes(phase)) {
+  log(`character before: ${await run(`localStorage.getItem('rankFigure')`)}`);
+  await run(`localStorage.setItem('rankFigure', '02011010001000')`); await sleep(9000);
+  await start(rate, 10000);
+  await step('media-play-with-character', 'hook', hook('qa:play'), { wait: 7000 });
+  shq('adb shell cmd statusbar expand-notifications'); await sleep(2500); shot('media-card-with-character'); shq('adb shell cmd statusbar collapse'); await sleep(1500);
+  log(`character after: ${await run(`localStorage.getItem('rankFigure')`)}`);
+}
 
 // 11. Offline: a fresh start with no network, every main tab.
 phase = 'offline';
