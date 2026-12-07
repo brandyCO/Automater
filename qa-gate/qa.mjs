@@ -147,6 +147,7 @@ const tab = (t) => async () => {
   if (/^#\/s\//.test(h ?? '') && !barsUp()) { log(`(reader bars hidden before the ${t} tab: page tap to show them)`); shq('adb shell input tap 540 1250'); await sleep(1800); }
   return tap(...TAB[t])();
 };
+const greenBtn = (name, ymin, ymax) => { const f = shot(name); const v = shq(`python3 ${new URL('.', import.meta.url).pathname}greenbtn.py ${f} ${ymin ?? ''} ${ymax ?? ''}`).trim().split(' ').map(Number); return v.length === 2 && v[1] ? v : null; };
 const barsUp = () => { const f = shot('_bars'); const v = shq(`python3 -c "import numpy as n;from PIL import Image as I;a=n.asarray(I.open('${f}').convert('L'),dtype=n.float32);y=${Math.round(TAB.read?.[1] ?? 2234)};print(round(float(a[y-60:y+60,40:-40].std()),1))"`); return Number(v) > 15; };
 const tap = (x, y) => () => { shq(`adb shell input tap ${Math.round(x)} ${Math.round(y)}`); return { x: Math.round(x), y: Math.round(y) }; };
 const route = (h) => () => { void run(`location.hash = '${h}'`); return { route: h }; };
@@ -440,7 +441,13 @@ if (await tapText('lesson-open', ['START', 'Start', 'Continue', 'CONTINUE'])) {
     const words = ocr(`lesson-${k}`);
     const all = words.map((w) => w.t).join(' ');
     // Marwan 7 Dec: progress bar, character and question stay put; a long hadith scrolls on its own, the options on their own.
-    if (!layoutDone && /hadith/i.test(all) && /\?/.test(all) && words.filter((w) => w.y > 500 && w.y < 2000).length > 40) { layoutDone = true; await layoutCheck(`lesson-${k}`, words); continue; }
+    // The lesson's intro (goal, the character's lines) and any coachmark: their Continue (OCR misses white on green).
+    if (/Goal|questions in this|This is your path|This card shows/i.test(all) && !find(words, 'Check', { ymin: 1500 })) {
+      if (/This is your path|This card shows/i.test(all)) { shot(`lesson-${k}-coachmark`); const cb = greenBtn(`lesson-${k}-coach-btn`, 900, 2150); check(`lesson-${k}-coachmark-button-clear`, !!cb, cb ? 'the coachmark button is fully visible' : 'the coachmark button is not visible as a whole (under the player bar?)'); }
+      const gb = find(words, 'CONTINUE') || find(words, 'Continue') || greenBtn(`lesson-${k}-btn`, 900);
+      if (gb) { await step(`lesson-${k}-intro-continue`, 'tap', tap(...gb), { wait: 2000 }); continue; }
+    }
+    if (!layoutDone && !/Goal|questions in this/i.test(all) && /hadith/i.test(all) && /\?/.test(all) && words.filter((w) => w.y > 500 && w.y < 2000).length > 40) { layoutDone = true; await layoutCheck(`lesson-${k}`, words); continue; }
     const rep = find(words, 'Report', { ymin: 1200 });
     if (rep && !reported) {
       reported = true;
@@ -472,6 +479,8 @@ if (await tapText('lesson-open', ['START', 'Start', 'Continue', 'CONTINUE'])) {
     const cont = find(words, 'Continue', { ymin: 1500 }) || find(words, 'CONTINUE', { ymin: 1500 }) || find(words, 'Got', { ymin: 1500 });
     const chk = find(words, 'Check', { ymin: 1500 }) || find(words, 'CHECK', { ymin: 1500 });
     if (cont) { picked = false; await step(`lesson-${k}-continue`, 'tap', tap(...cont)); continue; }
+    const gbtn = !chk && picked ? greenBtn(`lesson-${k}-btn`, 1500) : null;
+    if (gbtn) { picked = false; await step(`lesson-${k}-green-button`, 'tap', tap(...gbtn), { wait: 2000 }); continue; }
     if (chk && picked) { picked = false; await step(`lesson-${k}-check`, 'tap', tap(...chk), { wait: 2000 }); continue; }
     // an option: the last one on screen (often a wrong answer, so the Report button shows too)
     const opt = words.filter((w) => w.y > 900 && w.y < (chk ? chk[1] - 80 : 2000) && w.t.length > 1);
