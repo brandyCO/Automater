@@ -1,0 +1,364 @@
+// QA gate: drives a test copy of the app (qa-gate/patch.sh) on the emulator the way the owner uses his phone, with the
+// WebView's CPU slowed (QA_RATE, default 6x) and "show taps" on, so every recording shows the finger. Each step is
+// recorded on its own (clips/NAME.mp4) and grabbed as a picture (shots/NAME.png); qa-gate/analyze.py then measures
+// tap -> first change -> settled, and flags blank / black frames. Usage: node qa-gate/qa.mjs OUTDIR
+import { execSync, spawn } from 'node:child_process';
+import fs from 'node:fs';
+
+const OUT = process.argv[2] ?? 'out';
+const RATE = Number(process.env.QA_RATE || 6);
+const ONLY = (process.env.QA_ONLY || '').split(',').filter(Boolean);
+const PKG = 'com.brandyco.ayahstudio';
+for (const d of ['clips', 'shots', 'ocr']) fs.mkdirSync(`${OUT}/${d}`, { recursive: true });
+const sh = (c, t = 90000) => execSync(c, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 << 20, timeout: t }).trim();
+const shq = (c, t) => { try { return sh(c, t); } catch { return ''; } };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const log = (s) => { console.log(s); fs.appendFileSync(`${OUT}/log.txt`, `${s}\n`); };
+const steps = [];
+let phase = '', cur = '';
+const save = () => fs.writeFileSync(`${OUT}/steps.json`, JSON.stringify(steps, null, 1));
+const alive = () => !!shq(`adb shell pidof ${PKG}`);
+
+// —— the WebView over DevTools ——
+let ws = null, id = 0, rate = RATE;
+const waiting = new Map();
+async function attach(r = rate) {
+  ws = null;
+  for (let i = 0; i < 120 && !ws; i++) {
+    const pid = shq(`adb shell pidof ${PKG}`);
+    if (pid) {
+      shq('adb forward --remove tcp:9222');
+      shq(`adb forward tcp:9222 localabstract:webview_devtools_remote_${pid.split(' ')[0]}`);
+      try {
+        const page = (await (await fetch('http://127.0.0.1:9222/json')).json()).find((p) => p.type === 'page' && p.webSocketDebuggerUrl);
+        if (page) { const w = new WebSocket(page.webSocketDebuggerUrl); await new Promise((ok, no) => { w.onopen = ok; w.onerror = no; }); ws = w; }
+      } catch { /* not up yet */ }
+    }
+    if (!ws) await sleep(250);
+  }
+  if (!ws) { log('!! no DevTools socket'); return false; }
+  ws.onmessage = (m) => {
+    const d = JSON.parse(m.data);
+    if (d.id && waiting.has(d.id)) { waiting.get(d.id)(d); waiting.delete(d.id); return; }
+    let line = '';
+    if (d.method === 'Runtime.exceptionThrown') { const e = d.params.exceptionDetails; line = `[exception] ${e.exception?.description ?? e.text}`; }
+    else if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') line = `[error] ${d.params.args.map((x) => x.value ?? x.description ?? x.type).join(' ')}`;
+    if (line && !/Failed to load resource|net::ERR|status of 40|favicon/.test(line)) fs.appendFileSync(`${OUT}/errors.txt`, `${phase}/${cur}: ${line.slice(0, 600)}\n`);
+  };
+  await send('Runtime.enable');
+  await send('Emulation.setCPUThrottlingRate', { rate: r });
+  rate = r;
+  return true;
+}
+const send = (method, params = {}) => new Promise((r) => { if (!ws || ws.readyState !== 1) return r({}); const i = ++id; waiting.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); setTimeout(() => { if (waiting.delete(i)) r({}); }, 20000); });
+const run = async (e) => (await send('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true })).result?.result?.value;
+const HOOK = `(() => { const C = window.Capacitor; if (!C || C.__qa) return; C.__qa = 1; window.__calls = []; const np = C.nativePromise.bind(C);
+  C.nativePromise = (p, m, o) => { window.__calls.push([p, m, performance.now()]); return np(p, m, o); }; })()`;
+
+// —— the phone ——
+async function start(r = rate, wait = 0) {
+  shq(`adb shell am force-stop ${PKG}`);
+  await sleep(1500);
+  shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+  await attach(r);
+  if (wait) await sleep(wait);
+  await run(HOOK);
+}
+const shot = (name) => { const f = `${OUT}/shots/${name}.png`; try { fs.writeFileSync(f, execSync('adb exec-out screencap -p', { maxBuffer: 64 << 20 })); } catch { /* none */ } return f; };
+function recStart(name) {
+  const file = `/sdcard/qa-${name}.mp4`;
+  const p = spawn('adb', ['shell', 'screenrecord', '--size', '720x1600', '--bit-rate', '6000000', '--time-limit', '90', file]);
+  return { p, file, name };
+}
+async function recStop(r) {
+  await sleep(300);
+  shq('adb shell pkill -INT screenrecord');
+  await new Promise((ok) => { const t = setTimeout(ok, 5000); r.p.on('exit', () => { clearTimeout(t); ok(); }); });
+  await sleep(700);
+  shq(`adb pull ${r.file} ${OUT}/clips/${r.name}.mp4`);
+  shq(`adb shell rm ${r.file}`);
+}
+async function checkAlive(name) {
+  if (alive()) return true;
+  log(`!! ${name}: the app is not running (crash?)`);
+  fs.appendFileSync(`${OUT}/crashes.txt`, `${phase}/${name}\n${shq('adb logcat -d -s AndroidRuntime:E DEBUG:F | tail -60')}\n\n`);
+  await start(rate, 15000);
+  return false;
+}
+async function waitUi(t0, ms = 6000) {
+  for (let i = 0; i < ms / 100; i++) { await sleep(100); if (await run('globalThis.__uiAt || 0')) return Date.now() - t0; }
+  return 0;
+}
+async function firstShow(t0Perf, ms = 8000) { // the first kit screen / moment handed to the phone after t0 (page clock)
+  for (let i = 0; i < ms / 100; i++) {
+    await sleep(100);
+    const hit = await run(`(window.__calls || []).find((c) => c[2] >= ${t0Perf} && ((c[0] === 'NativeUi' && c[1] === 'show') || (c[0] === 'Moment' && c[1] === 'play')))`);
+    if (hit) return Math.round(hit[2] - t0Perf);
+  }
+  return 0;
+}
+/** One recorded step: `act` does it (a tap, an address, a hook), then the screen is left to settle. */
+async function step(name, kind, act, o = {}) {
+  if (ONLY.length && !ONLY.includes(phase)) return;
+  cur = name;
+  const r = recStart(name);
+  await sleep(1600);
+  await run('globalThis.__uiAt = 0');
+  const p0 = await run('performance.now()');
+  const t0 = Date.now();
+  const info = (await act()) ?? {};
+  const ui = await waitUi(t0, o.uiWait ?? 3000);
+  const show = p0 != null ? await run(`(() => { const h = (window.__calls || []).find((c) => c[2] >= ${p0} && ((c[0] === 'NativeUi' && c[1] === 'show') || (c[0] === 'Moment' && c[1] === 'play'))); return h ? Math.round(h[2] - ${p0}) : 0; })()`) : 0;
+  await sleep(o.wait ?? 2500);
+  if (o.during) await o.during();
+  await recStop(r);
+  if (o.shot !== false) shot(name);
+  const ok = await checkAlive(name);
+  steps.push({ name, phase, kind, rate, ...info, uiMs: ui, showMs: show, alive: ok });
+  save();
+  log(`${phase} ${name}: ui ${ui || '-'} ms, show ${show || '-'} ms${ok ? '' : ' CRASH'}`);
+}
+const tap = (x, y) => () => { sh(`adb shell input tap ${Math.round(x)} ${Math.round(y)}`); return { x: Math.round(x), y: Math.round(y) }; };
+const route = (h) => () => { void run(`location.hash = '${h}'`); return { route: h }; };
+const hook = (n) => () => { void run(`globalThis.__check && globalThis.__check.run(${JSON.stringify(n)})`); return { hook: n }; };
+const key = (k) => () => { sh(`adb shell input keyevent ${k}`); return { key: k }; };
+const swipe = (x1, y1, x2, y2, ms = 600) => shq(`adb shell input swipe ${x1} ${y1} ${x2} ${y2} ${ms}`);
+
+// —— reading the screen: tesseract on the picture and on its negative ——
+function ocr(name) {
+  const f = shot(`ocr-${name}`), neg = `${OUT}/ocr/${name}-neg.png`;
+  shq(`ffmpeg -loglevel error -y -i ${f} -vf format=gray,negate ${neg}`);
+  const words = [];
+  for (const img of [f, neg]) {
+    const tsv = shq(`tesseract ${img} - --psm 11 tsv 2>/dev/null`, 90000);
+    for (const l of tsv.split('\n').slice(1)) {
+      const c = l.split('\t');
+      if (c.length >= 12 && c[11].trim() && +c[10] > 40) words.push({ x: +c[6], y: +c[7], w: +c[8], h: +c[9], t: c[11].trim() });
+    }
+  }
+  fs.writeFileSync(`${OUT}/ocr/${name}.txt`, words.map((w) => `${w.t}\t${w.x + (w.w >> 1)},${w.y + (w.h >> 1)}`).join('\n'));
+  fs.rmSync(neg, { force: true });
+  return words;
+}
+const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}+]/gu, '');
+function find(words, want, o = {}) {
+  const w = norm(want);
+  const hits = words.filter((x) => norm(x.t) === w && (o.ymin == null || x.y >= o.ymin) && (o.ymax == null || x.y <= o.ymax));
+  if (!hits.length) return null;
+  const h = o.last ? hits[hits.length - 1] : hits[0];
+  return [h.x + h.w / 2, h.y + h.h / 2];
+}
+async function tapText(name, wants, o = {}) {
+  if (ONLY.length && !ONLY.includes(phase)) return false;
+  const words = ocr(name);
+  for (const want of [].concat(wants)) {
+    const at = find(words, want, o);
+    if (at) { await step(name, 'tap', tap(at[0], at[1]), o); steps[steps.length - 1].text = want; save(); return true; }
+  }
+  log(`?? ${phase} ${name}: none of ${JSON.stringify(wants)} on screen (ocr/${name}.txt)`);
+  steps.push({ name, phase, kind: 'missing', want: wants }); save();
+  return false;
+}
+
+// ———————————————————————————— the run ————————————————————————————
+const FLAGS = { onboarded: '1', guideSeen: '1', tourSeen: '1', seasonTeaser: '1', mushafAsked: '1', mushafHint: '1', welcomed: '1', welcomeSeen: '1', obDone: '1',
+  whyHere: '[]', comebackSeen: '9999-12-31', appCheck: '1', qaFake: '1' };
+const logcat = spawn('sh', ['-c', `adb logcat -c; adb logcat -v time NativeUiCheck:W AndroidRuntime:E DEBUG:F *:S > ${OUT}/logcat.txt`]);
+
+phase = 'setup';
+for (const s of ['system show_touches 1', 'global window_animation_scale 1', 'global transition_animation_scale 1', 'global animator_duration_scale 1', 'global hide_error_dialogs 1']) shq(`adb shell settings put ${s}`);
+shq('adb shell svc power stayon true');
+await start(1);
+await run(`(() => { for (const [k, v] of Object.entries(${JSON.stringify({ ...FLAGS, uiLang: 'en' })})) localStorage.setItem(k, v); localStorage.removeItem('obProgress'); })()`);
+await start(1, 45000); // the first start after install: everything made once
+shot('setup-first-screen');
+const geo = await run(`(() => { const p = document.createElement('div'); p.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top)'; document.body.append(p); const t = parseFloat(getComputedStyle(p).paddingTop) || 0; p.remove();
+  const bars = [...document.querySelectorAll('nav.tabbar')].filter((n) => !n.closest('.screen-kept, .screen-warm') && n.getClientRects().length);
+  const b = bars[0]; const tabs = b ? [...b.querySelectorAll('.tab-btn')].map((e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, e.className]; }) : [];
+  return { dpr: devicePixelRatio, w: innerWidth, h: innerHeight, safeTop: t, tabs, theme: document.documentElement.className + ' ' + (document.documentElement.dataset.theme || ''), lsTheme: localStorage.getItem('theme') }; })()`);
+const ui = shq('adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml');
+fs.writeFileSync(`${OUT}/uiautomator.xml`, ui);
+const wv = /class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(ui);
+const off = wv ? [+wv[1], +wv[2]] : [0, 0];
+const dpr = geo?.dpr || 3;
+const ids = ['read', 'goals', 'learn', 'ranks', 'me'];
+const TAB = {};
+if (geo?.tabs?.length === 5) geo.tabs.forEach((t, i) => { TAB[ids[i]] = [off[0] + t[0] * dpr, off[1] + t[1] * dpr]; });
+else ids.forEach((k, i) => { TAB[k] = [1080 * (i + 0.5) / 5, 2400 - 150]; });
+const BACK = [off[0] + 36 * dpr, off[1] + (Math.max(10, geo?.safeTop || 0) + 20) * dpr];
+log(`geometry ${JSON.stringify({ geo, off, TAB, BACK })}`);
+fs.writeFileSync(`${OUT}/geometry.json`, JSON.stringify({ geo, off, TAB, BACK }, null, 1));
+
+// 1. Cold starts, then every tab right after a start (cold) and again (warm), with real taps on the tab bar.
+phase = 'cold';
+for (const k of [1, 2]) {
+  if (ONLY.length && !ONLY.includes(phase)) break;
+  cur = `cold-start-${k}`;
+  shq(`adb shell am force-stop ${PKG}`); await sleep(3000);
+  const r = recStart(cur); await sleep(1600);
+  shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+  const t0 = Date.now(); await attach(rate); const att = Date.now() - t0;
+  await run(HOOK);
+  await sleep(9000); await recStop(r); shot(cur);
+  steps.push({ name: cur, phase, kind: 'launch', rate, attachMs: att }); save();
+}
+const ORDER = ['goals', 'learn', 'ranks', 'me', 'read'];
+for (const t of ORDER) await step(`cold-tab-${t}`, 'tap', tap(...TAB[t]));
+for (const t of ORDER) await step(`warm-tab-${t}`, 'tap', tap(...TAB[t]));
+
+// 2. Goals: the three sides, today's hifz +N, the rival card, a quest.
+phase = 'goals';
+await step('goals-open', 'tap', tap(...TAB.goals));
+await tapText('goals-week', ['week', 'Week']);
+await tapText('goals-challenges', ['Challenges', 'Challenge']);
+shot('goals-challenges-view');
+await tapText('goals-quest', ['pages', 'Read', 'Listen', 'lessons'], { ymin: 700, ymax: 2050 });
+await step('goals-back-from-quest', 'key', key('KEYCODE_BACK'));
+await step('goals-open-2', 'tap', tap(...TAB.goals));
+await tapText('goals-today', ['Today']);
+await tapText('goals-hifz-plus', ['+3', '+1', '+2', '+4', '+5'], { ymin: 400, ymax: 2050 });
+if (!ONLY.length || ONLY.includes(phase)) { for (let i = 1; i <= 3; i++) { swipe(540, 1800, 540, 900); await sleep(1500); shot(`goals-scrolled-${i}`); } }
+
+// 3. Ranks: its tabs, then the own row (must open the same profile as Me).
+phase = 'ranks';
+await step('ranks-open', 'tap', tap(...TAB.ranks));
+await tapText('ranks-tab-2', ['Friends', 'Following', 'All', 'Hall'], { ymax: 1100 });
+await tapText('ranks-tab-1', ['League', 'Week', 'Weekly'], { ymax: 1100 });
+await tapText('ranks-own-row', ['Amina'], { ymin: 300 });
+await step('ranks-own-back', 'key', key('KEYCODE_BACK'));
+
+// 4. Me: room, wardrobe, shop (scroll, back on the screen's own button).
+phase = 'me';
+await step('me-open', 'tap', tap(...TAB.me));
+if (!ONLY.length || ONLY.includes(phase)) { for (let i = 1; i <= 2; i++) { swipe(540, 1800, 540, 900); await sleep(1500); shot(`me-scrolled-${i}`); } swipe(540, 700, 540, 2000, 300); swipe(540, 700, 540, 2000, 300); await sleep(1000); }
+if (!await tapText('me-room', ['Room', 'room'])) await step('me-room-route', 'route', route('#/me/room'));
+await step('me-room-back', 'key', key('KEYCODE_BACK'));
+if (!await tapText('me-wardrobe', ['Wardrobe', 'wardrobe', 'Outfits'])) await step('me-wardrobe-route', 'route', route('#/me/wardrobe'));
+await step('me-wardrobe-back', 'key', key('KEYCODE_BACK'));
+phase = 'shop';
+await step('me-open-2', 'tap', tap(...TAB.me));
+if (!await tapText('shop-open', ['Shop', 'shop'])) await step('shop-open-hook', 'hook', hook('sheet:shop'));
+await step('shop-scroll', 'swipe', async () => { for (let i = 0; i < 4; i++) { swipe(540, 1900, 540, 800, 500); await sleep(900); } for (let i = 0; i < 4; i++) { swipe(540, 800, 540, 1900, 500); await sleep(900); } return {}; }, { wait: 1500 });
+if (!ONLY.length || ONLY.includes(phase)) { swipe(540, 1900, 540, 900, 600); await sleep(1500); shot('shop-mid'); swipe(540, 1900, 540, 900, 600); await sleep(1500); shot('shop-lower'); swipe(540, 600, 540, 2100, 200); swipe(540, 600, 540, 2100, 200); await sleep(1200); }
+await step('shop-back-button', 'tap', tap(...BACK));
+await step('shop-open-again', 'hook', hook('sheet:shop'));
+await step('shop-back-key', 'key', key('KEYCODE_BACK'));
+
+// 5. News and Notifications (cold: right after a start too).
+phase = 'news';
+await step('news-open', 'route', route('#/news'));
+await step('notifications-open', 'route', route('#/notifications'));
+await step('notifications-back', 'key', key('KEYCODE_BACK'));
+if (!ONLY.length || ONLY.includes(phase)) { await start(rate, 2500); await step('notifications-cold', 'route', route('#/notifications')); await step('news-cold', 'route', route('#/news')); }
+
+// 6. Learn path: top (START centred, no Level/Download row), the pinned unit card across units both ways.
+phase = 'path';
+await step('path-open', 'tap', tap(...TAB.learn));
+await step('path-scroll', 'swipe', async () => { for (let i = 0; i < 8; i++) { swipe(540, 1900, 540, 1150, 700); await sleep(1300); } for (let i = 0; i < 8; i++) { swipe(540, 1100, 540, 1850, 700); await sleep(1300); } return {}; }, { wait: 1000 });
+shot('path-top-after-scroll');
+
+// 7. A lesson while the player is on (Continue above the player bar), its answers and feedback.
+phase = 'lesson';
+await step('player-start', 'hook', hook('qa:play'), { wait: 6000 });
+await step('path-open-playing', 'tap', tap(...TAB.learn));
+if (await tapText('lesson-open', ['START', 'Start', 'Continue', 'CONTINUE'])) {
+  for (let k = 1; k <= 8; k++) {
+    const words = ocr(`lesson-${k}`);
+    const c = find(words, 'Continue', { ymin: 1500 }) || find(words, 'CONTINUE', { ymin: 1500 }) || find(words, 'Check', { ymin: 1500 }) || find(words, 'CHECK', { ymin: 1500 });
+    if (c) { await step(`lesson-${k}-button`, 'tap', tap(...c)); continue; }
+    const opt = words.filter((w) => w.y > 900 && w.y < 1900 && w.t.length > 1);
+    if (!opt.length) { log(`lesson ${k}: nothing to tap`); break; }
+    await step(`lesson-${k}-option`, 'tap', tap(opt[0].x + opt[0].w / 2, opt[0].y + opt[0].h / 2));
+  }
+  await step('lesson-leave', 'key', key('KEYCODE_BACK'));
+  await tapText('lesson-leave-confirm', ['Quit', 'Leave', 'End', 'QUIT', 'LEAVE', 'END'], { ymin: 1000 });
+}
+
+// 8. Notes (the one pop-up that replaced toasts): call to first frame, a long one, Continue.
+phase = 'notes';
+await step('goals-for-notes', 'tap', tap(...TAB.goals));
+await step('note-short', 'hook', hook('qa:toast'));
+await tapText('note-continue', ['Continue', 'CONTINUE']);
+await step('note-long', 'hook', hook('qa:toast-long'));
+await tapText('note-long-continue', ['Continue', 'CONTINUE']);
+
+// 9. Moments: a chest opened by a tap, the duel, a second chest in the same session, streak, gift calendar.
+phase = 'moments';
+if (!ONLY.length || ONLY.includes(phase)) await start(rate, 12000);
+await step('goals-before-moments', 'tap', tap(...TAB.goals));
+await step('chest-1-show', 'hook', hook('moment:chest'), { wait: 1500 });
+await step('chest-1-tap', 'tap', tap(540, 1300), { wait: 4000 });
+await tapText('chest-1-continue', ['Continue', 'CONTINUE', 'Claim', 'CLAIM', 'Collect', 'COLLECT']);
+await step('duel-sheet', 'hook', hook('sheet:duel'), { wait: 3000 });
+await step('duel-close', 'key', key('KEYCODE_BACK'));
+await step('chest-2-show', 'hook', hook('moment:chest'), { wait: 1500 });
+await step('chest-2-tap', 'tap', tap(540, 1300), { wait: 4000 });
+await tapText('chest-2-continue', ['Continue', 'CONTINUE', 'Claim', 'CLAIM', 'Collect', 'COLLECT']);
+await step('streak-moment', 'hook', hook('moment:streak'), { wait: 4000 });
+await step('streak-close', 'key', key('KEYCODE_BACK'));
+await step('gift-calendar', 'hook', hook('sheet:week-gifts'), { wait: 3000 });
+await step('gift-calendar-close', 'key', key('KEYCODE_BACK'));
+await step('medal-moment', 'hook', hook('moment:medal'), { wait: 4000 });
+await step('medal-close', 'key', key('KEYCODE_BACK'));
+
+// 10. Mushaf while listening: tab bar stays, a page tap hides / shows both bars together, media notification, away bar.
+phase = 'mushaf';
+await step('mushaf-open', 'route', route('#/s/2'), { wait: 4000 });
+await step('mushaf-play', 'hook', hook('qa:play'), { wait: 6000 });
+await step('mushaf-tap-hide', 'tap', tap(540, 1250), { wait: 2000 });
+await step('mushaf-tap-show', 'tap', tap(540, 1250), { wait: 2000 });
+if (!ONLY.length || ONLY.includes(phase)) {
+  shq('adb shell cmd statusbar expand-notifications'); await sleep(2500); shot('media-notification'); shq('adb shell cmd statusbar collapse'); await sleep(1500);
+}
+await step('player-away-goals', 'tap', tap(...TAB.goals), { wait: 2500 });
+await tapText('back-to-recitation', ['recitation', 'Back', 'Return', 'page'], { ymin: 1500 });
+
+// 11. Offline: a fresh start with no network, every main tab.
+phase = 'offline';
+if (!ONLY.length || ONLY.includes(phase)) {
+  shq('adb shell cmd connectivity airplane-mode enable'); shq('adb shell svc wifi disable'); shq('adb shell svc data disable');
+  shq(`adb shell am force-stop ${PKG}`); await sleep(3000);
+  cur = 'offline-cold-start';
+  const r = recStart(cur); await sleep(1600);
+  shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+  await attach(rate); await run(HOOK); await sleep(9000); await recStop(r); shot(cur);
+  steps.push({ name: cur, phase, kind: 'launch', rate }); save();
+  for (const t of ORDER) await step(`offline-tab-${t}`, 'tap', tap(...TAB[t]));
+  await step('offline-news', 'route', route('#/news'));
+  await step('offline-shop', 'hook', hook('sheet:shop'));
+  await step('offline-shop-back', 'key', key('KEYCODE_BACK'));
+  shq('adb shell cmd connectivity airplane-mode disable'); shq('adb shell svc wifi enable'); shq('adb shell svc data enable'); await sleep(4000);
+}
+
+// 12. 12x CPU: a fresh start and every tab cold.
+phase = 'x12';
+if (!ONLY.length || ONLY.includes(phase)) {
+  shq(`adb shell am force-stop ${PKG}`); await sleep(3000);
+  cur = 'x12-cold-start';
+  const r = recStart(cur); await sleep(1600);
+  shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+  await attach(12); await run(HOOK); await sleep(10000); await recStop(r); shot(cur);
+  steps.push({ name: cur, phase, kind: 'launch', rate: 12 }); save();
+  for (const t of ORDER) await step(`x12-tab-${t}`, 'tap', tap(...TAB[t]));
+  await step('x12-shop', 'hook', hook('sheet:shop'));
+  await step('x12-shop-back', 'tap', tap(...BACK));
+  rate = RATE;
+}
+
+// 13. Arabic: every main screen (cut text is logged by the kit: logcat NativeUiCheck "cut").
+phase = 'arabic';
+if (!ONLY.length || ONLY.includes(phase)) {
+  await start(rate, 3000);
+  await run(`localStorage.setItem('uiLang', 'ar')`);
+  await start(rate, 20000);
+  for (const [n, h] of [['goals', '#/goals'], ['learn', '#/learn'], ['ranks', '#/ranks'], ['me', '#/me'], ['news', '#/news'], ['notifications', '#/notifications'], ['read', '#/s/2'], ['room', '#/me/room'], ['wardrobe', '#/me/wardrobe']]) await step(`ar-${n}`, 'route', route(h));
+  await step('ar-shop', 'hook', hook('sheet:shop'));
+  await step('ar-note', 'hook', hook('qa:toast'));
+  await run(`localStorage.setItem('uiLang', 'en')`);
+}
+
+fs.writeFileSync(`${OUT}/logcat-full.txt`, shq('adb logcat -d -v time | grep -iE "AndroidRuntime|FATAL|NativeUi|Moment|Stage|chromium" | tail -800'));
+logcat.kill();
+save();
+log('done');
+process.exit(0);
