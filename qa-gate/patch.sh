@@ -12,6 +12,18 @@ Object.assign(CHECKS, {
   'qa:toast': () => import('./ui/dom').then((m) => m.toast('Not enough Light yet', { action: { label: 'Earn Light', on: () => {} } })),
   'qa:toast-long': () => import('./ui/dom').then((m) => m.toast('New badge earned: Steadfast reader of the dawn hours, thirty mornings in a row')),
   'qa:harvest': () => import('./ui/harvest').then((m) => m.harvest([{ label: 'Pages read', light: 20 }, { label: 'Listening', light: 15 }, { label: 'Lessons', light: 30 }])),
+  // Welcome back with the first sync still pending: pull takes 3 s a request, the push 8 s. Marks: [ms from the round's
+  // start, state, first]; Continue must unlock after the pull, not after the push.
+  'qa:welcome-back': async () => {
+    localStorage.removeItem('syncMeta');
+    (window as any).__qaDelay = { pull: 3000, push: 8000 };
+    const s = await import('./cloud/sync');
+    const f = await import('./ui/firstScreen');
+    const wb: any = ((window as any).__wb = { t0: 0, ev: [] as unknown[] });
+    s.onSyncStatus((st: any) => wb.ev.push([Math.round(performance.now() - wb.t0), st.state, st.first]));
+    void f.welcomeBack();
+    setTimeout(() => { wb.t0 = performance.now(); void s.syncNow(); }, 300);
+  },
   'qa:play': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).playFrom(2, 1)),
 });
 TS

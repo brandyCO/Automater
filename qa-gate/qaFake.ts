@@ -39,6 +39,13 @@ try {
       if (!url.startsWith(SB)) return real(input, init);
       const p = new URL(url).pathname;
       ((window as any).__qaSent ??= []).push(p);
+      // Welcome-back check: slow the progress pull and the push separately (window.__qaDelay = { pull, push } ms).
+      const dl = (window as any).__qaDelay;
+      if (dl && p.includes('/rest/v1/user_docs')) {
+        const push = (init?.method ?? (typeof input === 'object' ? input?.method : undefined) ?? 'GET').toUpperCase() !== 'GET';
+        ((window as any).__qaDocs ??= []).push([push ? 'push' : 'pull', Math.round(performance.now())]);
+        await new Promise((r) => setTimeout(r, push ? dl.push : dl.pull));
+      }
       if (p.endsWith('/auth/v1/user')) return json(user);
       if (p.startsWith('/auth/')) return json({});
       const m = /\/rpc\/([a-z_]+)/.exec(p);

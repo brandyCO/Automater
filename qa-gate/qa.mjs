@@ -142,9 +142,9 @@ const key = (k) => () => { shq(`adb shell input keyevent ${k}`); return { key: k
 const swipe = (x1, y1, x2, y2, ms = 600) => shq(`adb shell input swipe ${x1} ${y1} ${x2} ${y2} ${ms}`);
 
 // —— reading the screen: tesseract on the picture and on its negative ——
-function ocr(name) {
-  unblock();
-  const f = shot(`ocr-${name}`), neg = `${OUT}/ocr/${name}-neg.png`;
+function ocr(name, have) {
+  if (!have) unblock();
+  const f = have || shot(`ocr-${name}`), neg = `${OUT}/ocr/${name}-neg.png`;
   shq(`ffmpeg -loglevel error -y -i ${f} -vf format=gray,negate ${neg}`);
   const words = [];
   for (const img of [f, neg]) {
@@ -478,6 +478,33 @@ await step('note-short', 'hook', hook('qa:toast'));
 await tapText('note-continue', ['Continue', 'CONTINUE']);
 await step('note-long', 'hook', hook('qa:toast-long'));
 await tapText('note-long-continue', ['Continue', 'CONTINUE']);
+
+// 8b. Welcome back after sign-in with the first sync pending (Marwan 7 Dec: it sat waiting). Shows at once (marker
+// breathing, star turning, "Bringing your progress"), Continue dim and dead, then their character + rows + Continue lit
+// once the PULL is done (2 x 2 s here), not after the 8 s push.
+phase = 'welcome';
+if (!ONLY.length || ONLY.includes(phase)) {
+  let still = [];
+  await step('welcome-back', 'hook', async () => {
+    hook('qa:welcome-back')();
+    await sleep(900); const f1 = shot('welcome-wait-1');
+    const w = ocr('welcome-wait-1', f1);
+    const c = find(w, 'Continue') || find(w, 'CONTINUE');
+    if (c) shq(`adb shell input tap ${Math.round(c[0])} ${Math.round(c[1])}`);
+    await sleep(700); still = ocr('welcome-wait-after-tap', shot('welcome-wait-after-tap'));
+    return { hook: 'qa:welcome-back', continueAt: c };
+  }, { wait: 9000, uiWait: 500 });
+  const wb = await run('JSON.stringify({ ev: (window.__wb || {}).ev, docs: window.__qaDocs, t0: (window.__wb || {}).t0, calls: (window.__calls || []).filter((c) => c[2] >= ((window.__wb || {}).t0 || 0)).map((c) => [c[0], c[1], Math.round(c[2] - window.__wb.t0)]).slice(0, 40) })');
+  fs.writeFileSync(`${OUT}/welcome.json`, wb ?? 'null');
+  let ready = null, pushAt = null;
+  try { const j = JSON.parse(wb); const e = (j.ev || []).find((x) => x[2] === false); ready = e ? e[0] : null; const p = (j.docs || []).find((x) => x[0] === 'push'); pushAt = p ? Math.round(p[1] - j.t0) : null; } catch { /* none */ }
+  check('welcome-ready-after-pull', ready != null && (pushAt == null || ready <= pushAt + 300), `progress ready ${ready} ms after the round began; the push (8 s) started at ${pushAt} ms (pull 2 x 3 s)`);
+  const w2 = ocr('welcome-ready', shot('welcome-ready'));
+  check('welcome-continue-unlocked', !!(find(w2, 'Continue') || find(w2, 'CONTINUE')) && !find(w2, 'Bringing'), 'after the pull: Continue shown and no "Bringing your progress"');
+  check('welcome-continue-dead-while-waiting', !!find(still, 'Bringing') || !!find(still, 'progress'), 'Continue tapped while waiting: the welcome stays');
+  await run('window.__qaDelay = null');
+  await tapText('welcome-continue', ['Continue', 'CONTINUE']);
+}
 
 // 9. Moments: a chest opened by a tap, the duel, a second chest in the same session, streak, gift calendar.
 phase = 'moments';
