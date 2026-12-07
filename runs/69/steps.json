@@ -1,0 +1,40 @@
+[
+ {
+  "name": "popups-goals",
+  "phase": "popups",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 0,
+  "showMs": 1218,
+  "alive": true,
+  "a": {
+   "frames": 540,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 400,
+   "blank": "254 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "popups-one-at-a-time",
+  "phase": "popups",
+  "kind": "check",
+  "ok": true,
+  "note": "never both on screen"
+ },
+ {
+  "name": "popups-gifts-first",
+  "phase": "popups",
+  "kind": "check",
+  "ok": true,
+  "note": "gift calendar at 304 s, Ramadan teaser at 650 s"
+ },
+ {
+  "name": "popups-ramadan-after-close",
+  "phase": "popups",
+  "kind": "check",
+  "ok": true,
+  "note": "the teaser came after the calendar closed"
+ }
+]

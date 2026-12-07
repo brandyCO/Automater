@@ -1,0 +1,15 @@
+origin https://localhost
+flags after restart 1: undefined
+flags after restart 2: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+popups state before: {"weekGiftPopped":"Mon Dec 07 2026","seasonTeaserYear":"1448","weekGift":"{\"got\":7,\"last\":null,\"from\":\"2026-12-07\",\"wfrom\":\"2026-12-07\",\"old\":true}"}
+popups state after restart: {"weekGiftPopped":null,"seasonTeaserYear":null,"weekGift":"{\"got\":7,\"last\":null,\"from\":\"2026-12-07\",\"wfrom\":\"2026-12-07\",\"old\":true}"}
+popups popups-goals: ui - ms, show 1218 ms
+popups timeline [{"i":0,"s":163,"gifts":false,"ramadan":false},{"i":1,"s":304,"gifts":true,"ramadan":false},{"i":2,"s":424,"gifts":true,"ramadan":false},{"i":3,"s":532,"gifts":true,"ramadan":false},{"i":4,"s":650,"gifts":false,"ramadan":true},{"i":5,"s":756,"gifts":false,"ramadan":true}]
+popups state at the end: {"weekGiftPopped":"Mon Dec 07 2026","seasonTeaserYear":"1448","weekGift":"{\"got\":7,\"last\":null,\"from\":\"2026-12-07\",\"wfrom\":\"2026-12-07\",\"old\":true}"}
+PASS popups popups-one-at-a-time: never both on screen
+PASS popups popups-gifts-first: gift calendar at 304 s, Ramadan teaser at 650 s
+PASS popups popups-ramadan-after-close: the teaser came after the calendar closed
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
