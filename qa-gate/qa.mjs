@@ -548,6 +548,31 @@ await noteContinue('note-long-continue');
 // 8b. Welcome back after sign-in with the first sync pending (Marwan 7 Dec: it sat waiting). Shows at once (marker
 // breathing, star turning, "Bringing your progress"), Continue dim and dead, then their character + rows + Continue lit
 // once the PULL is done (2 x 2 s here), not after the 8 s push.
+// 8b. App-open popups (owner 7 Dec): with the gift calendar and the Ramadan teaser both due, only one at a time:
+// the calendar first, the teaser only after it closes and the screen is quiet again.
+phase = 'popups';
+if (ONLY.includes(phase)) {
+  await start(rate, 2000);
+  await step('popups-goals', 'route', route('#/goals'), { wait: 500 });
+  const seen = []; let closedAt = null;
+  const t0 = Date.now();
+  for (let i = 0; i < 24 && !over(); i++) {
+    await sleep(1200);
+    const f = shot(`popups-t${i}`); const w = ocr(`popups-t${i}`, f);
+    const seven = find(w, 'Seven', { ymax: 1000 }); const ram = find(w, 'Ramadan');
+    seen.push({ i, s: Math.round((Date.now() - t0) / 1000), gifts: !!seven, ramadan: !!ram });
+    if (seven && closedAt == null && seen.filter((x) => x.gifts).length >= 2) { shq(`adb shell input tap 964 ${Math.max(150, Math.round(seven[1] - 124))}`); closedAt = seen.length; }
+    if (closedAt != null && ram && i > closedAt + 1) break;
+  }
+  log(`popups timeline ${JSON.stringify(seen)}`);
+  fs.writeFileSync(`${OUT}/popups.json`, JSON.stringify({ seen, closedAt }, null, 1));
+  const both = seen.filter((x) => x.gifts && x.ramadan);
+  check('popups-one-at-a-time', !both.length, both.length ? `gift calendar and Ramadan teaser on screen together at ${both.map((x) => x.s + ' s').join(', ')}` : 'never both on screen');
+  const firstG = seen.find((x) => x.gifts), firstR = seen.find((x) => x.ramadan);
+  check('popups-gifts-first', !!firstG && (!firstR || firstR.i > firstG.i), firstG ? `gift calendar at ${firstG.s} s, Ramadan teaser ${firstR ? 'at ' + firstR.s + ' s' : 'not seen'}` : 'no gift calendar seen');
+  if (closedAt != null) check('popups-ramadan-after-close', !!seen.slice(closedAt).find((x) => x.ramadan), seen.slice(closedAt).find((x) => x.ramadan) ? 'the teaser came after the calendar closed' : 'no Ramadan teaser after the calendar closed (not due?)');
+}
+
 phase = 'welcome';
 if (!ONLY.length || ONLY.includes(phase)) {
   // A timeline: every ~1 s, is the welcome up (its purple), is a lit white Continue there, has the first pull finished?
