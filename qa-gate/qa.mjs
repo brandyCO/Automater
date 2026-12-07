@@ -193,7 +193,9 @@ async function clearPopups(name) {
   for (let i = 0; i < 3; i++) {
     const w = ocr(`${name}-${i}`);
     const later = find(w, 'Later', { ymin: 1500 }); const seven = find(w, 'Seven', { ymax: 900 });
-    if (later) await step(`${name}-later-${i}`, 'tap', tap(...later), { wait: 2000 });
+    const slow = find(w, 'loading...') || find(w, 'Still'); const cont = slow && (find(w, 'CONTINUE', { ymin: 1900 }) || find(w, 'Continue', { ymin: 1900 }));
+    if (cont) await step(`${name}-toast-${i}`, 'tap', tap(...cont), { wait: 1500 });
+    else if (later) await step(`${name}-later-${i}`, 'tap', tap(...later), { wait: 2000 });
     else if (seven) await step(`${name}-x-${i}`, 'tap', tap(964, Math.max(150, Math.round(seven[1] - 124))), { wait: 2000 });
     else return;
   }
@@ -369,6 +371,7 @@ for (const t of ORDER) await step(`warm-tab-${t}`, 'tap', tab(t));
 // 2. Goals: the three sides, today's hifz +N, the rival card, a quest.
 phase = 'goals';
 await step('goals-open', 'tap', tab('goals'));
+if (!ONLY.length || ONLY.includes('goals')) await clearPopups('goals-clear');
 if (!ONLY.length || ONLY.includes(phase)) { for (let i = 1; i <= 3; i++) { swipe(540, 1800, 540, 900); await sleep(1500); shot(`goals-scrolled-${i}`); } }
 // Each goal's button opens where the goal is done (Read -> the mushaf, Count -> tasbih, Go -> new ayat), and back returns.
 for (const [k, words] of [['read', ['Read']], ['count', ['Count']], ['go', ['Go']]]) {
@@ -484,6 +487,7 @@ if (!ONLY.length || ONLY.includes(phase)) await run(`localStorage.setItem('cours
 // 7. A lesson while the player is on (Continue above the player bar), its answers and feedback.
 phase = 'lesson';
 await step('player-start', 'hook', hook('qa:play'), { wait: 6000 });
+await clearPopups('lesson-clear0');
 await step('path-open-playing', 'tap', tab('learn'));
 await clearPopups('lesson-clear');
 if (await tapText('lesson-open', ['START', 'Start', 'Continue', 'CONTINUE'])) {
