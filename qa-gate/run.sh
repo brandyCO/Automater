@@ -13,4 +13,6 @@ sleep 30
 ( while true; do echo "== $(date +%T)"; free -m | sed -n 2p; ps -eo rss,comm --sort=-rss | head -3; adb shell dumpsys meminfo com.brandyco.ayahstudio 2>/dev/null | grep -E 'TOTAL PSS|TOTAL RSS|Graphics|GL mtrack|EGL mtrack' | head -4; sleep 5; done > "$OUT/mem.txt" 2>&1 ) &
 node qa/qa-gate/qa.mjs "$OUT" || echo "qa.mjs exited with $?"
 adb devices >> "$OUT/mem.txt" 2>&1
+# The emulator's own process crashed (runs 19, 22: at a chest opening): stop what is left of it, or the runner waits ~45 min
+timeout 10 adb get-state >/dev/null 2>&1 || { echo "emulator gone: stopping its processes" >> "$OUT/mem.txt"; pkill -9 -f qemu-system || true; pkill -9 -f netsimd || true; pkill -9 -f emulator || true; }
 exit 0

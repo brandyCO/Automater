@@ -541,12 +541,11 @@ async function chest(name) {
   await step(`${name}-taps`, 'tap', async () => { for (let i = 0; i < 6; i++) { shq(`adb shell input tap 540 ${y}`); await sleep(300); } return { x: 540, y }; }, { wait: 6000 });
   await tapText(`${name}-continue`, ['Continue', 'CONTINUE', 'Claim', 'CLAIM', 'Collect', 'COLLECT']);
 }
-await chest('chest-1');
+// Every other moment first: opening a chest crashed the emulator's graphics process in runs 19 and 22, so chests go last.
 await step('duel-sheet', 'hook', hook('sheet:duel'), { wait: 3000 });
 if (!ONLY.length || ONLY.includes(phase)) { swipe(540, 1900, 540, 1100); await sleep(1500); shot('duel-sheet-scrolled'); swipe(540, 900, 540, 2000, 300); await sleep(800); }
 await questNav('duel-quest', async () => { await step('duel-reopen', 'hook', hook('sheet:duel'), { wait: 2500 }); });
 await step('duel-close', 'key', key('KEYCODE_BACK'));
-await chest('chest-2');
 await step('streak-moment', 'hook', hook('moment:streak'), { wait: 4000 });
 await step('streak-close', 'key', key('KEYCODE_BACK'));
 await step('gift-calendar', 'hook', hook('sheet:week-gifts'), { wait: 3000 });
@@ -555,6 +554,8 @@ await step('harvest-moment', 'hook', hook('qa:harvest'), { wait: 5000 });
 await tapText('harvest-continue', ['Continue', 'CONTINUE', 'Collect', 'COLLECT', 'Claim', 'CLAIM']);
 await step('medal-moment', 'hook', hook('moment:medal'), { wait: 4000 });
 await step('medal-close', 'key', key('KEYCODE_BACK'));
+await step('streak-moment-2', 'hook', hook('moment:streak'), { wait: 4000 });
+await step('streak-close-2', 'key', key('KEYCODE_BACK'));
 
 // 10. Mushaf while listening: tab bar stays, a page tap hides / shows both bars together, media notification, away bar.
 // 10a. Read cold, the reader first (20141e62): 10 taps on the page at 6x (single, fast doubles, one mid page turn);
@@ -765,6 +766,9 @@ if (!ONLY.length || ONLY.includes(phase)) {
 }
 
 fs.writeFileSync(`${OUT}/vibrations.txt`, shq('adb shell dumpsys vibrator_manager'));
+// Chests at the very end: opening one crashed the emulator's graphics process in runs 19 and 22.
+phase = 'moments';
+if ((!ONLY.length || ONLY.includes('moments')) && process.env.QA_CHESTS !== '0') { await start(rate, 8000); await step('goals-before-chests', 'tap', tab('goals')); await chest('chest-1'); await chest('chest-2'); }
 fs.writeFileSync(`${OUT}/logcat-full.txt`, shq('adb logcat -d -v time | grep -iE "AndroidRuntime|FATAL|NativeUi|Moment|Stage|chromium" | tail -800'));
 logcat.kill();
 save();
