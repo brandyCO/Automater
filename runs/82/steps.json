@@ -1,0 +1,137 @@
+[
+ {
+  "name": "hdar-goals",
+  "phase": "hadithar",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 5803,
+  "showMs": 5438,
+  "alive": true,
+  "a": {
+   "frames": 455,
+   "reactMs": 0,
+   "switchMs": 5100,
+   "settleMs": 5100,
+   "blank": "147 frames, first at +200 ms"
+  }
+ },
+ {
+  "name": "hdar-card-shows",
+  "phase": "hadithar",
+  "kind": "check",
+  "ok": true,
+  "note": "the hadith of the day card is on Goals (title at y 1931)"
+ },
+ {
+  "name": "hdar-open",
+  "phase": "hadithar",
+  "kind": "tap",
+  "rate": 6,
+  "x": 652,
+  "y": 648,
+  "uiMs": 0,
+  "showMs": 3992,
+  "alive": true,
+  "a": {
+   "frames": 320,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 967,
+   "settleMs": 5767,
+   "blank": "29 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "hdar-opens",
+  "phase": "hadithar",
+  "kind": "check",
+  "ok": false,
+  "note": "Read on the card -> #/s/50/16 (show 3992 ms)"
+ },
+ {
+  "name": "hdar-open-route",
+  "phase": "hadithar",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/hadith/64637",
+  "uiMs": 2162,
+  "showMs": 1947,
+  "alive": true,
+  "a": {
+   "frames": 133,
+   "reactMs": 0,
+   "switchMs": 2133,
+   "settleMs": 2533,
+   "blank": "60 frames, first at +133 ms"
+  }
+ },
+ {
+  "name": "hdar-both-link-share",
+  "phase": "hadithar",
+  "kind": "tap",
+  "rate": 6,
+  "x": 267,
+  "y": 1577,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "hdar-both-link-sheet-opens",
+  "phase": "hadithar",
+  "kind": "check",
+  "ok": true,
+  "note": "Share -> the \"Share this hadith\" sheet"
+ },
+ {
+  "name": "hdar-both-link-share-made",
+  "phase": "hadithar",
+  "kind": "check",
+  "ok": false,
+  "note": "no Share button in the sheet"
+ },
+ {
+  "name": "hdar-both-link-close",
+  "phase": "hadithar",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 1526,
+  "alive": true,
+  "a": {
+   "frames": 362,
+   "reactMs": 0,
+   "switchMs": 1000,
+   "settleMs": 3600,
+   "blank": "14 frames, first at +533 ms"
+  }
+ },
+ {
+  "name": "hdar-back",
+  "phase": "hadithar",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 120,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 133
+  }
+ },
+ {
+  "name": "hdar-back-to-goals",
+  "phase": "hadithar",
+  "kind": "check",
+  "ok": false,
+  "note": "hadith + Back -> LEFT THE APP"
+ }
+]
