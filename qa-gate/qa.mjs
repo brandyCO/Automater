@@ -255,6 +255,16 @@ async function lessonRun(p) {
   const endB = find(lw, 'End', { ymin: 1000 }) || find(lw, 'END', { ymin: 1000 }) || find(lw, 'Quit', { ymin: 1000 }) || find(lw, 'QUIT', { ymin: 1000 }) || find(lw, 'Leave', { ymin: 1000 }) || find(lw, 'LEAVE', { ymin: 1000 });
   if (endB) await step(`${p}-leave-confirm`, 'tap', tap(...endB), { wait: 2500 });
 }
+// Closes a popup seen in words already read (calendar X, teaser Later, slow toast). True if it tapped.
+async function popupIn(w, name) {
+  const later = find(w, 'Later', { ymin: 1500 }); const seven = find(w, 'Seven', { ymax: 900 });
+  const slow = find(w, 'loading...') || find(w, 'Still'); const cont = slow && (find(w, 'CONTINUE', { ymin: 1900 }) || find(w, 'Continue', { ymin: 1900 }));
+  if (cont) await step(`${name}-toast`, 'tap', tap(...cont), { wait: 1500 });
+  else if (later) await step(`${name}-later`, 'tap', tap(...later), { wait: 2000 });
+  else if (seven) await step(`${name}-x`, 'tap', tap(964, Math.max(150, Math.round(seven[1] - 124))), { wait: 2000 });
+  else return false;
+  return true;
+}
 async function clearPopups(name) {
   for (let i = 0; i < 3; i++) {
     const w = ocr(`${name}-${i}`);
@@ -450,9 +460,11 @@ for (const [k, words] of [['read', ['Read']], ['count', ['Count']], ['go', ['Go'
   let hitQ = false;
   if (ONLY.length === 0 || ONLY.includes(phase)) {
     // A quest row's label, not the pace card's "Read 1 page · 33 dhikr" line (same line has a '·' or 'dhikr').
-    let lab = null;
+    let lab = null, pops = 0;
     for (let i = 0; i <= 7 && !lab; i++) {
       const w = ocr(`goals-${k}-${i}`);
+      // The gift calendar keeps offering itself until shown: close it here and read again without scrolling.
+      if (await popupIn(w, `goals-${k}-pop${i}`)) { i--; if (++pops > 4) break; continue; }
       const cand = w.filter((x) => norm(x.t) === norm(words[0]) && x.y > 300 && x.y < 2100 && !w.some((z) => Math.abs(z.y - x.y) < 25 && /·|dhikr|pages?\s*·/.test(z.t)) && !w.some((z) => Math.abs(z.y - x.y) < 25 && z.t === '·'));
       if (cand.length) { const c = cand[0]; lab = [c.x + c.w / 2, c.y + c.h / 2]; break; }
       swipe(540, 1800, 540, 1000, 500); await sleep(1300);
