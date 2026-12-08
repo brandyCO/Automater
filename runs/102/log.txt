@@ -1,0 +1,34 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+moments goals-before-moments: ui - ms, show - ms
+moments duel-sheet: ui 1318 ms, show 641 ms
+moments duel-quest-pages: ui - ms, show 1832 ms
+FAIL moments duel-quest-pages-goes: "pages" (pages): #/s/1/1 -> #/s/1/1 [Mushaf.paper Mushaf.draw Mushaf.arm Mushaf.draw Mushaf.arm Mushaf.draw]
+moments duel-reopen: ui 301 ms, show 176 ms
+moments duel-quest-listen: ui - ms, show 1443 ms
+FAIL moments duel-quest-listen-goes: "Listen" (listen): #/s/1/1 -> #/s/1/1 [NativeUi.update NativeUi.move Mushaf.paper Mushaf.draw Mushaf.draw Mushaf.draw]
+moments duel-reopen: ui 288 ms, show 203 ms
+moments duel-quest-lessons: ui 2523 ms, show 1345 ms
+PASS moments duel-quest-lessons-goes: "lessons" (lessons): #/s/1/1 -> #/learn [Stage.move NativeUi.update Mushaf.paper Stage.parts Stage.parts Stage.parts]
+moments duel-reopen: ui 838 ms, show 523 ms
+moments duel-close: ui - ms, show - ms
+moments streak-moment: ui - ms, show 3165 ms
+moments streak-close: ui - ms, show - ms
+moments gift-calendar: ui - ms, show 404 ms
+moments gift-calendar-close: ui - ms, show - ms
+moments harvest-moment: ui - ms, show 2536 ms
+?? moments harvest-continue: none of ["Continue","CONTINUE","Collect","COLLECT","Claim","CLAIM"] on screen (ocr/harvest-continue.txt)
+moments medal-moment: ui - ms, show 2628 ms
+moments streak-moment-2: ui - ms, show 3569 ms
+(reader bars hidden before the goals tab: page tap to show them)
+moments goals-before-chests: ui 3426 ms, show 2334 ms
+moments chest-1-show: ui - ms, show 2362 ms
+moments chest-1-taps: ui 4442 ms, show - ms
+?? moments chest-1-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT","Alhamdulillah"] on screen (ocr/chest-1-continue.txt)
+moments chest-2-show: ui 651 ms, show 848 ms
+moments chest-2-taps: ui 4394 ms, show - ms
+moments chest-2-continue: ui 8147 ms, show - ms
+done
