@@ -1,0 +1,28 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+goals goals-open: ui 75179 ms, show 35319 ms
+goals goals-clear-later-0: ui 5161 ms, show - ms
+goals goals-top-read: ui 4842 ms, show - ms
+goals goals-read: ui 15804 ms, show - ms
+goals-read: screen unchanged after 9 s
+FAIL goals goals-read-goes: read: #/goals -> #/goals [NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update ]
+goals goals-read-back: ui - ms, show 2282 ms
+FAIL goals goals-read-back-to-goals: read + back -> #/s/1/1
+goals goals-top-count: ui 2915 ms, show 126 ms
+goals goals-count-pop4-x: ui - ms, show - ms
+goals goals-count-pop4-x: ui 12245 ms, show - ms
+goals goals-count-pop4-x: ui 8198 ms, show - ms
+goals goals-count-pop4-x: ui 4781 ms, show - ms
+goals goals-count-pop4-x: ui 13179 ms, show - ms
+?? goals goals-count: none of ["Count"] after scrolling
+goals goals-top-go: ui - ms, show - ms
+goals goals-go-pop0-x: ui 5919 ms, show - ms
+goals goals-go-pop0-x: ui 12716 ms, show - ms
+goals goals-go-pop0-x: ui - ms, show - ms
+goals goals-go-pop0-x: ui 1551 ms, show - ms
+goals goals-go-pop0-x: ui - ms, show - ms
+?? goals goals-go: none of ["Go"] after scrolling
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done

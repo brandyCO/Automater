@@ -1,0 +1,327 @@
+[
+ {
+  "name": "goals-open",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 75179,
+  "showMs": 35319,
+  "alive": true,
+  "a": {
+   "frames": 2585,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 6400,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-clear-later-0",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 2223,
+  "uiMs": 5161,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 326,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-top-read",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 4842,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 247,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 668,
+  "y": 2025,
+  "uiMs": 15804,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 567,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read-goes",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "read: #/goals -> #/goals [NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update ]"
+ },
+ {
+  "name": "goals-read-back",
+  "phase": "goals",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 2282,
+  "alive": true,
+  "a": {
+   "frames": 237,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1633
+  }
+ },
+ {
+  "name": "goals-read-back-to-goals",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "read + back -> #/s/1/1"
+ },
+ {
+  "name": "goals-top-count",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 2915,
+  "showMs": 126,
+  "alive": true,
+  "a": {
+   "frames": 201,
+   "reactMs": 0,
+   "switchMs": 467,
+   "settleMs": 1033
+  }
+ },
+ {
+  "name": "goals-count-pop4-x",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 964,
+  "y": 620,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 516,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-count-pop4-x",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 964,
+  "y": 620,
+  "uiMs": 12245,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 516,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-count-pop4-x",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 964,
+  "y": 620,
+  "uiMs": 8198,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 516,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-count-pop4-x",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 964,
+  "y": 620,
+  "uiMs": 4781,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 516,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-count-pop4-x",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 964,
+  "y": 620,
+  "uiMs": 13179,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 516,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-top-go",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 626,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-go-pop0-x",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 964,
+  "y": 328,
+  "uiMs": 5919,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 680,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-go-pop0-x",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 964,
+  "y": 620,
+  "uiMs": 12716,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 680,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-go-pop0-x",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 964,
+  "y": 620,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 680,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-go-pop0-x",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 964,
+  "y": 620,
+  "uiMs": 1551,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 680,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-go-pop0-x",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 964,
+  "y": 620,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 680,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ }
+]
