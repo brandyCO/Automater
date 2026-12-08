@@ -1,0 +1,19 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+hdar: today's hadith 3361
+hadithar hdar-goals: ui 3513 ms, show 2672 ms
+PASS hadithar hdar-card-shows: the hadith of the day card is on Goals (title at y 1478)
+hadithar hdar-open: ui - ms, show 4660 ms
+FAIL hadithar hdar-opens: Read on the card -> #/s/50/16 (show 4660 ms)
+hadithar hdar-open-route: ui 755 ms, show 435 ms
+hdar: hadith 3361
+hadithar hdar-both-link-share: ui - ms, show 547 ms
+PASS hadithar hdar-both-link-sheet-opens: Share -> the "Share this hadith" sheet
+FAIL hadithar hdar-both-link-share-made: no Share button in the sheet
+hadithar hdar-both-link-close: ui - ms, show - ms
+hadithar hdar-back: ui - ms, show 1538 ms
+FAIL hadithar hdar-back-to-goals: hadith + Back -> #/s/50/16
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
