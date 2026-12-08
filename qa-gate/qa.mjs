@@ -699,7 +699,9 @@ async function hadithRun(t, o = {}) {
   shot(`${t}-card`);
   const cw = ocr(`${t}-card-read`);
   const ty = (cw.find((z) => words0.ofday.test(z.t) && z.y > 250) ?? { y: 400 }).y;
-  const rd = o.ar ? cw.find((z) => /اقرأ|قراءة/.test(z.t) && z.y > ty) : cw.find((z) => z.t === 'Read' && z.y > ty && !cw.some((d) => Math.abs(d.y - z.y) < 25 && d.x !== z.x && d.t.length > 2 && d.t !== 'Read'));
+  // The hadith card's Read is the lowest one: the ayah card above has its own Read (run 99 tapped that one in Arabic).
+  const rds = o.ar ? cw.filter((z) => /اقرأ|قراءة/.test(z.t) && z.y > ty) : cw.filter((z) => z.t === 'Read' && z.y > ty && !cw.some((d) => Math.abs(d.y - z.y) < 25 && d.x !== z.x && d.t.length > 2 && d.t !== 'Read'));
+  const rd = rds.sort((a, b) => b.y - a.y)[0];
   // the card's own Read pill sits about 610 px under its title (white on a pale pill: OCR may miss it)
   const at = rd ? [rd.x + rd.w / 2, rd.y + rd.h / 2] : [540, Math.min(2050, ty + 610)];
   await step(`${t}-open`, 'tap', tap(...at), { wait: 3000 });
@@ -775,7 +777,7 @@ async function hadithRun(t, o = {}) {
     const sheetUp = o.ar ? ws.some((z) => /الحديث/.test(z.t)) && ws.some((z) => /هذا/.test(z.t)) : /Share this hadith/i.test(ws.map((z) => z.t).join(' '));
     check(`${t}-${n}-sheet-opens`, sheetUp, sheetUp ? 'Share -> the "Share this hadith" sheet' : 'Share tapped: no "Share this hadith" sheet (see shots)');
     if (!sheetUp) return;
-    for (const pk of picks) { const b = find(ws, pk, { ymin: 900 }); if (b) await step(`${t}-${n}-pick-${norm(pk)}`, 'tap', tap(...b), { wait: 1500 }); else log(`?? ${phase} ${t}-${n}: no "${pk}" in the sheet`); }
+    for (const pk of picks) { const b = find(ws, pk, { ymin: 1800 }); /* pills only: the preview picture above holds words like 'with' (run 100) */ if (b) await step(`${t}-${n}-pick-${norm(pk)}`, 'tap', tap(...b), { wait: 1500 }); else log(`?? ${phase} ${t}-${n}: no "${pk}" in the sheet`); }
     const sbw = ws.find((z) => z.y > 1900 && (o.ar ? /شارك/.test(z.t) : z.t === 'Share'));
     const sb = sbw ? [sbw.x + sbw.w / 2, sbw.y + sbw.h / 2] : greenBtn(`${t}-${n}-sheet-btn`, 1500, 2330, 'accent');
     if (!sb) { check(`${t}-${n}-share-made`, false, 'no Share button in the sheet'); await step(`${t}-${n}-close`, 'key', key('KEYCODE_BACK')); return; }
@@ -787,6 +789,11 @@ async function hadithRun(t, o = {}) {
     check(`${t}-${n}-image`, !!made, made ? `the hadith picture (cards/${t}-${n}.png): ${made}` : `no hadith-${hdId}.png in the app cache after Share`);
     await step(`${t}-${n}-chooser-back`, 'key', key('KEYCODE_BACK'), { wait: 2500 });
     if (!inApp()) { log(`${t}: the app left after the chooser closed`); await start(rate, 6000); }
+    // A note may follow a cancelled share ("Share canceled", run 98): note it and close it so Back tests the page.
+    { const wn = ocr(`${t}-${n}-after-chooser`), nt = wn.filter((z) => z.y > 1800 && z.y < 2100).map((z) => z.t).join(' ');
+      const cn = find(wn, 'CONTINUE', { ymin: 2050 }) || (/cancel|shared|copied|إلغاء|ألغ/i.test(nt) ? greenBtn(`${t}-${n}-note-btn`, 2100, 2340, 'accent') : null);
+      if (cn) log(`${t}-${n}: note after the share sheet: "${nt}"`);
+      if (cn) await step(`${t}-${n}-note-close`, 'tap', tap(...cn), { wait: 1500 }); }
     const hb = await run('location.hash');
     check(`${t}-${n}-back-on-hadith`, /#\/hadith\/\d+/.test(hb ?? ''), `after the share sheet: ${hb}`);
   };
