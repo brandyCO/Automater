@@ -1,0 +1,165 @@
+[
+ {
+  "name": "hd-goals",
+  "phase": "hadith",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 6530,
+  "showMs": 5667,
+  "alive": true,
+  "a": {
+   "frames": 357,
+   "reactMs": 0,
+   "switchMs": 5967,
+   "settleMs": 5967,
+   "blank": "76 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "hd-find-pop0-later",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 2223,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 635,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-find-pop1-later",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 140,
+  "y": 1881,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 546,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-card-shows",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "the hadith of the day card is on Goals (title at y 1645)"
+ },
+ {
+  "name": "hd-open",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 512,
+  "y": 1968,
+  "uiMs": 5399,
+  "showMs": 4787,
+  "alive": true,
+  "a": {
+   "frames": 424,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 4133,
+   "settleMs": 4433,
+   "blank": "78 frames, first at +1300 ms"
+  }
+ },
+ {
+  "name": "hd-opens",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "Read on the card -> #/hadith/3508 (show 4787 ms)"
+ },
+ {
+  "name": "hd-mode-arabic",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 480,
+  "y": 1001,
+  "uiMs": 2011,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 128,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-save-works",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": false,
+  "note": "no Save button on the hadith page"
+ },
+ {
+  "name": "hd-copy-works",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": false,
+  "note": "no Copy button on the hadith page"
+ },
+ {
+  "name": "hd-both-link-share-button",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": false,
+  "note": "no Share button on the hadith page"
+ },
+ {
+  "name": "hd-ar-card-share-button",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": false,
+  "note": "no Share button on the hadith page"
+ },
+ {
+  "name": "hd-tr-card-share-button",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": false,
+  "note": "no Share button on the hadith page"
+ },
+ {
+  "name": "hd-back",
+  "phase": "hadith",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 1055,
+  "alive": true,
+  "a": {
+   "frames": 160,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1900
+  }
+ },
+ {
+  "name": "hd-back-to-goals",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": false,
+  "note": "hadith + Back -> #/s/1/1"
+ }
+]

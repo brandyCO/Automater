@@ -1,0 +1,24 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+hd: today's hadith 3508
+hadith hd-goals: ui 6530 ms, show 5667 ms
+hadith hd-find-pop0-later: ui - ms, show - ms
+hadith hd-find-pop1-later: ui - ms, show - ms
+PASS hadith hd-card-shows: the hadith of the day card is on Goals (title at y 1645)
+hadith hd-open: ui 5399 ms, show 4787 ms
+PASS hadith hd-opens: Read on the card -> #/hadith/3508 (show 4787 ms)
+hd: hadith 3508
+hadith hd-mode-arabic: ui 2011 ms, show - ms
+?? hadith hd-mode-Translation: no pill
+?? hadith hd-mode-Both: no pill
+FAIL hadith hd-save-works: no Save button on the hadith page
+FAIL hadith hd-copy-works: no Copy button on the hadith page
+FAIL hadith hd-both-link-share-button: no Share button on the hadith page
+FAIL hadith hd-ar-card-share-button: no Share button on the hadith page
+FAIL hadith hd-tr-card-share-button: no Share button on the hadith page
+hadith hd-back: ui - ms, show 1055 ms
+FAIL hadith hd-back-to-goals: hadith + Back -> #/s/1/1
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
