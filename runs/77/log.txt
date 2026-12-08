@@ -1,0 +1,38 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+lesson player-start: ui 15137 ms, show 10461 ms
+lesson lesson-clear0-toast-0: ui 6642 ms, show - ms
+lesson path-open-playing: ui 2767 ms, show - ms
+?? lesson lesson-open: none of ["START","Start","Continue","CONTINUE"] on screen (ocr/lesson-open.txt)
+lesson long-open: ui - ms, show 992 ms
+lesson long-1-intro-continue: ui - ms, show - ms
+lesson long-2-option: ui - ms, show - ms
+lesson long-3-green-button: ui - ms, show - ms
+lesson 4: nothing to tap
+lesson long-4-any-green: ui - ms, show - ms
+lesson long-5-scroll-hadith: ui - ms, show - ms
+FAIL lesson long-5-hadith-scrolls-alone: swipe in the hadith: question/bar moved ? px, hadith moved ? px, options moved ? px
+lesson long-5-scroll-options: ui - ms, show - ms
+PASS lesson long-5-options-scroll-alone: swipe in the options: question/bar moved 0 px, hadith moved ? px
+lesson long-6-option: ui - ms, show - ms
+lesson long-7-green-button: ui - ms, show 1098 ms
+lesson long-8-report: ui - ms, show - ms
+PASS lesson long-8-report-opens: the report sheet opened
+lesson long-8-report-reason: ui - ms, show - ms
+lesson long-8-report-send: ui - ms, show - ms
+PASS lesson long-8-report-sent: Send reached send_report
+lesson long-9-option: ui - ms, show - ms
+lesson long-10-option: ui - ms, show - ms
+lesson long-11-option: ui - ms, show - ms
+lesson long-12-option: ui - ms, show - ms
+lesson long-13-option: ui - ms, show - ms
+lesson long-14-option: ui - ms, show - ms
+lesson long-15-option: ui - ms, show - ms
+lesson long-16-option: ui - ms, show - ms
+lesson long-leave: ui - ms, show - ms
+PASS lesson long-back-asks: Back mid-lesson shows the quit sheet
+lesson long-leave-confirm: ui 2068 ms, show 630 ms
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
