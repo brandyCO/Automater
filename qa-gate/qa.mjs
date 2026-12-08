@@ -190,6 +190,7 @@ function find(words, want, o = {}) {
 }
 // Close app-open popups that are up (Ramadan teaser "Later", gift calendar X) so a phase starts from a clear screen.
 async function lessonRun(p) {
+  let misses = 0;
   let layoutDone = false, fullDone = false, reported = false;
   for (let k = 1; k <= 16; k++) {
     const words = ocr(`${p}-${k}`);
@@ -242,7 +243,7 @@ async function lessonRun(p) {
     if (chk && picked) { picked = false; await step(`${p}-${k}-check`, 'tap', tap(...chk), { wait: 2000 }); continue; }
     // an option: the last one on screen (often a wrong answer, so the Report button shows too)
     const opt = words.filter((w) => w.y > 900 && w.y < (chk ? chk[1] - 80 : 2000) && w.t.length > 1);
-    if (!opt.length) { log(`lesson ${k}: nothing to tap`); break; }
+    if (!opt.length) { log(`lesson ${k}: nothing to tap`); if ((misses = (misses || 0) + 1) > 2) break; const gb2 = greenBtn(`${p}-${k}-any`, 1500); if (gb2) await step(`${p}-${k}-any-green`, 'tap', tap(...gb2), { wait: 2000 }); else await sleep(2500); continue; }
     const o = opt.reduce((x, y) => (y.y > x.y ? y : x));
     picked = true;
     await step(`${p}-${k}-option`, 'tap', tap(o.x + o.w / 2, o.y + o.h / 2), { wait: 1500 });
@@ -456,7 +457,7 @@ for (const [k, words] of [['read', ['Read']], ['count', ['Count']], ['go', ['Go'
       if (cand.length) { const c = cand[0]; lab = [c.x + c.w / 2, c.y + c.h / 2]; break; }
       swipe(540, 1800, 540, 1000, 500); await sleep(1300);
     }
-    if (lab) { const bx = lab[0] < 480 ? 668 : lab[0]; await step(`goals-${k}`, 'tap', tap(bx, lab[1] + 15), { wait: 1000 }); hitQ = true; }
+    if (lab) { const gb = greenBtn(`goals-${k}-btn`, Math.round(lab[1] - 40), Math.min(2300, Math.round(lab[1] + 320)), 'accent'); const at = gb || [lab[0] < 480 ? 668 : lab[0], lab[1] + 15]; await step(`goals-${k}`, 'tap', tap(...at), { wait: 1000 }); hitQ = true; }
     else log(`?? ${phase} goals-${k}: none of ${JSON.stringify(words)} after scrolling`);
   }
   if (hitQ) {
@@ -573,6 +574,7 @@ await step('player-start', 'hook', hook('qa:play'), { wait: 6000 });
 await clearPopups('lesson-clear0');
 await step('path-open-playing', 'tap', tab('learn'));
 await clearPopups('lesson-clear');
+await sleep(5000); await clearPopups('lesson-clear2');
 if (await tapText('lesson-open', ['START', 'Start', 'Continue', 'CONTINUE'])) await lessonRun('lesson');
 // A long hadith (Arba'in unit a1, hadith 2, Jibril; courses thread 7 Dec): the hadith scrolls on its own, options stay.
 if (!ONLY.length || ONLY.includes(phase)) { await step('long-open', 'route', route('#/learn/c/arbain/a1/1'), { wait: 5000 }); await clearPopups('long-clear'); await lessonRun('long'); }
