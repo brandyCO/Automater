@@ -1,0 +1,21 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+hdoff: today's hadith 11201
+hadithoff hdoff-goals: ui 407 ms, show 52 ms
+PASS hadithoff hdoff-card-shows: the hadith of the day card is on Goals (title at y 1872)
+hadithoff hdoff-open: ui 2764 ms, show 1253 ms
+PASS hadithoff hdoff-opens: Read on the card -> #/hadith/11201 (show 1253 ms)
+hdoff: hadith 11201
+hadithoff hdoff-both-link-share: ui - ms, show 379 ms
+PASS hadithoff hdoff-both-link-sheet-opens: Share -> the "Share this hadith" sheet
+hadithoff hdoff-both-link-sheet-share: ui - ms, show - ms
+PASS hadithoff hdoff-both-link-chooser: Android's share sheet: mCurrentFocus=Window{16b824f u0 android/com.android.internal.app.ChooserActivity}
+PASS hadithoff hdoff-both-link-image: the hadith picture (cards/hdoff-both-link.png): 1080x1350 1045 KB
+hadithoff hdoff-both-link-chooser-back: ui - ms, show - ms
+PASS hadithoff hdoff-both-link-back-on-hadith: after the share sheet: #/hadith/11201
+hadithoff hdoff-back: ui - ms, show - ms
+FAIL hadithoff hdoff-back-to-goals: hadith + Back -> #/hadith/11201
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
