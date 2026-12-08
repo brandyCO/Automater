@@ -1,0 +1,199 @@
+[
+ {
+  "name": "goals-open",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 4311,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 304,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-top-read",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 12366,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 519,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read-pop1-later",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 140,
+  "y": 1963,
+  "uiMs": 1040,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 293,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read-pop1-later",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 140,
+  "y": 1963,
+  "uiMs": 9048,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 293,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read-pop1-later",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 140,
+  "y": 1963,
+  "uiMs": 10861,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 293,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read-pop1-later",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 140,
+  "y": 1963,
+  "uiMs": 9571,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 293,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read-pop1-later",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 140,
+  "y": 1963,
+  "uiMs": 5177,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 293,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-top-go",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 583,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-go",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 872,
+  "y": 1079,
+  "uiMs": 3789,
+  "showMs": 2984,
+  "alive": true,
+  "a": {
+   "frames": 216,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1833,
+   "blank": "21 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "goals-go-goes",
+  "phase": "goals",
+  "kind": "check",
+  "ok": true,
+  "note": "go: #/goals -> #/learn/1 [NativeUi.update NativeUi.update Shell.freeze NativeUi.hide Shell.thaw Stage.barOff Speech.available NativeUi.art NativeUi.show NativeUi.update NativeUi.move Nat]"
+ },
+ {
+  "name": "goals-go-back",
+  "phase": "goals",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 72,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 167
+  }
+ },
+ {
+  "name": "goals-go-back-to-goals",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "go + back -> #/learn/1"
+ }
+]

@@ -1,0 +1,20 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+goals goals-open: ui 4311 ms, show - ms
+goals goals-top-read: ui 12366 ms, show - ms
+goals goals-read-pop1-later: ui 1040 ms, show - ms
+goals goals-read-pop1-later: ui 9048 ms, show - ms
+goals goals-read-pop1-later: ui 10861 ms, show - ms
+goals goals-read-pop1-later: ui 9571 ms, show - ms
+goals goals-read-pop1-later: ui 5177 ms, show - ms
+?? goals goals-read: none of ["Read a page"] after scrolling
+goals goals-top-go: ui - ms, show - ms
+goals goals-go: ui 3789 ms, show 2984 ms
+goals-go: screen changed after 1015 ms
+PASS goals goals-go-goes: go: #/goals -> #/learn/1 [NativeUi.update NativeUi.update Shell.freeze NativeUi.hide Shell.thaw Stage.barOff Speech.available NativeUi.art NativeUi.show NativeUi.update NativeUi.move Nat]
+goals goals-go-back: ui - ms, show - ms
+FAIL goals goals-go-back-to-goals: go + back -> #/learn/1
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
