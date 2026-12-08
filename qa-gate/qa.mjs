@@ -191,8 +191,8 @@ function find(words, want, o = {}) {
 // Close app-open popups that are up (Ramadan teaser "Later", gift calendar X) so a phase starts from a clear screen.
 async function lessonRun(p) {
   let misses = 0;
-  let layoutDone = false, fullDone = false, reported = false;
-  for (let k = 1; k <= 16; k++) {
+  let layoutDone = false, fullDone = false, reported = false, rightPick = null, stayDone = false;
+  for (let k = 1; k <= (p === 'long' ? 30 : 16); k++) {
     const words = ocr(`${p}-${k}`);
     const all = words.map((w) => w.t).join(' ');
     // Marwan 7 Dec: progress bar, character and question stay put; a long hadith scrolls on its own, the options on their own.
@@ -235,6 +235,19 @@ async function lessonRun(p) {
       check(`${p}-${k}-full-toggle`, !!ar, ar ? 'AR switch found and tapped' : 'no AR switch found in the full hadith');
       continue;
     }
+    // A right answer's sheet ("Great!" / "Well done!" / "Excellent!"): the options above it must not move (courses fix, 7 Dec).
+    const good = /Great!|Well done|Excellent!|Good guess/i.test(all);
+    if (good && rightPick && !stayDone) {
+      stayDone = true;
+      const sheetTop = Math.min(...words.filter((w) => /Great|Well|Excellent|Good/.test(w.t) && w.y > 1200).map((w) => w.y), 2000) - 60;
+      const mv = moved(rightPick, words, 700, sheetTop);
+      check(`${p}-answers-stay`, mv === 0, `options above the "${(all.match(/Great!|Well done!?|Excellent!|Good guess!?/i) || ['?'])[0]}" sheet moved ${mv ?? '?'} px`);
+    }
+    // The answer sheet's own Continue (white on green or red: OCR misses it).
+    if ((good || /Correct solution|solution:/i.test(all)) && !find(words, 'Check', { ymin: 1500 }) && !find(words, 'CHECK', { ymin: 1500 })) {
+      const sb = find(words, 'CONTINUE', { ymin: 1900 }) || find(words, 'Continue', { ymin: 1900 }) || greenBtn(`${p}-${k}-sheet-btn`, 1900, 2330, 'accent');
+      if (sb && (reported || !find(words, 'Report', { ymin: 1200 }))) { picked = false; rightPick = null; await step(`${p}-${k}-sheet-continue`, 'tap', tap(...sb), { wait: 2000 }); continue; }
+    }
     const cont = find(words, 'Continue', { ymin: 1500 }) || find(words, 'CONTINUE', { ymin: 1500 }) || find(words, 'Got', { ymin: 1500 });
     const chk = find(words, 'Check', { ymin: 1500 }) || find(words, 'CHECK', { ymin: 1500 });
     if (cont) { picked = false; await step(`${p}-${k}-continue`, 'tap', tap(...cont)); continue; }
@@ -244,7 +257,17 @@ async function lessonRun(p) {
     // an option: the last one on screen (often a wrong answer, so the Report button shows too)
     const opt = words.filter((w) => w.y > 900 && w.y < (chk ? chk[1] - 80 : 2000) && w.t.length > 1);
     if (!opt.length) { log(`lesson ${k}: nothing to tap`); if ((misses = (misses || 0) + 1) > 2) break; const gb2 = greenBtn(`${p}-${k}-any`, 1500); if (gb2) await step(`${p}-${k}-any-green`, 'tap', tap(...gb2), { wait: 2000 }); else await sleep(2500); continue; }
-    const o = opt.reduce((x, y) => (y.y > x.y ? y : x));
+    let o = opt.reduce((x, y) => (y.y > x.y ? y : x));
+    // After the one wrong answer (for Report), answer right: the running lesson's own right option, found by its words.
+    if (reported) {
+      const rl = await run(`(() => { const r = window.__qaRun; const c = r && r.cards[r.at]; return c && c.k === 'choice' ? JSON.stringify([c.opts[c.right].label, c.opts.filter((_, i) => i !== c.right).map((x) => x.label).join(' ')]) : null; })()`);
+      if (rl) {
+        const [lab, others] = JSON.parse(rl); const oth = new Set(others.split(/\s+/).map(norm));
+        const key = lab.split(/\s+/).map(norm).filter((x) => x.length >= 4 && !oth.has(x));
+        const hit = opt.find((w) => key.includes(norm(w.t)));
+        if (hit) { o = hit; rightPick = words; log(`lesson ${k}: right answer "${lab.slice(0, 40)}"`); }
+      }
+    }
     picked = true;
     await step(`${p}-${k}-option`, 'tap', tap(o.x + o.w / 2, o.y + o.h / 2), { wait: 1500 });
   }
@@ -255,9 +278,11 @@ async function lessonRun(p) {
   const endB = find(lw, 'End', { ymin: 1000 }) || find(lw, 'END', { ymin: 1000 }) || find(lw, 'Quit', { ymin: 1000 }) || find(lw, 'QUIT', { ymin: 1000 }) || find(lw, 'Leave', { ymin: 1000 }) || find(lw, 'LEAVE', { ymin: 1000 });
   if (endB) await step(`${p}-leave-confirm`, 'tap', tap(...endB), { wait: 2500 });
 }
+// The gift calendar popup's title "Seven days of gifts" (title case; the Goals card's is SEVEN DAYS OF GIFTS).
+const calPop = (w) => { const x = w.find((z) => z.t === 'Seven' && z.y <= 900 && w.some((d) => d.t === 'days' && Math.abs(d.y - z.y) < 30)); return x ? [x.x + x.w / 2, x.y + x.h / 2] : null; };
 // Closes a popup seen in words already read (calendar X, teaser Later, slow toast). True if it tapped.
 async function popupIn(w, name) {
-  const later = find(w, 'Later', { ymin: 1500 }); const seven = find(w, 'Seven', { ymax: 900 });
+  const later = find(w, 'Later', { ymin: 1500 }); const seven = calPop(w);
   const slow = find(w, 'loading...') || find(w, 'Still'); const cont = slow && (find(w, 'CONTINUE', { ymin: 1900 }) || find(w, 'Continue', { ymin: 1900 }));
   if (cont) await step(`${name}-toast`, 'tap', tap(...cont), { wait: 1500 });
   else if (later) await step(`${name}-later`, 'tap', tap(...later), { wait: 2000 });
@@ -268,7 +293,7 @@ async function popupIn(w, name) {
 async function clearPopups(name) {
   for (let i = 0; i < 3; i++) {
     const w = ocr(`${name}-${i}`);
-    const later = find(w, 'Later', { ymin: 1500 }); const seven = find(w, 'Seven', { ymax: 900 });
+    const later = find(w, 'Later', { ymin: 1500 }); const seven = calPop(w);
     const slow = find(w, 'loading...') || find(w, 'Still'); const cont = slow && (find(w, 'CONTINUE', { ymin: 1900 }) || find(w, 'Continue', { ymin: 1900 }));
     if (cont) await step(`${name}-toast-${i}`, 'tap', tap(...cont), { wait: 1500 });
     else if (later) await step(`${name}-later-${i}`, 'tap', tap(...later), { wait: 2000 });
@@ -450,7 +475,13 @@ await step('goals-open', 'tap', tab('goals'));
 if (!ONLY.length || ONLY.includes('goals')) await clearPopups('goals-clear');
 if (!ONLY.length || ONLY.includes(phase)) { for (let i = 1; i <= 3; i++) { swipe(540, 1800, 540, 900); await sleep(1500); shot(`goals-scrolled-${i}`); } }
 // Each goal's button opens where the goal is done (Read -> the mushaf, Count -> tasbih, Go -> new ayat), and back returns.
-for (const [k, words] of [['read', ['Read']], ['count', ['Count']], ['go', ['Go']]]) {
+// Goals now (8 Dec): the Next up card's "Read a page" button, and Today's hifz "New ayat" row's Go (Count rows are gone).
+const sameLine = (w, a, t) => w.find((z) => norm(z.t) === t && Math.abs(z.y - a.y) < 25 && z.x > a.x && z.x - a.x < 260);
+const GOALS_BTN = {
+  read: (w) => { const r = w.find((z) => z.t === 'Read' && z.x > 250 && z.y > 300 && z.y < 2100 && sameLine(w, z, 'a') && sameLine(w, z, 'page')); if (!r) return null; const pg = sameLine(w, r, 'page'); return [Math.round((r.x + pg.x + pg.w) / 2), r.y + r.h / 2]; },
+  go: (w) => { const n = w.find((z) => z.t === 'New' && z.y > 300 && z.y < 2100 && sameLine(w, z, 'ayat')); return n ? [872, n.y + 20] : null; },
+};
+for (const [k, words] of [['read', ['Read a page']], ['go', ['New ayat Go']]]) {
   if (ONLY.length && !ONLY.includes(phase)) break;
   await step(`goals-top-${k}`, 'route', route('#/goals'), { wait: 1500 });
   swipe(540, 800, 540, 2000, 200); swipe(540, 800, 540, 2000, 200); await sleep(1000);
@@ -465,11 +496,11 @@ for (const [k, words] of [['read', ['Read']], ['count', ['Count']], ['go', ['Go'
       const w = ocr(`goals-${k}-${i}`);
       // The gift calendar keeps offering itself until shown: close it here and read again without scrolling.
       if (await popupIn(w, `goals-${k}-pop${i}`)) { i--; if (++pops > 4) break; continue; }
-      const cand = w.filter((x) => norm(x.t) === norm(words[0]) && x.y > 300 && x.y < 2100 && !w.some((z) => Math.abs(z.y - x.y) < 25 && /·|dhikr|pages?\s*·/.test(z.t)) && !w.some((z) => Math.abs(z.y - x.y) < 25 && z.t === '·'));
-      if (cand.length) { const c = cand[0]; lab = [c.x + c.w / 2, c.y + c.h / 2]; break; }
+      const at = GOALS_BTN[k](w);
+      if (at) { lab = at; break; }
       swipe(540, 1800, 540, 1000, 500); await sleep(1300);
     }
-    if (lab) { const gb = greenBtn(`goals-${k}-btn`, Math.round(lab[1] - 40), Math.min(2300, Math.round(lab[1] + 320)), 'accent'); const at = gb || [lab[0] < 480 ? 668 : lab[0], lab[1] + 15]; await step(`goals-${k}`, 'tap', tap(...at), { wait: 1000 }); hitQ = true; }
+    if (lab) { await step(`goals-${k}`, 'tap', tap(...lab), { wait: 1000 }); hitQ = true; }
     else log(`?? ${phase} goals-${k}: none of ${JSON.stringify(words)} after scrolling`);
   }
   if (hitQ) {
@@ -585,6 +616,11 @@ phase = 'lesson';
 await step('player-start', 'hook', hook('qa:play'), { wait: 6000 });
 await clearPopups('lesson-clear0');
 await step('path-open-playing', 'tap', tab('learn'));
+for (let i = 0; i < 3 && (!ONLY.length || ONLY.includes(phase)); i++) {
+  const h = await run('location.hash'); if (/learn/.test(h ?? '')) break;
+  log(`lesson: Learn tab tap landed on ${h} (a popup took it?); clearing and tapping again`);
+  await clearPopups(`lesson-retab${i}`); await step(`path-open-again-${i}`, 'tap', tab('learn'));
+}
 await clearPopups('lesson-clear');
 await sleep(5000); await clearPopups('lesson-clear2');
 if (await tapText('lesson-open', ['START', 'Start', 'Continue', 'CONTINUE'])) await lessonRun('lesson');
@@ -620,7 +656,7 @@ if (ONLY.includes(phase)) {
   for (let i = 0; i < 24 && !over(); i++) {
     await sleep(1200);
     const f = shot(`popups-t${i}`); const w = ocr(`popups-t${i}`, f);
-    const seven = find(w, 'Seven', { ymax: 1000 }); const ram = find(w, 'Ramadan');
+    const seven = calPop(w); const ram = find(w, 'Ramadan');
     seen.push({ i, s: Math.round((Date.now() - t0) / 1000), gifts: !!seven, ramadan: !!ram });
     const later = find(w, 'Later', { ymin: 1500 });
     if (ram && later && seen.filter((x) => x.ramadan).length === 2) shq(`adb shell input tap ${later[0]} ${later[1]}`);

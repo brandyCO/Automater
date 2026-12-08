@@ -5,6 +5,8 @@ set -euo pipefail
 APP=$1; HERE=$(cd "$(dirname "$0")" && pwd)
 cp "$HERE/qaFake.ts" "$APP/src/qaFake.ts"
 sed -i "1i import './qaFake';" "$APP/src/main.ts"
+# The running lesson, so the gate can answer right on purpose (window.__qaRun: cards, at; a choice card's opts/right).
+[ -f "$APP/src/ui/courseRun.ts" ] && sed -i 's/^\(  constructor(readonly p: Prep, private readonly changed.*{\)$/\1 (window as any).__qaRun = this;/' "$APP/src/ui/courseRun.ts"
 cat >> "$APP/src/appCheck.ts" <<'TS'
 
 // —— QA gate hooks (qa-gate/patch.sh) ——
