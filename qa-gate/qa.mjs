@@ -1120,6 +1120,94 @@ await step('streak-moment-2', 'hook', hook('moment:streak'), { wait: 4000 });
 await noteContinue('streak-close-2');
 
 
+// 9a. Full pages with the player up (frame thread 8 Dec, Marwan's phone): the rival page opened from a scrolled Goals
+// (both characters inside their circles, never over the score), and no tab bar or player bar over any full page.
+// bars(name): the player bar's reciter line (OCR "Alaf..."/"Al-...") and the tab bar's lit tab (orange) at the bottom.
+function bars(name) {
+  const f = shot(name);
+  const orange = Number(shq(`python3 -c "import numpy as n;from PIL import Image as I;a=n.asarray(I.open('${f}').convert('RGB'),dtype=n.int16);b=a[-240:-100];r,g,c=b[...,0],b[...,1],b[...,2];print(int(((r>200)&(g>110)&(g<190)&(c<90)).sum()))"`) || 0);
+  const w = ocr(`${name}-bars`, f);
+  const player = w.some((z) => z.y > 1850 && z.y < 2200 && /^Alaf|^Al-\.\.\.|^Al-…/.test(z.t));
+  return { tabs: orange > 250, player, orange };
+}
+async function fullPage(name, open, back = key('KEYCODE_BACK')) {
+  await step(name, 'route', open, { wait: 3500 });
+  const b = bars(`${name}-bottom`);
+  check(`${name}-no-bars`, !b.tabs && !b.player, `${b.player ? 'PLAYER BAR over the page' : 'no player bar'}, ${b.tabs ? `TAB BAR over the page (${b.orange} lit px)` : 'no tab bar'}`);
+  if (back) await step(`${name}-back`, 'key', back, { wait: 2000 });
+}
+phase = 'rival';
+if (ONLY.includes(phase)) {
+  await start(rate, 8000);
+  await step('rv-player', 'hook', hook('qa:play'), { wait: 6000 });
+  await clearPopups('rv-clear0');
+  await step('rv-goals', 'tap', tab('goals'), { wait: 2500 });
+  await clearPopups('rv-clear');
+  const b0 = bars('rv-goals-bars');
+  check('rv-goals-has-bars', b0.tabs, `Goals itself shows its tab bar (${b0.orange} lit px; the check's own sanity) and ${b0.player ? 'the player bar' : 'no player bar'}`);
+  let rc = null, pops = 0;
+  swipe(540, 1900, 540, 1300, 500); await sleep(1200);
+  for (let i = 0; i < 6 && !rc; i++) {
+    const w = ocr(`rv-find-${i}`);
+    if (pops < 3 && await popupIn(w, `rv-find-pop${i}`)) { pops++; i--; continue; }
+    const r = w.find((z) => z.t === 'rival' && z.y > 250 && z.y < 1900);
+    if (r) rc = [540, Math.min(2000, r.y + 260)]; else { swipe(540, 1900, 540, 1100, 500); await sleep(1300); }
+  }
+  if (!rc) check('rv-card', false, 'no "This week\'s rival" card found on Goals');
+  else {
+    await step('rv-open', 'tap', tap(...rc), { wait: 3500 });
+    const b = bars('rv-page-bottom');
+    check('rv-page-no-bars', !b.tabs && !b.player, `rival page: ${b.player ? 'PLAYER BAR over it' : 'no player bar'}, ${b.tabs ? `TAB BAR over it (${b.orange} lit px)` : 'no tab bar'}`);
+    for (let i = 1; i <= 3; i++) { swipe(540, 1900, 540, 1000, 600); await sleep(1500); shot(`rv-page-${i}`); }
+    for (let i = 0; i < 3; i++) swipe(540, 700, 540, 2100, 200);
+    await sleep(1500); shot('rv-page-top-again');
+    await step('rv-back', 'key', key('KEYCODE_BACK'), { wait: 2500 });
+    const h = inApp() ? await run('location.hash') : 'LEFT THE APP';
+    check('rv-back-to-goals', /goals/.test(h ?? ''), `rival page + Back -> ${h}`);
+    if (!inApp()) await start(rate, 6000);
+  }
+  // Other full pages with the player still up.
+  await run(`globalThis.__check && globalThis.__check.run('qa:hadith-id')`); await sleep(2500);
+  const hid = await run('window.__hdDay');
+  for (const [n, r] of [['fp-news', '#/news'], ['fp-notifications', '#/notifications'], ['fp-room', '#/me/room'], ['fp-wardrobe', '#/me/wardrobe'], ['fp-hadith', hid ? `#/hadith/${hid}` : ''], ['fp-myhadiths', '#/hadith']]) {
+    if (!r || over()) continue;
+    await fullPage(n, route(r));
+  }
+  await fullPage('fp-shop', hook('sheet:shop'));
+  await fullPage('fp-duel-hook', hook('sheet:duel'));
+}
+
+// 9c. Insets (frame thread 8 Dec): a tall notch (cutout emulation) and gesture navigation. No screen, sheet, moment or
+// overlay may draw under the status bar / notch or behind the gesture bar. Shots of each for review.
+phase = 'insets';
+if (ONLY.includes(phase)) {
+  shq('adb shell cmd overlay enable com.android.internal.systemui.navbar.gestural');
+  shq('adb shell cmd overlay enable com.android.internal.display.cutout.emulation.tall');
+  await sleep(5000);
+  log(`insets overlays: ${shq('adb shell cmd overlay list').split('\n').filter((l) => /cutout|navbar/.test(l) && /\[x\]/.test(l)).join(' | ')}`);
+  log(`insets cutout: ${shq('adb shell dumpsys window displays').split('\n').filter((l) => /cutout/i.test(l)).slice(0, 2).join(' | ').slice(0, 300)}`);
+  await start(rate, 9000);
+  await clearPopups('in-clear');
+  for (const t of ['goals', 'learn', 'ranks', 'me', 'read']) await step(`in-tab-${t}`, 'tap', tab(t), { wait: 2500 });
+  await step('in-read-bars', 'tap', tap(540, 1250), { wait: 2000 });
+  for (const [n, a] of [['in-rival', hook('sheet:duel')], ['in-shop', hook('sheet:shop')], ['in-calendar', hook('sheet:week-gifts')], ['in-news', route('#/news')], ['in-notifications', route('#/notifications')], ['in-room', route('#/me/room')], ['in-hadiths', route('#/hadith')]]) {
+    await step(n, n.startsWith('in-rival') || n.startsWith('in-shop') || n.startsWith('in-cal') ? 'hook' : 'route', a, { wait: 3000 });
+    await step(`${n}-back`, 'key', key('KEYCODE_BACK'), { wait: 2000 });
+  }
+  await step('in-toast', 'hook', hook('qa:toast'), { wait: 600 });
+  await step('in-lesson', 'route', route('#/learn/c/arbain/a1/1'), { wait: 4000 });
+  await step('in-lesson-quit', 'key', key('KEYCODE_BACK'), { wait: 2000 });
+  const lw = ocr('in-lesson-quit-sheet'); const endB = find(lw, 'END', { ymin: 1000 }) || find(lw, 'End', { ymin: 1000 });
+  if (endB) await step('in-lesson-end', 'tap', tap(...endB), { wait: 2500 }); else await step('in-lesson-end-route', 'route', route('#/goals'));
+  await step('in-streak', 'hook', hook('moment:streak'), { wait: 4000 });
+  await noteContinue('in-streak-close');
+  await step('in-medal', 'hook', hook('moment:medal'), { wait: 4000 });
+  await noteContinue('in-medal-close');
+  await chest('in-chest');
+  shq('adb shell cmd overlay disable com.android.internal.display.cutout.emulation.tall');
+  await sleep(3000);
+}
+
 // 9b. Moments over a SCROLLED native screen (Marwan's phone, 8 Dec): with Goals / Me / Ranks scrolled so the card is
 // low, his character must stand beside the chest on "Tap the chest to open it" and through the opening, never in the
 // top-left corner under the status bar (fix f4fd4a7b: stageActor place(r, ms, win)). Shots + frame strips per moment.
