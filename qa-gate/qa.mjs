@@ -1120,6 +1120,28 @@ await step('streak-moment-2', 'hook', hook('moment:streak'), { wait: 4000 });
 await noteContinue('streak-close-2');
 
 
+// 9b. Moments over a SCROLLED native screen (Marwan's phone, 8 Dec): with Goals / Me / Ranks scrolled so the card is
+// low, his character must stand beside the chest on "Tap the chest to open it" and through the opening, never in the
+// top-left corner under the status bar (fix f4fd4a7b: stageActor place(r, ms, win)). Shots + frame strips per moment.
+phase = 'momscroll';
+if (ONLY.includes(phase)) {
+  await start(rate, 8000);
+  for (const [scr, n, hk] of [['goals', 'chest'], ['goals', 'medal', 'moment:medal'], ['goals', 'harvest', 'qa:harvest'], ['me', 'chest'], ['ranks', 'medal', 'moment:medal']]) {
+    if (over()) break;
+    await step(`ms-${scr}-${n}-open`, 'route', route(`#/${scr}`), { wait: 2500 });
+    await clearPopups(`ms-${scr}-${n}-clear`);
+    for (let i = 0; i < 3; i++) { swipe(540, 1900, 540, 1000, 500); await sleep(900); }
+    await sleep(1500); shot(`ms-${scr}-${n}-scrolled`);
+    log(`ms-${scr}-${n}: page scrolled ${await run('Math.round(scrollY)')} (web), native screen swiped 3 x 900 px`);
+    if (n === 'chest') await chest(`ms-${scr}-chest`);
+    else {
+      await step(`ms-${scr}-${n}`, 'hook', hook(hk), { wait: 4000 });
+      if (n === 'harvest') await tapText(`ms-${scr}-${n}-continue`, ['Continue', 'CONTINUE', 'Collect', 'COLLECT', 'Claim', 'CLAIM']);
+      else await noteContinue(`ms-${scr}-${n}-close`);
+    }
+  }
+}
+
 // Chests at the very end: opening one crashed the emulator's graphics process in runs 19 and 22.
 phase = 'moments';
 if ((!ONLY.length || ONLY.includes('moments')) && process.env.QA_CHESTS !== '0') { await start(rate, 8000); await step('goals-before-chests', 'tap', tab('goals')); await chest('chest-1'); await chest('chest-2'); }
