@@ -1166,7 +1166,7 @@ function bars(name) {
   const orange = Number(shq(`python3 -c "import numpy as n;from PIL import Image as I;a=n.asarray(I.open('${f}').convert('RGB'),dtype=n.int16);b=a[-240:-100];r,g,c=b[...,0],b[...,1],b[...,2];print(int(((r>200)&(g>110)&(g<190)&(c<90)).sum()))"`) || 0);
   const w = ocr(`${name}-bars`, f);
   const player = w.some((z) => z.y > 1850 && z.y < 2200 && /^Alaf|^Al-\.\.\.|^Al-…/.test(z.t));
-  return { tabs: orange > 250, player, orange };
+  return { tabs: orange > 250, player, orange, w };
 }
 async function fullPage(name, open, back = key('KEYCODE_BACK')) {
   await step(name, 'route', open, { wait: 3500 });
@@ -1216,6 +1216,23 @@ if (ONLY.includes(phase)) {
   }
   await fullPage('fp-shop', hook('sheet:shop'));
   await fullPage('fp-duel-hook', hook('sheet:duel'));
+  // From Read (frame thread 8 Dec, 0c48fad3): the rival page and the Shop over the reader, its bars up and then hidden:
+  // no reader bar (title, Listen/Memorise, stats), no tab or player bar, no Quran text through the page.
+  for (const up of [true, false]) {
+    const tg = up ? 'up' : 'hidden';
+    await step(`rd-${tg}-read`, 'route', route('#/s/1'), { wait: 3500 });
+    if (barsUp() !== up) { shq('adb shell input tap 540 1250'); await sleep(2000); }
+    shot(`rd-${tg}-reader`);
+    for (const [n, hk] of [['rival', 'sheet:duel'], ['shop', 'sheet:shop']]) {
+      const nm = `rd-${tg}-${n}`;
+      await step(nm, 'hook', hook(hk), { wait: 3500 });
+      const b = bars(`${nm}-bottom`);
+      const rb = b.w.filter((z) => z.y < 700 && /^(Listen|Memorise|Juz|Al-Faatiha)$/.test(z.t)).map((z) => z.t);
+      check(`${nm}-clean`, !b.tabs && !b.player && !rb.length, `${n} over Read (bars ${tg}): ${rb.length ? 'READER BAR (' + rb.join(' ') + ')' : 'no reader bar'}, ${b.player ? 'PLAYER BAR' : 'no player bar'}, ${b.tabs ? 'TAB BAR' : 'no tab bar'}`);
+      await step(`${nm}-back`, 'key', key('KEYCODE_BACK'), { wait: 2500 });
+      if (!inApp()) await start(rate, 6000);
+    }
+  }
 }
 
 // 9c. Insets (frame thread 8 Dec): a tall notch (cutout emulation) and gesture navigation. No screen, sheet, moment or
