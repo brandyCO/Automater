@@ -1,0 +1,172 @@
+[
+ {
+  "name": "hdar-goals",
+  "phase": "hadithar",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 4290,
+  "showMs": 3864,
+  "alive": true,
+  "a": {
+   "frames": 277,
+   "reactMs": 0,
+   "switchMs": 3467,
+   "settleMs": 3467,
+   "blank": "104 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "hdar-card-shows",
+  "phase": "hadithar",
+  "kind": "check",
+  "ok": true,
+  "note": "the hadith of the day card is on Goals (title at y 1563)"
+ },
+ {
+  "name": "hdar-open",
+  "phase": "hadithar",
+  "kind": "tap",
+  "rate": 6,
+  "x": 652,
+  "y": 678,
+  "uiMs": 0,
+  "showMs": 3702,
+  "alive": true,
+  "a": {
+   "frames": 316,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5100,
+   "blank": "13 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "hdar-opens",
+  "phase": "hadithar",
+  "kind": "check",
+  "ok": false,
+  "note": "Read on the card -> #/s/50/16 (show 3702 ms)"
+ },
+ {
+  "name": "hdar-open-route",
+  "phase": "hadithar",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/hadith/64640",
+  "uiMs": 545,
+  "showMs": 188,
+  "alive": true,
+  "a": {
+   "frames": 130,
+   "reactMs": 0,
+   "switchMs": 900,
+   "settleMs": 1300,
+   "blank": "20 frames, first at +233 ms"
+  }
+ },
+ {
+  "name": "hdar-both-link-share",
+  "phase": "hadithar",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2013,
+  "uiMs": 0,
+  "showMs": 587,
+  "alive": true,
+  "a": {
+   "frames": 135,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hdar-both-link-sheet-opens",
+  "phase": "hadithar",
+  "kind": "check",
+  "ok": true,
+  "note": "Share -> the \"Share this hadith\" sheet"
+ },
+ {
+  "name": "hdar-both-link-sheet-share",
+  "phase": "hadithar",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2209,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 257,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4667
+  }
+ },
+ {
+  "name": "hdar-both-link-chooser",
+  "phase": "hadithar",
+  "kind": "check",
+  "ok": true,
+  "note": "Android's share sheet: mCurrentFocus=Window{e04d2aa u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}\n  mCurren"
+ },
+ {
+  "name": "hdar-both-link-image",
+  "phase": "hadithar",
+  "kind": "check",
+  "ok": true,
+  "note": "the hadith picture (cards/hdar-both-link.png): 1080x1350 940 KB"
+ },
+ {
+  "name": "hdar-both-link-chooser-back",
+  "phase": "hadithar",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 125,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1067
+  }
+ },
+ {
+  "name": "hdar-both-link-back-on-hadith",
+  "phase": "hadithar",
+  "kind": "check",
+  "ok": true,
+  "note": "after the share sheet: #/hadith/64640"
+ },
+ {
+  "name": "hdar-back",
+  "phase": "hadithar",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 78,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 200
+  }
+ },
+ {
+  "name": "hdar-back-to-goals",
+  "phase": "hadithar",
+  "kind": "check",
+  "ok": false,
+  "note": "hadith + Back -> #/hadith/64640"
+ }
+]
