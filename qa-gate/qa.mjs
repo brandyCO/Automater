@@ -170,7 +170,7 @@ function ocr(name, have) {
   shq(`ffmpeg -loglevel error -y -i ${f} -vf format=gray,negate ${neg}`);
   const words = [];
   for (const img of [f, neg]) {
-    const tsv = shq(`tesseract ${img} - --psm 11 tsv 2>/dev/null`, 90000);
+    const tsv = shq(`tesseract ${img} - --psm 11 ${globalThis.OCR_LANG ? '-l ' + globalThis.OCR_LANG : ''} tsv 2>/dev/null`, 90000);
     for (const l of tsv.split('\n').slice(1)) {
       const c = l.split('\t');
       if (c.length >= 12 && c[11].trim() && +c[10] > 40) words.push({ x: +c[6], y: +c[7], w: +c[8], h: +c[9], t: c[11].trim() });
@@ -638,6 +638,153 @@ await noteContinue('note-long-continue');
 // 8b. Welcome back after sign-in with the first sync pending (Marwan 7 Dec: it sat waiting). Shows at once (marker
 // breathing, star turning, "Bringing your progress"), Continue dim and dead, then their character + rows + Continue lit
 // once the PULL is done (2 x 2 s here), not after the 8 s push.
+// 8a. The hadith of the day (Marwan 8 Dec: "production ready from A to Z", every option on it, the saved image, button
+// bugs and design). Goals' last card -> #/hadith/{id}: Both / Arabic / Translation, Save (-> My hadiths), Copy, the Arabic
+// original, Share (the sheet's options, Android's chooser, the PNG it writes: pulled full size to cards/), Back to Goals.
+// Phases: hadith (online, everything), hadithoff (cold start offline), hadithar (Arabic).
+let hdId = '';
+function pullCard(name) {
+  if (!hdId) return 0;
+  fs.mkdirSync(`${OUT}/cards`, { recursive: true });
+  const f = `${OUT}/cards/${name}.png`;
+  try { fs.writeFileSync(f, execSync(`adb exec-out run-as ${PKG} cat cache/hadith-${hdId}.png`, { maxBuffer: 64 << 20, timeout: 30000 })); } catch { return 0; }
+  const b = fs.readFileSync(f); if (b.length < 1000 || b.readUInt32BE(0) !== 0x89504e47) return 0;
+  return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)} ${Math.round(b.length / 1024)} KB`;
+}
+async function hadithRun(t, o = {}) {
+  if (!ONLY.includes(phase)) return;
+  const words0 = { ofday: /HADITH|حديث/ };
+  await run(`globalThis.__check && globalThis.__check.run('qa:hadith-id')`); await sleep(2500);
+  hdId = String((await run('window.__hdDay')) || hdId || '');
+  log(`${t}: today's hadith ${hdId || '?'}`);
+  // Goals, scrolled to its last card.
+  await step(`${t}-goals`, 'route', route('#/goals'), { wait: 3000 });
+  await clearPopups(`${t}-clear`);
+  let card = null;
+  for (let i = 0; i < 10 && !card; i++) {
+    swipe(540, 1900, 540, 700, 450); await sleep(1400);
+    const w = ocr(`${t}-find-${i}`);
+    if (await popupIn(w, `${t}-find-pop${i}`)) continue;
+    const of = w.find((z) => words0.ofday.test(z.t) && z.y > 250 && z.y < 2050 && (o.ar || w.some((d) => /^DAY$/i.test(d.t) && Math.abs(d.y - z.y) < 30)));
+    if (of) card = [of, w];
+  }
+  check(`${t}-card-shows`, !!card, card ? `the hadith of the day card is on Goals (title at y ${card[0].y})` : 'no HADITH OF THE DAY card found on Goals after 10 swipes');
+  if (!card) { shot(`${t}-goals-bottom`); if (!hdId) return; await step(`${t}-open-route`, 'route', route(`#/hadith/${hdId}`), { wait: 3000 }); }
+  else {
+  // Let the whole card come into view, then picture it for the design review.
+  if (card[0].y > 900) { swipe(540, 1700, 540, 1700 - (card[0].y - 500), 700); await sleep(1500); }
+  shot(`${t}-card`);
+  const cw = ocr(`${t}-card-read`);
+  const rd = o.ar ? cw.find((z) => /اقرأ|قراءة/.test(z.t) && z.y > 400) : cw.find((z) => z.t === 'Read' && z.y > 400 && !cw.some((d) => Math.abs(d.y - z.y) < 25 && d.x !== z.x && d.t.length > 2 && d.t !== 'Read'));
+  const at = rd ? [rd.x + rd.w / 2, rd.y + rd.h / 2] : [540, Math.min(2000, card[0].y + 500)];
+  await step(`${t}-open`, 'tap', tap(...at), { wait: 3000 });
+  const h = await run('location.hash'); hdId = (h ?? '').match(/#\/hadith\/(\d+)/)?.[1] ?? hdId;
+  check(`${t}-opens`, /#\/hadith\/\d+/.test(h ?? ''), `Read on the card -> ${h} (show ${steps[steps.length - 1].showMs || '-'} ms)`);
+  if (!/#\/hadith\/\d+/.test(h ?? '')) { if (!hdId) return; await step(`${t}-open-route`, 'route', route(`#/hadith/${hdId}`), { wait: 3000 }); }
+  }
+  log(`${t}: hadith ${hdId}`);
+  // The page, top to bottom (design review: alignment, spacing, cut text).
+  for (let i = 1; i <= 4; i++) { swipe(540, 1900, 540, 900, 600); await sleep(1500); shot(`${t}-page-${i}`); }
+  for (let i = 0; i < 3; i++) swipe(540, 700, 540, 2100, 200);
+  await sleep(1500);
+  if (o.full) {
+    // Both / Arabic / Translation pills on the card (none when the app is in Arabic).
+    for (const m of ['Arabic', 'Translation', 'Both']) {
+      const w = ocr(`${t}-mode-${m}`);
+      const b = find(w, m, { ymin: 250, ymax: 1500 });
+      if (!b) { log(`?? ${phase} ${t}-mode-${m}: no pill`); continue; }
+      await step(`${t}-mode-${m.toLowerCase()}`, 'tap', tap(...b), { wait: 2000 });
+    }
+    // Save -> "Saved to My hadiths", the button turns to Saved; the list has it; Save again takes it off.
+    let w = ocr(`${t}-actions`);
+    const sv = find(w, 'Save', { ymin: 300 });
+    if (sv) {
+      await step(`${t}-save`, 'tap', tap(...sv), { wait: 400, uiWait: 1500 });
+      const w2 = ocr(`${t}-save-toast`);
+      check(`${t}-save-works`, !!(find(w2, 'Saved') || /Saved to My/i.test(w2.map((z) => z.t).join(' '))), 'Save -> Saved / "Saved to My hadiths"');
+      await step(`${t}-mine`, 'route', route('#/hadith'), { wait: 3000 });
+      const wm = ocr(`${t}-mine-list`);
+      check(`${t}-mine-lists-it`, !/Tap Save on a hadith/i.test(wm.map((z) => z.t).join(' ')), 'My hadiths lists the saved hadith (not the empty line)');
+      await step(`${t}-mine-back`, 'key', key('KEYCODE_BACK'), { wait: 2500 });
+      w = ocr(`${t}-actions-2`);
+      const un = find(w, 'Saved', { ymin: 300 });
+      if (un) await step(`${t}-unsave`, 'tap', tap(...un), { wait: 1500 });
+    } else check(`${t}-save-works`, false, 'no Save button on the hadith page');
+    // Copy -> "Copied".
+    const cp = find(w, 'Copy', { ymin: 300 });
+    if (cp) { await step(`${t}-copy`, 'tap', tap(...cp), { wait: 300, uiWait: 1200 }); const wc = ocr(`${t}-copy-toast`); check(`${t}-copy-works`, !!find(wc, 'Copied'), 'Copy -> "Copied"'); }
+    else check(`${t}-copy-works`, false, 'no Copy button on the hadith page');
+    // The Arabic original opens under its row.
+    for (let i = 0; i < 4; i++) {
+      const wa = ocr(`${t}-arabic-${i}`);
+      const ao = wa.find((z) => z.t === 'Arabic' && wa.some((d) => d.t === 'original' && Math.abs(d.y - z.y) < 25));
+      if (ao) { await step(`${t}-arabic-open`, 'tap', tap(ao.x, ao.y + ao.h / 2), { wait: 2000 }); swipe(540, 1700, 540, 1000, 600); await sleep(1500); shot(`${t}-arabic-shown`); break; }
+      swipe(540, 1900, 540, 1000, 600); await sleep(1400);
+    }
+    for (let i = 0; i < 4; i++) swipe(540, 700, 540, 2100, 200);
+    await sleep(1500);
+  }
+  // Share: the sheet, its options, Android's chooser and the picture it makes.
+  const shareOnce = async (n, picks) => {
+    shq(`adb shell run-as ${PKG} rm -f cache/hadith-${hdId}.png`);
+    const w = ocr(`${t}-${n}-page`);
+    const sh = o.ar ? w.find((z) => /شارك|مشاركة/.test(z.t) && z.y > 300) : w.find((z) => z.t === 'Share' && z.y > 300);
+    if (!sh) {
+      if (!o.ar) { check(`${t}-${n}-share-button`, false, 'no Share button on the hadith page'); return; }
+      // Arabic: OCR missed شارك; make the picture from the share code itself (the button is the same code as in English).
+      log(`${t}: no Share read on the Arabic page; making the picture through the share code`);
+      await step(`${t}-${n}-share-hook`, 'hook', hook('qa:hadith-share'), { wait: 5000, uiWait: 6000 });
+      let made = 0; for (let i = 0; i < 5 && !made; i++) { made = pullCard(`${t}-${n}`); if (!made) await sleep(1500); }
+      check(`${t}-${n}-image`, !!made, made ? `the hadith picture (cards/${t}-${n}.png): ${made}` : `no hadith-${hdId}.png in the app cache`);
+      shot(`${t}-${n}-chooser`); await step(`${t}-${n}-chooser-back`, 'key', key('KEYCODE_BACK'), { wait: 2500 });
+      if (!inApp()) await start(rate, 6000);
+      return;
+    }
+    await step(`${t}-${n}-share`, 'tap', tap(sh.x + sh.w / 2, sh.y + sh.h / 2), { wait: 2500 });
+    const ws = ocr(`${t}-${n}-sheet`);
+    check(`${t}-${n}-sheet-opens`, o.ar ? ws.length > 0 && !!ws.find((z) => /شارك|مشاركة/.test(z.t) && z.y > 1000) : /Share this hadith/i.test(ws.map((z) => z.t).join(' ')), 'Share -> the "Share this hadith" sheet');
+    for (const pk of picks) { const b = find(ws, pk, { ymin: 900 }); if (b) await step(`${t}-${n}-pick-${norm(pk)}`, 'tap', tap(...b), { wait: 1500 }); else log(`?? ${phase} ${t}-${n}: no "${pk}" in the sheet`); }
+    const sb = greenBtn(`${t}-${n}-sheet-btn`, 1500, 2330, 'accent');
+    if (!sb) { check(`${t}-${n}-share-made`, false, 'no Share button in the sheet'); await step(`${t}-${n}-close`, 'key', key('KEYCODE_BACK')); return; }
+    await step(`${t}-${n}-sheet-share`, 'tap', tap(...sb), { wait: 5000, uiWait: 6000 });
+    const focus = shq('adb shell dumpsys window | grep mCurrentFocus');
+    check(`${t}-${n}-chooser`, /Chooser|Resolver|intentresolver|ShareSheet/i.test(focus), `Android's share sheet: ${focus.trim().slice(0, 140)}`);
+    shot(`${t}-${n}-chooser`);
+    let made = 0; for (let i = 0; i < 5 && !made; i++) { made = pullCard(`${t}-${n}`); if (!made) await sleep(1500); }
+    check(`${t}-${n}-image`, !!made, made ? `the hadith picture (cards/${t}-${n}.png): ${made}` : `no hadith-${hdId}.png in the app cache after Share`);
+    await step(`${t}-${n}-chooser-back`, 'key', key('KEYCODE_BACK'), { wait: 2500 });
+    if (!inApp()) { log(`${t}: the app left after the chooser closed`); await start(rate, 6000); }
+    const hb = await run('location.hash');
+    check(`${t}-${n}-back-on-hadith`, /#\/hadith\/\d+/.test(hb ?? ''), `after the share sheet: ${hb}`);
+  };
+  await shareOnce('both-link', o.full ? ['Both', 'With'] : []);
+  if (o.full) { await shareOnce('ar-card', ['Arabic', 'Card']); await shareOnce('tr-card', ['Translation', 'Card']); }
+  // Back -> Goals.
+  await step(`${t}-back`, 'key', key('KEYCODE_BACK'), { wait: 2500 });
+  const hg = inApp() ? await run('location.hash') : 'LEFT THE APP';
+  check(`${t}-back-to-goals`, /goals/.test(hg ?? ''), `hadith + Back -> ${hg}`);
+  if (!inApp()) await start(rate, 6000);
+}
+phase = 'hadith';
+if (ONLY.includes(phase)) { await start(rate, 4000); await hadithRun('hd', { full: true }); }
+phase = 'hadithoff';
+if (ONLY.includes(phase)) {
+  shq('adb shell cmd connectivity airplane-mode enable'); shq('adb shell svc wifi disable'); shq('adb shell svc data disable');
+  await start(rate, 9000);
+  await hadithRun('hdoff');
+  shq('adb shell cmd connectivity airplane-mode disable'); shq('adb shell svc wifi enable'); shq('adb shell svc data enable'); await sleep(4000);
+}
+phase = 'hadithar';
+if (ONLY.includes(phase)) {
+  await start(rate, 3000);
+  await run(`localStorage.setItem('uiLang', 'ar')`); await sleep(9000);
+  await start(rate, 12000);
+  globalThis.OCR_LANG = 'ara+eng';
+  await hadithRun('hdar', { ar: true });
+  globalThis.OCR_LANG = '';
+  await run(`localStorage.setItem('uiLang', 'en')`); await sleep(9000);
+}
+
 // 8b. App-open popups (owner 7 Dec): with the gift calendar and the Ramadan teaser both due, only one at a time:
 // the calendar first, the teaser only after it closes and the screen is quiet again.
 phase = 'popups';

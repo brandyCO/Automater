@@ -16,6 +16,7 @@ fi
 cd res
 D=runs/$N; mkdir -p "$D"
 cp -r "$GITHUB_WORKSPACE/$OUT/sheets" "$D/" 2>/dev/null
+cp -r "$GITHUB_WORKSPACE/$OUT/cards" "$D/" 2>/dev/null || true
 cp -r "$GITHUB_WORKSPACE/$OUT/jpg" "$D/shots"; cp -r "$GITHUB_WORKSPACE/$OUT/ocr" "$D/" 2>/dev/null; rm -f "$D"/ocr/*.png
 for f in report.md steps.json log.txt errors.txt crashes.txt logcat.txt logcat-full.txt geometry.json mem.txt dmesg.txt anr.txt vibrations.txt welcome.json reader-bars.json popups.json; do
   s="$GITHUB_WORKSPACE/$OUT/$f"; [ -e "$s" ] || continue

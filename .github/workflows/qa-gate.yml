@@ -55,7 +55,7 @@ jobs:
             app/android/gradle/wrapper/gradle-wrapper.properties
       - name: Tools (OCR, video)
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr ffmpeg >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ara ffmpeg >/dev/null
           pip install -q numpy pillow
       - run: bash qa/qa-gate/patch.sh app
       - run: npm ci

@@ -26,6 +26,12 @@ Object.assign(CHECKS, {
     void f.welcomeBack();
     setTimeout(() => void s.syncNow(), 300);
   },
+  // The hadith of the day's id (window.__hdDay), and its picture made straight from the share code (the Arabic run's fallback).
+  'qa:hadith-id': () => import('./data/hadith').then(async (m) => { const d = await m.hadithOfDay(); (window as any).__hdDay = d ? d.h[0] : 0; }),
+  'qa:hadith-share': () => Promise.all([import('./data/hadith'), import('./ui/hadith')]).then(async ([D, U]) => {
+    const id = (window as any).__hdDay; const code = await D.hadithLang(); const r = await U.record(id, code);
+    if (r) await U.shareCard(id, r.d, code, true, U.showMode(code, r.d));
+  }),
   'qa:theme-gold': () => import('./ui/theme').then((m) => m.setTheme('gold')),
   'qa:theme-ocean': () => import('./ui/theme').then((m) => m.setTheme('ocean')),
   'qa:theme-default': () => import('./ui/theme').then((m) => { localStorage.removeItem('brandTheme'); m.setTheme(m.themeId()); }),
