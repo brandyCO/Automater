@@ -1,0 +1,71 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+rival rv-player: ui - ms, show 1965 ms
+rival rv-goals: ui 827 ms, show 87 ms
+PASS rival rv-goals-has-bars: Goals itself shows its tab bar (4235 lit px; the check's own sanity) and the player bar
+rival rv-open: ui 2506 ms, show 1711 ms
+PASS rival rv-page-no-bars: rival page: no player bar, no tab bar
+rival rv-back: ui 1464 ms, show - ms
+PASS rival rv-back-to-goals: rival page + Back -> #/goals
+rival fp-news: ui 1050 ms, show 825 ms
+PASS rival fp-news-no-bars: no player bar, no tab bar
+rival fp-news-back: ui 544 ms, show 121 ms
+rival fp-notifications: ui 1920 ms, show 1812 ms
+PASS rival fp-notifications-no-bars: no player bar, no tab bar
+rival fp-notifications-back: ui 651 ms, show 141 ms
+rival fp-room: ui 365 ms, show 496 ms
+PASS rival fp-room-no-bars: no player bar, no tab bar
+rival fp-room-back: ui 402 ms, show 129 ms
+rival fp-wardrobe: ui 852 ms, show 661 ms
+PASS rival fp-wardrobe-no-bars: no player bar, no tab bar
+rival fp-wardrobe-back: ui 485 ms, show 158 ms
+rival fp-hadith: ui 1113 ms, show 923 ms
+PASS rival fp-hadith-no-bars: no player bar, no tab bar
+rival fp-hadith-back: ui 404 ms, show 152 ms
+rival fp-myhadiths: ui 929 ms, show 603 ms
+PASS rival fp-myhadiths-no-bars: no player bar, no tab bar
+rival fp-myhadiths-back: ui 685 ms, show 136 ms
+rival fp-shop: ui 2028 ms, show 2457 ms
+PASS rival fp-shop-no-bars: no player bar, no tab bar
+rival fp-shop-back: ui 4189 ms, show - ms
+rival fp-duel-hook: ui 630 ms, show 474 ms
+PASS rival fp-duel-hook-no-bars: no player bar, no tab bar
+rival fp-duel-hook-back: ui 1659 ms, show - ms
+rival rd-up-read: ui - ms, show 686 ms
+rival rd-up-rival: ui 567 ms, show 135 ms
+PASS rival rd-up-rival-clean: rival over Read (bars up): no reader bar, no player bar, no tab bar
+rival rd-up-rival-back: ui 1164 ms, show - ms
+rival rd-up-shop: ui 458 ms, show 108 ms
+PASS rival rd-up-shop-clean: shop over Read (bars up): no reader bar, no player bar, no tab bar
+rival rd-up-shop-back: ui - ms, show - ms
+rival rd-hidden-read: ui - ms, show 509 ms
+rival rd-hidden-rival: ui 775 ms, show 154 ms
+PASS rival rd-hidden-rival-clean: rival over Read (bars hidden): no reader bar, no player bar, no tab bar
+rival rd-hidden-rival-back: ui - ms, show - ms
+rival rd-hidden-shop: ui 665 ms, show 109 ms
+PASS rival rd-hidden-shop-clean: shop over Read (bars hidden): no reader bar, no player bar, no tab bar
+rival rd-hidden-shop-back: ui 366 ms, show - ms
+momscroll ms-goals-chest-open: ui 541 ms, show 57 ms
+ms-goals-chest: page scrolled 0 (web), native screen swiped 3 x 900 px
+momscroll ms-goals-chest-show: ui - ms, show 2160 ms
+momscroll ms-goals-chest-taps: ui 16740 ms, show - ms
+?? momscroll ms-goals-chest-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT","Alhamdulillah"] on screen (ocr/ms-goals-chest-continue.txt)
+momscroll ms-goals-medal-open: ui - ms, show - ms
+ms-goals-medal: page scrolled 0 (web), native screen swiped 3 x 900 px
+momscroll ms-goals-medal: ui 5735 ms, show 2069 ms
+momscroll ms-goals-harvest-open: ui 10892 ms, show - ms
+ms-goals-harvest: page scrolled 0 (web), native screen swiped 3 x 900 px
+momscroll ms-goals-harvest: ui 2780 ms, show 2249 ms
+?? momscroll ms-goals-harvest-continue: none of ["Alhamdulillah","Continue","CONTINUE","Collect","COLLECT","Claim","CLAIM"] on screen (ocr/ms-goals-harvest-continue.txt)
+momscroll ms-me-chest-open: ui 1363 ms, show 622 ms
+ms-me-chest: page scrolled 0 (web), native screen swiped 3 x 900 px
+momscroll ms-me-chest-show: ui - ms, show 1915 ms
+momscroll ms-me-chest-taps: ui - ms, show - ms
+momscroll ms-me-chest-continue: ui - ms, show - ms
+momscroll ms-ranks-medal-open: ui 976 ms, show 466 ms
+ms-ranks-medal: page scrolled 0 (web), native screen swiped 3 x 900 px
+momscroll ms-ranks-medal: ui 8823 ms, show 2250 ms
+done
