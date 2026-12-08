@@ -677,7 +677,7 @@ async function hadithRun(t, o = {}) {
   await clearPopups(`${t}-clear`);
   let card = null;
   for (let i = 0; i < 10 && !card; i++) {
-    swipe(540, 1900, 540, 700, 450); await sleep(1400);
+    swipe(540, 1800, 540, 800, 700); await sleep(1400);
     const w = ocr(`${t}-find-${i}`);
     if (await popupIn(w, `${t}-find-pop${i}`)) continue;
     const of = w.find((z) => words0.ofday.test(z.t) && z.y > 250 && z.y < 2050 && (o.ar || w.some((d) => /^DAY$/i.test(d.t) && Math.abs(d.y - z.y) < 30)));
@@ -692,7 +692,8 @@ async function hadithRun(t, o = {}) {
   const cw = ocr(`${t}-card-read`);
   const ty = (cw.find((z) => words0.ofday.test(z.t) && z.y > 250) ?? { y: 400 }).y;
   const rd = o.ar ? cw.find((z) => /اقرأ|قراءة/.test(z.t) && z.y > ty) : cw.find((z) => z.t === 'Read' && z.y > ty && !cw.some((d) => Math.abs(d.y - z.y) < 25 && d.x !== z.x && d.t.length > 2 && d.t !== 'Read'));
-  const at = rd ? [rd.x + rd.w / 2, rd.y + rd.h / 2] : [540, Math.min(2000, card[0].y + 500)];
+  // the card's own Read pill sits about 610 px under its title (white on a pale pill: OCR may miss it)
+  const at = rd ? [rd.x + rd.w / 2, rd.y + rd.h / 2] : [540, Math.min(2050, ty + 610)];
   await step(`${t}-open`, 'tap', tap(...at), { wait: 3000 });
   const h = await run('location.hash'); hdId = (h ?? '').match(/#\/hadith\/(\d+)/)?.[1] ?? hdId;
   check(`${t}-opens`, /#\/hadith\/\d+/.test(h ?? ''), `Read on the card -> ${h} (show ${steps[steps.length - 1].showMs || '-'} ms)`);
@@ -767,7 +768,8 @@ async function hadithRun(t, o = {}) {
     check(`${t}-${n}-sheet-opens`, sheetUp, sheetUp ? 'Share -> the "Share this hadith" sheet' : 'Share tapped: no "Share this hadith" sheet (see shots)');
     if (!sheetUp) return;
     for (const pk of picks) { const b = find(ws, pk, { ymin: 900 }); if (b) await step(`${t}-${n}-pick-${norm(pk)}`, 'tap', tap(...b), { wait: 1500 }); else log(`?? ${phase} ${t}-${n}: no "${pk}" in the sheet`); }
-    const sb = greenBtn(`${t}-${n}-sheet-btn`, 1500, 2330, 'accent');
+    const sbw = ws.find((z) => z.y > 1900 && (o.ar ? /شارك/.test(z.t) : z.t === 'Share'));
+    const sb = sbw ? [sbw.x + sbw.w / 2, sbw.y + sbw.h / 2] : greenBtn(`${t}-${n}-sheet-btn`, 1500, 2330, 'accent');
     if (!sb) { check(`${t}-${n}-share-made`, false, 'no Share button in the sheet'); await step(`${t}-${n}-close`, 'key', key('KEYCODE_BACK')); return; }
     await step(`${t}-${n}-sheet-share`, 'tap', tap(...sb), { wait: 5000, uiWait: 6000 });
     const focus = shq('adb shell dumpsys window | grep mCurrentFocus');
@@ -789,7 +791,8 @@ async function hadithRun(t, o = {}) {
   if (!inApp()) await start(rate, 6000);
   // Warm: the card again from the same Goals (pieces already made), then the page's own < back.
   if (/goals/.test(hg ?? '')) {
-    const cw2 = ocr(`${t}-warm-card`);
+    let cw2 = ocr(`${t}-warm-card`);
+    if (!cw2.some((z) => (o.ar ? /اقرأ/.test(z.t) : z.t === 'Read') && z.y > 400)) { swipe(540, 1800, 540, 1300, 600); await sleep(1500); cw2 = ocr(`${t}-warm-card2`); }
     const ty2 = (cw2.find((z) => words0.ofday.test(z.t) && z.y > 250) ?? { y: 300 }).y;
     const rd2 = o.ar ? cw2.find((z) => /اقرأ|قراءة/.test(z.t) && z.y > ty2) : cw2.find((z) => z.t === 'Read' && z.y > ty2 && !cw2.some((d) => Math.abs(d.y - z.y) < 25 && d.x !== z.x && d.t.length > 2 && d.t !== 'Read'));
     if (rd2) {
