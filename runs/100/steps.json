@@ -1,0 +1,371 @@
+[
+ {
+  "name": "hd-goals",
+  "phase": "hadith",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 866,
+  "showMs": 214,
+  "alive": true,
+  "a": {
+   "frames": 166,
+   "reactMs": 0,
+   "switchMs": 600,
+   "settleMs": 1533,
+   "blank": "18 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "hd-find-pop0-later",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 2222,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 499,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-card-shows",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "the hadith of the day card is on Goals (title at y 1939)"
+ },
+ {
+  "name": "hd-open",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 513,
+  "y": 1784,
+  "uiMs": 610,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 167,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 833,
+   "settleMs": 1633,
+   "blank": "10 frames, first at +833 ms"
+  }
+ },
+ {
+  "name": "hd-opens",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "Read on the card -> #/hadith/4449 (show - ms)"
+ },
+ {
+  "name": "hd-mode-arabic",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 480,
+  "y": 1000,
+  "uiMs": 1488,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 101,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-mode-translation",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 728,
+  "y": 995,
+  "uiMs": 1776,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 131,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-mode-both",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 291,
+  "y": 996,
+  "uiMs": 980,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 81,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-save",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 289,
+  "y": 1909,
+  "uiMs": 1287,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 107,
+   "finger": true,
+   "reactMs": 267,
+   "switchMs": null,
+   "settleMs": 767
+  }
+ },
+ {
+  "name": "hd-save-works",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "Save -> Saved / \"Saved to My hadiths\""
+ },
+ {
+  "name": "hd-mine",
+  "phase": "hadith",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/hadith",
+  "uiMs": 886,
+  "showMs": 514,
+  "alive": true,
+  "a": {
+   "frames": 102,
+   "reactMs": 0,
+   "switchMs": 1133,
+   "settleMs": 1133
+  }
+ },
+ {
+  "name": "hd-mine-lists-it",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "My hadiths lists the saved hadith (not the empty line)"
+ },
+ {
+  "name": "hd-mine-back",
+  "phase": "hadith",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 843,
+  "showMs": 203,
+  "alive": true,
+  "a": {
+   "frames": 99,
+   "reactMs": 0,
+   "switchMs": 667,
+   "settleMs": 1000
+  }
+ },
+ {
+  "name": "hd-unsave",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 288,
+  "y": 938,
+  "uiMs": 890,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 82,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-copy",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 793,
+  "y": 942,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 82,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-copy-works",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": false,
+  "note": "Copy -> \"Copied\""
+ },
+ {
+  "name": "hd-both-link-share",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 1723,
+  "uiMs": 0,
+  "showMs": 394,
+  "alive": true,
+  "a": {
+   "frames": 119,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 367,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "hd-both-link-sheet-opens",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "Share -> the \"Share this hadith\" sheet"
+ },
+ {
+  "name": "hd-both-link-pick-with",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 644,
+  "y": 1468,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 76,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 200
+  }
+ },
+ {
+  "name": "hd-both-link-share-made",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": false,
+  "note": "no Share button in the sheet"
+ },
+ {
+  "name": "hd-both-link-close",
+  "phase": "hadith",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 631,
+  "showMs": 243,
+  "alive": true,
+  "a": {
+   "frames": 164,
+   "reactMs": 0,
+   "switchMs": 33,
+   "settleMs": 300
+  }
+ },
+ {
+  "name": "hd-ar-card-share",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 880,
+  "y": 1962,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 612,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-ar-card-sheet-opens",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": false,
+  "note": "Share tapped: no \"Share this hadith\" sheet (see shots)"
+ },
+ {
+  "name": "hd-tr-card-share",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 880,
+  "y": 1962,
+  "uiMs": 11161,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 483,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-tr-card-sheet-opens",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": false,
+  "note": "Share tapped: no \"Share this hadith\" sheet (see shots)"
+ },
+ {
+  "name": "hd-back",
+  "phase": "hadith",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 1081,
+  "alive": true,
+  "a": {
+   "frames": 135,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-back-to-goals",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": false,
+  "note": "hadith + Back -> #/s/1/1"
+ }
+]

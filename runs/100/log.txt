@@ -1,0 +1,36 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+hd: today's hadith 4449
+hadith hd-goals: ui 866 ms, show 214 ms
+hadith hd-find-pop0-later: ui - ms, show - ms
+PASS hadith hd-card-shows: the hadith of the day card is on Goals (title at y 1939)
+hadith hd-open: ui 610 ms, show - ms
+PASS hadith hd-opens: Read on the card -> #/hadith/4449 (show - ms)
+hd: hadith 4449
+hadith hd-mode-arabic: ui 1488 ms, show - ms
+hadith hd-mode-translation: ui 1776 ms, show - ms
+hadith hd-mode-both: ui 980 ms, show - ms
+hadith hd-save: ui 1287 ms, show - ms
+PASS hadith hd-save-works: Save -> Saved / "Saved to My hadiths"
+hadith hd-mine: ui 886 ms, show 514 ms
+PASS hadith hd-mine-lists-it: My hadiths lists the saved hadith (not the empty line)
+hadith hd-mine-back: ui 843 ms, show 203 ms
+hadith hd-unsave: ui 890 ms, show - ms
+hadith hd-copy: ui - ms, show - ms
+FAIL hadith hd-copy-works: Copy -> "Copied"
+hadith hd-both-link-share: ui - ms, show 394 ms
+PASS hadith hd-both-link-sheet-opens: Share -> the "Share this hadith" sheet
+?? hadith hd-both-link: no "Both" in the sheet
+hadith hd-both-link-pick-with: ui - ms, show - ms
+FAIL hadith hd-both-link-share-made: no Share button in the sheet
+hadith hd-both-link-close: ui 631 ms, show 243 ms
+hadith hd-ar-card-share: ui - ms, show - ms
+FAIL hadith hd-ar-card-sheet-opens: Share tapped: no "Share this hadith" sheet (see shots)
+hadith hd-tr-card-share: ui 11161 ms, show - ms
+FAIL hadith hd-tr-card-sheet-opens: Share tapped: no "Share this hadith" sheet (see shots)
+hadith hd-back: ui - ms, show 1081 ms
+FAIL hadith hd-back-to-goals: hadith + Back -> #/s/1/1
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
