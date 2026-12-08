@@ -35,6 +35,9 @@ Object.assign(CHECKS, {
   'qa:theme-gold': () => import('./ui/theme').then((m) => m.setTheme('gold')),
   'qa:theme-ocean': () => import('./ui/theme').then((m) => m.setTheme('ocean')),
   'qa:theme-default': () => import('./ui/theme').then((m) => { localStorage.removeItem('brandTheme'); m.setTheme(m.themeId()); }),
+  'qa:pu-friend': () => import('./ui/powerUp').then((m) => void m.powerUp(12, { friend: { code: '02100050300310', name: 'Maryam', lampN: 2 } })),
+  'qa:pu-friend-none': () => import('./ui/powerUp').then((m) => void m.powerUp(12, { friend: { code: null, name: 'Maryam' } })),
+  'qa:pu-level': () => import('./ui/powerUp').then((m) => void m.powerUp(5, { custom: { kicker: 'Level up!', label: 'Level', sub: 'Level 5', aura: 2 } } as any)),
   'qa:stop': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).stop()),
   'qa:play': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).playFrom(2, 1)),
 });

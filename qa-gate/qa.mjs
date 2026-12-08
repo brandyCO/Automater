@@ -1369,6 +1369,21 @@ if (ONLY.includes(phase)) {
   check('rg-quests-time-left', !!q, q ? 'quest rows show the hours left' : 'no "HOURS" on Goals');
 }
 
+// 9d. Power-ups with characters (moments thread 8 Dec, Marwan's phone: a white niqab + white abaya friend looked like a
+// blob, loose hands, flames up to the knees). Shots when they stand in the flame and 1.5 s later; review by eye.
+phase = 'powerups';
+if (ONLY.includes(phase)) {
+  await start(rate, 3000); await run(`globalThis.__check && globalThis.__check.run('figure')`); await sleep(9000);
+  await start(rate, 8000);
+  for (const [n, hk] of [['pu-friend', 'qa:pu-friend'], ['pu-friend-none', 'qa:pu-friend-none'], ['pu-level', 'qa:pu-level']]) {
+    if (over()) break;
+    await step(`${n}-goals`, 'route', route('#/goals'), { wait: 2500 }); await clearPopups(`${n}-clear`);
+    await step(n, 'hook', hook(hk), { wait: 3500 });
+    shot(`${n}-in-flame`); await sleep(1500); shot(`${n}-in-flame-1500`); await sleep(2500); shot(`${n}-late`);
+    await noteContinue(`${n}-close`);
+  }
+}
+
 // Chests at the very end: opening one crashed the emulator's graphics process in runs 19 and 22.
 phase = 'moments';
 if ((!ONLY.length || ONLY.includes('moments')) && process.env.QA_CHESTS !== '0') { await start(rate, 3000); await run(`globalThis.__check && globalThis.__check.run('figure')`); await sleep(9000); /* the player's own character (Marwan's bug: stuck top-left) */ await start(rate, 8000); await step('goals-before-chests', 'tap', tab('goals')); await chest('chest-1'); await chest('chest-2'); }
