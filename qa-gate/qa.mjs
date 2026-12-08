@@ -587,8 +587,16 @@ if (!ONLY.length || ONLY.includes(phase)) {
   if (inApp()) {
     const hh = await hash();
     if (!/^#\/s\/|^#\/?$|^#\/read/.test(hh ?? '')) await step('back-home-tab', 'tap', tab('read'));
-    await step('back-home-exit', 'key', key('KEYCODE_BACK'));
-    const f = focus(); check('back-home-leaves-app', !/ayahstudio/.test(f), `home + back -> focus ${f.trim()}`);
+    // TikTok rule (074f3336, Marwan 8 Dec): on home the first back stays and says "Press back again to exit"; a second
+    // back within 2.5 s puts the app away. Wait 3 s first so an earlier back does not count as the first press.
+    await sleep(3000);
+    shq('adb shell input keyevent KEYCODE_BACK'); await sleep(700);
+    const f1 = focus(), s1 = shot('back-home-1');
+    shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1500);
+    const f2 = focus(), w1 = ocr('back-home-1', s1);
+    check('back-home-first-stays', /ayahstudio/.test(f1), `home + 1 back -> focus ${f1.trim()} (one back must never leave)`);
+    check('back-home-says-again', !!(find(w1, 'again') || find(w1, 'exit')), '"Press back again to exit" after the first back');
+    check('back-home-second-leaves', !/ayahstudio/.test(f2), `home + back + back -> focus ${f2.trim()}`);
   }
   await start(rate, 6000);
 }
@@ -1302,9 +1310,73 @@ if (ONLY.includes(phase)) {
   }
 }
 
+// 9c. Old bugs Marwan reported (REGRESSIONS.md): each fixed one gets a check so it can never come back unseen.
+phase = 'regress';
+if (ONLY.includes(phase)) {
+  const focus = () => shq('adb shell dumpsys window | grep mCurrentFocus');
+  const plays = async () => (await run(`(window.__calls || []).filter((c) => c[0] === 'Moment' && /play/.test(c[1])).length`)) ?? 0;
+  const std = (f) => Number(shq(`python3 -c "import numpy as n;from PIL import Image as I;a=n.asarray(I.open('${f}').convert('L'),dtype=n.float32);print(round(float(a[400:1900].std()),1))"`) || 0);
+  await start(rate, 8000);
+  // R1 (7 Dec): Back while a reward moment plays waits; it never leaves the screen under it, never the app.
+  await step('rg-goals', 'route', route('#/goals'), { wait: 3000 }); await clearPopups('rg-goals-clear');
+  await step('rg-moment', 'hook', hook('moment:streak'), { wait: 2000 });
+  shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1500); shot('rg-moment-after-back');
+  const f = focus(), h = /ayahstudio/.test(f) ? await run('location.hash') : 'LEFT THE APP';
+  check('rg-back-during-moment', /goals/.test(h ?? ''), `Goals + streak moment + back -> ${h}`);
+  await noteContinue('rg-moment-close');
+  // R2 (11 Nov, #212): a tap on Me's flame does not play the power-up.
+  await step('rg-me', 'route', route('#/me'), { wait: 3500 }); await clearPopups('rg-me-clear');
+  const wm = ocr('rg-me'), fl = wm.find((z) => /streak/i.test(z.t) && z.y > 250 && z.y < 1500);
+  if (fl) {
+    const n0 = await plays();
+    await step('rg-me-flame', 'tap', () => { shq(`adb shell input tap ${fl.x + fl.w / 2} ${fl.y + fl.h / 2}`); return { x: fl.x, y: fl.y }; }, { wait: 3000 });
+    const n1 = await plays(); check('rg-me-flame-no-powerup', n1 === n0, `Moment.play calls ${n0} -> ${n1} after tapping the streak on Me`);
+    if (!/\/me/.test((await run('location.hash')) ?? '')) await step('rg-me-flame-back', 'key', key('KEYCODE_BACK'), { wait: 2000 });
+  } else log('rg-me-flame: no streak word found on Me, skipped');
+  // R3 (5 Dec, c964d8cf): the mushaf page is not blank after leaving the app and coming back.
+  await step('rg-mushaf', 'route', route('#/s/2'), { wait: 5000 });
+  const sa = std(shot('rg-mushaf-before'));
+  shq('adb shell input keyevent KEYCODE_HOME'); await sleep(5000);
+  shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`); await sleep(4000);
+  const sb = std(shot('rg-mushaf-resumed'));
+  check('rg-mushaf-not-blank-after-resume', sb > Math.max(8, sa * 0.5), `page contrast ${sa} before, ${sb} after home + back to the app`);
+  // R4 (9 Nov, #139): a page opened while a recitation plays stays put; the reader does not jump back to the reciter.
+  await step('rg-play', 'hook', hook('qa:play'), { wait: 5000 });
+  await step('rg-history-page', 'route', route('#/s/50'), { wait: 12000 });
+  const hp = await run('location.hash'); shot('rg-history-page-12s');
+  check('rg-history-page-stays', /^#\/s\/50/.test(hp ?? ''), `opened Qaf while 2:1 plays, after 12 s -> ${hp}`);
+  // R4b (7 Dec, d0b9dad6): Learn's dock (Continue, tour cards, Jump here) sits above the player bar while it plays.
+  await step('rg-learn-with-player', 'tap', tab('learn'), { wait: 4000 }); shot('rg-learn-dock-over-player');
+  await run(`globalThis.__check && globalThis.__check.run('qa:stop')`); await sleep(1500);
+  // R4c (4 Dec): a moment is never left over another screen: play one, change screen at once, the new screen is clean.
+  await step('rg-moment-away', 'hook', hook('moment:medal'), { wait: 800 });
+  await step('rg-moment-away-route', 'route', route('#/ranks'), { wait: 4000 }); shot('rg-moment-away-ranks');
+  await noteContinue('rg-moment-away-close');
+  // R5 (frame thread 8 Dec): the new quest rows (chest at the bar's end, hours left, hourglass, clock, +30): shots to review.
+  await step('rg-quests', 'route', route('#/goals'), { wait: 3000 }); await clearPopups('rg-quests-clear');
+  const q = await scrollFind('rg-quests-find', ['HOURS', 'hours', 'Hours']);
+  if (q) { await sleep(800); shot('rg-quests-rows'); }
+  check('rg-quests-time-left', !!q, q ? 'quest rows show the hours left' : 'no "HOURS" on Goals');
+}
+
 // Chests at the very end: opening one crashed the emulator's graphics process in runs 19 and 22.
 phase = 'moments';
 if ((!ONLY.length || ONLY.includes('moments')) && process.env.QA_CHESTS !== '0') { await start(rate, 8000); await step('goals-before-chests', 'tap', tab('goals')); await chest('chest-1'); await chest('chest-2'); }
+// 10. A brand-new install (last: it wipes the test account). Onboarding first; no gift or season pop-up before it;
+// no notification ask on launch (a05a8e33); no white or blank frame while it opens (#282, 15 Nov).
+phase = 'fresh';
+if (ONLY.includes(phase) && !over()) {
+  shq(`adb shell am force-stop ${PKG}`); shq(`adb shell pm clear ${PKG}`); await sleep(2000);
+  cur = 'fresh-launch'; const r = recStart(cur); await sleep(1600);
+  shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+  await sleep(3000); const f3 = shq('adb shell dumpsys window | grep mCurrentFocus');
+  await attach(rate); await run(HOOK); await sleep(9000); unblock(); await recStop(r);
+  steps.push({ name: cur, phase, kind: 'launch', rate }); save();
+  const f12 = shq('adb shell dumpsys window | grep mCurrentFocus'), w = ocr('fresh-first', shot('fresh-first'));
+  check('fresh-no-permission-ask', !/permissioncontroller|GrantPermissions/i.test(f3 + f12), `focus at 3 s: ${f3.trim()}; at 12 s: ${f12.trim()}`);
+  check('fresh-no-popup-first', !calPop(w) && !laterPop(w) && !find(w, 'Seven'), 'no week gifts or season teaser on a new install');
+  check('fresh-onboarding-first', !!(find(w, 'started') || find(w, 'STARTED') || find(w, 'already')), 'the first screen (Get started / I already have an account) comes first');
+}
 fs.writeFileSync(`${OUT}/logcat-full.txt`, shq('adb logcat -d -v time | grep -iE "AndroidRuntime|FATAL|NativeUi|Moment|Stage|chromium" | tail -800'));
 logcat.kill();
 save();
