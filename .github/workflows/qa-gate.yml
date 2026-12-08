@@ -1,0 +1,105 @@
+# (REF: a branch or a FULL commit sha; actions/checkout cannot fetch a short sha)
+# QA gate for the Ayamo app (brandyCO/ayah-studio): before a build reaches the owner, a test copy of the app is driven
+# on an Android emulator the way he uses his phone (WebView CPU slowed 6x, 12x spot checks, cold / warm / offline,
+# English + Arabic), every step recorded with the finger shown. Started by a push of qa-gate/trigger.env (REF = the
+# app branch or commit, QA_ONLY = phases to run, empty = all) or by hand. Results: release qa-<run> (recordings) and
+# branch qa-results, runs/<run>/report.md.
+name: QA gate
+
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['qa-gate/trigger.env']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: qa
+      - name: Read the trigger
+        id: t
+        run: |
+          set -a; . qa/qa-gate/trigger.env; set +a
+          echo "ref=${REF:-claude/native-stage}" >> "$GITHUB_OUTPUT"
+          echo "only=${QA_ONLY:-}" >> "$GITHUB_OUTPUT"
+          echo "rate=${QA_RATE:-6}" >> "$GITHUB_OUTPUT"
+          echo "gpu=${QA_GPU:-swangle_indirect}" >> "$GITHUB_OUTPUT"
+          echo "api=${QA_API:-33}" >> "$GITHUB_OUTPUT"
+          echo "minutes=${QA_MINUTES:-40}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: brandyCO/ayah-studio
+          ref: ${{ steps.t.outputs.ref }}
+          path: app
+      - id: c
+        run: echo "sha=$(git -C app rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+          cache-dependency-path: |
+            app/android/**/*.gradle*
+            app/android/gradle/wrapper/gradle-wrapper.properties
+      - name: Tools (OCR, video)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ara ffmpeg >/dev/null
+          pip install -q numpy pillow
+      - run: bash qa/qa-gate/patch.sh app
+      - run: npm ci
+        working-directory: app
+      - run: npm run build && rm -rf dist/data/words && npx cap sync android
+        working-directory: app
+      - name: Build the APK (retries, Maven Central sometimes answers 429)
+        working-directory: app/android
+        run: |
+          for i in 1 2 3 4; do ./gradlew assembleDebug --no-daemon && exit 0; echo "gradle failed (try $i), waiting"; sleep $((i * 45)); done; exit 1
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Drive the app on the emulator
+        # the runner's own emulator shutdown can hang 40+ min after the driver is done: cap the step (later steps still run)
+        timeout-minutes: 70
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          QA_ONLY: ${{ steps.t.outputs.only }}
+          QA_RATE: ${{ steps.t.outputs.rate }}
+          QA_MINUTES: ${{ steps.t.outputs.minutes }}
+        with:
+          api-level: ${{ steps.t.outputs.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          ram-size: 4096M
+          heap-size: 512M
+          cores: 4
+          emulator-options: -no-window -gpu ${{ steps.t.outputs.gpu }} -no-snapshot -noaudio -no-boot-anim
+          script: bash qa/qa-gate/run.sh app/android/app/build/outputs/apk/debug/app-debug.apk out
+      - name: Measure
+        if: always()
+        run: |
+          sudo dmesg | grep -iE 'oom|killed process|qemu|segfault' | tail -40 > out/dmesg.txt || true
+          ls -la /tmp/android-runner/ 2>/dev/null >> out/dmesg.txt || true
+          find /tmp/android-runner -type f -newer qa/qa-gate/qa.mjs 2>/dev/null | head -20 >> out/dmesg.txt || true
+          echo "gpu ${{ steps.t.outputs.gpu }} api ${{ steps.t.outputs.api }}" >> out/dmesg.txt
+          python3 qa/qa-gate/analyze.py out || true
+      - name: Publish
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash qa/qa-gate/publish.sh out ${{ github.run_number }} ${{ steps.c.outputs.sha }}

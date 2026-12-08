@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Adds the QA gate's test hooks to a CI copy of the app (never pushed anywhere): the signed-in test player
+# (qaFake.ts, imported first by main.ts) and a few more appCheck hooks (a note, a long note, start listening).
+set -euo pipefail
+APP=$1; HERE=$(cd "$(dirname "$0")" && pwd)
+cp "$HERE/qaFake.ts" "$APP/src/qaFake.ts"
+sed -i "1i import './qaFake';" "$APP/src/main.ts"
+# The running lesson, so the gate can answer right on purpose (window.__qaRun: cards, at; a choice card's opts/right).
+[ -f "$APP/src/ui/courseRun.ts" ] && sed -i 's/^\(  constructor(readonly p: Prep, private readonly changed.*{\)$/\1 (window as any).__qaRun = this;/' "$APP/src/ui/courseRun.ts"
+cat >> "$APP/src/appCheck.ts" <<'TS'
+
+// —— QA gate hooks (qa-gate/patch.sh) ——
+Object.assign(CHECKS, {
+  'qa:toast': () => import('./ui/dom').then((m) => m.toast('Not enough Light yet', { action: { label: 'Earn Light', on: () => {} } })),
+  'qa:toast-long': () => import('./ui/dom').then((m) => m.toast('New badge earned: Steadfast reader of the dawn hours, thirty mornings in a row')),
+  'qa:harvest': () => import('./ui/harvest').then((m) => m.harvest([{ label: 'Pages read', light: 20 }, { label: 'Listening', light: 15 }, { label: 'Lessons', light: 30 }])),
+  // Welcome back with the first sync still pending: pull takes 3 s a request, the push 8 s. Marks: [ms from the round's
+  // start, state, first]; Continue must unlock after the pull, not after the push.
+  'qa:welcome-back': async () => {
+    localStorage.removeItem('syncMeta');
+    (window as any).__qaDelay = { pull: 3000, push: 8000 };
+    const s = await import('./cloud/sync');
+    const f = await import('./ui/firstScreen');
+    const wb: any = ((window as any).__wb = { t0: performance.now(), ev: [] as unknown[] });
+    s.onSyncStatus((st: any) => wb.ev.push([Math.round(performance.now() - wb.t0), st.state, st.first]));
+    void f.welcomeBack();
+    setTimeout(() => void s.syncNow(), 300);
+  },
+  // The hadith of the day's id (window.__hdDay), and its picture made straight from the share code (the Arabic run's fallback).
+  'qa:hadith-id': () => import('./data/hadith').then(async (m) => { const d = await m.hadithOfDay(); (window as any).__hdDay = d ? d.h[0] : 0; }),
+  'qa:hadith-share': () => Promise.all([import('./data/hadith'), import('./ui/hadith')]).then(async ([D, U]) => {
+    const id = (window as any).__hdDay; const code = await D.hadithLang(); const r = await U.record(id, code);
+    if (r) await U.shareCard(id, r.d, code, true, U.showMode(code, r.d));
+  }),
+  'qa:theme-gold': () => import('./ui/theme').then((m) => m.setTheme('gold')),
+  'qa:theme-ocean': () => import('./ui/theme').then((m) => m.setTheme('ocean')),
+  'qa:theme-default': () => import('./ui/theme').then((m) => { localStorage.removeItem('brandTheme'); m.setTheme(m.themeId()); }),
+  'qa:pu-friend': () => import('./ui/powerUp').then((m) => void m.powerUp(12, { friend: { code: '02100050300310', name: 'Maryam', lampN: 2 } })),
+  'qa:pu-friend-none': () => import('./ui/powerUp').then((m) => void m.powerUp(12, { friend: { code: null, name: 'Maryam' } })),
+  'qa:pu-level': () => import('./ui/powerUp').then((m) => void m.powerUp(5, { custom: { kicker: 'Level up!', label: 'Level', sub: 'Level 5', aura: 2 } } as any)),
+  'qa:stop': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).stop()),
+  'qa:play': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).playFrom(2, 1)),
+});
+TS
+grep -q "qaFake" "$APP/src/main.ts" && echo "patched"

@@ -1,0 +1,1449 @@
+// QA gate: drives a test copy of the app (qa-gate/patch.sh) on the emulator the way the owner uses his phone, with the
+// WebView's CPU slowed (QA_RATE, default 6x) and "show taps" on, so every recording shows the finger. Each step is
+// recorded on its own (clips/NAME.mp4) and grabbed as a picture (shots/NAME.png); qa-gate/analyze.py then measures
+// tap -> first change -> settled, and flags blank / black frames. Usage: node qa-gate/qa.mjs OUTDIR
+import { execSync, spawn } from 'node:child_process';
+import fs from 'node:fs';
+
+const OUT = process.argv[2] ?? 'out';
+const RATE = Number(process.env.QA_RATE || 6);
+// The run ends by itself before anyone has to cancel it (a cancelled run 25 lost every result in its Measure step).
+const T_START = Date.now(), BUDGET = Number(process.env.QA_MINUTES || 40) * 60000;
+let overLogged = false;
+setTimeout(() => { try { fs.appendFileSync(`${OUT}/log.txt`, '!! watchdog: the driver ran 15 min past its budget and was stopped\n'); } catch { /* none */ } process.exit(5); }, Number(process.env.QA_MINUTES || 40) * 60000 + 15 * 60000).unref();
+const over = () => { if (Date.now() - T_START < BUDGET) return false; if (!overLogged) { overLogged = true; console.log('!! time budget reached: the remaining steps are skipped'); } return true; };
+const ONLY = (process.env.QA_ONLY || '').split(',').filter(Boolean);
+const PKG = 'com.brandyco.ayahstudio';
+for (const d of ['clips', 'shots', 'ocr']) fs.mkdirSync(`${OUT}/${d}`, { recursive: true });
+const sh = (c, t = 90000) => execSync(c, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 << 20, timeout: t }).trim();
+const shq = (c, t) => { try { return sh(c, t); } catch { return ''; } };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let logged = 0;
+const log = (s) => { if ((logged += String(s).length) > 20e6) return; fs.appendFileSync(`${OUT}/log.txt`, `${s}\n`); try { console.log(s); } catch { /* stdout gone */ } };
+process.stdout.on('error', () => {}); process.stderr.on('error', () => {});
+const steps = [];
+let phase = '', cur = '';
+const save = () => fs.writeFileSync(`${OUT}/steps.json`, JSON.stringify(steps, null, 1));
+const alive = () => !!shq(`adb shell pidof ${PKG}`);
+process.on('uncaughtException', (e) => { if (e?.code === 'EPIPE') process.exit(0); log(`!! uncaught: ${e?.stack ?? e}`); });
+process.on('unhandledRejection', (e) => { log(`!! unhandled: ${e?.stack ?? e}`); });
+
+// —— the WebView over DevTools ——
+let ws = null, id = 0, rate = RATE;
+const waiting = new Map();
+async function attach(r = rate) {
+  ws = null;
+  for (let i = 0; i < 120 && !ws; i++) {
+    const pid = shq(`adb shell pidof ${PKG}`);
+    if (pid) {
+      shq('adb forward --remove tcp:9222');
+      shq(`adb forward tcp:9222 localabstract:webview_devtools_remote_${pid.split(' ')[0]}`);
+      try {
+        const page = (await (await fetch('http://127.0.0.1:9222/json')).json()).find((p) => p.type === 'page' && p.webSocketDebuggerUrl);
+        if (page) { const w = new WebSocket(page.webSocketDebuggerUrl); await new Promise((ok, no) => { w.onopen = ok; w.onerror = no; setTimeout(() => no(new Error('ws open timeout')), 15000); }); ws = w; }
+      } catch { /* not up yet */ }
+    }
+    if (!ws) await sleep(250);
+  }
+  if (!ws) { log('!! no DevTools socket'); return false; }
+  ws.onmessage = (m) => {
+    const d = JSON.parse(m.data);
+    if (d.id && waiting.has(d.id)) { waiting.get(d.id)(d); waiting.delete(d.id); return; }
+    let line = '';
+    if (d.method === 'Runtime.exceptionThrown') { const e = d.params.exceptionDetails; line = `[exception] ${e.exception?.description ?? e.text}`; }
+    else if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') line = `[error] ${d.params.args.map((x) => x.value ?? x.description ?? x.type).join(' ')}`;
+    if (line && !/Failed to load resource|net::ERR|status of 40|favicon/.test(line)) fs.appendFileSync(`${OUT}/errors.txt`, `${phase}/${cur}: ${line.slice(0, 600)}\n`);
+  };
+  await send('Runtime.enable');
+  await send('Emulation.setCPUThrottlingRate', { rate: r });
+  rate = r;
+  return true;
+}
+const send = (method, params = {}) => new Promise((r) => { if (!ws || ws.readyState !== 1) return r({}); const i = ++id; waiting.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); setTimeout(() => { if (waiting.delete(i)) r({}); }, 20000); });
+const run = async (e) => (await send('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true })).result?.result?.value;
+const HOOK = `(() => { const C = window.Capacitor; if (!C || C.__qa) return; C.__qa = 1; window.__calls = []; const np = C.nativePromise.bind(C);
+  C.nativePromise = (p, m, o) => { window.__calls.push([p, m, performance.now()]); return np(p, m, o); }; })()`;
+
+// —— the phone ——
+async function start(r = rate, wait = 0) {
+  if (over()) return;
+  shq(`adb shell am force-stop ${PKG}`);
+  await sleep(1500);
+  shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+  await attach(r);
+  if (wait) await sleep(wait);
+  unblock();
+  await run(HOOK);
+}
+const shot = (name) => { const f = `${OUT}/shots/${name}.png`; try { fs.writeFileSync(f, execSync('adb exec-out screencap -p', { maxBuffer: 64 << 20, timeout: 30000 })); } catch { /* none */ } return f; };
+function recStart(name) {
+  const file = `/sdcard/qa-${name}.mp4`;
+  const p = spawn('adb', ['shell', 'screenrecord', '--size', '576x1280', '--bit-rate', '4000000', '--time-limit', '90', file]);
+  return { p, file, name };
+}
+async function recStop(r) {
+  await sleep(300);
+  shq('adb shell pkill -INT screenrecord');
+  await new Promise((ok) => { const t = setTimeout(ok, 5000); r.p.on('exit', () => { clearTimeout(t); ok(); }); });
+  await sleep(700);
+  shq(`adb pull ${r.file} ${OUT}/clips/${r.name}.mp4`);
+  shq(`adb shell rm ${r.file}`);
+}
+async function checkAlive(name) {
+  if (alive()) return true;
+  if (!/device/.test(shq('adb get-state', 8000))) {
+    log(`!! EMULATOR DOWN during ${phase}/${name}`);
+    fs.appendFileSync(`${OUT}/crashes.txt`, `EMULATOR DOWN during ${phase}/${name} at ${new Date().toISOString()}\n`);
+    save(); process.exit(4);
+  }
+  log(`!! ${name}: the app is not running (crash?)`);
+  fs.appendFileSync(`${OUT}/crashes.txt`, `${phase}/${name}\n${shq('adb logcat -d -s AndroidRuntime:E DEBUG:F | tail -60')}\n\n`);
+  await start(rate, 15000);
+  return false;
+}
+async function waitUi(t0, ms = 6000) {
+  for (let i = 0; i < ms / 100; i++) { await sleep(100); if (await run('globalThis.__uiAt || 0')) return Date.now() - t0; }
+  return 0;
+}
+async function firstShow(t0Perf, ms = 8000) { // the first kit screen / moment handed to the phone after t0 (page clock)
+  for (let i = 0; i < ms / 100; i++) {
+    await sleep(100);
+    const hit = await run(`(window.__calls || []).find((c) => c[2] >= ${t0Perf} && ((c[0] === 'NativeUi' && c[1] === 'show') || (c[0] === 'Moment' && c[1] === 'play')))`);
+    if (hit) return Math.round(hit[2] - t0Perf);
+  }
+  return 0;
+}
+/** The slow emulator's "X isn't responding" dialog (it covered every screen of run 2): our app -> Wait, others -> Close app. */
+function unblock() {
+  for (let k = 0; k < 3; k++) {
+    const f = shq('adb shell dumpsys window | grep mCurrentFocus');
+    if (!/Not Responding|isn.t responding/i.test(f)) return;
+    const xml = shq('adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml');
+    const ours = /ayahstudio|Ayamo/i.test(f + xml);
+    const m = new RegExp(`text="${ours ? 'Wait' : 'Close app'}"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`).exec(xml);
+    fs.appendFileSync(`${OUT}/anr.txt`, `${phase}/${cur}: ${f.trim()}\n`);
+    if (m) shq(`adb shell input tap ${(+m[1] + +m[3]) >> 1} ${(+m[2] + +m[4]) >> 1}`); else shq('adb shell input keyevent KEYCODE_ENTER');
+  }
+}
+/** One recorded step: `act` does it (a tap, an address, a hook), then the screen is left to settle. */
+async function step(name, kind, act, o = {}) {
+  if (ONLY.length && !ONLY.includes(phase)) return;
+  if (over()) return;
+  cur = name;
+  unblock();
+  const r = recStart(name);
+  await sleep(1600);
+  await run('globalThis.__uiAt = 0');
+  const p0 = await run('performance.now()');
+  const t0 = Date.now();
+  let info = {};
+  try { info = (await act()) ?? {}; } catch (e) { log(`!! ${name}: ${e}`); }
+  const ui = await waitUi(t0, o.uiWait ?? 3000);
+  const show = p0 != null ? await run(`(() => { const h = (window.__calls || []).find((c) => c[2] >= ${p0} && ((c[0] === 'NativeUi' && c[1] === 'show') || (c[0] === 'Moment' && c[1] === 'play'))); return h ? Math.round(h[2] - ${p0}) : 0; })()`) : 0;
+  await sleep(o.wait ?? 2500);
+  if (o.during) await o.during();
+  await recStop(r);
+  if (o.shot !== false) shot(name);
+  const ok = await checkAlive(name);
+  steps.push({ name, phase, kind, rate, ...info, uiMs: ui, showMs: show, alive: ok });
+  save();
+  log(`${phase} ${name}: ui ${ui || '-'} ms, show ${show || '-'} ms${ok ? '' : ' CRASH'}`);
+}
+const tab = (t) => async () => {
+  const h = await run('location.hash');
+  if (/^#\/s\//.test(h ?? '') && !barsUp()) { log(`(reader bars hidden before the ${t} tab: page tap to show them)`); shq('adb shell input tap 540 1250'); await sleep(1800); }
+  return tap(...TAB[t])();
+};
+const greenBtn = (name, ymin, ymax, mode = 'green') => { const f = shot(name); const v = shq(`python3 ${new URL('.', import.meta.url).pathname}greenbtn.py ${f} ${ymin ?? 1440} ${ymax ?? 2340} ${mode}`).trim().split(' ').map(Number); return v.length === 2 && v[1] ? v : null; };
+const barsUp = () => { const f = shot('_bars'); const v = shq(`python3 -c "import numpy as n;from PIL import Image as I;a=n.asarray(I.open('${f}').convert('L'),dtype=n.float32);y=${Math.round(TAB.read?.[1] ?? 2234)};print(round(float(a[y-60:y+60,40:-40].std()),1))"`); return Number(v) > 15; };
+const tap = (x, y) => () => { shq(`adb shell input tap ${Math.round(x)} ${Math.round(y)}`); return { x: Math.round(x), y: Math.round(y) }; };
+const route = (h) => () => { void run(`location.hash = '${h}'`); return { route: h }; };
+const hook = (n) => () => { void run(`globalThis.__check && globalThis.__check.run(${JSON.stringify(n)})`); return { hook: n }; };
+const key = (k) => () => { shq(`adb shell input keyevent ${k}`); return { key: k }; };
+const swipe = (x1, y1, x2, y2, ms = 600) => shq(`adb shell input swipe ${x1} ${y1} ${x2} ${y2} ${ms}`);
+
+// —— reading the screen: tesseract on the picture and on its negative ——
+function ocr(name, have) {
+  if (over()) return [];
+  if (!have) unblock();
+  const f = have || shot(`ocr-${name}`), neg = `${OUT}/ocr/${name}-neg.png`;
+  shq(`ffmpeg -loglevel error -y -i ${f} -vf format=gray,negate ${neg}`);
+  const words = [];
+  for (const img of [f, neg]) {
+    const tsv = shq(`tesseract ${img} - --psm 11 ${globalThis.OCR_LANG ? '-l ' + globalThis.OCR_LANG : ''} tsv 2>/dev/null`, 90000);
+    for (const l of tsv.split('\n').slice(1)) {
+      const c = l.split('\t');
+      if (c.length >= 12 && c[11].trim() && +c[10] > 40) words.push({ x: +c[6], y: +c[7], w: +c[8], h: +c[9], t: c[11].trim() });
+    }
+  }
+  fs.writeFileSync(`${OUT}/ocr/${name}.txt`, words.map((w) => `${w.t}\t${w.x + (w.w >> 1)},${w.y + (w.h >> 1)}`).join('\n'));
+  fs.rmSync(neg, { force: true });
+  return words;
+}
+const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}+]/gu, '');
+function find(words, want, o = {}) {
+  const w = norm(want);
+  const hits = words.filter((x) => norm(x.t) === w && (o.ymin == null || x.y >= o.ymin) && (o.ymax == null || x.y <= o.ymax) && (o.xmin == null || x.x >= o.xmin));
+  if (!hits.length) return null;
+  const h = o.last ? hits[hits.length - 1] : hits[0];
+  return [h.x + h.w / 2, h.y + h.h / 2];
+}
+// Close app-open popups that are up (Ramadan teaser "Later", gift calendar X) so a phase starts from a clear screen.
+async function lessonRun(p) {
+  let misses = 0;
+  let layoutDone = false, fullDone = false, reported = false, rightPick = null, stayDone = false;
+  for (let k = 1; k <= (p === 'long' ? 30 : 16); k++) {
+    const words = ocr(`${p}-${k}`);
+    const all = words.map((w) => w.t).join(' ');
+    // Marwan 7 Dec: progress bar, character and question stay put; a long hadith scrolls on its own, the options on their own.
+    // The lesson's intro (goal, the character's lines) and any coachmark: their Continue (OCR misses white on green).
+    if (/Goal|questions in this|This is your path|This card shows/i.test(all) && !find(words, 'Check', { ymin: 1500 })) {
+      if (/This is your path|This card shows/i.test(all)) { shot(`${p}-${k}-coachmark`); const cb = greenBtn(`${p}-${k}-coach-btn`, 900, 2150); check(`${p}-${k}-coachmark-button-clear`, !!cb, cb ? 'the coachmark button is fully visible' : 'the coachmark button is not visible as a whole (under the player bar?)'); }
+      const gb = find(words, 'CONTINUE') || find(words, 'Continue') || greenBtn(`${p}-${k}-btn`, 900);
+      if (gb) { await step(`${p}-${k}-intro-continue`, 'tap', tap(...gb), { wait: 2000 }); continue; }
+    }
+    // The path's pinned START LESSON card (the coin's START bubble only selects the lesson).
+    // OCR misses its white-on-green text: while the path is up (the coin's START bubble), tap the green card above the player.
+    const sl = (/START LESSON/i.test(all) && find(words, 'LESSON', { ymin: 1500 })) || (find(words, 'START', { ymax: 1100 }) && !/Goal|questions in this|Check|CONTINUE|Continue|grouped|Topics lists/i.test(all) ? greenBtn(`${p}-${k}-start-card-btn`, 1550, 1990, 'accent') : null);
+    if (sl && !/Goal|questions in this/i.test(all)) { await step(`${p}-${k}-start-card`, 'tap', tap(...sl), { wait: 3500 }); continue; }
+    if (!layoutDone && !/Goal|questions in this/i.test(all) && /hadith/i.test(all) && /\?/.test(all) && words.filter((w) => w.y > 500 && w.y < 2000).length > 40) { layoutDone = true; await layoutCheck(`${p}-${k}`, words); continue; }
+    const rep = find(words, 'Report', { ymin: 1200 });
+    if (rep && !reported) {
+      reported = true;
+      await step(`${p}-${k}-report`, 'tap', tap(...rep), { wait: 3000 });
+      const sw = ocr(`${p}-${k}-report-sheet`);
+      const opened = !!(find(sw, 'wrong?') || find(sw, 'Send') || find(sw, 'accepted'));
+      check(`${p}-${k}-report-opens`, opened, opened ? 'the report sheet opened' : 'Report tapped: no sheet on screen (see shots)');
+      const reason = find(sw, 'accepted') || find(sw, 'Other');
+      let sentOk = false;
+      if (reason) {
+        await step(`${p}-${k}-report-reason`, 'tap', tap(...reason), { wait: 1200 });
+        const sb = find(ocr(`${p}-${k}-report-ready`), 'Send') || find(ocr(`${p}-${k}-report-ready2`), 'SEND') || greenBtn(`${p}-${k}-report-btn`, 1500, 2300, 'accent');
+        if (sb) { await step(`${p}-${k}-report-send`, 'tap', tap(...sb), { wait: 2500 }); sentOk = !!(await run(`(window.__qaSent || []).filter((u) => /send_report/.test(u)).length`)); }
+        check(`${p}-${k}-report-sent`, sentOk, sentOk ? 'Send reached send_report' : 'no send_report call after Send');
+      }
+      if (opened && !sentOk) await step(`${p}-${k}-report-close`, 'key', key('KEYCODE_BACK'));
+      continue;
+    }
+    const full = find(words, 'full', { ymin: 300 });
+    if (full && !fullDone) {
+      fullDone = true;
+      await step(`${p}-${k}-full-hadith`, 'tap', tap(...full), { wait: 2000 });
+      const fw = ocr(`${p}-${k}-full-open`);
+      const ar = find(fw, 'AR') || find(fw, 'ع') || find(fw, 'Arabic');
+      if (ar) { await step(`${p}-${k}-full-ar`, 'tap', tap(...ar), { wait: 2000 }); const en = find(ocr(`${p}-${k}-full-ar-on`), 'EN'); if (en) await step(`${p}-${k}-full-en`, 'tap', tap(...en), { wait: 2000 }); }
+      check(`${p}-${k}-full-toggle`, !!ar, ar ? 'AR switch found and tapped' : 'no AR switch found in the full hadith');
+      continue;
+    }
+    // A right answer's sheet ("Great!" / "Well done!" / "Excellent!"): the options above it must not move (courses fix, 7 Dec).
+    const good = /Great!|Well done|Excellent!|Good guess/i.test(all);
+    if (good && rightPick && !stayDone) {
+      stayDone = true;
+      const sheetTop = Math.min(...words.filter((w) => /Great|Well|Excellent|Good/.test(w.t) && w.y > 1200).map((w) => w.y), 2000) - 60;
+      const mv = moved(rightPick, words, 700, sheetTop);
+      check(`${p}-answers-stay`, mv === 0, `options above the "${(all.match(/Great!|Well done!?|Excellent!|Good guess!?/i) || ['?'])[0]}" sheet moved ${mv ?? '?'} px`);
+    }
+    // The answer sheet's own Continue (white on green or red: OCR misses it).
+    if ((good || /Correct solution|solution:/i.test(all)) && !find(words, 'Check', { ymin: 1500 }) && !find(words, 'CHECK', { ymin: 1500 })) {
+      const sb = find(words, 'CONTINUE', { ymin: 1900 }) || find(words, 'Continue', { ymin: 1900 }) || greenBtn(`${p}-${k}-sheet-btn`, 1900, 2330, 'accent');
+      if (sb && (reported || !find(words, 'Report', { ymin: 1200 }))) { picked = false; rightPick = null; await step(`${p}-${k}-sheet-continue`, 'tap', tap(...sb), { wait: 2000 }); continue; }
+    }
+    const cont = find(words, 'Continue', { ymin: 1500 }) || find(words, 'CONTINUE', { ymin: 1500 }) || find(words, 'Got', { ymin: 1500 });
+    const chk = find(words, 'Check', { ymin: 1500 }) || find(words, 'CHECK', { ymin: 1500 });
+    if (cont) { picked = false; await step(`${p}-${k}-continue`, 'tap', tap(...cont)); continue; }
+    const gbtn = !chk && picked ? greenBtn(`${p}-${k}-btn`, 1500) : null;
+    if (gbtn) { picked = false; await step(`${p}-${k}-green-button`, 'tap', tap(...gbtn), { wait: 2000 }); continue; }
+    if (chk && picked) { picked = false; await step(`${p}-${k}-check`, 'tap', tap(...chk), { wait: 2000 }); continue; }
+    // an option: the last one on screen (often a wrong answer, so the Report button shows too)
+    const opt = words.filter((w) => w.y > 900 && w.y < (chk ? chk[1] - 80 : 2000) && w.t.length > 1);
+    if (!opt.length) { log(`lesson ${k}: nothing to tap`); if ((misses = (misses || 0) + 1) > 2) break; const gb2 = greenBtn(`${p}-${k}-any`, 1500); if (gb2) await step(`${p}-${k}-any-green`, 'tap', tap(...gb2), { wait: 2000 }); else await sleep(2500); continue; }
+    let o = opt.reduce((x, y) => (y.y > x.y ? y : x));
+    // After the one wrong answer (for Report), answer right: the running lesson's own right option, found by its words.
+    if (reported) {
+      const rl = await run(`(() => { const r = window.__qaRun; const c = r && r.cards[r.at]; return c && c.k === 'choice' ? JSON.stringify([c.opts[c.right].label, c.opts.filter((_, i) => i !== c.right).map((x) => x.label).join(' ')]) : null; })()`);
+      if (rl) {
+        const [lab, others] = JSON.parse(rl); const oth = new Set(others.split(/\s+/).map(norm));
+        const key = lab.split(/\s+/).map(norm).filter((x) => x.length >= 4 && !oth.has(x));
+        const hit = opt.find((w) => key.includes(norm(w.t)));
+        if (hit) { o = hit; rightPick = words; log(`lesson ${k}: right answer "${lab.slice(0, 40)}"`); }
+      }
+    }
+    picked = true;
+    await step(`${p}-${k}-option`, 'tap', tap(o.x + o.w / 2, o.y + o.h / 2), { wait: 1500 });
+  }
+  // Back in the middle of a lesson asks first ("Wait, don't go"); Back again keeps going; then leave for real.
+  await step(`${p}-leave`, 'key', key('KEYCODE_BACK'), { wait: 2000 });
+  const lw = ocr(`${p}-leave-sheet`); const lt = lw.map((w) => w.t).join(' ');
+  check(`${p}-back-asks`, /wait|don.?t go|lose|quit/i.test(lt), /wait|don.?t go|lose|quit/i.test(lt) ? 'Back mid-lesson shows the quit sheet' : 'Back mid-lesson: no quit sheet (left at once?)');
+  const endB = find(lw, 'End', { ymin: 1000 }) || find(lw, 'END', { ymin: 1000 }) || find(lw, 'Quit', { ymin: 1000 }) || find(lw, 'QUIT', { ymin: 1000 }) || find(lw, 'Leave', { ymin: 1000 }) || find(lw, 'LEAVE', { ymin: 1000 });
+  if (endB) await step(`${p}-leave-confirm`, 'tap', tap(...endB), { wait: 2500 });
+}
+// The Ramadan teaser's own "Later" (exact word, under a teaser), never the pace card's "...any goal later."
+const laterPop = (w) => { const x = w.find((z) => z.t === 'Later' && z.y >= 1500); return x && w.some((z) => /Ramadan|coming|season/i.test(z.t)) ? [x.x + x.w / 2, x.y + x.h / 2] : null; };
+// The gift calendar popup's title "Seven days of gifts" (title case; the Goals card's is SEVEN DAYS OF GIFTS).
+const calPop = (w) => { const x = w.find((z) => z.t === 'Seven' && z.y <= 900 && w.some((d) => d.t === 'days' && Math.abs(d.y - z.y) < 30)); return x ? [x.x + x.w / 2, x.y + x.h / 2] : null; };
+// Closes a popup seen in words already read (calendar X, teaser Later, slow toast). True if it tapped.
+async function popupIn(w, name) {
+  const later = laterPop(w); const seven = calPop(w);
+  const slow = find(w, 'loading...') || find(w, 'Still'); const cont = slow && (find(w, 'CONTINUE', { ymin: 1900 }) || find(w, 'Continue', { ymin: 1900 }));
+  if (cont) await step(`${name}-toast`, 'tap', tap(...cont), { wait: 1500 });
+  else if (later) await step(`${name}-later`, 'tap', tap(...later), { wait: 2000 });
+  else if (seven) await step(`${name}-x`, 'tap', tap(964, Math.max(150, Math.round(seven[1] - 124))), { wait: 2000 });
+  else return false;
+  return true;
+}
+async function clearPopups(name) {
+  for (let i = 0; i < 3; i++) {
+    const w = ocr(`${name}-${i}`);
+    const later = laterPop(w); const seven = calPop(w);
+    const slow = find(w, 'loading...') || find(w, 'Still'); const cont = slow && (find(w, 'CONTINUE', { ymin: 1900 }) || find(w, 'Continue', { ymin: 1900 }));
+    if (cont) await step(`${name}-toast-${i}`, 'tap', tap(...cont), { wait: 1500 });
+    else if (later) await step(`${name}-later-${i}`, 'tap', tap(...later), { wait: 2000 });
+    else if (seven) await step(`${name}-x-${i}`, 'tap', tap(964, Math.max(150, Math.round(seven[1] - 124))), { wait: 2000 });
+    else return;
+  }
+}
+async function tapText(name, wants, o = {}) {
+  if (ONLY.length && !ONLY.includes(phase)) return false;
+  const words = ocr(name);
+  for (const want of [].concat(wants)) {
+    const at = find(words, want, o);
+    if (at) { await step(name, 'tap', tap(at[0], at[1]), o); steps[steps.length - 1].text = want; save(); return true; }
+  }
+  log(`?? ${phase} ${name}: none of ${JSON.stringify(wants)} on screen (ocr/${name}.txt)`);
+  steps.push({ name, phase, kind: 'missing', want: wants }); save();
+  return false;
+}
+
+
+let picked = false;
+const inApp = () => /ayahstudio/.test(shq('adb shell dumpsys window | grep mCurrentFocus'));
+async function scrollFind(name, wants, o = {}) {
+  for (let i = 0; i <= (o.swipes ?? 4); i++) {
+    const w = ocr(`${name}-${i}`);
+    for (const want of [].concat(wants)) { const at = find(w, want, o); if (at) return at; }
+    swipe(540, 1800, 540, 1000, 500); await sleep(1300);
+  }
+  return null;
+}
+async function scrollTap(name, wants, o = {}) {
+  if (ONLY.length && !ONLY.includes(phase)) return false;
+  const at = await scrollFind(name, wants, o);
+  if (!at) { steps.push({ name, phase, kind: 'missing', want: wants }); save(); log(`?? ${phase} ${name}: none of ${JSON.stringify(wants)} after scrolling`); return false; }
+  await step(name, 'tap', tap(...at), o); steps[steps.length - 1].text = String(wants); save(); return true;
+}
+// A note's Continue (white on teal: OCR misses it): by words, else by the colour of the button.
+async function noteContinue(name) {
+  if (ONLY.length && !ONLY.includes(phase)) return false;
+  const w = ocr(name), at = find(w, 'CONTINUE', { ymin: 1500 }) || find(w, 'Continue', { ymin: 1500 }) || greenBtn(`${name}-btn`, 1900, 2340, 'accent');
+  if (!at) { steps.push({ name, phase, kind: 'missing', want: ['Continue'] }); save(); return false; }
+  await step(name, 'tap', tap(...at)); return true;
+}
+function check(name, ok, note) { if (ONLY.length && !ONLY.includes(phase)) return; steps.push({ name, phase, kind: 'check', ok, note }); save(); log(`${ok ? 'PASS' : 'FAIL'} ${phase} ${name}: ${note}`); }
+/** Taps every quest row it can read on this screen; each must open where the quest is done (never stay on Goals). */
+async function questNav(name, back) {
+  if (ONLY.length && !ONLY.includes(phase)) return;
+  const words = ocr(name), seen = new Set();
+  for (const w of words) {
+    const k = /page/i.test(w.t) ? 'pages' : /listen/i.test(w.t) ? 'listen' : /lesson/i.test(w.t) ? 'lessons' : /adhkar/i.test(w.t) ? 'adhkar' : /dhikr|tasbih/i.test(w.t) ? 'dhikr' : '';
+    if (!k || seen.has(k) || w.y < 350 || w.y > 2150) continue;
+    seen.add(k);
+    const before = await run('location.hash');
+    await step(`${name}-${k}`, 'tap', tap(w.x + w.w / 2, w.y + w.h / 2), { wait: 2500 });
+    const after = await run('location.hash');
+    const sheet = await run(`(window.__calls || []).slice(-6).map((c) => c[0] + '.' + c[1]).join(' ')`);
+    check(`${name}-${k}-goes`, after !== before || /show/.test(sheet ?? ''), `"${w.t}" (${k}): ${before} -> ${after} [${sheet ?? ''}]`);
+    await back();
+  }
+  if (!seen.size) check(`${name}-found`, false, 'no quest rows read on this screen');
+}
+/** The unit card's book (Guidebook) button: right end of the pinned card, found from the card's kicker text. */
+async function guidebook(name) {
+  if (ONLY.length && !ONLY.includes(phase)) return;
+  const w = ocr(name).find((x) => x.y < 900 && /^(SURAH|UNIT|PART|SECTION|LEVEL)$/i.test(x.t));
+  // The card's words are white on green (OCR often misses them): its book button sits at the card's right, near (855, 420).
+  await step(name, 'tap', w ? tap(915, w.y + w.h / 2 + 90) : tap(855, 420), { wait: 2500 });
+  const g = ocr(`${name}-open`);
+  check(`${name}-opens`, !!(find(g, 'GUIDEBOOK') || find(g, 'Guidebook')), 'book button -> guidebook sheet');
+  await step(`${name}-close`, 'key', key('KEYCODE_BACK'));
+}
+/** The course picker (the flag): a Topics row for a hadith course that opens its topics; none for Memorise. */
+async function picker(name, wantTopics) {
+  if (ONLY.length && !ONLY.includes(phase)) return;
+  await step(name, 'route', route('#/learn/courses'), { wait: 2500 });
+  const w = ocr(`${name}-read`);
+  const t = find(w, 'Topics', { ymax: 1200 });
+  if (!wantTopics) { check(`${name}-no-topics`, !t, t ? 'Memorise shows a Topics row' : 'no Topics row on Memorise'); }
+  else if (!t) check(`${name}-topics`, false, 'no Topics row at the top of the picker');
+  else { await step(`${name}-topics-tap`, 'tap', tap(...t), { wait: 2500 }); const h = await run('location.hash'); check(`${name}-topics-opens`, /topics/.test(h ?? ''), `Topics row -> ${h}`); }
+  await step(`${name}-back`, 'route', route('#/learn'), { wait: 2000 });
+}
+/** Median vertical move of the words seen in both readings, inside a band of the screen. */
+function moved(a, b, ymin, ymax) {
+  const d = [];
+  for (const w of a) { if (w.y < ymin || w.y > ymax || w.t.length < 4) continue; const m = b.filter((x) => x.t === w.t && Math.abs(x.x - w.x) < 30); if (m.length === 1) d.push(m[0].y - w.y); }
+  d.sort((x, y) => x - y);
+  return d.length ? d[d.length >> 1] : null;
+}
+/** Swipes inside the hadith, then inside the options; what else moved with each. */
+async function layoutCheck(name, w0) {
+  const q = w0.find((w) => /hadith/i.test(w.t)) ?? { y: 400 };
+  const btn = find(w0, 'CHECK') || find(w0, 'Check') || [540, 2150];
+  const hy = q.y + 380, oy = btn[1] - 260;
+  await step(`${name}-scroll-hadith`, 'swipe', async () => { swipe(540, hy + 250, 540, hy - 100, 500); return {}; }, { wait: 1200 });
+  const w1 = ocr(`${name}-after-hadith-swipe`);
+  const top = moved(w0, w1, 0, q.y + 40), low = moved(w0, w1, oy - 200, btn[1] - 60), mid = moved(w0, w1, q.y + 80, hy + 300);
+  check(`${name}-hadith-scrolls-alone`, top === 0 && (low === 0 || low === null) && (mid ?? 0) !== 0,
+    `swipe in the hadith: question/bar moved ${top ?? '?'} px, hadith moved ${mid ?? '?'} px, options moved ${low ?? '?'} px`);
+  await step(`${name}-scroll-options`, 'swipe', async () => { swipe(540, oy, 540, oy - 300, 500); return {}; }, { wait: 1200 });
+  const w2 = ocr(`${name}-after-options-swipe`);
+  const top2 = moved(w1, w2, 0, q.y + 40), mid2 = moved(w1, w2, q.y + 80, hy + 200);
+  check(`${name}-options-scroll-alone`, top2 === 0 && (mid2 === 0 || mid2 === null),
+    `swipe in the options: question/bar moved ${top2 ?? '?'} px, hadith moved ${mid2 ?? '?'} px`);
+}
+
+// ———————————————————————————— the run ————————————————————————————
+const FLAGS = { onboarded: '1', guideSeen: '1', tourSeen: '1', seasonTeaser: '1', mushafAsked: '1', mushafHint: '1', welcomed: '1', welcomeSeen: '1', obDone: '1',
+  whyHere: '[]', comebackSeen: '9999-12-31', appCheck: '1', qaFake: '1', liteMode: 'off', courseNow: 'arbain' };
+const logcat = spawn('sh', ['-c', `adb logcat -c; adb logcat -v time NativeUiCheck:W AndroidRuntime:E DEBUG:F *:S > ${OUT}/logcat.txt`]);
+
+phase = 'setup';
+for (const s of ['system show_touches 1', 'global window_animation_scale 1', 'global transition_animation_scale 1', 'global animator_duration_scale 1', 'global hide_error_dialogs 1']) shq(`adb shell settings put ${s}`);
+shq('adb shell svc power stayon true');
+shq('adb shell settings put global anr_show_background 0');
+/** The app's own page is up (not the WebView's first blank page): localStorage written before this goes nowhere. */
+async function ready(ms = 40000) {
+  for (let i = 0; i < ms / 250; i++) { const v = await run(`location.protocol.startsWith('http') && document.readyState === 'complete' ? location.origin : ''`); if (v) return v; await sleep(250); }
+  return '';
+}
+const setFlags = `(() => { for (const [k, v] of Object.entries(${JSON.stringify({ ...FLAGS, uiLang: 'en' })})) localStorage.setItem(k, v); localStorage.removeItem('obProgress'); return 1; })()`;
+const flagState = `[localStorage.getItem('onboarded'), localStorage.getItem('qaFake'), localStorage.getItem('appCheck'), Object.keys(localStorage).filter((k) => k.startsWith('sb-')).join(','), localStorage.getItem('theme')].join('|')`;
+await start(1);
+log(`origin ${await ready()}`);
+for (let k = 0; k < 3; k++) {
+  await sleep(3000);
+  await run(setFlags);
+  await sleep(9000); // Chromium commits localStorage to disk seconds later: a force-stop before that loses it
+  await start(1); await ready(); await sleep(4000);
+  const st = await run(flagState);
+  log(`flags after restart ${k + 1}: ${st}`);
+  if (/^1\|1\|1\|sb-/.test(st ?? '')) break;
+}
+await sleep(40000); // the first start after install: everything made once
+await run(`location.hash = '#/goals'`); await sleep(5000);
+shot('setup-first-screen');
+const geo = await run(`(() => { const p = document.createElement('div'); p.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top)'; document.body.append(p); const t = parseFloat(getComputedStyle(p).paddingTop) || 0; p.remove();
+  const bars = [...document.querySelectorAll('nav.tabbar')].filter((n) => !n.closest('.screen-kept, .screen-warm') && n.getClientRects().length);
+  const b = bars[0]; const tabs = b ? [...b.querySelectorAll('.tab-btn')].map((e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, e.className]; }) : [];
+  return { dpr: devicePixelRatio, w: innerWidth, h: innerHeight, safeTop: t, tabs, theme: document.documentElement.className + ' ' + (document.documentElement.dataset.theme || ''), lsTheme: localStorage.getItem('theme') }; })()`);
+const ui = shq('adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml');
+fs.writeFileSync(`${OUT}/uiautomator.xml`, ui);
+const top = shq('adb shell dumpsys activity top');
+const wv = /class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(ui) || /WebView\{[^}]*?\s(-?\d+),(-?\d+)-(-?\d+),(-?\d+)/.exec(top);
+const off = wv ? [+wv[1], +wv[2]] : [0, 128]; // the WebView sits under the status bar (128 px on this emulator)
+const dpr = geo?.dpr || 3;
+const ids = ['read', 'goals', 'learn', 'ranks', 'me'];
+const TAB = {};
+if (process.env.QA_WEB_TABS === '1' && geo?.tabs?.length === 5 && off[1] + geo.tabs[0][1] * dpr > 1800 && off[1] + geo.tabs[0][1] * dpr < 2380) geo.tabs.forEach((t, i) => { TAB[ids[i]] = [off[0] + t[0] * dpr, off[1] + t[1] * dpr]; });
+else if (process.env.QA_WEB_TABS === '1' && geo?.tabs?.length === 5) geo.tabs.forEach((t, i) => { TAB[ids[i]] = [t[0] * dpr, 2400 - (geo.h - t[1]) * dpr]; });
+else ids.forEach((k, i) => { TAB[k] = [1080 * (i + 0.5) / 5, 2400 - 150]; });
+const BACK = [off[0] + 36 * dpr, off[1] + (Math.max(10, geo?.safeTop || 0) + 20) * dpr];
+log(`geometry ${JSON.stringify({ geo, off, TAB, BACK })}`);
+fs.writeFileSync(`${OUT}/geometry.json`, JSON.stringify({ geo, off, TAB, BACK }, null, 1));
+
+// 1. Cold starts, then every tab right after a start (cold) and again (warm), with real taps on the tab bar.
+// Setup ran at 1x: from here every step runs at the asked rate, also when the cold phase is skipped (runs 21, 22, 24 ran at 1x).
+rate = RATE; await send('Emulation.setCPUThrottlingRate', { rate });
+phase = 'cold';
+log(`state before cold: ${await run(flagState)}, CPU ${rate}x`);
+for (const k of [1, 2]) {
+  if (ONLY.length && !ONLY.includes(phase)) break;
+  cur = `cold-start-${k}`;
+  shq(`adb shell am force-stop ${PKG}`); await sleep(3000);
+  const r = recStart(cur); await sleep(1600);
+  shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+  const t0 = Date.now(); await attach(rate); const att = Date.now() - t0;
+  await run(HOOK);
+  await sleep(9000); unblock(); await recStop(r); shot(cur);
+  steps.push({ name: cur, phase, kind: 'launch', rate, attachMs: att }); save();
+}
+const ORDER = ['goals', 'learn', 'ranks', 'me', 'read'];
+for (const t of ORDER) await step(`cold-tab-${t}`, 'tap', tab(t));
+for (const t of ORDER) await step(`warm-tab-${t}`, 'tap', tab(t));
+
+// 2. Goals: the three sides, today's hifz +N, the rival card, a quest.
+phase = 'goals';
+await step('goals-open', 'tap', tab('goals'));
+if (!ONLY.length || ONLY.includes('goals')) await clearPopups('goals-clear');
+if (!ONLY.length || ONLY.includes(phase)) { for (let i = 1; i <= 3; i++) { swipe(540, 1800, 540, 900); await sleep(1500); shot(`goals-scrolled-${i}`); } }
+// Each goal's button opens where the goal is done (Read -> the mushaf, Count -> tasbih, Go -> new ayat), and back returns.
+// Goals now (8 Dec): the Next up card's "Read a page" button, and Today's hifz "New ayat" row's Go (Count rows are gone).
+const sameLine = (w, a, t) => w.find((z) => norm(z.t) === t && Math.abs(z.y - a.y) < 25 && z.x > a.x && z.x - a.x < 260);
+const GOALS_BTN = {
+  read: (w) => { const r = w.find((z) => z.t === 'Read' && z.x > 250 && z.y > 300 && z.y < 2100 && sameLine(w, z, 'a') && sameLine(w, z, 'page')); if (!r) return null; const pg = sameLine(w, r, 'page'); return [Math.round((r.x + pg.x + pg.w) / 2), r.y + r.h / 2]; },
+  go: (w) => { const n = w.find((z) => z.t === 'New' && z.y > 300 && z.y < 2100 && sameLine(w, z, 'ayat')); return n ? [872, n.y + 20] : null; },
+};
+for (const [k, words] of [['read', ['Read a page']], ['go', ['New ayat Go']]]) {
+  if (ONLY.length && !ONLY.includes(phase)) break;
+  await step(`goals-top-${k}`, 'route', route('#/goals'), { wait: 1500 });
+  swipe(540, 800, 540, 2000, 200); swipe(540, 800, 540, 2000, 200); await sleep(1000);
+  const before = await run('location.hash'), c0 = await run('(window.__calls || []).length');
+  // The row's own button (right side), not its label ("Read 1 page"); then wait up to 8 s for the screen to change.
+  // The button's white-on-teal word is missed by OCR: find the row's label ("Read 1 page") and tap the button at its right.
+  let hitQ = false;
+  if (ONLY.length === 0 || ONLY.includes(phase)) {
+    // A quest row's label, not the pace card's "Read 1 page · 33 dhikr" line (same line has a '·' or 'dhikr').
+    let lab = null, pops = 0;
+    for (let i = 0; i <= 7 && !lab; i++) {
+      const w = ocr(`goals-${k}-${i}`);
+      // The gift calendar keeps offering itself until shown: close it here and read again without scrolling.
+      if (await popupIn(w, `goals-${k}-pop${i}`)) { i--; if (++pops > 4) break; continue; }
+      const at = GOALS_BTN[k](w);
+      if (at) { lab = at; break; }
+      swipe(540, 1800, 540, 1000, 500); await sleep(1300);
+    }
+    if (lab) { await step(`goals-${k}`, 'tap', tap(...lab), { wait: 1000 }); hitQ = true; }
+    else log(`?? ${phase} goals-${k}: none of ${JSON.stringify(words)} after scrolling`);
+  }
+  if (hitQ) {
+    const tq = Date.now(); let hq = before; while (Date.now() - tq < 8000 && (hq = await run('location.hash')) === before) await sleep(250);
+    log(`goals-${k}: screen ${hq !== before ? 'changed after ' + (Date.now() - tq + 1000) + ' ms' : 'unchanged after 9 s'}`);
+    await sleep(1500);
+    const after = await run('location.hash'), calls = await run(`(window.__calls || []).slice(${c0 ?? 0}).map((c) => c[0] + '.' + c[1]).join(' ')`);
+    check(`goals-${k}-goes`, after !== before || /show|play/.test(calls ?? ''), `${k}: ${before} -> ${after} [${(calls ?? '').slice(0, 160)}]`);
+    if (k === 'count') { shot('goals-tasbih'); ocr('goals-tasbih'); }
+    let h = after;
+    for (let b = 0; b < 3 && inApp() && !/goals/.test(h ?? ''); b++) { await step(`goals-${k}-back${b ? b + 1 : ''}`, 'key', key('KEYCODE_BACK'), { wait: 2000 }); h = inApp() ? await run('location.hash') : 'LEFT THE APP'; log(`goals-${k}: Back ${b + 1} -> ${h}`); }
+    if (!inApp()) h = 'LEFT THE APP';
+    check(`goals-${k}-back-to-goals`, /goals/.test(h ?? ''), `${k} + back -> ${h}`);
+    if (!inApp()) await start(rate, 6000);
+  }
+}
+
+// 3. Ranks: its tabs, then the own row (must open the same profile as Me).
+phase = 'ranks';
+await step('ranks-open', 'tap', tab('ranks'));
+for (const [n, w] of [['friends', ['Friends']], ['global', ['Global', 'World', 'All']], ['boards', ['Boards', 'Groups', 'Circles']], ['league', ['League', 'Week', 'Weekly']]]) {
+  if (await tapText(`ranks-tab-${n}`, w, { ymax: 1200 }) && (!ONLY.length || ONLY.includes(phase))) { swipe(540, 1900, 540, 1000); await sleep(1500); shot(`ranks-${n}-scrolled`); swipe(540, 800, 540, 2000, 300); await sleep(1000); }
+}
+await tapText('ranks-own-row', ['Amina'], { ymin: 300 });
+await step('ranks-own-back', 'key', key('KEYCODE_BACK'));
+
+// 4. Me: room, wardrobe, shop (scroll, back on the screen's own button).
+phase = 'me';
+await step('me-open', 'tap', tab('me'));
+if (!ONLY.length || ONLY.includes(phase)) { for (let i = 1; i <= 2; i++) { swipe(540, 1800, 540, 900); await sleep(1500); shot(`me-scrolled-${i}`); } swipe(540, 700, 540, 2000, 300); swipe(540, 700, 540, 2000, 300); await sleep(1000); }
+if (!await scrollTap('me-room', ['Room', 'room'], { ymin: 300, ymax: 2100 })) await step('me-room-route', 'route', route('#/me/room'));
+await step('me-room-back', 'key', key('KEYCODE_BACK'));
+await step('me-open-w', 'tap', tab('me'));
+if (!await scrollTap('me-wardrobe', ['Wardrobe', 'wardrobe', 'Outfits'], { ymin: 300, ymax: 2100 })) await step('me-wardrobe-route', 'route', route('#/me/wardrobe'));
+await step('me-wardrobe-back', 'key', key('KEYCODE_BACK'));
+phase = 'shop';
+await step('me-open-2', 'tap', tab('me'));
+if (!await tapText('shop-open', ['Shop', 'shop'])) await step('shop-open-hook', 'hook', hook('sheet:shop'));
+await step('shop-scroll', 'swipe', async () => { for (let i = 0; i < 4; i++) { swipe(540, 1900, 540, 800, 500); await sleep(900); } for (let i = 0; i < 4; i++) { swipe(540, 800, 540, 1900, 500); await sleep(900); } return {}; }, { wait: 1500 });
+if (!ONLY.length || ONLY.includes(phase)) { swipe(540, 1900, 540, 900, 600); await sleep(1500); shot('shop-mid'); swipe(540, 1900, 540, 900, 600); await sleep(1500); shot('shop-lower'); swipe(540, 600, 540, 2100, 200); swipe(540, 600, 540, 2100, 200); await sleep(1200); }
+await step('shop-back-button', 'tap', tap(...BACK));
+await step('shop-open-again', 'hook', hook('sheet:shop'));
+await step('shop-back-key', 'key', key('KEYCODE_BACK'));
+
+// 5. News and Notifications (cold: right after a start too).
+phase = 'news';
+await step('news-open', 'route', route('#/news'));
+await step('notifications-open', 'route', route('#/notifications'));
+await step('notifications-back', 'key', key('KEYCODE_BACK'));
+if (!ONLY.length || ONLY.includes(phase)) { await start(rate, 2500); await step('notifications-cold', 'route', route('#/notifications')); await step('news-cold', 'route', route('#/news')); }
+
+// 5b. Android back, step by step (Marwan 7 Dec): a sheet closes and the screen stays; a pushed screen goes back to its
+// tab; a main tab goes to home; home goes to the background; tab switches are never walked back through.
+phase = 'back';
+if (!ONLY.length || ONLY.includes(phase)) {
+  const hash = () => run('location.hash');
+  const focus = () => shq('adb shell dumpsys window | grep mCurrentFocus');
+  const inApp = () => /ayahstudio/.test(focus());
+  // When a back press leaves the app, note it and bring the app back to Goals, so the next item is not tapped on the launcher.
+  const back = async (name) => { await step(name, 'key', key('KEYCODE_BACK')); const ok = inApp(); const h = ok ? await hash() : 'LEFT THE APP'; if (!ok) { await start(rate, 6000); await step(`${name}-relaunch`, 'tap', tab('goals')); } return h; };
+  await step('back-goals', 'tap', tab('goals'));
+  await step('back-sheet-open', 'hook', hook('sheet:duel'), { wait: 2500 });
+  let h = await back('back-sheet-close');
+  check('back-sheet', /goals/.test(h), `Goals -> duel sheet -> back -> ${h}`);
+  // Tasbih the way a user opens it: the dhikr goal's Count on Goals.
+  if (await scrollTap('back-tasbih-open', ['Count', 'COUNT'], { ymin: 300, ymax: 2100 })) {
+    await sleep(2000); shot('back-tasbih-screen'); ocr('back-tasbih-screen');
+    h = await back('back-tasbih-close');
+    check('back-tasbih', /goals/.test(h), `Goals -> tasbih (Count) -> back -> ${h}`);
+  }
+  await step('back-pushed-open', 'route', route('#/me/streak'), { wait: 2500 });
+  h = await back('back-pushed-back');
+  check('back-pushed', /goals|\/me$/.test(h), `Me -> streak screen -> back -> ${h}`);
+  for (const t of ['ranks', 'me', 'learn', 'goals']) {
+    await step(`back-from-${t}-open`, 'tap', tab(t));
+    h = await back(`back-from-${t}`);
+    check(`back-from-${t}-home`, /^#\/s\/|^#\/?$|^#\/read/.test(h), `${t} + back -> ${h} (expected the home tab)`);
+  }
+  for (const t of ['goals', 'ranks', 'me', 'learn', 'ranks']) await step(`back-switch-${t}`, 'tap', tab(t), { wait: 1200 });
+  h = await back('back-after-switches');
+  check('back-no-walk-through-tabs', !/ranks|me|goals|LEFT/.test(h), `5 tab switches + back -> ${h}`);
+  if (inApp()) {
+    const hh = await hash();
+    if (!/^#\/s\/|^#\/?$|^#\/read/.test(hh ?? '')) await step('back-home-tab', 'tap', tab('read'));
+    // TikTok rule (074f3336, Marwan 8 Dec): on home the first back stays and says "Press back again to exit"; a second
+    // back within 2.5 s puts the app away. Wait 3 s first so an earlier back does not count as the first press.
+    await sleep(3000);
+    shq('adb shell input keyevent KEYCODE_BACK'); await sleep(700);
+    const f1 = focus(), s1 = shot('back-home-1');
+    shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1500);
+    const f2 = focus(), w1 = ocr('back-home-1', s1);
+    check('back-home-first-stays', /ayahstudio/.test(f1), `home + 1 back -> focus ${f1.trim()} (one back must never leave)`);
+    check('back-home-says-again', !!(find(w1, 'again') || find(w1, 'exit')), '"Press back again to exit" after the first back');
+    check('back-home-second-leaves', !/ayahstudio/.test(f2), `home + back + back -> focus ${f2.trim()}`);
+  }
+  await start(rate, 6000);
+}
+
+// 6. Learn path: top (START centred, no Level/Download row), the pinned unit card across units both ways.
+phase = 'path';
+await step('path-open', 'tap', tab('learn'));
+// The first-open path coachmark ("This is your path ... CONTINUE"): note it, then dismiss it.
+if (!ONLY.length || ONLY.includes(phase)) { await sleep(1500); const w = ocr('path-coach'); if (find(w, 'path') && find(w, 'CONTINUE')) { shot('path-coachmark'); await tapText('path-coach-continue', ['CONTINUE']); await sleep(1500); const w2 = ocr('path-coach-after'); if (find(w2, 'path') && find(w2, 'CONTINUE')) await tapText('path-coach-continue-2', ['CONTINUE']); } }
+await step('path-scroll', 'swipe', async () => { for (let i = 0; i < 8; i++) { swipe(540, 1900, 540, 1150, 700); await sleep(1300); } for (let i = 0; i < 8; i++) { swipe(540, 1100, 540, 1850, 700); await sleep(1300); } return {}; }, { wait: 1000 });
+shot('path-top-after-scroll');
+await guidebook('path-course-guidebook');
+await picker('path-course-picker', true);
+await tapText('path-course-jump', ['Jump', 'JUMP'], { ymin: 300 });
+await step('path-course-jump-back', 'key', key('KEYCODE_BACK'));
+await tapText('path-jump-leave', ['Quit', 'Leave', 'End', 'QUIT', 'LEAVE', 'END'], { ymin: 1000 });
+await step('path-memorise', 'route', async () => { await run(`localStorage.setItem('courseNow', 'memorise'); dispatchEvent(new Event('course-changed')); location.hash = '#/goals'; setTimeout(() => { location.hash = '#/learn'; }, 400)`); return { route: 'memorise path' }; }, { wait: 3500 });
+await guidebook('path-memorise-guidebook');
+await picker('path-memorise-picker', false);
+await step('path-memorise-scroll', 'swipe', async () => { for (let i = 0; i < 6; i++) { swipe(540, 1900, 540, 1150, 700); await sleep(1300); } return {}; }, { wait: 1000 });
+await tapText('path-memorise-jump', ['Jump', 'JUMP'], { ymin: 300 });
+await step('path-memorise-jump-back', 'key', key('KEYCODE_BACK'));
+await tapText('path-memorise-jump-leave', ['Quit', 'Leave', 'End', 'QUIT', 'LEAVE', 'END'], { ymin: 1000 });
+if (!ONLY.length || ONLY.includes(phase)) await run(`localStorage.setItem('courseNow', 'arbain'); dispatchEvent(new Event('course-changed'))`);
+
+// 7. A lesson while the player is on (Continue above the player bar), its answers and feedback.
+phase = 'lesson';
+await step('player-start', 'hook', hook('qa:play'), { wait: 6000 });
+await clearPopups('lesson-clear0');
+await step('path-open-playing', 'tap', tab('learn'));
+for (let i = 0; i < 3 && (!ONLY.length || ONLY.includes(phase)); i++) {
+  const h = await run('location.hash'); if (/learn/.test(h ?? '')) break;
+  log(`lesson: Learn tab tap landed on ${h} (a popup took it?); clearing and tapping again`);
+  await clearPopups(`lesson-retab${i}`); await step(`path-open-again-${i}`, 'tap', tab('learn'));
+}
+await clearPopups('lesson-clear');
+await sleep(5000); await clearPopups('lesson-clear2');
+if (await tapText('lesson-open', ['START', 'Start', 'Continue', 'CONTINUE'])) await lessonRun('lesson');
+// A long hadith (Arba'in unit a1, hadith 2, Jibril; courses thread 7 Dec): the hadith scrolls on its own, options stay.
+if (!ONLY.length || ONLY.includes(phase)) { await step('long-open', 'route', route('#/learn/c/arbain/a1/1'), { wait: 5000 }); await clearPopups('long-clear'); await lessonRun('long'); }
+
+// 8. Notes (the one pop-up that replaced toasts): call to first frame, a long one, Continue.
+phase = 'notes';
+await step('goals-for-notes', 'tap', tab('goals'));
+await step('note-short', 'hook', hook('qa:toast'));
+await noteContinue('note-continue');
+await step('note-long', 'hook', hook('qa:toast-long'));
+await noteContinue('note-long-continue');
+
+// 8b. Welcome back after sign-in with the first sync pending (Marwan 7 Dec: it sat waiting). Shows at once (marker
+// breathing, star turning, "Bringing your progress"), Continue dim and dead, then their character + rows + Continue lit
+// once the PULL is done (2 x 2 s here), not after the 8 s push.
+// 8a. The hadith of the day (Marwan 8 Dec: "production ready from A to Z", every option on it, the saved image, button
+// bugs and design). Goals' last card -> #/hadith/{id}: Both / Arabic / Translation, Save (-> My hadiths), Copy, the Arabic
+// original, Share (the sheet's options, Android's chooser, the PNG it writes: pulled full size to cards/), Back to Goals.
+// Phases: hadith (online, everything), hadithoff (cold start offline), hadithar (Arabic).
+let hdId = '';
+function pullCard(name) {
+  if (!hdId) return 0;
+  fs.mkdirSync(`${OUT}/cards`, { recursive: true });
+  const f = `${OUT}/cards/${name}.png`;
+  try { fs.writeFileSync(f, execSync(`adb exec-out run-as ${PKG} cat cache/hadith-${hdId}.png`, { maxBuffer: 64 << 20, timeout: 30000 })); } catch { return 0; }
+  const b = fs.readFileSync(f); if (b.length < 1000 || b.readUInt32BE(0) !== 0x89504e47) return 0;
+  return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)} ${Math.round(b.length / 1024)} KB`;
+}
+// The page's Save / Share / Copy sit under the hadith: from the top, swipe until one of `wants` is read.
+async function actFind(name, wants) {
+  for (let i = 0; i < 4; i++) swipe(540, 700, 540, 2100, 200);
+  await sleep(1200);
+  let w = [];
+  for (let i = 0; i < 6; i++) {
+    w = ocr(`${name}-${i}`);
+    if (wants.some((x) => w.some((z) => z.y > 300 && z.y < 2050 && (z.t === x || norm(z.t) === norm(x))))) return w;
+    swipe(540, 1800, 540, 1100, 600); await sleep(1400);
+  }
+  return w;
+}
+async function hadithRun(t, o = {}) {
+  if (!ONLY.includes(phase)) return;
+  const words0 = { ofday: /HADITH|حديث/ };
+  await run(`globalThis.__check && globalThis.__check.run('qa:hadith-id')`); await sleep(2500);
+  hdId = String((await run('window.__hdDay')) || hdId || '');
+  log(`${t}: today's hadith ${hdId || '?'}`);
+  // Goals, scrolled to its last card.
+  await step(`${t}-goals`, 'route', route('#/goals'), { wait: 3000 });
+  await clearPopups(`${t}-clear`);
+  let card = null;
+  for (let i = 0; i < 10 && !card; i++) {
+    swipe(540, 1800, 540, 800, 700); await sleep(1400);
+    const w = ocr(`${t}-find-${i}`);
+    if (await popupIn(w, `${t}-find-pop${i}`)) continue;
+    const of = w.find((z) => words0.ofday.test(z.t) && z.y > 250 && z.y < 2050 && (o.ar || w.some((d) => /^DAY$/i.test(d.t) && Math.abs(d.y - z.y) < 30)));
+    if (of) card = [of, w];
+  }
+  check(`${t}-card-shows`, !!card, card ? `the hadith of the day card is on Goals (title at y ${card[0].y})` : 'no HADITH OF THE DAY card found on Goals after 10 swipes');
+  if (!card) { shot(`${t}-goals-bottom`); if (!hdId) return; await step(`${t}-open-route`, 'route', route(`#/hadith/${hdId}`), { wait: 3000 }); }
+  else {
+  // Let the whole card come into view, then picture it for the design review.
+  if (card[0].y > 900) { swipe(540, 1700, 540, 1700 - (card[0].y - 500), 700); await sleep(1500); }
+  shot(`${t}-card`);
+  const cw = ocr(`${t}-card-read`);
+  const ty = (cw.find((z) => words0.ofday.test(z.t) && z.y > 250) ?? { y: 400 }).y;
+  // The hadith card's Read is the lowest one: the ayah card above has its own Read (run 99 tapped that one in Arabic).
+  const rds = o.ar ? cw.filter((z) => /اقرأ|قراءة/.test(z.t) && z.y > ty) : cw.filter((z) => z.t === 'Read' && z.y > ty && !cw.some((d) => Math.abs(d.y - z.y) < 25 && d.x !== z.x && d.t.length > 2 && d.t !== 'Read'));
+  const rd = rds.sort((a, b) => b.y - a.y)[0];
+  // the card's own Read pill sits about 610 px under its title (white on a pale pill: OCR may miss it)
+  const at = rd ? [rd.x + rd.w / 2, rd.y + rd.h / 2] : [540, Math.min(2050, ty + 610)];
+  await step(`${t}-open`, 'tap', tap(...at), { wait: 3000 });
+  const h = await run('location.hash'); hdId = (h ?? '').match(/#\/hadith\/(\d+)/)?.[1] ?? hdId;
+  check(`${t}-opens`, /#\/hadith\/\d+/.test(h ?? ''), `Read on the card -> ${h} (show ${steps[steps.length - 1].showMs || '-'} ms)`);
+  if (!/#\/hadith\/\d+/.test(h ?? '')) { if (!hdId) return; await step(`${t}-open-route`, 'route', route(`#/hadith/${hdId}`), { wait: 3000 }); }
+  }
+  log(`${t}: hadith ${hdId}`);
+  // The page, top to bottom (design review: alignment, spacing, cut text).
+  for (let i = 1; i <= 4; i++) { swipe(540, 1900, 540, 900, 600); await sleep(1500); shot(`${t}-page-${i}`); }
+  for (let i = 0; i < 3; i++) swipe(540, 700, 540, 2100, 200);
+  await sleep(1500);
+  if (o.full) {
+    // Both / Arabic / Translation pills on the card (none when the app is in Arabic).
+    let arP = null;
+    for (const m of ['Arabic', 'Translation', 'Both']) {
+      const w = ocr(`${t}-mode-${m}`);
+      let b = find(w, m, { ymin: 250, ymax: 1500 });
+      if (m === 'Arabic') arP = b;
+      // OCR misses the small pill words on the photo: they sit in one row, Both | Arabic | Translation.
+      if (!b && arP) b = [arP[0] + (m === 'Both' ? -192 : 248), arP[1]];
+      if (!b) { log(`?? ${phase} ${t}-mode-${m}: no pill`); continue; }
+      await step(`${t}-mode-${m.toLowerCase()}`, 'tap', tap(...b), { wait: 2000 });
+    }
+    // Save -> "Saved to My hadiths", the button turns to Saved; the list has it; Save again takes it off.
+    let w = await actFind(`${t}-actions`, ['Save']);
+    const sv = find(w, 'Save', { ymin: 300 });
+    if (sv) {
+      await step(`${t}-save`, 'tap', tap(...sv), { wait: 400, uiWait: 1500 });
+      const w2 = ocr(`${t}-save-toast`);
+      check(`${t}-save-works`, !!(find(w2, 'Saved') || /Saved to My/i.test(w2.map((z) => z.t).join(' '))), 'Save -> Saved / "Saved to My hadiths"');
+      await step(`${t}-mine`, 'route', route('#/hadith'), { wait: 3000 });
+      const wm = ocr(`${t}-mine-list`);
+      check(`${t}-mine-lists-it`, !/Tap Save on a hadith/i.test(wm.map((z) => z.t).join(' ')), 'My hadiths lists the saved hadith (not the empty line)');
+      await step(`${t}-mine-back`, 'key', key('KEYCODE_BACK'), { wait: 2500 });
+      w = await actFind(`${t}-actions-2`, ['Saved']);
+      const un = find(w, 'Saved', { ymin: 300 });
+      if (un) await step(`${t}-unsave`, 'tap', tap(...un), { wait: 1500 });
+    } else check(`${t}-save-works`, false, 'no Save button on the hadith page');
+    // Copy -> "Copied".
+    if (!find(w, 'Copy', { ymin: 300 })) w = await actFind(`${t}-actions-3`, ['Copy']);
+    const cp = find(w, 'Copy', { ymin: 300 });
+    if (cp) { await step(`${t}-copy`, 'tap', tap(...cp), { wait: 300, uiWait: 1200 }); const wc = ocr(`${t}-copy-toast`); check(`${t}-copy-works`, !!find(wc, 'Copied'), 'Copy -> "Copied"'); }
+    else check(`${t}-copy-works`, false, 'no Copy button on the hadith page');
+    // The Arabic original opens under its row.
+    for (let i = 0; i < 4; i++) {
+      const wa = ocr(`${t}-arabic-${i}`);
+      const ao = wa.find((z) => z.t === 'Arabic' && wa.some((d) => d.t === 'original' && Math.abs(d.y - z.y) < 25));
+      if (ao) { await step(`${t}-arabic-open`, 'tap', tap(ao.x, ao.y + ao.h / 2), { wait: 2000 }); swipe(540, 1700, 540, 1000, 600); await sleep(1500); shot(`${t}-arabic-shown`); break; }
+      swipe(540, 1900, 540, 1000, 600); await sleep(1400);
+    }
+    for (let i = 0; i < 4; i++) swipe(540, 700, 540, 2100, 200);
+    await sleep(1500);
+  }
+  // Share: the sheet, its options, Android's chooser and the picture it makes.
+  const shareOnce = async (n, picks) => {
+    shq(`adb shell run-as ${PKG} rm -f cache/hadith-${hdId}.png`);
+    const w = await actFind(`${t}-${n}-page`, o.ar ? ['شارك'] : ['Share']);
+    const sh = o.ar ? w.find((z) => /شارك|مشاركة/.test(z.t) && z.y > 300) : w.find((z) => z.t === 'Share' && z.y > 300);
+    if (!sh) {
+      if (!o.ar) { check(`${t}-${n}-share-button`, false, 'no Share button on the hadith page'); return; }
+      // Arabic: OCR missed شارك; make the picture from the share code itself (the button is the same code as in English).
+      log(`${t}: no Share read on the Arabic page; making the picture through the share code`);
+      await step(`${t}-${n}-share-hook`, 'hook', hook('qa:hadith-share'), { wait: 5000, uiWait: 6000 });
+      let made = 0; for (let i = 0; i < 5 && !made; i++) { made = pullCard(`${t}-${n}`); if (!made) await sleep(1500); }
+      check(`${t}-${n}-image`, !!made, made ? `the hadith picture (cards/${t}-${n}.png): ${made}` : `no hadith-${hdId}.png in the app cache`);
+      shot(`${t}-${n}-chooser`); await step(`${t}-${n}-chooser-back`, 'key', key('KEYCODE_BACK'), { wait: 2500 });
+      if (!inApp()) await start(rate, 6000);
+      return;
+    }
+    await step(`${t}-${n}-share`, 'tap', tap(sh.x + sh.w / 2, sh.y + sh.h / 2), { wait: 2500 });
+    const ws = ocr(`${t}-${n}-sheet`);
+    const sheetUp = o.ar ? ws.some((z) => /الحديث/.test(z.t)) && ws.some((z) => /هذا/.test(z.t)) : /Share this hadith/i.test(ws.map((z) => z.t).join(' '));
+    check(`${t}-${n}-sheet-opens`, sheetUp, sheetUp ? 'Share -> the "Share this hadith" sheet' : 'Share tapped: no "Share this hadith" sheet (see shots)');
+    if (!sheetUp) return;
+    for (const pk of picks) { const b = find(ws, pk, { ymin: 1800 }); /* pills only: the preview picture above holds words like 'with' (run 100) */ if (b) await step(`${t}-${n}-pick-${norm(pk)}`, 'tap', tap(...b), { wait: 1500 }); else log(`?? ${phase} ${t}-${n}: no "${pk}" in the sheet`); }
+    const sbw = ws.find((z) => z.y > 1900 && (o.ar ? /شارك/.test(z.t) : z.t === 'Share'));
+    const sb = sbw ? [sbw.x + sbw.w / 2, sbw.y + sbw.h / 2] : greenBtn(`${t}-${n}-sheet-btn`, 1500, 2330, 'accent');
+    if (!sb) { check(`${t}-${n}-share-made`, false, 'no Share button in the sheet'); await step(`${t}-${n}-close`, 'key', key('KEYCODE_BACK')); return; }
+    await step(`${t}-${n}-sheet-share`, 'tap', tap(...sb), { wait: 5000, uiWait: 6000 });
+    const focus = shq('adb shell dumpsys window | grep mCurrentFocus');
+    check(`${t}-${n}-chooser`, /Chooser|Resolver|intentresolver|ShareSheet/i.test(focus), `Android's share sheet: ${focus.trim().slice(0, 140)}`);
+    shot(`${t}-${n}-chooser`);
+    let made = 0; for (let i = 0; i < 5 && !made; i++) { made = pullCard(`${t}-${n}`); if (!made) await sleep(1500); }
+    check(`${t}-${n}-image`, !!made, made ? `the hadith picture (cards/${t}-${n}.png): ${made}` : `no hadith-${hdId}.png in the app cache after Share`);
+    await step(`${t}-${n}-chooser-back`, 'key', key('KEYCODE_BACK'), { wait: 2500 });
+    if (!inApp()) { log(`${t}: the app left after the chooser closed`); await start(rate, 6000); }
+    // A note may follow a cancelled share ("Share canceled", run 98): note it and close it so Back tests the page.
+    { const wn = ocr(`${t}-${n}-after-chooser`), nt = wn.filter((z) => z.y > 1800 && z.y < 2100).map((z) => z.t).join(' ');
+      const cn = find(wn, 'CONTINUE', { ymin: 2050 }) || (/cancel|shared|copied|إلغاء|ألغ/i.test(nt) ? greenBtn(`${t}-${n}-note-btn`, 2100, 2340, 'accent') : null);
+      if (cn) log(`${t}-${n}: note after the share sheet: "${nt}"`);
+      if (cn) await step(`${t}-${n}-note-close`, 'tap', tap(...cn), { wait: 1500 }); }
+    const hb = await run('location.hash');
+    check(`${t}-${n}-back-on-hadith`, /#\/hadith\/\d+/.test(hb ?? ''), `after the share sheet: ${hb}`);
+  };
+  await shareOnce('both-link', o.full ? ['Both', 'With'] : []);
+  if (o.full) { await shareOnce('ar-card', ['Arabic', 'Card']); await shareOnce('tr-card', ['Translation', 'Card']); }
+  // Back -> Goals.
+  await step(`${t}-back`, 'key', key('KEYCODE_BACK'), { wait: 2500 });
+  const hg = inApp() ? await run('location.hash') : 'LEFT THE APP';
+  check(`${t}-back-to-goals`, /goals/.test(hg ?? ''), `hadith + Back -> ${hg}`);
+  if (!inApp()) await start(rate, 6000);
+  // Warm: the card again from the same Goals (pieces already made), then the page's own < back.
+  if (/goals/.test(hg ?? '')) {
+    let cw2 = ocr(`${t}-warm-card`);
+    if (!cw2.some((z) => (o.ar ? /اقرأ/.test(z.t) : z.t === 'Read') && z.y > 400)) { swipe(540, 1800, 540, 1300, 600); await sleep(1500); cw2 = ocr(`${t}-warm-card2`); }
+    const ty2 = (cw2.find((z) => words0.ofday.test(z.t) && z.y > 250) ?? { y: 300 }).y;
+    const rd2 = o.ar ? cw2.find((z) => /اقرأ|قراءة/.test(z.t) && z.y > ty2) : cw2.find((z) => z.t === 'Read' && z.y > ty2 && !cw2.some((d) => Math.abs(d.y - z.y) < 25 && d.x !== z.x && d.t.length > 2 && d.t !== 'Read'));
+    if (rd2) {
+      await step(`${t}-warm-open`, 'tap', tap(rd2.x + rd2.w / 2, rd2.y + rd2.h / 2), { wait: 3000 });
+      const h2 = await run('location.hash');
+      check(`${t}-warm-opens`, /#\/hadith\/\d+/.test(h2 ?? ''), `again from Goals -> ${h2} (show ${steps[steps.length - 1].showMs || '-'} ms)`);
+      // the in-page back (top bar, left in English, right in Arabic)
+      await step(`${t}-warm-back-button`, 'tap', tap(o.ar ? 1080 - BACK[0] : BACK[0], BACK[1]), { wait: 2500 });
+      const h3 = inApp() ? await run('location.hash') : 'LEFT THE APP';
+      check(`${t}-page-back-to-goals`, /goals/.test(h3 ?? ''), `the page's own back -> ${h3}`);
+    } else log(`?? ${phase} ${t}-warm-card: no Read on the card after Back`);
+  }
+}
+phase = 'hadith';
+if (ONLY.includes(phase)) { await start(rate, 4000); await hadithRun('hd', { full: true }); }
+phase = 'hadithoff';
+if (ONLY.includes(phase)) {
+  shq('adb shell cmd connectivity airplane-mode enable'); shq('adb shell svc wifi disable'); shq('adb shell svc data disable');
+  await start(rate, 9000);
+  await hadithRun('hdoff');
+  shq('adb shell cmd connectivity airplane-mode disable'); shq('adb shell svc wifi enable'); shq('adb shell svc data enable'); await sleep(4000);
+}
+phase = 'hadithar';
+if (ONLY.includes(phase)) {
+  await start(rate, 3000);
+  await run(`localStorage.setItem('uiLang', 'ar')`); await sleep(9000);
+  await start(rate, 12000);
+  globalThis.OCR_LANG = 'ara+eng';
+  await hadithRun('hdar', { ar: true });
+  globalThis.OCR_LANG = '';
+  await run(`localStorage.setItem('uiLang', 'en')`); await sleep(9000);
+}
+
+// 8b. App-open popups (owner 7 Dec): with the gift calendar and the Ramadan teaser both due, only one at a time:
+// the calendar first, the teaser only after it closes and the screen is quiet again.
+phase = 'popups';
+if (ONLY.includes(phase)) {
+  // Both pop up by themselves once (calendar: once a day, weekGiftPopped; teaser: once a year, seasonTeaserYear), and both sync
+  // to the account: make them due again, newer than the synced rows, then a cold start (owner 7 Dec).
+  const keys = `JSON.stringify({ weekGiftPopped: localStorage.weekGiftPopped ?? null, seasonTeaserYear: localStorage.seasonTeaserYear ?? null, weekGift: localStorage.weekGift ?? null })`;
+  log(`popups state before: ${await run(keys)}`);
+  await run(`localStorage.removeItem('weekGiftPopped'); localStorage.removeItem('seasonTeaserYear')`);
+  await sleep(9000);
+  await start(rate, 2000);
+  log(`popups state after restart: ${await run(keys)}`);
+  await step('popups-goals', 'route', route('#/goals'), { wait: 500 });
+  const seen = []; let closedAt = null;
+  const t0 = Date.now();
+  for (let i = 0; i < 24 && !over(); i++) {
+    await sleep(1200);
+    const f = shot(`popups-t${i}`); const w = ocr(`popups-t${i}`, f);
+    const seven = calPop(w); const ram = find(w, 'Ramadan');
+    seen.push({ i, s: Math.round((Date.now() - t0) / 1000), gifts: !!seven, ramadan: !!ram });
+    const later = find(w, 'Later', { ymin: 1500 });
+    if (ram && later && seen.filter((x) => x.ramadan).length === 2) shq(`adb shell input tap ${later[0]} ${later[1]}`);
+    if (seven && closedAt == null && seen.filter((x) => x.gifts).length >= 2) { shq(`adb shell input tap 964 ${Math.max(150, Math.round(seven[1] - 124))}`); closedAt = seen.length; }
+    if (closedAt != null && ram && i > closedAt + 1) break;
+  }
+  log(`popups timeline ${JSON.stringify(seen)}`);
+  log(`popups state at the end: ${await run(keys)}`);
+  fs.writeFileSync(`${OUT}/popups.json`, JSON.stringify({ seen, closedAt }, null, 1));
+  const both = seen.filter((x) => x.gifts && x.ramadan);
+  check('popups-one-at-a-time', !both.length, both.length ? `gift calendar and Ramadan teaser on screen together at ${both.map((x) => x.s + ' s').join(', ')}` : 'never both on screen');
+  const firstG = seen.find((x) => x.gifts), firstR = seen.find((x) => x.ramadan);
+  check('popups-gifts-first', !!firstG && (!firstR || firstR.i > firstG.i), firstG ? `gift calendar at ${firstG.s} s, Ramadan teaser ${firstR ? 'at ' + firstR.s + ' s' : 'not seen'}` : 'no gift calendar seen');
+  if (closedAt != null) check('popups-ramadan-after-close', !!seen.slice(closedAt).find((x) => x.ramadan), seen.slice(closedAt).find((x) => x.ramadan) ? 'the teaser came after the calendar closed' : 'no Ramadan teaser after the calendar closed (not due?)');
+}
+
+phase = 'welcome';
+if (!ONLY.length || ONLY.includes(phase)) {
+  // A timeline: every ~1 s, is the welcome up (its purple), is a lit white Continue there, has the first pull finished?
+  // While the pull runs, a lit Continue is tapped once: the welcome must stay (Continue dead until the pull is done).
+  const purple = (f) => Number(shq(`python3 -c "import numpy as n;from PIL import Image as I;a=n.asarray(I.open('${f}').convert('RGB'),dtype=n.int16);m=a[600:1400,100:980];r,g,b=m[...,0],m[...,1],m[...,2];print(round(float(((b>r+30)&(b>g+60)&(r>50)).mean()),2))"`)) > 0.35;
+  const wbNow = async () => { try { return JSON.parse(await run(`(() => { const w = window.__wb || {}; const e = w.ev || []; const i = e.findIndex((x) => x[2] === true); const d = i < 0 ? null : e.slice(i + 1).find((x) => x[2] === false); return JSON.stringify({ ms: Math.round(performance.now() - (w.t0 || 0)), pulled: d ? d[0] : null }); })()`)); } catch { return { ms: null, pulled: null }; } };
+  const tl = []; let earlyTap = null, stayed = null, waitWords = null;
+  await step('welcome-goals', 'route', route('#/goals'), { wait: 1500 });
+  await clearPopups('welcome-clear');
+  await step('welcome-back', 'hook', async () => {
+    hook('qa:welcome-back')();
+    for (let i = 0; i < 16; i++) {
+      await sleep(700);
+      const f = shot(`welcome-t${i}`); const st = await wbNow(); const up = purple(f);
+      const btn = up ? greenBtn(`welcome-t${i}-btn`, 1700, 2340, 'white') : null;
+      tl.push({ i, ms: st.ms, welcome: up, continueLit: !!btn, pulled: st.pulled });
+      if (up && st.pulled == null && !waitWords) waitWords = ocr(`welcome-t${i}`, f);
+      if (up && btn && st.pulled == null && !earlyTap) { shq(`adb shell input tap ${btn[0]} ${btn[1]}`); earlyTap = st.ms; await sleep(1500); stayed = purple(shot('welcome-wait-after-tap')); }
+      if (up && st.pulled != null && i > 2) break;
+    }
+    return { hook: 'qa:welcome-back', timeline: tl.length };
+  }, { wait: 1000, uiWait: 500 });
+  log(`welcome timeline ${JSON.stringify(tl)}`);
+  const wb = await run('JSON.stringify({ ev: (window.__wb || {}).ev, docs: window.__qaDocs, t0: (window.__wb || {}).t0, calls: (window.__calls || []).filter((c) => c[2] >= ((window.__wb || {}).t0 || 0)).map((c) => [c[0], c[1], Math.round(c[2] - window.__wb.t0)]).slice(0, 40) })');
+  fs.writeFileSync(`${OUT}/welcome.json`, JSON.stringify({ timeline: tl, earlyTap, stayed, raw: (() => { try { return JSON.parse(wb); } catch { return null; } })() }, null, 1));
+  let pushAt = null; const pulled = tl.map((x) => x.pulled).find((x) => x != null) ?? null;
+  try { const j = JSON.parse(wb); const p = (j.docs || []).find((x) => x[0] === 'push'); pushAt = p ? Math.round(p[1] - j.t0) : null; } catch { /* none */ }
+  const firstUp = tl.find((x) => x.welcome);
+  check('welcome-shows', !!firstUp, firstUp ? `the welcome is up ${firstUp.ms} ms after the sign-in round began` : 'no welcome on screen within the timeline');
+  check('welcome-ready-after-pull', pulled != null && (pushAt == null || pulled <= pushAt + 300), `first pull done at ${pulled} ms; the push (8 s) started at ${pushAt} ms (pull 2 x 3 s)`);
+  const litEarly = tl.filter((x) => x.welcome && x.continueLit && x.pulled == null);
+  check('welcome-continue-dead-while-waiting', earlyTap == null || stayed === true, earlyTap == null ? 'Continue was not lit while the pull ran' : (stayed ? `Continue lit at ${earlyTap} ms (pull not done) but a tap kept the welcome` : `Continue lit and tapped at ${earlyTap} ms, before the pull finished: the welcome closed`));
+  if (waitWords) check('welcome-waiting-says-so', !!(find(waitWords, 'Bringing') || find(waitWords, 'progress')), `while the pull ran: ${litEarly.length ? 'Continue lit, ' : ''}"Bringing your progress" ${find(waitWords, 'Bringing') ? 'shown' : 'not shown'}`);
+  await run('window.__qaDelay = null');
+  await sleep(2500);
+  { const f = shot('welcome-ready'); const wbtn = purple(f) ? greenBtn('welcome-ready-btn', 1700, 2340, 'white') : null;
+    check('welcome-continue-unlocked', !purple(f) || !!wbtn, wbtn ? 'after the pull: Continue lit' : (purple(f) ? 'after the pull: the welcome is up without a lit Continue' : 'the welcome had already closed'));
+    if (wbtn) await step('welcome-continue', 'tap', tap(...wbtn), { wait: 3000 });
+    if (wbtn) check('welcome-continue-closes', !purple(shot('welcome-after-continue')), 'Continue after the pull closes the welcome'); }
+}
+
+// 9. Moments: a chest opened by a tap, the duel, a second chest in the same session, streak, gift calendar.
+// 10. Mushaf while listening: tab bar stays, a page tap hides / shows both bars together, media notification, away bar.
+// 10a. Read cold, the reader first (20141e62): 10 taps on the page at 6x (single, fast doubles, one mid page turn);
+// the title bar and the tab bar must come and go together every time (bars.py compares the bands).
+phase = 'reader';
+if (!ONLY.length || ONLY.includes(phase)) {
+  await start(rate, 15000);
+  log(`reader cold hash: ${await run('location.hash')}`);
+  const seq = [], mom = [], P = '540 1250';
+  // A reward moment can play over the reader on its own (about 20 s after a start): shots under one don't count.
+  const momentOn = () => run(`(() => { const t = performance.now(); return (window.__calls || []).some((c) => c[0] === 'Moment' && c[1] === 'play' && t - c[2] < 12000); })()`);
+  const snap = async (label) => { await sleep(2200); mom.push(!!(await momentOn())); seq.push(shot(`reader-${String(seq.length).padStart(2, '0')}-${label}${mom[mom.length - 1] ? '-moment' : ''}`)); };
+  const r = recStart('reader-taps');
+  await sleep(1500);
+  await snap('start');
+  shq(`adb shell input tap ${P}`); await snap('tap1');
+  shq(`adb shell input tap ${P}`); await snap('tap2');
+  shq(`adb shell "input tap ${P} & sleep 0.12; input tap ${P}"`); await snap('double1');
+  shq(`adb shell input tap ${P}`); await snap('tap3');
+  shq(`adb shell "input tap ${P} & sleep 0.12; input tap ${P}"`); await snap('double2');
+  shq(`adb shell "input swipe 950 1250 150 1250 500 & sleep 0.2; input tap ${P}"`); await snap('mid-swipe');
+  shq(`adb shell input tap ${P}`); await snap('after-swipe');
+  shq(`adb shell input tap ${P}`); await snap('tap4');
+  await recStop(r);
+  const res = shq(`python3 ${new URL('.', import.meta.url).pathname}bars.py ${Math.round(TAB.read[1])} ${seq.join(' ')}`);
+  fs.writeFileSync(`${OUT}/reader-bars.json`, res || 'null');
+  let j = null; try { j = JSON.parse(res); } catch { /* none */ }
+  const ok = !!j && j.firstTapToggles && j.rows.every((x, i) => mom[i] || x.together);
+  check('reader-no-moment-while-tapping', !mom.some(Boolean), `a reward moment played during the taps: ${mom.map((m) => (m ? 'M' : '.')).join('')}`);
+  check('reader-bars-together', ok, j ? `first tap toggles both: ${j.firstTapToggles}; per shot top/bottom: ${j.rows.map((x, i) => `${x.top}${x.bottom}${mom[i] ? '(moment)' : ''}`).join(' ')}` : 'bars.py failed');
+  // The same while listening: four taps with the recitation playing.
+  await run(`globalThis.__check.run('qa:play')`); await sleep(7000);
+  const seq2 = [];
+  const snap2 = async (label) => { await sleep(2200); seq2.push(shot(`reader-play-${seq2.length}-${label}`)); };
+  const r2 = recStart('reader-taps-playing');
+  await sleep(1200); await snap2('start');
+  for (const k of ['tap1', 'tap2', 'tap3', 'tap4']) { shq(`adb shell input tap ${P}`); await snap2(k); }
+  await recStop(r2);
+  const res2 = shq(`python3 ${new URL('.', import.meta.url).pathname}bars.py ${Math.round(TAB.read[1])} ${seq2.join(' ')}`);
+  let j2 = null; try { j2 = JSON.parse(res2); } catch { /* none */ }
+  check('reader-bars-together-playing', !!j2 && j2.allTogether && j2.firstTapToggles, j2 ? `listening: first tap toggles both: ${j2.firstTapToggles}; per shot top/bottom: ${j2.rows.map((x) => `${x.top}${x.bottom}`).join(' ')}` : 'bars.py failed');
+  await run(`globalThis.__check.run('qa:stop')`);
+}
+
+// 10b. The media card follows the theme (20141e62): play, the shade; another theme; day; night with a third theme.
+phase = 'mediatheme';
+if (!ONLY.length || ONLY.includes(phase)) {
+  const shade = async (name) => { shq('adb shell cmd statusbar expand-notifications'); await sleep(2500); shot(name); shq('adb shell cmd statusbar collapse'); await sleep(1200); };
+  await step('mt-play', 'hook', hook('qa:play'), { wait: 6000 });
+  await shade('media-theme-1-default-dark');
+  await run(`globalThis.__check.run('qa:theme-gold')`); await sleep(5000); await shade('media-theme-2-gold-dark');
+  // Day/night while the app runs (f58dee48: the activity is recreated in place on the same hash): re-attach after each.
+  const mode = async (m, name) => {
+    const h0 = await run('location.hash');
+    void run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: '${m}', hash: location.hash })`);
+    await sleep(7000); await attach(rate); await run(HOOK); await sleep(1500);
+    shot(`app-${name}`); const h1 = await run('location.hash');
+    check(`appearance-${m}-same-place`, h1 === h0, `${m}: ${h0} -> ${h1}`);
+  };
+  await mode('light', 'gold-light'); await shade('media-theme-3-gold-light');
+  await mode('system', 'gold-system'); await shade('media-theme-3b-gold-system');
+  await mode('dark', 'gold-dark');
+  await run(`globalThis.__check.run('qa:theme-ocean')`); await sleep(5000); await shade('media-theme-4-ocean-dark');
+  await run(`globalThis.__check.run('qa:theme-default')`); await sleep(3000);
+  await mode('light', 'default-light'); await shade('media-theme-5-default-light');
+  await mode('dark', 'default-dark');
+}
+
+// 10c. Room > Decorate (77b49373): the first try-on of a piece in each place swaps in place, the room never blanks,
+// also after scrolling the list. Pieces are found by their price chips (numbers) in the sheet.
+const DIR = new URL('.', import.meta.url).pathname;
+const lum = (...f) => { try { return JSON.parse(shq(`python3 ${DIR}lum.py ${f.join(' ')}`)); } catch { return []; } };
+phase = 'decor';
+if (!ONLY.length || ONLY.includes(phase)) {
+  await run(`localStorage.setItem('rankFigure', '02011010001000')`); await sleep(9000);
+  await start(rate, 10000);
+  await step('room-open', 'route', route('#/me/room'), { wait: 4500 });
+  for (const [name, words] of [['wall', ['Wall']], ['floor', ['Floor']], ['view', ['Window', 'view']], ['rug', ['Rug']], ['seat', ['Seating']]]) {
+    let w = ocr(`room-dock-${name}`);
+    let at = null; for (const x of words) { at = find(w, x, { ymin: 1300 }); if (at) break; }
+    if (!at) { swipe(900, 2000, 200, 2000, 500); await sleep(1200); w = ocr(`room-dock-${name}-2`); for (const x of words) { at = find(w, x, { ymin: 1300 }); if (at) break; } }
+    if (!at) { steps.push({ name: `room-place-${name}`, phase, kind: 'missing', want: words }); save(); continue; }
+    await step(`room-place-${name}`, 'tap', tap(at[0], at[1]), { wait: 3000 });
+    const ws = ocr(`room-sheet-${name}`).filter((x) => x.y > 1100 && /^\d{2,4}$/.test(x.t)).sort((a, b) => a.y - b.y || a.x - b.x);
+    let n = 0;
+    for (const p of ws.slice(0, 6)) {
+      if (n >= 2) break;
+      await step(`room-try-${name}-${++n}`, 'tap', tap(p.x + p.w / 2, p.y - 70), { wait: 2500 });
+    }
+    if (ws.length) { // after scrolling the list
+      swipe(900, Math.round(ws[0].y - 60), 200, Math.round(ws[0].y - 60), 500); await sleep(1500);
+      const w3 = ocr(`room-sheet-${name}-scrolled`).filter((x) => x.y > 1100 && /^\d{2,4}$/.test(x.t));
+      if (w3[1]) await step(`room-try-${name}-scrolled`, 'tap', tap(w3[1].x + w3[1].w / 2, w3[1].y - 70), { wait: 2500 });
+    }
+    await step(`room-place-${name}-close`, 'key', key('KEYCODE_BACK'), { wait: 1500 });
+  }
+}
+
+// 10d. Dress up > Personality (77b49373): each one tapped, no dim, the list scrolls at once; the wardrobe's chips.
+phase = 'builder';
+if (!ONLY.length || ONLY.includes(phase)) {
+  // The builder now opens from the wardrobe's own button ("Change clothes" / "Dress up").
+  await step('builder-room', 'route', route('#/me/wardrobe'), { wait: 3500 });
+  let bOpen = await tapText('builder-open', ['Dress', 'DRESS', 'Change', 'clothes'], { ymin: 900, wait: 4000 });
+  if (!bOpen) { const bb = greenBtn('builder-btn', 900, 1800, 'accent'); if (bb) { await step('builder-open-btn', 'tap', tap(...bb), { wait: 4000 }); bOpen = true; } }
+  if (bOpen) {
+    let w = ocr('builder-tabs'), at = find(w, 'Personality');
+    for (let k = 0; !at && k < 6; k++) {
+      const strip = find(w, 'Who') || find(w, 'Skin') || find(w, 'Hair') || find(w, 'Pose') || find(w, 'Outfit');
+      if (!strip) break;
+      swipe(950, Math.round(strip[1]), 150, Math.round(strip[1]), 400); await sleep(1300);
+      w = ocr(`builder-tabs-${k}`); at = find(w, 'Personality');
+    }
+    if (at) {
+      await step('builder-persona', 'tap', tap(at[0], at[1]), { wait: 2500 });
+      for (const p of ['Calm', 'Cheerful', 'Thoughtful', 'Playful']) {
+        const before = shot(`persona-${p}-before`);
+        const pw = ocr(`persona-${p}`), pa = find(pw, p, { ymin: 300 });
+        if (!pa) { steps.push({ name: `persona-${p}`, phase, kind: 'missing', want: [p] }); save(); continue; }
+        await step(`persona-${p}`, 'tap', tap(pa[0], pa[1]), { wait: 1500 });
+        const after = shot(`persona-${p}-after`);
+        swipe(540, 1900, 540, 1200, 400); await sleep(900);
+        const scrolled = shot(`persona-${p}-scrolled`);
+        swipe(540, 1100, 540, 1900, 300); await sleep(700);
+        const [b, a, s] = lum(before, after, scrolled);
+        check(`persona-${p}-no-dim`, b != null && a != null && a > b * 0.85, `brightness before ${b}, after the tap ${a}`);
+        const d = shq(`python3 -c "import numpy as n;from PIL import Image as I;a=n.asarray(I.open('${after}').convert('L'),dtype=n.int16);b=n.asarray(I.open('${scrolled}').convert('L'),dtype=n.int16);print(round(float(n.abs(a[300:-200]-b[300:-200]).mean()),1))"`);
+        check(`persona-${p}-scrolls`, Number(d) > 3, `screen change after a swipe right after the tap: ${d}`);
+      }
+    } else steps.push({ name: 'builder-persona', phase, kind: 'missing', want: ['Personality'] });
+    save();
+    const ww = ocr('builder-tabs-wardrobe'); let wa = find(ww, 'Wardrobe');
+    for (let k = 0; !wa && k < 6; k++) { const strip = find(ww, 'Personality') || find(ww, 'Pose') || find(ww, 'Who'); if (!strip) break; swipe(150, Math.round(strip[1]), 950, Math.round(strip[1]), 400); await sleep(1300); wa = find(ocr(`builder-tabs-w${k}`), 'Wardrobe'); }
+    if (wa) {
+      await step('builder-wardrobe', 'tap', tap(wa[0], wa[1]), { wait: 2500 });
+      for (let i = 1; i <= 3; i++) { swipe(540, 1900, 540, 1100, 600); await sleep(1500); shot(`builder-wardrobe-${i}`); }
+    } else { steps.push({ name: 'builder-wardrobe', phase, kind: 'missing', want: ['Wardrobe'] }); save(); }
+    await step('builder-close', 'key', key('KEYCODE_BACK'), { wait: 2000 });
+  }
+  // The picked personality at rest and its move every 14-22 s: 25 s on the path, in the room, Goals and Me.
+  await step('persona-path', 'tap', tab('learn'), { wait: 25000 });
+  await step('persona-room', 'route', route('#/me/room'), { wait: 25000 });
+  await step('persona-goals', 'tap', tab('goals'), { wait: 25000 });
+  await step('persona-me', 'tap', tab('me'), { wait: 25000 });
+}
+
+phase = 'mushaf';
+await step('mushaf-open', 'route', route('#/s/2'), { wait: 4000 });
+await step('mushaf-play', 'hook', hook('qa:play'), { wait: 6000 });
+await step('mushaf-tap-hide', 'tap', tap(540, 1250), { wait: 2000 });
+await step('mushaf-tap-show', 'tap', tap(540, 1250), { wait: 2000 });
+if (!ONLY.length || ONLY.includes(phase)) {
+  shq('adb shell cmd statusbar expand-notifications'); await sleep(2500); shot('media-card-no-character'); shq('adb shell cmd statusbar collapse'); await sleep(1500);
+}
+await step('player-away-goals', 'tap', tab('goals'), { wait: 2500 });
+await tapText('back-to-recitation', ['recitation', 'Back', 'Return', 'page'], { ymin: 1500 });
+// The media card with the user's own character as its cover (92cc2477): a character saved, the app started again, Listen.
+if (!ONLY.length || ONLY.includes(phase)) {
+  log(`character before: ${await run(`localStorage.getItem('rankFigure')`)}`);
+  await run(`localStorage.setItem('rankFigure', '02011010001000')`); await sleep(9000);
+  await start(rate, 10000);
+  await step('media-play-with-character', 'hook', hook('qa:play'), { wait: 7000 });
+  shq('adb shell cmd statusbar expand-notifications'); await sleep(2500); shot('media-card-with-character'); shq('adb shell cmd statusbar collapse'); await sleep(1500);
+  log(`character after: ${await run(`localStorage.getItem('rankFigure')`)}`);
+}
+
+// 11. Offline: a fresh start with no network, every main tab.
+phase = 'offline';
+if (!ONLY.length || ONLY.includes(phase)) {
+  shq('adb shell cmd connectivity airplane-mode enable'); shq('adb shell svc wifi disable'); shq('adb shell svc data disable');
+  shq(`adb shell am force-stop ${PKG}`); await sleep(3000);
+  cur = 'offline-cold-start';
+  const r = recStart(cur); await sleep(1600);
+  shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+  await attach(rate); await run(HOOK); await sleep(9000); unblock(); await recStop(r); shot(cur);
+  steps.push({ name: cur, phase, kind: 'launch', rate }); save();
+  for (const t of ORDER) await step(`offline-tab-${t}`, 'tap', tab(t));
+  await step('offline-news', 'route', route('#/news'));
+  await step('offline-shop', 'hook', hook('sheet:shop'));
+  await step('offline-shop-back', 'key', key('KEYCODE_BACK'));
+  shq('adb shell cmd connectivity airplane-mode disable'); shq('adb shell svc wifi enable'); shq('adb shell svc data enable'); await sleep(4000);
+}
+
+// Studio recitation load (Marwan 8 Dec: "5 minutes and still not loaded"; reopening loaded it). Online first (the
+// reel's audio slice + timings are kept), then airplane mode, a cold start and the same reel: must load from the phone.
+// Then a reel never opened, offline: must say so quickly, never sit on "Loading recitation".
+phase = 'studiohang';
+if (!ONLY.length || ONLY.includes(phase)) {
+  const stStatus = `(() => { const s = document.querySelector('.stage-status'); return s ? (s.hidden ? '' : s.textContent) : 'none'; })()`;
+  const studioWait = async (name, ms) => {
+    const t0 = Date.now(); let st = 'none', seen = false;
+    while (Date.now() - t0 < ms) {
+      st = (await run(stStatus)) ?? 'none';
+      if (/recitation|timings|تلاوة/i.test(st)) seen = true;
+      else if (st !== 'none' && (seen || Date.now() - t0 > 6000)) break;
+      await sleep(400);
+    }
+    const s = ((Date.now() - t0) / 1000).toFixed(1);
+    log(`${name}: ${s} s, status "${st}"`); shot(name);
+    return { s: +s, st };
+  };
+  await run(`location.hash = '#/goals'`); await sleep(3000);
+  await step('studio-online-open', 'route', route('#/reel/112/1-4'), { wait: 1000 });
+  const a = await studioWait('studio-online', 90000);
+  check('studio-online-loads', a.st === '' && a.s < 45, `online: ${a.s} s, status "${a.st}"`);
+  await run(`location.hash = '#/goals'`); await sleep(4000);
+  shq('adb shell cmd connectivity airplane-mode enable'); shq('adb shell svc wifi disable'); shq('adb shell svc data disable');
+  shq(`adb shell am force-stop ${PKG}`); await sleep(3000);
+  cur = 'studio-offline-cold'; const r = recStart(cur); await sleep(1600);
+  shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+  await attach(rate); await run(HOOK); await sleep(8000); unblock();
+  void run(`location.hash = '#/reel/112/1-4'`);
+  const b = await studioWait('studio-offline-kept', 60000); await recStop(r);
+  steps.push({ name: cur, phase, kind: 'launch', rate }); save();
+  check('studio-offline-kept-loads', b.st === '' && b.s < 12, `offline, reel opened before: ${b.s} s, status "${b.st}"`);
+  await run(`location.hash = '#/goals'`); await sleep(3000);
+  await step('studio-offline-new-open', 'route', route('#/reel/2/255-256'), { wait: 1000 });
+  const c = await studioWait('studio-offline-new', 90000);
+  check('studio-offline-new-answers', c.st !== '' && !/^Loading/.test(c.st) && c.s < 40, `offline, never opened: ${c.s} s, status "${c.st}"`);
+  await run(`location.hash = '#/goals'`); await sleep(2000);
+  shq('adb shell cmd connectivity airplane-mode disable'); shq('adb shell svc wifi enable'); shq('adb shell svc data enable'); await sleep(4000);
+}
+
+// 12. 12x CPU: a fresh start and every tab cold.
+phase = 'x12';
+if (!ONLY.length || ONLY.includes(phase)) {
+  shq(`adb shell am force-stop ${PKG}`); await sleep(3000);
+  cur = 'x12-cold-start';
+  const r = recStart(cur); await sleep(1600);
+  shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+  await attach(12); await run(HOOK); await sleep(10000); await recStop(r); shot(cur);
+  steps.push({ name: cur, phase, kind: 'launch', rate: 12 }); save();
+  for (const t of ORDER) await step(`x12-tab-${t}`, 'tap', tab(t));
+  await step('x12-shop', 'hook', hook('sheet:shop'));
+  await step('x12-shop-back', 'tap', tap(...BACK));
+  rate = RATE;
+}
+
+// 12b. Lite mode (old-phone mode on): a fresh start, every tab, the path, a chest.
+phase = 'lite';
+if (!ONLY.length || ONLY.includes(phase)) {
+  await run(`localStorage.setItem('liteMode', 'on')`); await sleep(9000);
+  shq(`adb shell am force-stop ${PKG}`); await sleep(3000);
+  cur = 'lite-cold-start';
+  const r = recStart(cur); await sleep(1600);
+  shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+  await attach(rate); await run(HOOK); await sleep(9000); unblock(); await recStop(r); shot(cur);
+  steps.push({ name: cur, phase, kind: 'launch', rate }); save();
+  for (const t of ORDER) await step(`lite-tab-${t}`, 'tap', tab(t));
+  await step('lite-path', 'tap', tab('learn'));
+  await step('lite-path-scroll', 'swipe', async () => { for (let i = 0; i < 5; i++) { swipe(540, 1900, 540, 1150, 700); await sleep(1300); } return {}; }, { wait: 1000 });
+  await step('lite-chest', 'hook', hook('moment:chest'), { wait: 1500 });
+  await step('lite-chest-tap', 'tap', tap(540, 1300), { wait: 4000 });
+  await run(`localStorage.setItem('liteMode', 'off')`); await sleep(9000);
+}
+
+// 13. Arabic: every main screen (cut text is logged by the kit: logcat NativeUiCheck "cut").
+phase = 'arabic';
+if (!ONLY.length || ONLY.includes(phase)) {
+  await start(rate, 3000);
+  await run(`localStorage.setItem('uiLang', 'ar')`); await sleep(9000);
+  await start(rate, 20000);
+  for (const [n, h] of [['goals', '#/goals'], ['learn', '#/learn'], ['ranks', '#/ranks'], ['me', '#/me'], ['news', '#/news'], ['notifications', '#/notifications'], ['read', '#/s/2'], ['room', '#/me/room'], ['wardrobe', '#/me/wardrobe']]) await step(`ar-${n}`, 'route', route(h));
+  await step('ar-shop', 'hook', hook('sheet:shop'));
+  await step('ar-note', 'hook', hook('qa:toast'));
+  await run(`localStorage.setItem('uiLang', 'en')`); await sleep(9000);
+}
+
+fs.writeFileSync(`${OUT}/vibrations.txt`, shq('adb shell dumpsys vibrator_manager'));
+// Moments near the end: the emulator's software GPU went down at native moments (runs 19, 22, 28).
+phase = 'moments';
+log(`state before moments: ${await run(flagState)}`);
+if (!ONLY.length || ONLY.includes(phase)) await start(rate, 12000);
+await step('goals-before-moments', 'tap', tab('goals'));
+async function chest(name) {
+  await step(`${name}-show`, 'hook', hook('moment:chest'), { wait: 6000 });
+  if (ONLY.length && !ONLY.includes(phase)) return;
+  // Cold sheet-path chest at 6x: the character and "Tap the chest" line can arrive 3-4 s in (moments thread 8 Dec): look to +8 s.
+  await sleep(1500); shot(`${name}-show-8s`);
+  const w = ocr(`${name}-hint`), at = find(w, 'chest') || find(w, 'tapping') || find(w, 'Keep') || find(w, 'Tap');
+  const y = at ? Math.max(450, Math.round(at[1] - 540)) : 830;
+  await step(`${name}-taps`, 'tap', async () => { for (let i = 0; i < 6; i++) { shq(`adb shell input tap 540 ${y}`); await sleep(300); } return { x: 540, y }; }, { wait: 6000 });
+  // Moments thread 8 Dec: prize cards, title and Alhamdulillah within about 6 s of the taps.
+  const done = await tapText(`${name}-continue`, ['Continue', 'CONTINUE', 'Claim', 'CLAIM', 'Collect', 'COLLECT', 'Alhamdulillah']);
+  check(`${name}-ends-in-6s`, !!done, done ? 'the closing button was up 6 s after the taps' : 'no Continue/Alhamdulillah 6 s after the taps');
+  if (!done) await noteContinue(`${name}-continue-btn`);
+}
+// Every other moment first: opening a chest crashed the emulator's graphics process in runs 19 and 22, so chests go last.
+await step('duel-sheet', 'hook', hook('sheet:duel'), { wait: 3000 });
+if (!ONLY.length || ONLY.includes(phase)) { swipe(540, 1900, 540, 1100); await sleep(1500); shot('duel-sheet-scrolled'); swipe(540, 900, 540, 2000, 300); await sleep(800); }
+await questNav('duel-quest', async () => { await step('duel-reopen', 'hook', hook('sheet:duel'), { wait: 2500 }); });
+await step('duel-close', 'key', key('KEYCODE_BACK'));
+await step('streak-moment', 'hook', hook('moment:streak'), { wait: 4000 });
+await noteContinue('streak-close');
+await step('gift-calendar', 'hook', hook('sheet:week-gifts'), { wait: 3000 });
+await step('gift-calendar-close', 'key', key('KEYCODE_BACK'));
+await step('harvest-moment', 'hook', hook('qa:harvest'), { wait: 5000 });
+await tapText('harvest-continue', ['Continue', 'CONTINUE', 'Collect', 'COLLECT', 'Claim', 'CLAIM']);
+await step('medal-moment', 'hook', hook('moment:medal'), { wait: 4000 });
+await noteContinue('medal-close');
+await step('streak-moment-2', 'hook', hook('moment:streak'), { wait: 4000 });
+await noteContinue('streak-close-2');
+
+
+// 9a. Full pages with the player up (frame thread 8 Dec, Marwan's phone): the rival page opened from a scrolled Goals
+// (both characters inside their circles, never over the score), and no tab bar or player bar over any full page.
+// bars(name): the player bar's reciter line (OCR "Alaf..."/"Al-...") and the tab bar's lit tab (orange) at the bottom.
+function bars(name) {
+  const f = shot(name);
+  const orange = Number(shq(`python3 -c "import numpy as n;from PIL import Image as I;a=n.asarray(I.open('${f}').convert('RGB'),dtype=n.int16);b=a[-240:-100];r,g,c=b[...,0],b[...,1],b[...,2];print(int(((r>200)&(g>110)&(g<190)&(c<90)).sum()))"`) || 0);
+  const w = ocr(`${name}-bars`, f);
+  const player = w.some((z) => z.y > 1850 && z.y < 2200 && /^Alaf|^Al-\.\.\.|^Al-…/.test(z.t));
+  return { tabs: orange > 250, player, orange, w };
+}
+async function fullPage(name, open, back = key('KEYCODE_BACK')) {
+  await step(name, 'route', open, { wait: 3500 });
+  const b = bars(`${name}-bottom`);
+  check(`${name}-no-bars`, !b.tabs && !b.player, `${b.player ? 'PLAYER BAR over the page' : 'no player bar'}, ${b.tabs ? `TAB BAR over the page (${b.orange} lit px)` : 'no tab bar'}`);
+  if (back) await step(`${name}-back`, 'key', back, { wait: 2000 });
+}
+phase = 'rival';
+if (ONLY.includes(phase)) {
+  await start(rate, 3000);
+  await run(`globalThis.__check && globalThis.__check.run('figure')`); await sleep(9000); // the player's own character
+  await start(rate, 8000);
+  await step('rv-player', 'hook', hook('qa:play'), { wait: 6000 });
+  await clearPopups('rv-clear0');
+  // qa:play opens the reader (its bars hidden, no tab bar): go to Goals by its address.
+  await step('rv-goals', 'route', route('#/goals'), { wait: 3000 });
+  await clearPopups('rv-clear');
+  const b0 = bars('rv-goals-bars');
+  check('rv-goals-has-bars', b0.tabs, `Goals itself shows its tab bar (${b0.orange} lit px; the check's own sanity) and ${b0.player ? 'the player bar' : 'no player bar'}`);
+  let rc = null, pops = 0;
+  swipe(540, 1900, 540, 1300, 500); await sleep(1200);
+  for (let i = 0; i < 6 && !rc; i++) {
+    const w = ocr(`rv-find-${i}`);
+    if (pops < 3 && await popupIn(w, `rv-find-pop${i}`)) { pops++; i--; continue; }
+    const r = w.find((z) => z.t === 'rival' && z.y > 250 && z.y < 1900);
+    if (r) rc = [540, Math.min(2000, r.y + 260)]; else { swipe(540, 1900, 540, 1100, 500); await sleep(1300); }
+  }
+  if (!rc) check('rv-card', false, 'no "This week\'s rival" card found on Goals');
+  else {
+    await step('rv-open', 'tap', tap(...rc), { wait: 3500 });
+    const b = bars('rv-page-bottom');
+    check('rv-page-no-bars', !b.tabs && !b.player, `rival page: ${b.player ? 'PLAYER BAR over it' : 'no player bar'}, ${b.tabs ? `TAB BAR over it (${b.orange} lit px)` : 'no tab bar'}`);
+    for (let i = 1; i <= 3; i++) { swipe(540, 1900, 540, 1000, 600); await sleep(1500); shot(`rv-page-${i}`); }
+    for (let i = 0; i < 3; i++) swipe(540, 700, 540, 2100, 200);
+    await sleep(1500); shot('rv-page-top-again');
+    await step('rv-back', 'key', key('KEYCODE_BACK'), { wait: 2500 });
+    const h = inApp() ? await run('location.hash') : 'LEFT THE APP';
+    check('rv-back-to-goals', /goals/.test(h ?? ''), `rival page + Back -> ${h}`);
+    if (!inApp()) await start(rate, 6000);
+  }
+  // Other full pages with the player still up.
+  await run(`globalThis.__check && globalThis.__check.run('qa:hadith-id')`); await sleep(2500);
+  const hid = await run('window.__hdDay');
+  for (const [n, r] of [['fp-news', '#/news'], ['fp-notifications', '#/notifications'], ['fp-room', '#/me/room'], ['fp-wardrobe', '#/me/wardrobe'], ['fp-hadith', hid ? `#/hadith/${hid}` : ''], ['fp-myhadiths', '#/hadith']]) {
+    if (!r || over()) continue;
+    await fullPage(n, route(r));
+  }
+  await fullPage('fp-shop', hook('sheet:shop'));
+  await fullPage('fp-duel-hook', hook('sheet:duel'));
+  // From Read (frame thread 8 Dec, 0c48fad3): the rival page and the Shop over the reader, its bars up and then hidden:
+  // no reader bar (title, Listen/Memorise, stats), no tab or player bar, no Quran text through the page.
+  for (const up of [true, false]) {
+    const tg = up ? 'up' : 'hidden';
+    await step(`rd-${tg}-read`, 'route', route('#/s/1'), { wait: 3500 });
+    if (barsUp() !== up) { shq('adb shell input tap 540 1250'); await sleep(2000); }
+    shot(`rd-${tg}-reader`);
+    for (const [n, hk] of [['rival', 'sheet:duel'], ['shop', 'sheet:shop']]) {
+      const nm = `rd-${tg}-${n}`;
+      await step(nm, 'hook', hook(hk), { wait: 3500 });
+      const b = bars(`${nm}-bottom`);
+      const rb = b.w.filter((z) => z.y < 700 && /^(Listen|Memorise|Juz|Al-Faatiha)$/.test(z.t)).map((z) => z.t);
+      check(`${nm}-clean`, !b.tabs && !b.player && !rb.length, `${n} over Read (bars ${tg}): ${rb.length ? 'READER BAR (' + rb.join(' ') + ')' : 'no reader bar'}, ${b.player ? 'PLAYER BAR' : 'no player bar'}, ${b.tabs ? 'TAB BAR' : 'no tab bar'}`);
+      await step(`${nm}-back`, 'key', key('KEYCODE_BACK'), { wait: 2500 });
+      if (!inApp()) await start(rate, 6000);
+    }
+  }
+}
+
+// 9c. Insets (frame thread 8 Dec): a tall notch (cutout emulation) and gesture navigation. No screen, sheet, moment or
+// overlay may draw under the status bar / notch or behind the gesture bar. Shots of each for review.
+phase = 'insets';
+if (ONLY.includes(phase)) {
+  shq('adb shell cmd overlay enable com.android.internal.systemui.navbar.gestural');
+  shq('adb root'); shq('adb wait-for-device', 60000); await sleep(3000);
+  shq('adb shell cmd overlay enable-exclusive --category com.android.internal.display.cutout.emulation.tall');
+  // The cutout only applies once the framework restarts (run 85: overlay on, status bar unchanged).
+  shq('adb shell stop'); await sleep(3000); shq('adb shell start');
+  for (let i = 0; i < 60 && shq('adb shell getprop sys.boot_completed').trim() !== '1'; i++) await sleep(2000);
+  await sleep(20000);
+  shq('adb shell input keyevent KEYCODE_WAKEUP'); shq('adb shell wm dismiss-keyguard');
+  shot('in-launcher');
+  log(`insets: ${shq('adb shell dumpsys window').split('\n').filter((l) => /DisplayCutout\{|cutout=|mStableInsets|statusBars/i.test(l)).slice(0, 3).join(' | ').slice(0, 400)}`);
+  log(`insets overlays: ${shq('adb shell cmd overlay list').split('\n').filter((l) => /cutout|navbar/.test(l) && /\[x\]/.test(l)).join(' | ')}`);
+  log(`insets cutout: ${shq('adb shell dumpsys window displays').split('\n').filter((l) => /cutout/i.test(l)).slice(0, 2).join(' | ').slice(0, 300)}`);
+  await start(rate, 9000);
+  await clearPopups('in-clear');
+  for (const t of ['goals', 'learn', 'ranks', 'me', 'read']) await step(`in-tab-${t}`, 'tap', tab(t), { wait: 2500 });
+  await step('in-read-bars', 'tap', tap(540, 1250), { wait: 2000 });
+  for (const [n, a] of [['in-rival', hook('sheet:duel')], ['in-shop', hook('sheet:shop')], ['in-calendar', hook('sheet:week-gifts')], ['in-news', route('#/news')], ['in-notifications', route('#/notifications')], ['in-room', route('#/me/room')], ['in-hadiths', route('#/hadith')]]) {
+    await step(n, n.startsWith('in-rival') || n.startsWith('in-shop') || n.startsWith('in-cal') ? 'hook' : 'route', a, { wait: 3000 });
+    await step(`${n}-back`, 'key', key('KEYCODE_BACK'), { wait: 2000 });
+  }
+  await step('in-toast', 'hook', hook('qa:toast'), { wait: 600 });
+  await step('in-lesson', 'route', route('#/learn/c/arbain/a1/1'), { wait: 4000 });
+  await step('in-lesson-quit', 'key', key('KEYCODE_BACK'), { wait: 2000 });
+  const lw = ocr('in-lesson-quit-sheet'); const endB = find(lw, 'END', { ymin: 1000 }) || find(lw, 'End', { ymin: 1000 });
+  if (endB) await step('in-lesson-end', 'tap', tap(...endB), { wait: 2500 }); else await step('in-lesson-end-route', 'route', route('#/goals'));
+  await step('in-streak', 'hook', hook('moment:streak'), { wait: 4000 });
+  await noteContinue('in-streak-close');
+  await step('in-medal', 'hook', hook('moment:medal'), { wait: 4000 });
+  await noteContinue('in-medal-close');
+  await chest('in-chest');
+  shq('adb shell cmd overlay disable com.android.internal.display.cutout.emulation.tall');
+  await sleep(3000);
+}
+
+// 9b. Moments over a SCROLLED native screen (Marwan's phone, 8 Dec): with Goals / Me / Ranks scrolled so the card is
+// low, his character must stand beside the chest on "Tap the chest to open it" and through the opening, never in the
+// top-left corner under the status bar (fix f4fd4a7b: stageActor place(r, ms, win)). Shots + frame strips per moment.
+phase = 'momscroll';
+if (ONLY.includes(phase)) {
+  await start(rate, 3000);
+  await run(`globalThis.__check && globalThis.__check.run('figure')`); await sleep(9000); // the player's own character
+  await start(rate, 8000);
+  for (const [scr, n, hk] of [['goals', 'chest'], ['goals', 'medal', 'moment:medal'], ['goals', 'harvest', 'qa:harvest'], ['me', 'chest'], ['ranks', 'medal', 'moment:medal']]) {
+    if (over()) break;
+    await step(`ms-${scr}-${n}-open`, 'route', route(`#/${scr}`), { wait: 2500 });
+    await clearPopups(`ms-${scr}-${n}-clear`);
+    for (let i = 0; i < 3; i++) { swipe(540, 1900, 540, 1000, 500); await sleep(900); }
+    await sleep(1500); shot(`ms-${scr}-${n}-scrolled`);
+    log(`ms-${scr}-${n}: page scrolled ${await run('Math.round(scrollY)')} (web), native screen swiped 3 x 900 px`);
+    if (n === 'chest') await chest(`ms-${scr}-chest`);
+    else {
+      await step(`ms-${scr}-${n}`, 'hook', hook(hk), { wait: 4000 });
+      if (n === 'harvest') await tapText(`ms-${scr}-${n}-continue`, ['Alhamdulillah', 'Continue', 'CONTINUE', 'Collect', 'COLLECT', 'Claim', 'CLAIM']);
+      else await noteContinue(`ms-${scr}-${n}-close`);
+    }
+  }
+}
+
+// 9c. Old bugs Marwan reported (REGRESSIONS.md): each fixed one gets a check so it can never come back unseen.
+phase = 'regress';
+if (ONLY.includes(phase)) {
+  const focus = () => shq('adb shell dumpsys window | grep mCurrentFocus');
+  const plays = async () => (await run(`(window.__calls || []).filter((c) => c[0] === 'Moment' && /play/.test(c[1])).length`)) ?? 0;
+  const std = (f) => Number(shq(`python3 -c "import numpy as n;from PIL import Image as I;a=n.asarray(I.open('${f}').convert('L'),dtype=n.float32);print(round(float(a[400:1900].std()),1))"`) || 0);
+  await start(rate, 8000);
+  // R1 (7 Dec): Back while a reward moment plays waits; it never leaves the screen under it, never the app.
+  await step('rg-goals', 'route', route('#/goals'), { wait: 3000 }); await clearPopups('rg-goals-clear');
+  await step('rg-moment', 'hook', hook('moment:streak'), { wait: 2000 });
+  shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1500); shot('rg-moment-after-back');
+  const f = focus(), h = /ayahstudio/.test(f) ? await run('location.hash') : 'LEFT THE APP';
+  check('rg-back-during-moment', /goals/.test(h ?? ''), `Goals + streak moment + back -> ${h}`);
+  await noteContinue('rg-moment-close');
+  // R2 (11 Nov, #212): a tap on Me's flame does not play the power-up.
+  await step('rg-me', 'route', route('#/me'), { wait: 3500 }); await clearPopups('rg-me-clear');
+  const wm = ocr('rg-me'), fl = wm.find((z) => /streak/i.test(z.t) && z.y > 250 && z.y < 1500);
+  if (fl) {
+    const n0 = await plays();
+    await step('rg-me-flame', 'tap', () => { shq(`adb shell input tap ${fl.x + fl.w / 2} ${fl.y + fl.h / 2}`); return { x: fl.x, y: fl.y }; }, { wait: 3000 });
+    const n1 = await plays(); check('rg-me-flame-no-powerup', n1 === n0, `Moment.play calls ${n0} -> ${n1} after tapping the streak on Me`);
+    if (!/\/me/.test((await run('location.hash')) ?? '')) await step('rg-me-flame-back', 'key', key('KEYCODE_BACK'), { wait: 2000 });
+  } else log('rg-me-flame: no streak word found on Me, skipped');
+  // R3 (5 Dec, c964d8cf): the mushaf page is not blank after leaving the app and coming back.
+  await step('rg-mushaf', 'route', route('#/s/2'), { wait: 5000 });
+  const sa = std(shot('rg-mushaf-before'));
+  shq('adb shell input keyevent KEYCODE_HOME'); await sleep(5000);
+  shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`); await sleep(4000);
+  const sb = std(shot('rg-mushaf-resumed'));
+  check('rg-mushaf-not-blank-after-resume', sb > Math.max(8, sa * 0.5), `page contrast ${sa} before, ${sb} after home + back to the app`);
+  // R4 (9 Nov, #139): a page opened while a recitation plays stays put; the reader does not jump back to the reciter.
+  await step('rg-play', 'hook', hook('qa:play'), { wait: 5000 });
+  await step('rg-history-page', 'route', route('#/s/50'), { wait: 12000 });
+  const hp = await run('location.hash'); shot('rg-history-page-12s');
+  check('rg-history-page-stays', /^#\/s\/50/.test(hp ?? ''), `opened Qaf while 2:1 plays, after 12 s -> ${hp}`);
+  // R4b (7 Dec, d0b9dad6): Learn's dock (Continue, tour cards, Jump here) sits above the player bar while it plays.
+  await step('rg-learn-with-player', 'tap', tab('learn'), { wait: 4000 }); shot('rg-learn-dock-over-player');
+  await run(`globalThis.__check && globalThis.__check.run('qa:stop')`); await sleep(1500);
+  // R4c (4 Dec): a moment is never left over another screen: play one, change screen at once, the new screen is clean.
+  await step('rg-moment-away', 'hook', hook('moment:medal'), { wait: 800 });
+  await step('rg-moment-away-route', 'route', route('#/ranks'), { wait: 4000 }); shot('rg-moment-away-ranks');
+  await noteContinue('rg-moment-away-close');
+  // R5 (frame thread 8 Dec): the new quest rows (chest at the bar's end, hours left, hourglass, clock, +30): shots to review.
+  await step('rg-quests', 'route', route('#/goals'), { wait: 3000 }); await clearPopups('rg-quests-clear');
+  const q = await scrollFind('rg-quests-find', ['HOURS', 'hours', 'Hours']);
+  if (q) { await sleep(800); shot('rg-quests-rows'); }
+  check('rg-quests-time-left', !!q, q ? 'quest rows show the hours left' : 'no "HOURS" on Goals');
+}
+
+// 9d. Power-ups with characters (moments thread 8 Dec, Marwan's phone: a white niqab + white abaya friend looked like a
+// blob, loose hands, flames up to the knees). Shots when they stand in the flame and 1.5 s later; review by eye.
+phase = 'powerups';
+if (ONLY.includes(phase)) {
+  await start(rate, 3000); await run(`globalThis.__check && globalThis.__check.run('figure')`); await sleep(9000);
+  await start(rate, 8000);
+  for (const [n, hk] of [['pu-friend', 'qa:pu-friend'], ['pu-friend-none', 'qa:pu-friend-none'], ['pu-level', 'qa:pu-level']]) {
+    if (over()) break;
+    await step(`${n}-goals`, 'route', route('#/goals'), { wait: 2500 }); await clearPopups(`${n}-clear`);
+    await step(n, 'hook', hook(hk), { wait: 3500 });
+    shot(`${n}-in-flame`); await sleep(1500); shot(`${n}-in-flame-1500`); await sleep(2500); shot(`${n}-late`);
+    await noteContinue(`${n}-close`);
+  }
+}
+
+// Chests at the very end: opening one crashed the emulator's graphics process in runs 19 and 22.
+phase = 'moments';
+if ((!ONLY.length || ONLY.includes('moments')) && process.env.QA_CHESTS !== '0') { await start(rate, 3000); await run(`globalThis.__check && globalThis.__check.run('figure')`); await sleep(9000); /* the player's own character (Marwan's bug: stuck top-left) */ await start(rate, 8000); await step('goals-before-chests', 'tap', tab('goals')); await chest('chest-1'); await chest('chest-2'); }
+// 10. A brand-new install (last: it wipes the test account). Onboarding first; no gift or season pop-up before it;
+// no notification ask on launch (a05a8e33); no white or blank frame while it opens (#282, 15 Nov).
+phase = 'fresh';
+if (ONLY.includes(phase) && !over()) {
+  shq(`adb shell am force-stop ${PKG}`); shq(`adb shell pm clear ${PKG}`); await sleep(2000);
+  cur = 'fresh-launch'; const r = recStart(cur); await sleep(1600);
+  shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+  await sleep(3000); const f3 = shq('adb shell dumpsys window | grep mCurrentFocus');
+  await attach(rate); await run(HOOK); await sleep(9000); unblock(); await recStop(r);
+  steps.push({ name: cur, phase, kind: 'launch', rate }); save();
+  const f12 = shq('adb shell dumpsys window | grep mCurrentFocus'), w = ocr('fresh-first', shot('fresh-first'));
+  check('fresh-no-permission-ask', !/permissioncontroller|GrantPermissions/i.test(f3 + f12), `focus at 3 s: ${f3.trim()}; at 12 s: ${f12.trim()}`);
+  check('fresh-no-popup-first', !calPop(w) && !laterPop(w) && !find(w, 'Seven'), 'no week gifts or season teaser on a new install');
+  check('fresh-onboarding-first', !!(find(w, 'started') || find(w, 'STARTED') || find(w, 'already')), 'the first screen (Get started / I already have an account) comes first');
+}
+fs.writeFileSync(`${OUT}/logcat-full.txt`, shq('adb logcat -d -v time | grep -iE "AndroidRuntime|FATAL|NativeUi|Moment|Stage|chromium" | tail -800'));
+logcat.kill();
+save();
+log('done');
+process.exit(0);
