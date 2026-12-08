@@ -1,0 +1,14 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+studiohang studio-online-open: ui - ms, show - ms
+studio-online: 6.1 s, status ""
+PASS studiohang studio-online-loads: online: 6.1 s, status ""
+studio-offline-kept: 6.4 s, status ""
+PASS studiohang studio-offline-kept-loads: offline, reel opened before: 6.4 s, status ""
+studiohang studio-offline-new-open: ui 1370 ms, show - ms
+studio-offline-new: 90.1 s, status "You are offline, and this recitation is not on your device yet. Connect once to download it; after that it works offline too."
+FAIL studiohang studio-offline-new-answers: offline, never opened: 90.1 s, status "You are offline, and this recitation is not on your device yet. Connect once to download it; after that it works offline too."
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
