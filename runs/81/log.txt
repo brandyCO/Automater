@@ -1,0 +1,16 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+hdoff: today's hadith 3652
+hadithoff hdoff-goals: ui 1264 ms, show 971 ms
+hadithoff hdoff-find-pop0-later: ui - ms, show - ms
+PASS hadithoff hdoff-card-shows: the hadith of the day card is on Goals (title at y 1925)
+hadithoff hdoff-open: ui 5801 ms, show 5168 ms
+PASS hadithoff hdoff-opens: Read on the card -> #/hadith/3652 (show 5168 ms)
+hdoff: hadith 3652
+FAIL hadithoff hdoff-both-link-share-button: no Share button on the hadith page
+hadithoff hdoff-back: ui - ms, show 802 ms
+FAIL hadithoff hdoff-back-to-goals: hadith + Back -> #/s/1/1
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done

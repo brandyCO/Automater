@@ -1,0 +1,102 @@
+[
+ {
+  "name": "hdoff-goals",
+  "phase": "hadithoff",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 1264,
+  "showMs": 971,
+  "alive": true,
+  "a": {
+   "frames": 181,
+   "reactMs": 0,
+   "switchMs": 1100,
+   "settleMs": 1200,
+   "blank": "33 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "hdoff-find-pop0-later",
+  "phase": "hadithoff",
+  "kind": "tap",
+  "rate": 6,
+  "x": 140,
+  "y": 1574,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 605,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hdoff-card-shows",
+  "phase": "hadithoff",
+  "kind": "check",
+  "ok": true,
+  "note": "the hadith of the day card is on Goals (title at y 1925)"
+ },
+ {
+  "name": "hdoff-open",
+  "phase": "hadithoff",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2000,
+  "uiMs": 5801,
+  "showMs": 5168,
+  "alive": true,
+  "a": {
+   "frames": 242,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 4500,
+   "blank": "81 frames, first at +1033 ms",
+   "dark": "dark flash at +1033 ms"
+  }
+ },
+ {
+  "name": "hdoff-opens",
+  "phase": "hadithoff",
+  "kind": "check",
+  "ok": true,
+  "note": "Read on the card -> #/hadith/3652 (show 5168 ms)"
+ },
+ {
+  "name": "hdoff-both-link-share-button",
+  "phase": "hadithoff",
+  "kind": "check",
+  "ok": false,
+  "note": "no Share button on the hadith page"
+ },
+ {
+  "name": "hdoff-back",
+  "phase": "hadithoff",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 802,
+  "alive": true,
+  "a": {
+   "frames": 204,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 2267
+  }
+ },
+ {
+  "name": "hdoff-back-to-goals",
+  "phase": "hadithoff",
+  "kind": "check",
+  "ok": false,
+  "note": "hadith + Back -> #/s/1/1"
+ }
+]
