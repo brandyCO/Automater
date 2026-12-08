@@ -1,0 +1,110 @@
+[
+ {
+  "name": "hdoff-goals",
+  "phase": "hadithoff",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 906,
+  "showMs": 391,
+  "alive": true,
+  "a": {
+   "frames": 177,
+   "reactMs": 0,
+   "switchMs": 633,
+   "settleMs": 1000,
+   "blank": "19 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "hdoff-card-shows",
+  "phase": "hadithoff",
+  "kind": "check",
+  "ok": false,
+  "note": "no HADITH OF THE DAY card found on Goals after 10 swipes"
+ },
+ {
+  "name": "hdoff-open-route",
+  "phase": "hadithoff",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/hadith/3478",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "hdoff-both-link-share",
+  "phase": "hadithoff",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 1624,
+  "uiMs": 0,
+  "showMs": 744,
+  "alive": true,
+  "a": {
+   "frames": 175,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 533
+  }
+ },
+ {
+  "name": "hdoff-both-link-sheet-opens",
+  "phase": "hadithoff",
+  "kind": "check",
+  "ok": true,
+  "note": "Share -> the \"Share this hadith\" sheet"
+ },
+ {
+  "name": "hdoff-both-link-share-made",
+  "phase": "hadithoff",
+  "kind": "check",
+  "ok": false,
+  "note": "no Share button in the sheet"
+ },
+ {
+  "name": "hdoff-both-link-close",
+  "phase": "hadithoff",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 87,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 800
+  }
+ },
+ {
+  "name": "hdoff-back",
+  "phase": "hadithoff",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 982,
+  "showMs": 174,
+  "alive": true,
+  "a": {
+   "frames": 169,
+   "reactMs": 0,
+   "switchMs": 1033,
+   "settleMs": 1167
+  }
+ },
+ {
+  "name": "hdoff-back-to-goals",
+  "phase": "hadithoff",
+  "kind": "check",
+  "ok": true,
+  "note": "hadith + Back -> #/goals"
+ }
+]

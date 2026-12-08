@@ -1,0 +1,18 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+hdoff: today's hadith 3478
+hadithoff hdoff-goals: ui 906 ms, show 391 ms
+FAIL hadithoff hdoff-card-shows: no HADITH OF THE DAY card found on Goals after 10 swipes
+hadithoff hdoff-open-route: ui - ms, show - ms
+hdoff: hadith 3478
+hadithoff hdoff-both-link-share: ui - ms, show 744 ms
+PASS hadithoff hdoff-both-link-sheet-opens: Share -> the "Share this hadith" sheet
+FAIL hadithoff hdoff-both-link-share-made: no Share button in the sheet
+hadithoff hdoff-both-link-close: ui - ms, show - ms
+hadithoff hdoff-back: ui 982 ms, show 174 ms
+PASS hadithoff hdoff-back-to-goals: hadith + Back -> #/goals
+?? hadithoff hdoff-warm-card: no Read on the card after Back
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
