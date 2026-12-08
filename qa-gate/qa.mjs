@@ -1139,6 +1139,8 @@ await step('goals-before-moments', 'tap', tab('goals'));
 async function chest(name) {
   await step(`${name}-show`, 'hook', hook('moment:chest'), { wait: 6000 });
   if (ONLY.length && !ONLY.includes(phase)) return;
+  // Cold sheet-path chest at 6x: the character and "Tap the chest" line can arrive 3-4 s in (moments thread 8 Dec): look to +8 s.
+  await sleep(1500); shot(`${name}-show-8s`);
   const w = ocr(`${name}-hint`), at = find(w, 'chest') || find(w, 'tapping') || find(w, 'Keep') || find(w, 'Tap');
   const y = at ? Math.max(450, Math.round(at[1] - 540)) : 830;
   await step(`${name}-taps`, 'tap', async () => { for (let i = 0; i < 6; i++) { shq(`adb shell input tap 540 ${y}`); await sleep(300); } return { x: 540, y }; }, { wait: 6000 });
