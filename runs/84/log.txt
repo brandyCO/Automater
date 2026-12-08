@@ -1,0 +1,55 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: undefined, CPU 6x
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+rival rv-player: ui - ms, show 6868 ms
+rival rv-clear0-toast-0: ui - ms, show - ms
+rival rv-goals: ui - ms, show - ms
+FAIL rival rv-goals-has-bars: Goals itself shows its tab bar (0 lit px; the check's own sanity) and the player bar
+FAIL rival rv-card: no "This week's rival" card found on Goals
+rival fp-news: ui 1486 ms, show 1048 ms
+FAIL rival fp-news-no-bars: PLAYER BAR over the page, TAB BAR over the page (1745 lit px)
+rival fp-news-back: ui - ms, show 1575 ms
+rival fp-notifications: ui 6930 ms, show 5338 ms
+FAIL rival fp-notifications-no-bars: PLAYER BAR over the page, TAB BAR over the page (4222 lit px)
+rival fp-notifications-back: ui - ms, show 1369 ms
+rival fp-room: ui 2360 ms, show 1547 ms
+FAIL rival fp-room-no-bars: PLAYER BAR over the page, TAB BAR over the page (4222 lit px)
+rival fp-room-back: ui - ms, show 1189 ms
+rival fp-wardrobe: ui 1670 ms, show 976 ms
+FAIL rival fp-wardrobe-no-bars: PLAYER BAR over the page, TAB BAR over the page (4222 lit px)
+rival fp-wardrobe-back: ui - ms, show 733 ms
+rival fp-hadith: ui 4849 ms, show 4443 ms
+FAIL rival fp-hadith-no-bars: PLAYER BAR over the page, TAB BAR over the page (4222 lit px)
+rival fp-hadith-back: ui - ms, show 724 ms
+rival fp-myhadiths: ui 1297 ms, show 677 ms
+FAIL rival fp-myhadiths-no-bars: PLAYER BAR over the page, TAB BAR over the page (4222 lit px)
+rival fp-myhadiths-back: ui - ms, show 1213 ms
+rival fp-shop: ui 3332 ms, show 2488 ms
+FAIL rival fp-shop-no-bars: PLAYER BAR over the page, TAB BAR over the page (1738 lit px)
+rival fp-shop-back: ui 569 ms, show - ms
+rival fp-duel-hook: ui 1706 ms, show 864 ms
+PASS rival fp-duel-hook-no-bars: no player bar, no tab bar
+rival fp-duel-hook-back: ui - ms, show - ms
+momscroll ms-goals-chest-open: ui 2060 ms, show 1510 ms
+ms-goals-chest: page scrolled 0 (web), native screen swiped 3 x 900 px
+momscroll ms-goals-chest-show: ui - ms, show 2797 ms
+momscroll ms-goals-chest-taps: ui 10713 ms, show - ms
+?? momscroll ms-goals-chest-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/ms-goals-chest-continue.txt)
+momscroll ms-goals-medal-open: ui 4566 ms, show - ms
+ms-goals-medal: page scrolled 0 (web), native screen swiped 3 x 900 px
+momscroll ms-goals-medal: ui 7605 ms, show 2597 ms
+momscroll ms-goals-harvest-open: ui 2110 ms, show - ms
+ms-goals-harvest: page scrolled 0 (web), native screen swiped 3 x 900 px
+momscroll ms-goals-harvest: ui 5634 ms, show - ms
+?? momscroll ms-goals-harvest-continue: none of ["Continue","CONTINUE","Collect","COLLECT","Claim","CLAIM"] on screen (ocr/ms-goals-harvest-continue.txt)
+momscroll ms-me-chest-open: ui 7359 ms, show - ms
+ms-me-chest: page scrolled 0 (web), native screen swiped 3 x 900 px
+momscroll ms-me-chest-show: ui - ms, show 3170 ms
+momscroll ms-me-chest-taps: ui - ms, show - ms
+?? momscroll ms-me-chest-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/ms-me-chest-continue.txt)
+momscroll ms-ranks-medal-open: ui 1469 ms, show 951 ms
+ms-ranks-medal: page scrolled 0 (web), native screen swiped 3 x 900 px
+momscroll ms-ranks-medal: ui 5497 ms, show 2611 ms
+done
