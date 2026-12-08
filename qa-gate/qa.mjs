@@ -1159,7 +1159,10 @@ async function chest(name) {
   const w = ocr(`${name}-hint`), at = find(w, 'chest') || find(w, 'tapping') || find(w, 'Keep') || find(w, 'Tap');
   const y = at ? Math.max(450, Math.round(at[1] - 540)) : 830;
   await step(`${name}-taps`, 'tap', async () => { for (let i = 0; i < 6; i++) { shq(`adb shell input tap 540 ${y}`); await sleep(300); } return { x: 540, y }; }, { wait: 6000 });
-  if (!await tapText(`${name}-continue`, ['Continue', 'CONTINUE', 'Claim', 'CLAIM', 'Collect', 'COLLECT', 'Alhamdulillah'])) await noteContinue(`${name}-continue-btn`);
+  // Moments thread 8 Dec: prize cards, title and Alhamdulillah within about 6 s of the taps.
+  const done = await tapText(`${name}-continue`, ['Continue', 'CONTINUE', 'Claim', 'CLAIM', 'Collect', 'COLLECT', 'Alhamdulillah']);
+  check(`${name}-ends-in-6s`, !!done, done ? 'the closing button was up 6 s after the taps' : 'no Continue/Alhamdulillah 6 s after the taps');
+  if (!done) await noteContinue(`${name}-continue-btn`);
 }
 // Every other moment first: opening a chest crashed the emulator's graphics process in runs 19 and 22, so chests go last.
 await step('duel-sheet', 'hook', hook('sheet:duel'), { wait: 3000 });
@@ -1368,7 +1371,7 @@ if (ONLY.includes(phase)) {
 
 // Chests at the very end: opening one crashed the emulator's graphics process in runs 19 and 22.
 phase = 'moments';
-if ((!ONLY.length || ONLY.includes('moments')) && process.env.QA_CHESTS !== '0') { await start(rate, 8000); await step('goals-before-chests', 'tap', tab('goals')); await chest('chest-1'); await chest('chest-2'); }
+if ((!ONLY.length || ONLY.includes('moments')) && process.env.QA_CHESTS !== '0') { await start(rate, 3000); await run(`globalThis.__check && globalThis.__check.run('figure')`); await sleep(9000); /* the player's own character (Marwan's bug: stuck top-left) */ await start(rate, 8000); await step('goals-before-chests', 'tap', tab('goals')); await chest('chest-1'); await chest('chest-2'); }
 // 10. A brand-new install (last: it wipes the test account). Onboarding first; no gift or season pop-up before it;
 // no notification ask on launch (a05a8e33); no white or blank frame while it opens (#282, 15 Nov).
 phase = 'fresh';
