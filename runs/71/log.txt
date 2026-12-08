@@ -1,0 +1,18 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+lesson player-start: ui 2782 ms, show - ms
+lesson path-open-playing: ui 2426 ms, show - ms
+lesson lesson-clear-later-0: ui 9168 ms, show - ms
+?? lesson lesson-open: none of ["START","Start","Continue","CONTINUE"] on screen (ocr/lesson-open.txt)
+lesson long-open: ui - ms, show 1057 ms
+lesson long-1-intro-continue: ui - ms, show - ms
+lesson long-2-option: ui - ms, show - ms
+lesson long-3-green-button: ui - ms, show - ms
+lesson 4: nothing to tap
+lesson long-leave: ui - ms, show - ms
+PASS lesson long-back-asks: Back mid-lesson shows the quit sheet
+lesson long-leave-confirm: ui 1290 ms, show 861 ms
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
