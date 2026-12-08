@@ -1,0 +1,54 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+goals goals-open: ui 13517 ms, show 12051 ms
+goals goals-clear-x-0: ui 1673 ms, show - ms
+goals goals-top-read: ui 13364 ms, show - ms
+goals goals-read-pop2-later: ui - ms, show - ms
+goals goals-read-pop2-later: ui 9498 ms, show - ms
+goals goals-read-pop2-later: ui 12109 ms, show - ms
+goals goals-read-pop2-later: ui 9743 ms, show - ms
+goals goals-read-pop2-later: ui 1540 ms, show - ms
+?? goals goals-read: none of ["Read a page"] after scrolling
+goals goals-top-go: ui - ms, show - ms
+goals goals-go-pop0-later: ui 3554 ms, show - ms
+goals goals-go: ui 3365 ms, show 3108 ms
+goals-go: screen changed after 1008 ms
+PASS goals goals-go-goes: go: #/goals -> #/learn/1 [Moment.play Stage.sparksDo Stage.barOff Stage.sparksDo Stage.sparksDo Stage.sparksDo Stage.sparksDo Moment.img Moment.img Moment.img NativeUi.update Moment.img ]
+goals goals-go-back: ui - ms, show - ms
+FAIL goals goals-go-back-to-goals: go + back -> #/learn/1
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+insets overlays: [x] com.android.internal.systemui.navbar.gestural | [x] com.android.internal.display.cutout.emulation.tall
+insets cutout:     * HideDisplayCutout:32:35 |       * HideDisplayCutout:26:31
+(reader bars hidden before the goals tab: page tap to show them)
+insets in-tab-goals: ui 4114 ms, show 2644 ms
+insets in-tab-learn: ui 2512 ms, show 1785 ms
+insets in-tab-ranks: ui 1977 ms, show 1513 ms
+insets in-tab-me: ui 2237 ms, show 1588 ms
+insets in-tab-read: ui - ms, show 9269 ms
+insets in-read-bars: ui - ms, show - ms
+insets in-rival: ui 1503 ms, show 225 ms
+insets in-rival-back: ui 2009 ms, show - ms
+insets in-shop: ui 3472 ms, show 1183 ms
+insets in-shop-back: ui 3359 ms, show - ms
+insets in-calendar: ui - ms, show 225 ms
+insets in-calendar-back: ui - ms, show - ms
+insets in-news: ui 2263 ms, show 1594 ms
+insets in-news-back: ui - ms, show 939 ms
+insets in-notifications: ui 1938 ms, show 1754 ms
+insets in-notifications-back: ui - ms, show 560 ms
+insets in-room: ui 569 ms, show 189 ms
+insets in-room-back: ui - ms, show 481 ms
+insets in-hadiths: ui 1532 ms, show 520 ms
+insets in-hadiths-back: ui - ms, show 522 ms
+insets in-toast: ui - ms, show - ms
+insets in-lesson: ui - ms, show 231 ms
+insets in-lesson-quit: ui 1039 ms, show 198 ms
+insets in-lesson-end-route: ui 1171 ms, show 561 ms
+insets in-streak: ui 2771 ms, show - ms
+insets in-medal: ui 8115 ms, show 2722 ms
+insets in-chest-show: ui 9185 ms, show 1976 ms
+insets in-chest-taps: ui 6706 ms, show - ms
+?? insets in-chest-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/in-chest-continue.txt)
+done

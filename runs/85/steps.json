@@ -1,0 +1,733 @@
+[
+ {
+  "name": "goals-open",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 13517,
+  "showMs": 12051,
+  "alive": true,
+  "a": {
+   "frames": 543,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-clear-x-0",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 964,
+  "y": 328,
+  "uiMs": 1673,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 244,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-top-read",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 13364,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 538,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read-pop2-later",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 140,
+  "y": 1851,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 180,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read-pop2-later",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 140,
+  "y": 1851,
+  "uiMs": 9498,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 180,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read-pop2-later",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 140,
+  "y": 1851,
+  "uiMs": 12109,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 180,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read-pop2-later",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 140,
+  "y": 1851,
+  "uiMs": 9743,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 180,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read-pop2-later",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 140,
+  "y": 1851,
+  "uiMs": 1540,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 180,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-top-go",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 610,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-go-pop0-later",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 140,
+  "y": 1851,
+  "uiMs": 3554,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 245,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 967
+  }
+ },
+ {
+  "name": "goals-go",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 872,
+  "y": 356,
+  "uiMs": 3365,
+  "showMs": 3108,
+  "alive": true,
+  "a": {
+   "frames": 219,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1567,
+   "blank": "37 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "goals-go-goes",
+  "phase": "goals",
+  "kind": "check",
+  "ok": true,
+  "note": "go: #/goals -> #/learn/1 [Moment.play Stage.sparksDo Stage.barOff Stage.sparksDo Stage.sparksDo Stage.sparksDo Stage.sparksDo Moment.img Moment.img Moment.img NativeUi.update Moment.img ]"
+ },
+ {
+  "name": "goals-go-back",
+  "phase": "goals",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 69,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 200
+  }
+ },
+ {
+  "name": "goals-go-back-to-goals",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "go + back -> #/learn/1"
+ },
+ {
+  "name": "in-tab-goals",
+  "phase": "insets",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 4114,
+  "showMs": 2644,
+  "alive": true,
+  "a": {
+   "frames": 262,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1933,
+   "settleMs": 2967
+  }
+ },
+ {
+  "name": "in-tab-learn",
+  "phase": "insets",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2512,
+  "showMs": 1785,
+  "alive": true,
+  "a": {
+   "frames": 293,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "in-tab-ranks",
+  "phase": "insets",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1977,
+  "showMs": 1513,
+  "alive": true,
+  "a": {
+   "frames": 197,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 233
+  }
+ },
+ {
+  "name": "in-tab-me",
+  "phase": "insets",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 2237,
+  "showMs": 1588,
+  "alive": true,
+  "a": {
+   "frames": 209,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "in-tab-read",
+  "phase": "insets",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 9269,
+  "alive": true,
+  "a": {
+   "frames": 1421,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1300
+  }
+ },
+ {
+  "name": "in-read-bars",
+  "phase": "insets",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 91,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 633,
+   "settleMs": 333
+  }
+ },
+ {
+  "name": "in-rival",
+  "phase": "insets",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 1503,
+  "showMs": 225,
+  "alive": true,
+  "a": {
+   "frames": 217,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1900
+  }
+ },
+ {
+  "name": "in-rival-back",
+  "phase": "insets",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 2009,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 160,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "in-shop",
+  "phase": "insets",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 3472,
+  "showMs": 1183,
+  "alive": true,
+  "a": {
+   "frames": 258,
+   "reactMs": 0,
+   "switchMs": 533,
+   "settleMs": 3400
+  }
+ },
+ {
+  "name": "in-shop-back",
+  "phase": "insets",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 3359,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 191,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 333
+  }
+ },
+ {
+  "name": "in-calendar",
+  "phase": "insets",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:week-gifts",
+  "uiMs": 0,
+  "showMs": 225,
+  "alive": true,
+  "a": {
+   "frames": 728,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "in-calendar-back",
+  "phase": "insets",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 148,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "in-news",
+  "phase": "insets",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 2263,
+  "showMs": 1594,
+  "alive": true,
+  "a": {
+   "frames": 258,
+   "reactMs": 0,
+   "switchMs": 2167,
+   "settleMs": 4767,
+   "blank": "43 frames, first at +2500 ms"
+  }
+ },
+ {
+  "name": "in-news-back",
+  "phase": "insets",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 939,
+  "alive": true,
+  "a": {
+   "frames": 330,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1933
+  }
+ },
+ {
+  "name": "in-notifications",
+  "phase": "insets",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/notifications",
+  "uiMs": 1938,
+  "showMs": 1754,
+  "alive": true,
+  "a": {
+   "frames": 174,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 2433,
+   "blank": "43 frames, first at +333 ms"
+  }
+ },
+ {
+  "name": "in-notifications-back",
+  "phase": "insets",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 560,
+  "alive": true,
+  "a": {
+   "frames": 185,
+   "reactMs": 0,
+   "switchMs": 2067,
+   "settleMs": 2167,
+   "blank": "13 frames, first at +467 ms"
+  }
+ },
+ {
+  "name": "in-room",
+  "phase": "insets",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 569,
+  "showMs": 189,
+  "alive": true,
+  "a": {
+   "frames": 92,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 300,
+   "blank": "30 frames, first at +300 ms"
+  }
+ },
+ {
+  "name": "in-room-back",
+  "phase": "insets",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 481,
+  "alive": true,
+  "a": {
+   "frames": 180,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 2133,
+   "blank": "26 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "in-hadiths",
+  "phase": "insets",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/hadith",
+  "uiMs": 1532,
+  "showMs": 520,
+  "alive": true,
+  "a": {
+   "frames": 117,
+   "reactMs": 0,
+   "switchMs": 1567,
+   "settleMs": 1900,
+   "blank": "34 frames, first at +133 ms"
+  }
+ },
+ {
+  "name": "in-hadiths-back",
+  "phase": "insets",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 522,
+  "alive": true,
+  "a": {
+   "frames": 203,
+   "reactMs": 0,
+   "switchMs": 633,
+   "settleMs": 2233
+  }
+ },
+ {
+  "name": "in-toast",
+  "phase": "insets",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:toast",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 84,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 600
+  }
+ },
+ {
+  "name": "in-lesson",
+  "phase": "insets",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/c/arbain/a1/1",
+  "uiMs": 0,
+  "showMs": 231,
+  "alive": true,
+  "a": {
+   "frames": 291,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 367,
+   "blank": "185 frames, first at +367 ms"
+  }
+ },
+ {
+  "name": "in-lesson-quit",
+  "phase": "insets",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1039,
+  "showMs": 198,
+  "alive": true,
+  "a": {
+   "frames": 164,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "in-lesson-end-route",
+  "phase": "insets",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 1171,
+  "showMs": 561,
+  "alive": true,
+  "a": {
+   "frames": 183,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1100
+  }
+ },
+ {
+  "name": "in-streak",
+  "phase": "insets",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:streak",
+  "uiMs": 2771,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 299,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3200,
+   "blank": "83 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "in-streak-close",
+  "phase": "insets",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "in-medal",
+  "phase": "insets",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:medal",
+  "uiMs": 8115,
+  "showMs": 2722,
+  "alive": true,
+  "a": {
+   "frames": 415,
+   "reactMs": 0,
+   "switchMs": 5800,
+   "settleMs": 5967
+  }
+ },
+ {
+  "name": "in-medal-close",
+  "phase": "insets",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "in-chest-show",
+  "phase": "insets",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:chest",
+  "uiMs": 9185,
+  "showMs": 1976,
+  "alive": true,
+  "a": {
+   "frames": 548,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 5433
+  }
+ },
+ {
+  "name": "in-chest-taps",
+  "phase": "insets",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 830,
+  "uiMs": 6706,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 468,
+   "finger": true,
+   "reactMs": 3100,
+   "switchMs": null,
+   "settleMs": 3100
+  }
+ },
+ {
+  "name": "in-chest-continue",
+  "phase": "insets",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ }
+]
