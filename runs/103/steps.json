@@ -1,0 +1,69 @@
+[
+ {
+  "name": "studio-online-open",
+  "phase": "studiohang",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/reel/112/1-4",
+  "uiMs": 538,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 162,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "studio-online-loads",
+  "phase": "studiohang",
+  "kind": "check",
+  "ok": true,
+  "note": "online: 8.3 s, status \"\""
+ },
+ {
+  "name": "studio-offline-cold",
+  "phase": "studiohang",
+  "kind": "launch",
+  "rate": 6,
+  "a": {
+   "frames": 1375,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "182 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "studio-offline-kept-loads",
+  "phase": "studiohang",
+  "kind": "check",
+  "ok": false,
+  "note": "offline, reel opened before: 32.1 s, status \"\""
+ },
+ {
+  "name": "studio-offline-new-open",
+  "phase": "studiohang",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/reel/2/255-256",
+  "uiMs": 439,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 137,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1200,
+   "blank": "3 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "studio-offline-new-answers",
+  "phase": "studiohang",
+  "kind": "check",
+  "ok": false,
+  "note": "offline, never opened: 90.4 s, status \"You are offline, and this recitation is not on your device yet. Connect once to download it; after that it works offline too.\""
+ }
+]
