@@ -1139,7 +1139,7 @@ async function chest(name) {
   const w = ocr(`${name}-hint`), at = find(w, 'chest') || find(w, 'tapping') || find(w, 'Keep') || find(w, 'Tap');
   const y = at ? Math.max(450, Math.round(at[1] - 540)) : 830;
   await step(`${name}-taps`, 'tap', async () => { for (let i = 0; i < 6; i++) { shq(`adb shell input tap 540 ${y}`); await sleep(300); } return { x: 540, y }; }, { wait: 6000 });
-  await tapText(`${name}-continue`, ['Continue', 'CONTINUE', 'Claim', 'CLAIM', 'Collect', 'COLLECT']);
+  if (!await tapText(`${name}-continue`, ['Continue', 'CONTINUE', 'Claim', 'CLAIM', 'Collect', 'COLLECT', 'Alhamdulillah'])) await noteContinue(`${name}-continue-btn`);
 }
 // Every other moment first: opening a chest crashed the emulator's graphics process in runs 19 and 22, so chests go last.
 await step('duel-sheet', 'hook', hook('sheet:duel'), { wait: 3000 });
@@ -1176,10 +1176,13 @@ async function fullPage(name, open, back = key('KEYCODE_BACK')) {
 }
 phase = 'rival';
 if (ONLY.includes(phase)) {
+  await start(rate, 3000);
+  await run(`globalThis.__check && globalThis.__check.run('figure')`); await sleep(9000); // the player's own character
   await start(rate, 8000);
   await step('rv-player', 'hook', hook('qa:play'), { wait: 6000 });
   await clearPopups('rv-clear0');
-  await step('rv-goals', 'tap', tab('goals'), { wait: 2500 });
+  // qa:play opens the reader (its bars hidden, no tab bar): go to Goals by its address.
+  await step('rv-goals', 'route', route('#/goals'), { wait: 3000 });
   await clearPopups('rv-clear');
   const b0 = bars('rv-goals-bars');
   check('rv-goals-has-bars', b0.tabs, `Goals itself shows its tab bar (${b0.orange} lit px; the check's own sanity) and ${b0.player ? 'the player bar' : 'no player bar'}`);
@@ -1220,8 +1223,15 @@ if (ONLY.includes(phase)) {
 phase = 'insets';
 if (ONLY.includes(phase)) {
   shq('adb shell cmd overlay enable com.android.internal.systemui.navbar.gestural');
-  shq('adb shell cmd overlay enable com.android.internal.display.cutout.emulation.tall');
-  await sleep(5000);
+  shq('adb root'); shq('adb wait-for-device', 60000); await sleep(3000);
+  shq('adb shell cmd overlay enable-exclusive --category com.android.internal.display.cutout.emulation.tall');
+  // The cutout only applies once the framework restarts (run 85: overlay on, status bar unchanged).
+  shq('adb shell stop'); await sleep(3000); shq('adb shell start');
+  for (let i = 0; i < 60 && shq('adb shell getprop sys.boot_completed').trim() !== '1'; i++) await sleep(2000);
+  await sleep(20000);
+  shq('adb shell input keyevent KEYCODE_WAKEUP'); shq('adb shell wm dismiss-keyguard');
+  shot('in-launcher');
+  log(`insets: ${shq('adb shell dumpsys window').split('\n').filter((l) => /DisplayCutout\{|cutout=|mStableInsets|statusBars/i.test(l)).slice(0, 3).join(' | ').slice(0, 400)}`);
   log(`insets overlays: ${shq('adb shell cmd overlay list').split('\n').filter((l) => /cutout|navbar/.test(l) && /\[x\]/.test(l)).join(' | ')}`);
   log(`insets cutout: ${shq('adb shell dumpsys window displays').split('\n').filter((l) => /cutout/i.test(l)).slice(0, 2).join(' | ').slice(0, 300)}`);
   await start(rate, 9000);
@@ -1251,6 +1261,8 @@ if (ONLY.includes(phase)) {
 // top-left corner under the status bar (fix f4fd4a7b: stageActor place(r, ms, win)). Shots + frame strips per moment.
 phase = 'momscroll';
 if (ONLY.includes(phase)) {
+  await start(rate, 3000);
+  await run(`globalThis.__check && globalThis.__check.run('figure')`); await sleep(9000); // the player's own character
   await start(rate, 8000);
   for (const [scr, n, hk] of [['goals', 'chest'], ['goals', 'medal', 'moment:medal'], ['goals', 'harvest', 'qa:harvest'], ['me', 'chest'], ['ranks', 'medal', 'moment:medal']]) {
     if (over()) break;
@@ -1262,7 +1274,7 @@ if (ONLY.includes(phase)) {
     if (n === 'chest') await chest(`ms-${scr}-chest`);
     else {
       await step(`ms-${scr}-${n}`, 'hook', hook(hk), { wait: 4000 });
-      if (n === 'harvest') await tapText(`ms-${scr}-${n}-continue`, ['Continue', 'CONTINUE', 'Collect', 'COLLECT', 'Claim', 'CLAIM']);
+      if (n === 'harvest') await tapText(`ms-${scr}-${n}-continue`, ['Alhamdulillah', 'Continue', 'CONTINUE', 'Collect', 'COLLECT', 'Claim', 'CLAIM']);
       else await noteContinue(`ms-${scr}-${n}-close`);
     }
   }
