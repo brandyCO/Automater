@@ -18,4 +18,5 @@ timeout 10 adb get-state >/dev/null 2>&1 || echo "emulator gone: stopping its pr
 # 7 Dec: with swangle the runner's own "emu kill" can wait 40+ min for the emulator to exit: everything is pulled by now, stop it here.
 timeout 15 adb emu kill >/dev/null 2>&1 || true
 sleep 5; pkill -9 -f qemu-system || true; pkill -9 -f netsimd || true; pkill -9 -f 'sdk/emulator/' || true
+adb kill-server >/dev/null 2>&1 || true
 exit 0

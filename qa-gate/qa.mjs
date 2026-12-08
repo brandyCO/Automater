@@ -445,7 +445,21 @@ for (const [k, words] of [['read', ['Read']], ['count', ['Count']], ['go', ['Go'
   swipe(540, 800, 540, 2000, 200); swipe(540, 800, 540, 2000, 200); await sleep(1000);
   const before = await run('location.hash'), c0 = await run('(window.__calls || []).length');
   // The row's own button (right side), not its label ("Read 1 page"); then wait up to 8 s for the screen to change.
-  if (await scrollTap(`goals-${k}`, words, { ymin: 300, ymax: 2100, xmin: 480, wait: 1000 })) {
+  // The button's white-on-teal word is missed by OCR: find the row's label ("Read 1 page") and tap the button at its right.
+  let hitQ = false;
+  if (ONLY.length === 0 || ONLY.includes(phase)) {
+    // A quest row's label, not the pace card's "Read 1 page · 33 dhikr" line (same line has a '·' or 'dhikr').
+    let lab = null;
+    for (let i = 0; i <= 7 && !lab; i++) {
+      const w = ocr(`goals-${k}-${i}`);
+      const cand = w.filter((x) => norm(x.t) === norm(words[0]) && x.y > 300 && x.y < 2100 && !w.some((z) => Math.abs(z.y - x.y) < 25 && /·|dhikr|pages?\s*·/.test(z.t)) && !w.some((z) => Math.abs(z.y - x.y) < 25 && z.t === '·'));
+      if (cand.length) { const c = cand[0]; lab = [c.x + c.w / 2, c.y + c.h / 2]; break; }
+      swipe(540, 1800, 540, 1000, 500); await sleep(1300);
+    }
+    if (lab) { const bx = lab[0] < 480 ? 668 : lab[0]; await step(`goals-${k}`, 'tap', tap(bx, lab[1] + 15), { wait: 1000 }); hitQ = true; }
+    else log(`?? ${phase} goals-${k}: none of ${JSON.stringify(words)} after scrolling`);
+  }
+  if (hitQ) {
     const tq = Date.now(); let hq = before; while (Date.now() - tq < 8000 && (hq = await run('location.hash')) === before) await sleep(250);
     log(`goals-${k}: screen ${hq !== before ? 'changed after ' + (Date.now() - tq + 1000) + ' ms' : 'unchanged after 9 s'}`);
     await sleep(1500);
