@@ -1,0 +1,31 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+hd: today's hadith 5367
+hadith hd-goals: ui 2216 ms, show 1051 ms
+hadith hd-find-pop1-later: ui 13269 ms, show - ms
+PASS hadith hd-card-shows: the hadith of the day card is on Goals (title at y 1449)
+hadith hd-open: ui 1400 ms, show 2081 ms
+PASS hadith hd-opens: Read on the card -> #/hadith/5367 (show 2081 ms)
+hd: hadith 5367
+hadith hd-mode-arabic: ui 1331 ms, show - ms
+hadith hd-mode-translation: ui 2116 ms, show - ms
+hadith hd-mode-both: ui 1304 ms, show - ms
+hadith hd-save: ui 1837 ms, show - ms
+PASS hadith hd-save-works: Save -> Saved / "Saved to My hadiths"
+hadith hd-mine: ui 1743 ms, show 215 ms
+PASS hadith hd-mine-lists-it: My hadiths lists the saved hadith (not the empty line)
+hadith hd-mine-back: ui 419 ms, show 327 ms
+FAIL hadith hd-copy-works: no Copy button on the hadith page
+FAIL hadith hd-both-link-share-button: no Share button on the hadith page
+FAIL hadith hd-ar-card-share-button: no Share button on the hadith page
+FAIL hadith hd-tr-card-share-button: no Share button on the hadith page
+hadith hd-back: ui 1034 ms, show 229 ms
+PASS hadith hd-back-to-goals: hadith + Back -> #/goals
+hadith hd-warm-open: ui 2844 ms, show 1773 ms
+PASS hadith hd-warm-opens: again from Goals -> #/hadith/5367 (show 1773 ms)
+hadith hd-warm-back-button: ui 2511 ms, show 1214 ms
+PASS hadith hd-page-back-to-goals: the page's own back -> #/goals
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
