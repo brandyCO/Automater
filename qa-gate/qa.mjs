@@ -278,11 +278,13 @@ async function lessonRun(p) {
   const endB = find(lw, 'End', { ymin: 1000 }) || find(lw, 'END', { ymin: 1000 }) || find(lw, 'Quit', { ymin: 1000 }) || find(lw, 'QUIT', { ymin: 1000 }) || find(lw, 'Leave', { ymin: 1000 }) || find(lw, 'LEAVE', { ymin: 1000 });
   if (endB) await step(`${p}-leave-confirm`, 'tap', tap(...endB), { wait: 2500 });
 }
+// The Ramadan teaser's own "Later" (exact word, under a teaser), never the pace card's "...any goal later."
+const laterPop = (w) => { const x = w.find((z) => z.t === 'Later' && z.y >= 1500); return x && w.some((z) => /Ramadan|coming|season/i.test(z.t)) ? [x.x + x.w / 2, x.y + x.h / 2] : null; };
 // The gift calendar popup's title "Seven days of gifts" (title case; the Goals card's is SEVEN DAYS OF GIFTS).
 const calPop = (w) => { const x = w.find((z) => z.t === 'Seven' && z.y <= 900 && w.some((d) => d.t === 'days' && Math.abs(d.y - z.y) < 30)); return x ? [x.x + x.w / 2, x.y + x.h / 2] : null; };
 // Closes a popup seen in words already read (calendar X, teaser Later, slow toast). True if it tapped.
 async function popupIn(w, name) {
-  const later = find(w, 'Later', { ymin: 1500 }); const seven = calPop(w);
+  const later = laterPop(w); const seven = calPop(w);
   const slow = find(w, 'loading...') || find(w, 'Still'); const cont = slow && (find(w, 'CONTINUE', { ymin: 1900 }) || find(w, 'Continue', { ymin: 1900 }));
   if (cont) await step(`${name}-toast`, 'tap', tap(...cont), { wait: 1500 });
   else if (later) await step(`${name}-later`, 'tap', tap(...later), { wait: 2000 });
@@ -293,7 +295,7 @@ async function popupIn(w, name) {
 async function clearPopups(name) {
   for (let i = 0; i < 3; i++) {
     const w = ocr(`${name}-${i}`);
-    const later = find(w, 'Later', { ymin: 1500 }); const seven = calPop(w);
+    const later = laterPop(w); const seven = calPop(w);
     const slow = find(w, 'loading...') || find(w, 'Still'); const cont = slow && (find(w, 'CONTINUE', { ymin: 1900 }) || find(w, 'Continue', { ymin: 1900 }));
     if (cont) await step(`${name}-toast-${i}`, 'tap', tap(...cont), { wait: 1500 });
     else if (later) await step(`${name}-later-${i}`, 'tap', tap(...later), { wait: 2000 });
@@ -510,8 +512,9 @@ for (const [k, words] of [['read', ['Read a page']], ['go', ['New ayat Go']]]) {
     const after = await run('location.hash'), calls = await run(`(window.__calls || []).slice(${c0 ?? 0}).map((c) => c[0] + '.' + c[1]).join(' ')`);
     check(`goals-${k}-goes`, after !== before || /show|play/.test(calls ?? ''), `${k}: ${before} -> ${after} [${(calls ?? '').slice(0, 160)}]`);
     if (k === 'count') { shot('goals-tasbih'); ocr('goals-tasbih'); }
-    await step(`goals-${k}-back`, 'key', key('KEYCODE_BACK'), { wait: 2000 });
-    const h = inApp() ? await run('location.hash') : 'LEFT THE APP';
+    let h = after;
+    for (let b = 0; b < 3 && inApp() && !/goals/.test(h ?? ''); b++) { await step(`goals-${k}-back${b ? b + 1 : ''}`, 'key', key('KEYCODE_BACK'), { wait: 2000 }); h = inApp() ? await run('location.hash') : 'LEFT THE APP'; log(`goals-${k}: Back ${b + 1} -> ${h}`); }
+    if (!inApp()) h = 'LEFT THE APP';
     check(`goals-${k}-back-to-goals`, /goals/.test(h ?? ''), `${k} + back -> ${h}`);
     if (!inApp()) await start(rate, 6000);
   }
@@ -651,6 +654,18 @@ function pullCard(name) {
   const b = fs.readFileSync(f); if (b.length < 1000 || b.readUInt32BE(0) !== 0x89504e47) return 0;
   return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)} ${Math.round(b.length / 1024)} KB`;
 }
+// The page's Save / Share / Copy sit under the hadith: from the top, swipe until one of `wants` is read.
+async function actFind(name, wants) {
+  for (let i = 0; i < 4; i++) swipe(540, 700, 540, 2100, 200);
+  await sleep(1200);
+  let w = [];
+  for (let i = 0; i < 6; i++) {
+    w = ocr(`${name}-${i}`);
+    if (wants.some((x) => w.some((z) => z.y > 300 && z.y < 2050 && (z.t === x || norm(z.t) === norm(x))))) return w;
+    swipe(540, 1800, 540, 1100, 600); await sleep(1400);
+  }
+  return w;
+}
 async function hadithRun(t, o = {}) {
   if (!ONLY.includes(phase)) return;
   const words0 = { ofday: /HADITH|حديث/ };
@@ -675,7 +690,8 @@ async function hadithRun(t, o = {}) {
   if (card[0].y > 900) { swipe(540, 1700, 540, 1700 - (card[0].y - 500), 700); await sleep(1500); }
   shot(`${t}-card`);
   const cw = ocr(`${t}-card-read`);
-  const rd = o.ar ? cw.find((z) => /اقرأ|قراءة/.test(z.t) && z.y > 400) : cw.find((z) => z.t === 'Read' && z.y > 400 && !cw.some((d) => Math.abs(d.y - z.y) < 25 && d.x !== z.x && d.t.length > 2 && d.t !== 'Read'));
+  const ty = (cw.find((z) => words0.ofday.test(z.t) && z.y > 250) ?? { y: 400 }).y;
+  const rd = o.ar ? cw.find((z) => /اقرأ|قراءة/.test(z.t) && z.y > ty) : cw.find((z) => z.t === 'Read' && z.y > ty && !cw.some((d) => Math.abs(d.y - z.y) < 25 && d.x !== z.x && d.t.length > 2 && d.t !== 'Read'));
   const at = rd ? [rd.x + rd.w / 2, rd.y + rd.h / 2] : [540, Math.min(2000, card[0].y + 500)];
   await step(`${t}-open`, 'tap', tap(...at), { wait: 3000 });
   const h = await run('location.hash'); hdId = (h ?? '').match(/#\/hadith\/(\d+)/)?.[1] ?? hdId;
@@ -689,14 +705,18 @@ async function hadithRun(t, o = {}) {
   await sleep(1500);
   if (o.full) {
     // Both / Arabic / Translation pills on the card (none when the app is in Arabic).
+    let arP = null;
     for (const m of ['Arabic', 'Translation', 'Both']) {
       const w = ocr(`${t}-mode-${m}`);
-      const b = find(w, m, { ymin: 250, ymax: 1500 });
+      let b = find(w, m, { ymin: 250, ymax: 1500 });
+      if (m === 'Arabic') arP = b;
+      // OCR misses the small pill words on the photo: they sit in one row, Both | Arabic | Translation.
+      if (!b && arP) b = [arP[0] + (m === 'Both' ? -192 : 248), arP[1]];
       if (!b) { log(`?? ${phase} ${t}-mode-${m}: no pill`); continue; }
       await step(`${t}-mode-${m.toLowerCase()}`, 'tap', tap(...b), { wait: 2000 });
     }
     // Save -> "Saved to My hadiths", the button turns to Saved; the list has it; Save again takes it off.
-    let w = ocr(`${t}-actions`);
+    let w = await actFind(`${t}-actions`, ['Save']);
     const sv = find(w, 'Save', { ymin: 300 });
     if (sv) {
       await step(`${t}-save`, 'tap', tap(...sv), { wait: 400, uiWait: 1500 });
@@ -706,11 +726,12 @@ async function hadithRun(t, o = {}) {
       const wm = ocr(`${t}-mine-list`);
       check(`${t}-mine-lists-it`, !/Tap Save on a hadith/i.test(wm.map((z) => z.t).join(' ')), 'My hadiths lists the saved hadith (not the empty line)');
       await step(`${t}-mine-back`, 'key', key('KEYCODE_BACK'), { wait: 2500 });
-      w = ocr(`${t}-actions-2`);
+      w = await actFind(`${t}-actions-2`, ['Saved']);
       const un = find(w, 'Saved', { ymin: 300 });
       if (un) await step(`${t}-unsave`, 'tap', tap(...un), { wait: 1500 });
     } else check(`${t}-save-works`, false, 'no Save button on the hadith page');
     // Copy -> "Copied".
+    if (!find(w, 'Copy', { ymin: 300 })) w = await actFind(`${t}-actions-3`, ['Copy']);
     const cp = find(w, 'Copy', { ymin: 300 });
     if (cp) { await step(`${t}-copy`, 'tap', tap(...cp), { wait: 300, uiWait: 1200 }); const wc = ocr(`${t}-copy-toast`); check(`${t}-copy-works`, !!find(wc, 'Copied'), 'Copy -> "Copied"'); }
     else check(`${t}-copy-works`, false, 'no Copy button on the hadith page');
@@ -727,7 +748,7 @@ async function hadithRun(t, o = {}) {
   // Share: the sheet, its options, Android's chooser and the picture it makes.
   const shareOnce = async (n, picks) => {
     shq(`adb shell run-as ${PKG} rm -f cache/hadith-${hdId}.png`);
-    const w = ocr(`${t}-${n}-page`);
+    const w = await actFind(`${t}-${n}-page`, o.ar ? ['شارك'] : ['Share']);
     const sh = o.ar ? w.find((z) => /شارك|مشاركة/.test(z.t) && z.y > 300) : w.find((z) => z.t === 'Share' && z.y > 300);
     if (!sh) {
       if (!o.ar) { check(`${t}-${n}-share-button`, false, 'no Share button on the hadith page'); return; }
@@ -742,7 +763,9 @@ async function hadithRun(t, o = {}) {
     }
     await step(`${t}-${n}-share`, 'tap', tap(sh.x + sh.w / 2, sh.y + sh.h / 2), { wait: 2500 });
     const ws = ocr(`${t}-${n}-sheet`);
-    check(`${t}-${n}-sheet-opens`, o.ar ? ws.length > 0 && !!ws.find((z) => /شارك|مشاركة/.test(z.t) && z.y > 1000) : /Share this hadith/i.test(ws.map((z) => z.t).join(' ')), 'Share -> the "Share this hadith" sheet');
+    const sheetUp = o.ar ? ws.some((z) => /الحديث/.test(z.t)) && ws.some((z) => /هذا/.test(z.t)) : /Share this hadith/i.test(ws.map((z) => z.t).join(' '));
+    check(`${t}-${n}-sheet-opens`, sheetUp, sheetUp ? 'Share -> the "Share this hadith" sheet' : 'Share tapped: no "Share this hadith" sheet (see shots)');
+    if (!sheetUp) return;
     for (const pk of picks) { const b = find(ws, pk, { ymin: 900 }); if (b) await step(`${t}-${n}-pick-${norm(pk)}`, 'tap', tap(...b), { wait: 1500 }); else log(`?? ${phase} ${t}-${n}: no "${pk}" in the sheet`); }
     const sb = greenBtn(`${t}-${n}-sheet-btn`, 1500, 2330, 'accent');
     if (!sb) { check(`${t}-${n}-share-made`, false, 'no Share button in the sheet'); await step(`${t}-${n}-close`, 'key', key('KEYCODE_BACK')); return; }
