@@ -1402,6 +1402,12 @@ if (ONLY.includes(phase) && !over()) {
   check('fresh-no-popup-first', !calPop(w) && !laterPop(w) && !find(w, 'Seven'), 'no week gifts or season teaser on a new install');
   check('fresh-onboarding-first', !!(find(w, 'started') || find(w, 'STARTED') || find(w, 'already')), 'the first screen (Get started / I already have an account) comes first');
 }
+// Page errors over the whole run (Sentry AYAH-STUDIO-F, 8 Dec: 'dialog:modal' threw "is not a valid selector" on old WebViews).
+{ const bad = shq('adb logcat -d -v time | grep -E "is not a valid selector|Uncaught (Syntax|Type|Reference)Error" | tail -20');
+  fs.writeFileSync(`${OUT}/page-errors.txt`, bad);
+  const n = bad.split('\n').filter(Boolean).length; phase = 'console';
+  steps.push({ name: 'console-no-page-errors', phase, kind: 'check', ok: n === 0, note: n ? `${n} page errors (page-errors.txt): ${bad.split('\n')[0].slice(0, 160)}` : 'no uncaught page errors or bad selectors in the log' }); save();
+  log(`${n ? 'FAIL' : 'PASS'} console console-no-page-errors: ${n} lines`); }
 fs.writeFileSync(`${OUT}/logcat-full.txt`, shq('adb logcat -d -v time | grep -iE "AndroidRuntime|FATAL|NativeUi|Moment|Stage|chromium" | tail -800'));
 logcat.kill();
 save();

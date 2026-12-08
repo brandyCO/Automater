@@ -129,9 +129,10 @@ All of it runs on Android 13 at 6x slower CPU, and some phases at 12x and in lit
 | 68 | Sync replacing progress with emptier data | 12 Nov | ⛔ needs two phones on one account |
 | 69 | "Can't load widget" | 29 Oct | ⛔ home-screen widgets aren't driven |
 | 70 | Notifications not opening their own screen; hadith in the adhan notification | 26 Nov, 30 Nov | ⛔ real push notifications |
+| 71 | Error on older phones' WebView (Chromium before 105): `dialog:modal` "is not a valid selector" from the shell bar (Sentry AYAH-STUDIO-F, 22 events) | 8 Dec (#417) | ✅ console-no-page-errors (any uncaught page error or bad selector in the whole run fails it). ⛔ the emulator's WebView is newer, so the old one can't throw here; the app's own CI check (check-selectors) refuses a bare :modal |
 
 ## Summary
-- **Checked by itself:** 47 of the 70 (38 already, 9 added today).
+- **Checked by itself:** 48 of the 71 (38 already, 10 added 8 Dec).
 - **Reviewed by picture each run:** 11.
 - **The rig can't test at all:** 12.
 - **Can't be tested here:**
