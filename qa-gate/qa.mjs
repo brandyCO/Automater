@@ -787,6 +787,21 @@ async function hadithRun(t, o = {}) {
   const hg = inApp() ? await run('location.hash') : 'LEFT THE APP';
   check(`${t}-back-to-goals`, /goals/.test(hg ?? ''), `hadith + Back -> ${hg}`);
   if (!inApp()) await start(rate, 6000);
+  // Warm: the card again from the same Goals (pieces already made), then the page's own < back.
+  if (/goals/.test(hg ?? '')) {
+    const cw2 = ocr(`${t}-warm-card`);
+    const ty2 = (cw2.find((z) => words0.ofday.test(z.t) && z.y > 250) ?? { y: 300 }).y;
+    const rd2 = o.ar ? cw2.find((z) => /اقرأ|قراءة/.test(z.t) && z.y > ty2) : cw2.find((z) => z.t === 'Read' && z.y > ty2 && !cw2.some((d) => Math.abs(d.y - z.y) < 25 && d.x !== z.x && d.t.length > 2 && d.t !== 'Read'));
+    if (rd2) {
+      await step(`${t}-warm-open`, 'tap', tap(rd2.x + rd2.w / 2, rd2.y + rd2.h / 2), { wait: 3000 });
+      const h2 = await run('location.hash');
+      check(`${t}-warm-opens`, /#\/hadith\/\d+/.test(h2 ?? ''), `again from Goals -> ${h2} (show ${steps[steps.length - 1].showMs || '-'} ms)`);
+      // the in-page back (top bar, left in English, right in Arabic)
+      await step(`${t}-warm-back-button`, 'tap', tap(o.ar ? 1080 - BACK[0] : BACK[0], BACK[1]), { wait: 2500 });
+      const h3 = inApp() ? await run('location.hash') : 'LEFT THE APP';
+      check(`${t}-page-back-to-goals`, /goals/.test(h3 ?? ''), `the page's own back -> ${h3}`);
+    } else log(`?? ${phase} ${t}-warm-card: no Read on the card after Back`);
+  }
 }
 phase = 'hadith';
 if (ONLY.includes(phase)) { await start(rate, 4000); await hadithRun('hd', { full: true }); }
