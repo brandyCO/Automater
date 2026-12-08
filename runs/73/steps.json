@@ -1,0 +1,139 @@
+[
+ {
+  "name": "goals-open",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 9497,
+  "showMs": 6029,
+  "alive": true,
+  "a": {
+   "frames": 453,
+   "finger": true,
+   "reactMs": 5167,
+   "switchMs": null,
+   "settleMs": 5167,
+   "blank": "158 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "goals-clear-later-0",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 140,
+  "y": 1521,
+  "uiMs": 5219,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 796,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-top-read",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 3326,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 265,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 668,
+  "y": 1787,
+  "uiMs": 5861,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 270,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read-goes",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "read: #/goals -> #/goals [NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art Nati]"
+ },
+ {
+  "name": "goals-read-back",
+  "phase": "goals",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 2035,
+  "alive": true,
+  "a": {
+   "frames": 249,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2067,
+   "blank": "9 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "goals-read-back-to-goals",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "read + back -> #/s/1/1"
+ },
+ {
+  "name": "goals-top-count",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 971,
+  "showMs": 131,
+  "alive": true,
+  "a": {
+   "frames": 146,
+   "reactMs": 0,
+   "switchMs": 400,
+   "settleMs": 700,
+   "blank": "2 frames, first at +333 ms"
+  }
+ },
+ {
+  "name": "goals-top-go",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 11023,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 445,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ }
+]

@@ -1,0 +1,18 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+goals goals-open: ui 9497 ms, show 6029 ms
+goals goals-clear-later-0: ui 5219 ms, show - ms
+goals goals-top-read: ui 3326 ms, show - ms
+goals goals-read: ui 5861 ms, show - ms
+goals-read: screen unchanged after 9 s
+FAIL goals goals-read-goes: read: #/goals -> #/goals [NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.art Nati]
+goals goals-read-back: ui - ms, show 2035 ms
+FAIL goals goals-read-back-to-goals: read + back -> #/s/1/1
+goals goals-top-count: ui 971 ms, show 131 ms
+?? goals goals-count: none of ["Count"] after scrolling
+goals goals-top-go: ui 11023 ms, show - ms
+?? goals goals-go: none of ["Go"] after scrolling
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
