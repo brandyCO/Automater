@@ -1,0 +1,90 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+lesson player-start: ui - ms, show 4996 ms
+lesson lesson-clear0-toast-0: ui 17702 ms, show - ms
+lesson path-open-playing: ui 1887 ms, show - ms
+lesson: Learn tab tap landed on #/goals (a popup took it?); clearing and tapping again
+lesson path-open-again-0: ui 1653 ms, show 1111 ms
+lesson lesson-open: ui 1235 ms, show - ms
+PASS lesson lesson-1-coachmark-button-clear: the coachmark button is fully visible
+lesson lesson-1-intro-continue: ui 1671 ms, show - ms
+PASS lesson lesson-2-coachmark-button-clear: the coachmark button is fully visible
+lesson lesson-2-intro-continue: ui 2041 ms, show - ms
+lesson lesson-3-option: ui 4376 ms, show - ms
+lesson lesson-4-green-button: ui 1504 ms, show - ms
+lesson lesson-5-option: ui 1091 ms, show - ms
+lesson lesson-6-green-button: ui 1685 ms, show - ms
+lesson lesson-7-start-card: ui 2042 ms, show 1579 ms
+lesson lesson-8-intro-continue: ui - ms, show - ms
+lesson lesson-9-option: ui - ms, show - ms
+lesson lesson-10-green-button: ui - ms, show - ms
+lesson lesson-11-option: ui - ms, show - ms
+lesson lesson-12-green-button: ui - ms, show 1190 ms
+lesson lesson-13-report: ui - ms, show - ms
+PASS lesson lesson-13-report-opens: the report sheet opened
+lesson lesson-13-report-reason: ui - ms, show - ms
+lesson lesson-13-report-send: ui - ms, show - ms
+PASS lesson lesson-13-report-sent: Send reached send_report
+lesson lesson-14-option: ui - ms, show - ms
+lesson lesson-15-sheet-continue: ui - ms, show - ms
+lesson 16: right answer "intentions"
+lesson lesson-16-option: ui - ms, show - ms
+lesson lesson-leave: ui - ms, show - ms
+PASS lesson lesson-back-asks: Back mid-lesson shows the quit sheet
+lesson lesson-leave-confirm: ui 1303 ms, show 638 ms
+lesson long-open: ui 1284 ms, show 813 ms
+lesson long-1-intro-continue: ui - ms, show - ms
+lesson long-2-green-button: ui - ms, show - ms
+lesson 3: nothing to tap
+lesson long-3-any-green: ui - ms, show - ms
+lesson long-4-scroll-hadith: ui - ms, show - ms
+FAIL lesson long-4-hadith-scrolls-alone: swipe in the hadith: question/bar moved 0 px, hadith moved ? px, options moved ? px
+lesson long-4-scroll-options: ui - ms, show - ms
+PASS lesson long-4-options-scroll-alone: swipe in the options: question/bar moved 0 px, hadith moved ? px
+lesson long-5-option: ui - ms, show - ms
+lesson long-6-green-button: ui - ms, show 1005 ms
+lesson long-7-report: ui - ms, show - ms
+PASS lesson long-7-report-opens: the report sheet opened
+lesson long-7-report-reason: ui - ms, show - ms
+lesson long-7-report-send: ui - ms, show - ms
+PASS lesson long-7-report-sent: Send reached send_report
+lesson 8: right answer "The Hadīth shows the Prophet’s good mann"
+lesson long-8-option: ui - ms, show - ms
+lesson long-9-sheet-continue: ui - ms, show - ms
+lesson 10: right answer "Islam is to testify that there is no god"
+lesson long-10-option: ui - ms, show - ms
+lesson long-11-green-button: ui - ms, show - ms
+FAIL lesson long-answers-stay: options above the "Well done!" sheet moved ? px
+lesson long-12-sheet-continue: ui - ms, show - ms
+lesson 13: right answer "‘Umar ibn al-Khattāb"
+lesson long-13-option: ui - ms, show - ms
+lesson long-14-green-button: ui - ms, show - ms
+lesson long-15-option: ui - ms, show - ms
+lesson long-16-green-button: ui - ms, show - ms
+lesson long-17-option: ui - ms, show - ms
+lesson long-18-green-button: ui - ms, show 1163 ms
+lesson long-19-sheet-continue: ui - ms, show - ms
+lesson 20: right answer "Verily, the reward of deeds depends on i"
+lesson long-20-option: ui - ms, show - ms
+lesson long-21-check: ui - ms, show - ms
+lesson 22: right answer "Verily, the reward of deeds depends on i"
+lesson long-22-option: ui - ms, show - ms
+lesson long-23-check: ui - ms, show - ms
+lesson 24: right answer "Verily, the reward of deeds depends on i"
+lesson long-24-option: ui - ms, show - ms
+lesson long-25-check: ui - ms, show - ms
+lesson 26: right answer "Verily, the reward of deeds depends on i"
+lesson long-26-option: ui - ms, show - ms
+lesson long-27-check: ui - ms, show - ms
+lesson 28: right answer "Verily, the reward of deeds depends on i"
+lesson long-28-option: ui - ms, show - ms
+lesson long-29-check: ui - ms, show - ms
+lesson 30: right answer "Verily, the reward of deeds depends on i"
+lesson long-30-option: ui - ms, show - ms
+lesson long-leave: ui - ms, show - ms
+PASS lesson long-back-asks: Back mid-lesson shows the quit sheet
+lesson long-leave-confirm: ui 1405 ms, show 666 ms
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+done
