@@ -1,0 +1,57 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+goals goals-open: ui 7048 ms, show - ms
+goals goals-top-read: ui 4459 ms, show - ms
+goals goals-read-pop0-later: ui - ms, show - ms
+goals goals-read: ui - ms, show 1330 ms
+goals-read: screen changed after 1011 ms
+PASS goals goals-read-goes: read: #/goals -> #/s/1/1 [NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update ]
+goals goals-read-back: ui - ms, show - ms
+goals-read: Back 1 -> LEFT THE APP
+FAIL goals goals-read-back-to-goals: read + back -> LEFT THE APP
+goals goals-top-go: ui 2511 ms, show 1599 ms
+goals goals-go: ui 3025 ms, show 2494 ms
+goals-go: screen changed after 1020 ms
+PASS goals goals-go-goes: go: #/goals -> #/learn/1 [NativeUi.update LocalNotifications.cancel NativeUi.update LocalNotifications.checkPermissions LocalNotifications.schedule NativeUi.update Shell.freeze NativeUi.]
+goals goals-go-back: ui - ms, show - ms
+goals-go: Back 1 -> #/learn/1
+goals goals-go-back2: ui 637 ms, show 280 ms
+goals-go: Back 2 -> #/goals
+PASS goals goals-go-back-to-goals: go + back -> #/goals
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+insets:       mDisplayCutout=DisplayCutout{insets=Rect(0, 128 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(492, 0 - 610, 128), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={2.625} cutoutSpec={M 507,64 a 33,33 0 1 
+insets overlays: [x] com.android.internal.display.cutout.emulation.tall | [x] com.android.internal.systemui.navbar.gestural
+insets cutout:     * HideDisplayCutout:32:35 |       * HideDisplayCutout:26:31
+(reader bars hidden before the goals tab: page tap to show them)
+insets in-tab-goals: ui 4417 ms, show 3084 ms
+insets in-tab-learn: ui 3566 ms, show 1360 ms
+insets in-tab-ranks: ui 2963 ms, show 1953 ms
+insets in-tab-me: ui 1429 ms, show 1078 ms
+insets in-tab-read: ui - ms, show - ms
+insets in-read-bars: ui - ms, show - ms
+insets in-rival: ui 1828 ms, show 300 ms
+insets in-rival-back: ui 1466 ms, show - ms
+insets in-shop: ui 2094 ms, show 1176 ms
+insets in-shop-back: ui 2840 ms, show - ms
+insets in-calendar: ui - ms, show 177 ms
+insets in-calendar-back: ui - ms, show - ms
+insets in-news: ui 1889 ms, show 809 ms
+insets in-news-back: ui - ms, show 637 ms
+insets in-notifications: ui 1755 ms, show 1589 ms
+insets in-notifications-back: ui - ms, show 1077 ms
+insets in-room: ui 853 ms, show 141 ms
+insets in-room-back: ui - ms, show 482 ms
+insets in-hadiths: ui 592 ms, show 171 ms
+insets in-hadiths-back: ui - ms, show 359 ms
+insets in-toast: ui - ms, show - ms
+insets in-lesson: ui - ms, show 346 ms
+insets in-lesson-quit: ui 637 ms, show 238 ms
+insets in-lesson-end-route: ui 1095 ms, show 713 ms
+insets in-streak: ui 6996 ms, show 3658 ms
+insets in-medal: ui 8504 ms, show 2388 ms
+insets in-chest-show: ui 7499 ms, show 2814 ms
+insets in-chest-taps: ui 26128 ms, show - ms
+insets in-chest-continue: ui 2778 ms, show - ms
+done
