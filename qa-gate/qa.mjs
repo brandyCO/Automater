@@ -1160,9 +1160,9 @@ if (ONLY.includes(phase)) {
     await start(1, 8000);
     await S('lesson', route('#/learn/1'), 10000);
     await start(1, 8000);
-    await S('listen', async () => { await run(`location.hash = '#/s/67'`); await sleep(9000); hook('qa:play67')(); }, 16000);
+    await S('listen', async () => { await run(`(() => { const g = Storage.prototype.getItem; Storage.prototype.getItem = function (k) { return /^fr(Ms|Day):/.test(k) ? '1' : g.call(this, k); }; })()`); await run(`location.hash = '#/s/67'`); await sleep(9000); hook('qa:play67')(); }, 16000);
     await start(1, 8000);
-    await S('studio', route('#/reel/94/5-5'), 15000);
+    await S('studio', async () => { await run(`(() => { const g = Storage.prototype.getItem; Storage.prototype.getItem = function (k) { return /^fr(Ms|Day):/.test(k) ? '1' : g.call(this, k); }; })()`); await run(`location.hash = '#/reel/112/1-4'`); }, 35000);
   }
   await run(`localStorage.setItem('uiLang', 'en')`); await sleep(9000);
   shq('adb shell am broadcast -a com.android.systemui.demo -e command exit');
