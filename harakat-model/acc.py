@@ -128,56 +128,60 @@ def audio(folder, s, a):
     raw = subprocess.run(['ffmpeg', '-v', 'quiet', '-i', f, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, dtype=np.float32)
 
-os.makedirs('cache', exist_ok=True)
-REC = ['Alafasy_128kbps', 'Husary_128kbps', 'Minshawy_Murattal_128kbps', 'Abdul_Basit_Murattal_192kbps', 'Hudhaify_128kbps']
-rnd = random.Random(7)
-keys = [k for k, t in text.items() if 5 <= len(t.split()) <= 18 and k[1] > 1]
-clips = []
-for r in REC:
-    for k in rnd.sample(keys, 20):
-        clips.append((r, k))
-TYPES = ['swap', 'shadda', 'madd']
-models = [m for m in sys.argv[1:]]
-report = {}
-for mpath in models:
-    M = H.Model(mpath, threads=4)
-    rows, t0, secs = [], time.time(), 0
-    for ci, (r, k) in enumerate(clips):
-        try: x = audio(r, *k)
-        except Exception as e: print('skip', r, k, e); continue
-        secs += len(x) / 16000
-        lp = M.logp(x)
-        words = text[k].split()
-        sp = spans(lp, words)
-        # correct text: every word
-        fa = []
-        for wi in range(len(words)):
-            mg, bv = word_margin(lp, sp, words, wi)
-            fa.append({'m': mg, 'g': greedy_flag(lp, sp, words, wi)})
-        # one planted mistake
-        want = TYPES[ci % 3]
-        cand = [(wi, v) for wi in range(len(words) - 1) for v, lab in variants(words[wi], False).items() if lab == want]
-        if not cand: cand = [(wi, v) for wi in range(len(words) - 1) for v, lab in variants(words[wi], False).items() if lab == 'swap']; want = 'swap'
-        wi, v = rnd.Random(ci).choice(cand) if False else random.Random(ci).choice(cand)
-        mw = words[:wi] + [v] + words[wi + 1:]
-        sp2 = spans(lp, mw)
-        mg, _ = word_margin(lp, sp2, mw, wi)
-        rows.append({'r': r, 'k': f'{k[0]}:{k[1]}', 'type': want, 'word': words[wi], 'planted': v,
-                     'caught_m': mg, 'caught_g': greedy_flag(lp, sp2, mw, wi), 'correct': fa})
-    name = os.path.basename(mpath)
-    out = [f'### {name}: {len(rows)} clips, {secs/60:.1f} min of audio, {time.time()-t0:.0f} s']
-    words_ok = [w for r in rows for w in r['correct'] if w['m'] is not None]
-    for thr in [0, 1, 2, 3, 4, 6, 8]:
-        c = np.mean([r['caught_m'] is not None and r['caught_m'] > thr for r in rows])
-        f = np.mean([w['m'] > thr for w in words_ok])
-        fc = np.mean([any(w['m'] is not None and w['m'] > thr for w in r['correct']) for r in rows])
-        by = ' '.join(f"{t} {np.mean([r['caught_m'] is not None and r['caught_m'] > thr for r in rows if r['type']==t])*100:.0f}%" for t in TYPES)
-        out.append(f'constrained, margin {thr}: caught {c*100:.0f}% ({by}) | false alarms: {f*100:.1f}% of correct words, {fc*100:.0f}% of correct ayat')
-    c = np.mean([r['caught_g'] for r in rows]); f = np.mean([w['g'] for r in rows for w in r['correct']])
-    fc = np.mean([any(w['g'] for w in r['correct']) for r in rows])
-    out.append(f'APK method (free decoding): caught {c*100:.0f}% | false alarms: {f*100:.1f}% of correct words, {fc*100:.0f}% of correct ayat')
-    print('\n'.join(out), flush=True)
-    report[name] = {'lines': out, 'rows': rows}
-json.dump(report, open('acc.json', 'w'), ensure_ascii=False)
-with open(os.environ.get('GITHUB_STEP_SUMMARY', '/dev/null'), 'a') as s:
-    for v in report.values(): s.write('\n'.join(v['lines']) + '\n\n')
+def main():
+    os.makedirs('cache', exist_ok=True)
+    REC = ['Alafasy_128kbps', 'Husary_128kbps', 'Minshawy_Murattal_128kbps', 'Abdul_Basit_Murattal_192kbps', 'Hudhaify_128kbps']
+    rnd = random.Random(7)
+    keys = [k for k, t in text.items() if 5 <= len(t.split()) <= 18 and k[1] > 1]
+    clips = []
+    for r in REC:
+        for k in rnd.sample(keys, 20):
+            clips.append((r, k))
+    TYPES = ['swap', 'shadda', 'madd']
+    models = [m for m in sys.argv[1:]]
+    report = {}
+    for mpath in models:
+        M = H.Model(mpath, threads=4)
+        rows, t0, secs = [], time.time(), 0
+        for ci, (r, k) in enumerate(clips):
+            try: x = audio(r, *k)
+            except Exception as e: print('skip', r, k, e); continue
+            secs += len(x) / 16000
+            lp = M.logp(x)
+            words = text[k].split()
+            sp = spans(lp, words)
+            # correct text: every word
+            fa = []
+            for wi in range(len(words)):
+                mg, bv = word_margin(lp, sp, words, wi)
+                fa.append({'m': mg, 'g': greedy_flag(lp, sp, words, wi)})
+            # one planted mistake
+            want = TYPES[ci % 3]
+            cand = [(wi, v) for wi in range(len(words) - 1) for v, lab in variants(words[wi], False).items() if lab == want]
+            if not cand: cand = [(wi, v) for wi in range(len(words) - 1) for v, lab in variants(words[wi], False).items() if lab == 'swap']; want = 'swap'
+            wi, v = rnd.Random(ci).choice(cand) if False else random.Random(ci).choice(cand)
+            mw = words[:wi] + [v] + words[wi + 1:]
+            sp2 = spans(lp, mw)
+            mg, _ = word_margin(lp, sp2, mw, wi)
+            rows.append({'r': r, 'k': f'{k[0]}:{k[1]}', 'type': want, 'word': words[wi], 'planted': v,
+                         'caught_m': mg, 'caught_g': greedy_flag(lp, sp2, mw, wi), 'correct': fa})
+        name = os.path.basename(mpath)
+        out = [f'### {name}: {len(rows)} clips, {secs/60:.1f} min of audio, {time.time()-t0:.0f} s']
+        words_ok = [w for r in rows for w in r['correct'] if w['m'] is not None]
+        for thr in [0, 1, 2, 3, 4, 6, 8]:
+            c = np.mean([r['caught_m'] is not None and r['caught_m'] > thr for r in rows])
+            f = np.mean([w['m'] > thr for w in words_ok])
+            fc = np.mean([any(w['m'] is not None and w['m'] > thr for w in r['correct']) for r in rows])
+            by = ' '.join(f"{t} {np.mean([r['caught_m'] is not None and r['caught_m'] > thr for r in rows if r['type']==t])*100:.0f}%" for t in TYPES)
+            out.append(f'constrained, margin {thr}: caught {c*100:.0f}% ({by}) | false alarms: {f*100:.1f}% of correct words, {fc*100:.0f}% of correct ayat')
+        c = np.mean([r['caught_g'] for r in rows]); f = np.mean([w['g'] for r in rows for w in r['correct']])
+        fc = np.mean([any(w['g'] for w in r['correct']) for r in rows])
+        out.append(f'APK method (free decoding): caught {c*100:.0f}% | false alarms: {f*100:.1f}% of correct words, {fc*100:.0f}% of correct ayat')
+        print('\n'.join(out), flush=True)
+        report[name] = {'lines': out, 'rows': rows}
+    json.dump(report, open('acc.json', 'w'), ensure_ascii=False)
+    with open(os.environ.get('GITHUB_STEP_SUMMARY', '/dev/null'), 'a') as s:
+        for v in report.values(): s.write('\n'.join(v['lines']) + '\n\n')
+
+if __name__ == '__main__':
+    main()

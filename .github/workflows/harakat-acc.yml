@@ -21,6 +21,12 @@ jobs:
           curl -sfL -o full.onnx $G/model.onnx
           curl -sfL -o q4.onnx https://huggingface.co/mostafanewir70/quran-recitation-ctc-onnx/resolve/f90650aac5d9dcff15230a19998c0027f45b33f1/onnx/model_q4.onnx
           ls -la *.onnx
-      - run: python harakat-model/acc.py full.onnx q4.onnx
+      - run: |
+          D=https://huggingface.co/datasets/sobolev210/quran-recitation-errors/resolve/main
+          mkdir -p crowd && curl -sfL -o crowd/metadata.jsonl $D/metadata.jsonl
+          python3 -c "import json;[print(m['file_name']) for m in map(json.loads,open('crowd/metadata.jsonl')) if m['riwayah']=='Hafs']" > files.txt
+          wc -l files.txt
+          cat files.txt | xargs -P 8 -I{} sh -c 'mkdir -p "crowd/$(dirname {})" && curl -sfL -o "crowd/{}" "'$D'/{}" || echo miss {}'
+      - run: cd harakat-model && cp -r ../hk ../quran_text.txt ../crowd . && python crowd.py ../q4.onnx ../full.onnx
       - uses: actions/upload-artifact@v4
         with: { name: harakat-acc, path: acc.json }
