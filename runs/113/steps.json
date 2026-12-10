@@ -1,0 +1,27 @@
+[
+ {
+  "name": "store-en-clear-later-0",
+  "phase": "store",
+  "kind": "tap",
+  "rate": 1,
+  "x": 541,
+  "y": 2223,
+  "uiMs": 0,
+  "showMs": 11981,
+  "alive": true,
+  "a": {
+   "frames": 1640,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
