@@ -6,7 +6,7 @@ on:
 jobs:
   acc:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,6 +27,6 @@ jobs:
           python3 -c "import json;[print(m['file_name']) for m in map(json.loads,open('crowd/metadata.jsonl')) if m['riwayah']=='Hafs']" > files.txt
           wc -l files.txt
           cat files.txt | xargs -P 8 -I{} sh -c 'mkdir -p "crowd/$(dirname {})" && curl -sfL -o "crowd/{}" "'$D'/{}" || echo miss {}'
-      - run: cd harakat-model && cp -r ../hk ../quran_text.txt ../crowd . && python crowd.py ../q4.onnx ../full.onnx
+      - run: cd harakat-model && cp -r ../hk ../quran_text.txt ../crowd . && python combo.py ../q4.onnx ../full.onnx
       - uses: actions/upload-artifact@v4
-        with: { name: harakat-acc, path: acc.json }
+        with: { name: harakat-acc, path: harakat-model/combo.json }
