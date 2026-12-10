@@ -58,6 +58,10 @@ def variants(w, last):
         if SH in m: add(i, m.replace(SH, ''), 'shadda')
         elif any(h in m for h in 'َُِ'): add(i, m + SH, 'shadda+')
         if DAG in m: add(i, m.replace(DAG, ''), 'madd')
+        for h, ml in (('َ', 'ا'), ('ُ', 'و'), ('ِ', 'ي')):  # a madd the text lacks (said long)
+            if h in m and SH not in m and not (i + 1 < n and g[i+1][0] == ml):
+                hh = [list(x) for x in g]; hh.insert(i + 1, [ml, '']); v = build(hh)
+                if v not in vs: vs[v] = 'madd+'
         if i > 0 and m in ('', 'ْ') and ((l == 'ا' and 'َ' in g[i-1][1]) or (l == 'و' and 'ُ' in g[i-1][1]) or (l == 'ي' and 'ِ' in g[i-1][1])):
             add(i, '', 'madd', delete=True)
     return vs
