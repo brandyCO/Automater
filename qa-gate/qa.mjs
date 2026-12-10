@@ -1142,7 +1142,7 @@ if (ONLY.includes(phase)) {
   shq('adb shell settings put global sysui_demo_allowed 1');
   for (const c of ['enter', 'clock -e hhmm 0941', 'battery -e level 100 -e plugged false', 'network -e wifi show -e level 4', 'network -e mobile show -e level 4 -e datatype none', 'notifications -e visible false']) shq(`adb shell am broadcast -a com.android.systemui.demo -e command ${c.split(' ')[0]} ${c.split(' ').slice(1).join(' ')}`);
   const fig = process.env.QA_FIGURE || '02010110000100';
-  for (const lang of ['en', 'ar']) {
+  for (const lang of (process.env.QA_LANGS || 'en,ar').split(',')) {
     await start(1, 3000);
     await run(`localStorage.setItem('uiLang', '${lang}'); localStorage.setItem('rankFigure', '${fig}')`); await sleep(9000);
     await start(1, 20000);
