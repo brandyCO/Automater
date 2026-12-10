@@ -34,6 +34,7 @@ jobs:
           echo "api=${QA_API:-33}" >> "$GITHUB_OUTPUT"
           echo "minutes=${QA_MINUTES:-40}" >> "$GITHUB_OUTPUT"
           echo "langs=${QA_LANGS:-en,ar}" >> "$GITHUB_OUTPUT"
+          echo "shots=${QA_SHOTS:-}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           repository: brandyCO/ayah-studio
@@ -81,6 +82,7 @@ jobs:
           QA_RATE: ${{ steps.t.outputs.rate }}
           QA_MINUTES: ${{ steps.t.outputs.minutes }}
           QA_LANGS: ${{ steps.t.outputs.langs }}
+          QA_SHOTS: ${{ steps.t.outputs.shots }}
         with:
           api-level: ${{ steps.t.outputs.api }}
           target: google_apis

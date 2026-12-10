@@ -1144,10 +1144,11 @@ if (ONLY.includes(phase)) {
   const fig = process.env.QA_FIGURE || '02010110000100';
   for (const lang of (process.env.QA_LANGS || 'en,ar').split(',')) {
     await start(1, 3000);
-    await run(`localStorage.setItem('uiLang', '${lang}'); localStorage.setItem('rankFigure', '${fig}')`); await sleep(9000);
+    await run(`localStorage.setItem('uiLang', '${lang}'); localStorage.setItem('rankFigure', '${fig}'); localStorage.setItem('courseTips', '4'); localStorage.setItem('studioSeen', '1')`); await sleep(9000);
     await start(1, 20000);
     await clearPopups(`store-${lang}-clear`);
-    const S = async (n, act, wait = 6000) => { await act(); await sleep(wait); await clearPopups(`store-${lang}-${n}-clear`); await sleep(800); shot(`store-${lang}-${n}`); };
+    const SH = (process.env.QA_SHOTS || '').split(',').filter(Boolean);
+    const S = async (n, act, wait = 6000) => { if (SH.length && !SH.includes(n)) return; await act(); await sleep(wait); await clearPopups(`store-${lang}-${n}-clear`); await sleep(800); shot(`store-${lang}-${n}`); };
     await S('read', route('#/s/67'), 8000);
     await S('learn', route('#/learn'), 7000);
     await S('goals', route('#/goals'), 7000);
