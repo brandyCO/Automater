@@ -1,0 +1,30 @@
+name: Harakat full model export
+# Exports rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final (Apache-2.0) to ONNX at full precision (fp32) and
+# publishes it as release harakat-model-v1 for the on-phone harakat test in Monaya.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-6abf09]
+    paths: [harakat-model/trigger]
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "transformers<5" onnx onnxruntime numpy
+      - run: |
+          B=https://huggingface.co/rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final/resolve/main
+          mkdir out && curl -sL -o out/vocab.json $B/vocab.json && curl -sL -o out/quran_text.txt $B/quran_text.txt
+          python harakat-model/export.py out/model.onnx out/vocab.json | tee -a "$GITHUB_STEP_SUMMARY"
+          ls -la out
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view harakat-model-v1 > /dev/null 2>&1 || gh release create harakat-model-v1 --title "Harakat model (full fp32) for the on-phone test" --notes "ONNX export of rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final (Apache-2.0), unquantised." --target "$GITHUB_SHA"
+          gh release upload harakat-model-v1 out/model.onnx out/vocab.json out/quran_text.txt --clobber
