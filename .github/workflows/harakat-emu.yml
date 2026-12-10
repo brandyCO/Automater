@@ -13,6 +13,10 @@ jobs:
   emu:
     runs-on: ubuntu-latest
     timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        img: [google_apis, google_apis_ps16k]
     steps:
       - uses: actions/checkout@v4
       - run: curl -sL -o app.apk "$(cat harakat-model/emu-trigger)" && ls -la app.apk
@@ -24,8 +28,8 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 60
         with:
-          api-level: 33
-          target: google_apis
+          api-level: 36
+          target: ${{ matrix.img }}
           arch: x86_64
           ram-size: 4096M
           disk-size: 6000M
@@ -34,4 +38,4 @@ jobs:
           script: bash harakat-model/emu.sh
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: harakat-emu, path: out }
+        with: { name: 'harakat-emu-${{ matrix.img }}', path: out }

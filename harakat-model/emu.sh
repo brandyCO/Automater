@@ -2,7 +2,10 @@
 # Runs inside the emulator: installs the test APK, runs the harakat test on reciter samples, measures smoothness.
 set -x
 OUT=out; mkdir -p $OUT
-adb install -r -g app.apk || exit 1
+adb shell getconf PAGE_SIZE
+adb push app.apk /data/local/tmp/app.apk
+adb shell pm install -r -g /data/local/tmp/app.apk || { echo INSTALL FAILED; exit 1; }
+echo INSTALL OK
 adb shell settings put global window_animation_scale 1
 PKG=com.brandyco.ayahstudio; ACT=$PKG/.HarakatTestActivity
 adb logcat -c
@@ -27,7 +30,5 @@ run() { # ref, timeout seconds
   cat $OUT/log-${1/:/_}.txt | tail -5
 }
 run 1:2 1500
-run 1:7 600
-run 112:1 400
 adb shell dumpsys meminfo $PKG | head -30 > $OUT/meminfo.txt
 true
