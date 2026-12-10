@@ -40,6 +40,7 @@ Object.assign(CHECKS, {
   'qa:pu-level': () => import('./ui/powerUp').then((m) => void m.powerUp(5, { custom: { kicker: 'Level up!', label: 'Level', sub: 'Level 5', aura: 2 } } as any)),
   'qa:stop': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).stop()),
   'qa:play': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).playFrom(2, 1)),
+  'qa:play67': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).playFrom(67, 1)),
 });
 TS
 grep -q "qaFake" "$APP/src/main.ts" && echo "patched"

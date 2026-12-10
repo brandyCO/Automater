@@ -1144,7 +1144,7 @@ if (ONLY.includes(phase)) {
   const fig = process.env.QA_FIGURE || '02010110000100';
   for (const lang of (process.env.QA_LANGS || 'en,ar').split(',')) {
     await start(1, 3000);
-    await run(`localStorage.setItem('uiLang', '${lang}'); localStorage.setItem('rankFigure', '${fig}'); localStorage.setItem('courseTips', '4'); localStorage.setItem('studioSeen', '1')`); await sleep(9000);
+    await run(`localStorage.setItem('uiLang', '${lang}'); localStorage.setItem('rankFigure', '${fig}'); localStorage.setItem('courseTips', '4'); localStorage.setItem('studioSeen', '1'); localStorage.setItem('courseNow', 'memorise')`); await sleep(9000);
     await start(1, 20000);
     await clearPopups(`store-${lang}-clear`);
     const SH = (process.env.QA_SHOTS || '').split(',').filter(Boolean);
@@ -1156,13 +1156,13 @@ if (ONLY.includes(phase)) {
     await S('ranks', route('#/ranks'), 8000);
     await S('room', route('#/me/room'), 7000);
     await S('wardrobe', route('#/me/wardrobe'), 7000);
-    await S('hadith', route('#/hadith'), 7000);
+    await S('hadith', route('#/hadith/5913'), 8000);
     await start(1, 8000);
-    await S('lesson', route('#/learn/c/arbain/a1/1'), 9000);
+    await S('lesson', route('#/learn/1'), 10000);
     await start(1, 8000);
-    await S('listen', async () => { await run(`location.hash = '#/s/2'`); await sleep(5000); hook('qa:play')(); }, 10000);
+    await S('listen', async () => { await run(`location.hash = '#/s/67'`); await sleep(9000); hook('qa:play67')(); }, 16000);
     await start(1, 8000);
-    await S('studio', route('#/reel/1/1-7'), 15000);
+    await S('studio', route('#/reel/94/5-5'), 15000);
   }
   await run(`localStorage.setItem('uiLang', 'en')`); await sleep(9000);
   shq('adb shell am broadcast -a com.android.systemui.demo -e command exit');
