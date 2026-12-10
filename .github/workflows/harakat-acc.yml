@@ -1,0 +1,26 @@
+name: Harakat accuracy test
+on:
+  push:
+    branches: [claude/project-thread-6abf09]
+    paths: [harakat-model/acc-trigger]
+jobs:
+  acc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q onnxruntime numpy
+          mkdir hk && R=https://raw.githubusercontent.com/brandyCO/ayah-studio/main/server/harakat
+          for f in harakat.py follow.py vocab.json thresholds.json; do curl -sfL -o hk/$f $R/$f; done
+          G=https://github.com/brandyCO/automater/releases/download/harakat-model-v1
+          curl -sfL -o quran_text.txt $G/quran_text.txt
+          curl -sfL -o full.onnx $G/model.onnx
+          curl -sfL -o q4.onnx https://huggingface.co/mostafanewir70/quran-recitation-ctc-onnx/resolve/f90650aac5d9dcff15230a19998c0027f45b33f1/onnx/model_q4.onnx
+          ls -la *.onnx
+      - run: python harakat-model/acc.py full.onnx q4.onnx
+      - uses: actions/upload-artifact@v4
+        with: { name: harakat-acc, path: acc.json }
