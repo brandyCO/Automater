@@ -526,7 +526,7 @@ await step('ranks-open', 'tap', tab('ranks'));
 for (const [n, w] of [['friends', ['Friends']], ['global', ['Global', 'World', 'All']], ['boards', ['Boards', 'Groups', 'Circles']], ['league', ['League', 'Week', 'Weekly']]]) {
   if (await tapText(`ranks-tab-${n}`, w, { ymax: 1200 }) && (!ONLY.length || ONLY.includes(phase))) { swipe(540, 1900, 540, 1000); await sleep(1500); shot(`ranks-${n}-scrolled`); swipe(540, 800, 540, 2000, 300); await sleep(1000); }
 }
-await tapText('ranks-own-row', ['Amina'], { ymin: 300 });
+await tapText('ranks-own-row', ['Amina', 'Ahmad'], { ymin: 300 });
 await step('ranks-own-back', 'key', key('KEYCODE_BACK'));
 
 // 4. Me: room, wardrobe, shop (scroll, back on the screen's own button).
@@ -1148,21 +1148,27 @@ if (ONLY.includes(phase)) {
     await start(1, 20000);
     await clearPopups(`store-${lang}-clear`);
     const SH = (process.env.QA_SHOTS || '').split(',').filter(Boolean);
-    const S = async (n, act, wait = 6000) => { if (SH.length && !SH.includes(n)) return; await act(); await sleep(wait); await clearPopups(`store-${lang}-${n}-clear`); await sleep(800); shot(`store-${lang}-${n}`); };
-    await S('read', route('#/s/67'), 8000);
-    await S('learn', route('#/learn'), 7000);
-    await S('goals', route('#/goals'), 7000);
-    await S('me', route('#/me'), 7000);
-    await S('ranks', route('#/ranks'), 8000);
-    await S('room', route('#/me/room'), 7000);
-    await S('wardrobe', route('#/me/wardrobe'), 7000);
-    await S('hadith', route('#/hadith/5913'), 8000);
-    await start(1, 8000);
-    await S('lesson', route('#/learn/1'), 10000);
-    await start(1, 8000);
-    await S('listen', async () => { await run(`(() => { const g = Storage.prototype.getItem; Storage.prototype.getItem = function (k) { return /^fr(Ms|Day):/.test(k) ? '1' : g.call(this, k); }; })()`); await run(`location.hash = '#/s/67'`); await sleep(9000); hook('qa:play67')(); }, 16000);
-    await start(1, 8000);
-    await S('studio', async () => { await run(`(() => { const g = Storage.prototype.getItem; Storage.prototype.getItem = function (k) { return /^fr(Ms|Day):/.test(k) ? '1' : g.call(this, k); }; })()`); await run(`location.hash = '#/reel/112/1-4'`); }, 35000);
+    const STUB = `(() => { if (globalThis.__noFr) return; globalThis.__noFr = 1; const g = Storage.prototype.getItem; Storage.prototype.getItem = function (k) { return /^fr(Ms|Day):/.test(k) ? '1' : g.call(this, k); }; })()`;
+    const S = async (n, act, wait = 7000, fresh = false) => {
+      if (SH.length && !SH.includes(n)) return;
+      if (fresh) await start(1, 9000);
+      await run(STUB); await act(); await sleep(wait); await clearPopups(`store-${lang}-${n}-clear`); await sleep(800); shot(`store-${lang}-${n}`);
+    };
+    const R = (h) => async () => { await run(`location.hash = '${h}'`); };
+    for (const [n, h, w] of [['read', '#/s/67', 8000], ['surahs', '#/'], ['search', '#/search'], ['drafts', '#/drafts'],
+      ['learn', '#/learn'], ['courses', '#/learn/courses'], ['pages', '#/learn/pages'], ['hifz', '#/learn/hifz'],
+      ['goals', '#/goals'], ['me', '#/me'], ['streak', '#/me/streak'], ['stats', '#/me/stats'], ['library', '#/me/library'],
+      ['level', '#/me/level'], ['badges', '#/me/badges'], ['prayer', '#/me/prayer'], ['room', '#/me/room'], ['wardrobe', '#/me/wardrobe'],
+      ['settings', '#/me/settings'], ['widgets', '#/me/widgets'], ['ranks', '#/ranks', 9000], ['news', '#/news'], ['notifications', '#/notifications'],
+      ['hadith', '#/hadith/5913', 8000], ['hadithday', '#/hadith'], ['season', '#/season'], ['ramadan', '#/ramadan']]) await S(n, R(h), w);
+    await S('arbain', async () => { await run(`localStorage.setItem('courseNow', 'arbain'); dispatchEvent(new Event('course-changed')); location.hash = '#/learn'`); }, 8000, true);
+    await S('clesson', R('#/learn/c/arbain/a1/1'), 10000, true);
+    await run(`localStorage.setItem('courseNow', 'memorise'); dispatchEvent(new Event('course-changed'))`);
+    await S('lesson', R('#/learn/1'), 10000, true);
+    await S('tasbih', R('#/me/tasbih'), 8000, true);
+    await S('adhkar', R('#/me/du:wake'), 8000, true);
+    await S('listen', async () => { await run(`location.hash = '#/s/67'`); await sleep(9000); hook('qa:play67')(); }, 16000, true);
+    await S('studio', R('#/reel/112/1-4'), 35000, true);
   }
   await run(`localStorage.setItem('uiLang', 'en')`); await sleep(9000);
   shq('adb shell am broadcast -a com.android.systemui.demo -e command exit');

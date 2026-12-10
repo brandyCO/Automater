@@ -9,10 +9,10 @@ try {
     const uid = '11111111-1111-4111-8111-111111111111';
     const b64 = (o: unknown) => btoa(JSON.stringify(o)).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
     const jwt = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: uid, role: 'authenticated', exp: 4102444800, aud: 'authenticated' })}.x`;
-    const user = { id: uid, aud: 'authenticated', role: 'authenticated', email: 'qa@example.com', app_metadata: { provider: 'google' }, user_metadata: { full_name: 'Amina Test' }, created_at: '2026-11-01T00:00:00Z' };
+    const user = { id: uid, aud: 'authenticated', role: 'authenticated', email: 'qa@example.com', app_metadata: { provider: 'google' }, user_metadata: { full_name: 'Ahmad' }, created_at: '2026-11-01T00:00:00Z' };
     if (!localStorage.getItem(KEY)) localStorage.setItem(KEY, JSON.stringify({ access_token: jwt, refresh_token: 'r', expires_at: 4102444800, expires_in: 99999999, token_type: 'bearer', user }));
     const day = new Date().toISOString().slice(0, 10);
-    const me = { name: 'Amina Test', score: 340, me: true, pid: 'p1', xp: 2900, tier: 2, avatar: 1, frame: 0 };
+    const me = { name: 'Ahmad', score: 340, me: true, pid: 'p1', xp: 2900, tier: 2, avatar: 1, frame: 0 };
     const rival = { name: 'Yusuf Abdullah-Rahman', score: 365, me: false, pid: 'p2', xp: 3100, tier: 2, avatar: 3, frame: 0 };
     const names = ['Fatima Az-Zahra', 'Omar', 'Khadija Bint Khuwaylid', 'Ibrahim', 'Maryam', 'Hamza', 'Zaynab', 'Bilal', 'Aisha', 'Salman', 'Ruqayya', 'Anas'];
     const rows = [rival, ...names.map((n, i) => ({ name: n, score: 600 - i * 45, me: false, pid: `p${i + 3}`, xp: 4000 - i * 200, tier: 2, avatar: (i % 8) + 1, frame: 0 })), me]
