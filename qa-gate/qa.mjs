@@ -149,6 +149,8 @@ async function step(name, kind, act, o = {}) {
   const p1 = await run('performance.now()'), from = p0 != null && p1 != null ? Math.max(p0, p1 - 80) : p0;
   const ui = await waitUi(t0, o.uiWait ?? 3000);
   const show = p0 != null ? await run(`(() => { const h = (window.__calls || []).find((c) => c[2] >= ${p0} && ((c[0] === 'NativeUi' && c[1] === 'show') || (c[0] === 'Moment' && c[1] === 'play'))); return h ? Math.max(1, Math.round(h[2] - ${from})) : 0; })()`) : 0;
+  // A main tab tap must land on that tab (12 Dec, run 140: the native bar went away and tab taps hit Goals' rival card).
+  if (act.tab && act.tab !== 'read') { await sleep(600); const lh = (await run('location.hash')) ?? ''; if (!new RegExp(`^#/${act.tab}`).test(lh)) { log(`!! ${name}: the ${act.tab} tap landed on ${lh || '(no page)'}: tab bar probe`); await barProbe(name); } }
   await sleep(o.wait ?? 2500);
   if (o.during) await o.during();
   let fx = {};
@@ -166,6 +168,7 @@ async function step(name, kind, act, o = {}) {
 }
 const tab = (t) => {
   const f = async () => tap(...TAB[t])();
+  f.tab = t;
   f.pre = async () => {
     let h = await run('location.hash');
     // Full pages have no tab bar (8 Dec): leave one first, or the tap lands on the page (run 136 sat on a hadith).
@@ -174,6 +177,17 @@ const tab = (t) => {
   };
   return f;
 };
+// The native thread's probe when the bar is missing (12 Dec): activity top + the page's own state at the bar's place.
+let probes = 0;
+async function barProbe(name) {
+  if (probes >= 6) return; probes++;
+  const top = shq('adb shell dumpsys activity top | head -c 300000');
+  const pg = await run(`(() => { const d = document, nav = d.querySelector('nav.tabbar'); const pts = [42, 111, 180, 249, 318].map((x) => { const e = d.elementFromPoint(x, 702); return e ? e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\\s+/).slice(0, 3).join('.') : '') : null; }); return JSON.stringify({ hash: location.hash, html: d.documentElement.className, dialogs: [...d.querySelectorAll('dialog[open]')].map((x) => String(x.id || x.className || 'dialog').slice(0, 60)), nav: nav ? nav.className : null, at702: pts, w: innerWidth, h: innerHeight, cel: d.querySelectorAll('.cel').length }); })()`);
+  const nb = shq('adb logcat -d -v time | grep -F "[nbar]" | tail -8');
+  shot(`probe-${name}`);
+  fs.appendFileSync(`${OUT}/bar-probe.txt`, `===== ${name} [at ${Math.round((Date.now() - T_START) / 1000)} s]\nPAGE ${pg}\nNBAR (last 8)\n${nb}\nACTIVITY TOP\n${top}\n\n`);
+  steps.push({ name: `${name}-landed`, phase, kind: 'check', ok: false, note: `tab tap landed elsewhere; page ${String(pg).slice(0, 200)} (bar-probe.txt, shots/probe-${name}.jpg)` }); save();
+}
 const greenBtn = (name, ymin, ymax, mode = 'green') => { const f = shot(name); const v = shq(`python3 ${new URL('.', import.meta.url).pathname}greenbtn.py ${f} ${ymin ?? 1440} ${ymax ?? 2340} ${mode}`).trim().split(' ').map(Number); return v.length === 2 && v[1] ? v : null; };
 const barsUp = () => { const f = shot('_bars'); const v = shq(`python3 -c "import numpy as n;from PIL import Image as I;a=n.asarray(I.open('${f}').convert('L'),dtype=n.float32);y=${Math.round(TAB.read?.[1] ?? 2234)};print(round(float(a[y-60:y+60,40:-40].std()),1))"`); return Number(v) > 15; };
 const tap = (x, y) => () => { shq(`adb shell input tap ${Math.round(x)} ${Math.round(y)}`); return { x: Math.round(x), y: Math.round(y) }; };
@@ -433,6 +447,8 @@ async function layoutCheck(name, w0) {
 const FLAGS = { onboarded: '1', guideSeen: '1', tourSeen: '1', seasonTeaser: '1', mushafAsked: '1', mushafHint: '1', welcomed: '1', welcomeSeen: '1', obDone: '1',
   whyHere: '[]', comebackSeen: '9999-12-31', appCheck: '1', qaFake: '1', liteMode: 'off', courseNow: 'arbain' };
 const logcat = spawn('sh', ['-c', `adb logcat -c; adb logcat -v time NativeUiCheck:W AndroidRuntime:E DEBUG:F *:S > ${OUT}/logcat.txt`]);
+// The native thread's bar/Goals lines, kept as they come (the phone's log ring wraps in a long run).
+const natLines = spawn('sh', ['-c', `sleep 2; adb logcat -v time | grep --line-buffered -E "\\[nbar\\]|\\[kit\\] goals slow|\\[goals\\] card|native screen slow" > ${OUT}/native-lines.txt`]);
 
 phase = 'setup';
 for (const s of ['system show_touches 1', 'global window_animation_scale 1', 'global transition_animation_scale 1', 'global animator_duration_scale 1', 'global hide_error_dialogs 1']) shq(`adb shell settings put ${s}`);
@@ -1459,6 +1475,9 @@ if (ONLY.includes(phase) && !over()) {
   const n = bad.split('\n').filter(Boolean).length; phase = 'console';
   steps.push({ name: 'console-no-page-errors', phase, kind: 'check', ok: n === 0, note: n ? `${n} page errors (page-errors.txt): ${bad.split('\n')[0].slice(0, 160)}` : 'no uncaught page errors or bad selectors in the log' }); save();
   log(`${n ? 'FAIL' : 'PASS'} console console-no-page-errors: ${n} lines`); }
+// The phone's own bar and Goals lines for the native thread (12 Dec round 3): [nbar], [kit] goals slow, [goals] card.
+{ const nb = fs.existsSync(`${OUT}/native-lines.txt`) ? fs.readFileSync(`${OUT}/native-lines.txt`, 'utf8') : '';
+  log(`native lines ([nbar], goals slow, card times): ${nb.split('\n').filter(Boolean).length} (native-lines.txt)`); }
 // 10b. The phone's text size at 130% (12 Dec batch: kit text follows it): Goals, Learn, a lesson, Me, the Read bars.
 phase = 'fontscale';
 if (ONLY.includes(phase) && !over()) {
@@ -1506,7 +1525,7 @@ if (ONLY.includes(phase) && !over()) {
   fs.writeFileSync(`${OUT}/perf.json`, JSON.stringify({ current: cur, baseline: base, next }, null, 1));
 }
 fs.writeFileSync(`${OUT}/logcat-full.txt`, shq('adb logcat -d -v time | grep -iE "AndroidRuntime|FATAL|NativeUi|Moment|Stage|chromium" | tail -800'));
-logcat.kill();
+logcat.kill(); try { natLines.kill(); } catch { /* gone */ }
 save();
 log('done');
 process.exit(0);
