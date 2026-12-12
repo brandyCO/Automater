@@ -1,0 +1,41 @@
+{
+ "current": {
+  "start:first-screen": 3396,
+  "screen:cold-tab-goals": 5834,
+  "screen:cold-tab-learn": 592,
+  "screen:cold-tab-ranks": 1,
+  "screen:cold-tab-me": 251,
+  "screen:cold-tab-read": 1870,
+  "screen:warm-tab-goals": 158,
+  "screen:warm-tab-learn": 96,
+  "screen:warm-tab-ranks": 1,
+  "screen:warm-tab-me": 1,
+  "screen:warm-tab-read": 1018
+ },
+ "baseline": {
+  "from": "run 126 on 730dbe6a (the build Marwan has, 8 Dec); start:first-screen and fps:lesson from runs 127/128 on 474d607d (the old build has no such number); screen times dropped 12 Dec 10:00 (tab clock changed: starts after the bar prep and after the adb tap command); re-measured on 730dbe6a in the next run",
+  "values": {
+   "start:first-screen": 3748,
+   "fps:moments": 4,
+   "fps:lesson": 5.4
+  }
+ },
+ "next": {
+  "from": "run 135 on ?",
+  "values": {
+   "start:first-screen": 3396,
+   "fps:moments": 4,
+   "fps:lesson": 5.4,
+   "screen:cold-tab-goals": 5834,
+   "screen:cold-tab-learn": 592,
+   "screen:cold-tab-ranks": 1,
+   "screen:cold-tab-me": 251,
+   "screen:cold-tab-read": 1870,
+   "screen:warm-tab-goals": 158,
+   "screen:warm-tab-learn": 96,
+   "screen:warm-tab-ranks": 1,
+   "screen:warm-tab-me": 1,
+   "screen:warm-tab-read": 1018
+  }
+ }
+}

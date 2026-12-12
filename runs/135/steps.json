@@ -1,0 +1,251 @@
+[
+ {
+  "name": "cold-start-1",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 6,
+  "attachMs": 2497,
+  "firstScreenMs": 3396,
+  "displayedMs": 1775,
+  "a": {
+   "frames": 415,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 233,
+   "blank": "288 frames, first at +233 ms"
+  }
+ },
+ {
+  "name": "cold-start-2",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 6,
+  "attachMs": 1833,
+  "firstScreenMs": 3387,
+  "displayedMs": 1654,
+  "a": {
+   "frames": 415,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 500,
+   "blank": "281 frames, first at +500 ms"
+  }
+ },
+ {
+  "name": "cold-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 6148,
+  "showMs": 5834,
+  "alive": true,
+  "a": {
+   "frames": 438,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 6467,
+   "settleMs": 1433,
+   "blank": "144 frames, first at +1433 ms"
+  }
+ },
+ {
+  "name": "cold-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 6778,
+  "showMs": 592,
+  "alive": true,
+  "a": {
+   "frames": 1103,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cold-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 56162,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 2118,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5233
+  }
+ },
+ {
+  "name": "cold-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 2893,
+  "showMs": 251,
+  "alive": true,
+  "a": {
+   "frames": 367,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1767
+  }
+ },
+ {
+  "name": "cold-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 1870,
+  "alive": true,
+  "a": {
+   "frames": 460,
+   "finger": true,
+   "reactMs": 4000,
+   "switchMs": null,
+   "settleMs": 4067
+  }
+ },
+ {
+  "name": "warm-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1041,
+  "showMs": 158,
+  "alive": true,
+  "a": {
+   "frames": 240,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1533,
+   "settleMs": 1967
+  }
+ },
+ {
+  "name": "warm-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1693,
+  "showMs": 96,
+  "alive": true,
+  "a": {
+   "frames": 216,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1194,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 199,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1641,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 216,
+   "finger": true,
+   "reactMs": 633,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 1018,
+  "alive": true,
+  "a": {
+   "frames": 224,
+   "finger": true,
+   "reactMs": 3000,
+   "switchMs": null,
+   "settleMs": 3100,
+   "blank": "1 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "reader-no-moment-while-tapping",
+  "phase": "reader",
+  "kind": "check",
+  "ok": true,
+  "note": "a reward moment played during the taps: ........."
+ },
+ {
+  "name": "reader-bars-together",
+  "phase": "reader",
+  "kind": "check",
+  "ok": true,
+  "note": "first tap toggles both: true; per shot top/bottom: AA BB AA AA BB BB BB AA BB"
+ },
+ {
+  "name": "reader-bars-together-playing",
+  "phase": "reader",
+  "kind": "check",
+  "ok": true,
+  "note": "listening: first tap toggles both: true; per shot top/bottom: AA BB AA BB AA"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "budget-start-first-screen",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "3396 ms vs baseline 3748 (run 126 on 730dbe6a (the build Marwan has, 8 Dec); start:first-screen and fps:lesson from runs 127/128 on 474d607d (the old build has no such number); screen times dropped 12 Dec 10:00 (tab clock changed: starts after the bar prep and after the adb tap command); re-measured on 730dbe6a in the next run)"
+ }
+]
