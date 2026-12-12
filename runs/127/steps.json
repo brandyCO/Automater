@@ -1,0 +1,570 @@
+[
+ {
+  "name": "cold-start-1",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 6,
+  "attachMs": 1841,
+  "firstScreenMs": 3721,
+  "displayedMs": 1799,
+  "a": {
+   "frames": 399,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5533,
+   "blank": "137 frames, first at +67 ms"
+  }
+ },
+ {
+  "name": "cold-start-2",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 6,
+  "attachMs": 2023,
+  "firstScreenMs": 3748,
+  "displayedMs": 1585,
+  "a": {
+   "frames": 397,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5700,
+   "blank": "133 frames, first at +200 ms"
+  }
+ },
+ {
+  "name": "cold-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 354,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cold-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 348,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cold-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 3517,
+  "showMs": 2700,
+  "alive": true,
+  "a": {
+   "frames": 249,
+   "finger": true,
+   "reactMs": 400,
+   "switchMs": 1333,
+   "settleMs": 1733,
+   "blank": "12 frames, first at +933 ms"
+  }
+ },
+ {
+  "name": "cold-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1198,
+  "showMs": 808,
+  "alive": true,
+  "a": {
+   "frames": 175,
+   "finger": true,
+   "reactMs": 367,
+   "switchMs": 367,
+   "settleMs": 1033
+  }
+ },
+ {
+  "name": "cold-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 3109,
+  "alive": true,
+  "a": {
+   "frames": 674,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 2233,
+   "blank": "3 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "warm-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 3151,
+  "showMs": 2538,
+  "alive": true,
+  "a": {
+   "frames": 230,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 100,
+   "settleMs": 1500
+  }
+ },
+ {
+  "name": "warm-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2002,
+  "showMs": 1467,
+  "alive": true,
+  "a": {
+   "frames": 192,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1723,
+  "showMs": 1051,
+  "alive": true,
+  "a": {
+   "frames": 190,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 2935,
+  "showMs": 2124,
+  "alive": true,
+  "a": {
+   "frames": 224,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 1853,
+  "alive": true,
+  "a": {
+   "frames": 166,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1867
+  }
+ },
+ {
+  "name": "goals-open",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 3483,
+  "showMs": 2543,
+  "alive": true,
+  "a": {
+   "frames": 257,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1600,
+   "settleMs": 1600,
+   "blank": "2 frames, first at +1533 ms",
+   "dark": "dark flash at +1533 ms"
+  }
+ },
+ {
+  "name": "goals-top-read",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 466,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1894,
+  "uiMs": 0,
+  "showMs": 2005,
+  "alive": true,
+  "a": {
+   "frames": 157,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1933,
+   "blank": "10 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "goals-read-goes",
+  "phase": "goals",
+  "kind": "check",
+  "ok": true,
+  "note": "read: #/goals -> #/s/1/1 [NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update ]"
+ },
+ {
+  "name": "goals-read-back",
+  "phase": "goals",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1122,
+  "showMs": 237,
+  "alive": true,
+  "a": {
+   "frames": 166,
+   "reactMs": 0,
+   "switchMs": 333,
+   "settleMs": 433
+  }
+ },
+ {
+  "name": "goals-read-back-to-goals",
+  "phase": "goals",
+  "kind": "check",
+  "ok": true,
+  "note": "read + back -> #/goals"
+ },
+ {
+  "name": "goals-top-go",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 495,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-open",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1533,
+  "showMs": 916,
+  "alive": true,
+  "a": {
+   "frames": 191,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-tab-friends",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 362,
+  "y": 361,
+  "uiMs": 743,
+  "showMs": 0,
+  "alive": true,
+  "text": "Friends",
+  "a": {
+   "frames": 136,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-tab-global",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 565,
+  "y": 361,
+  "uiMs": 1180,
+  "showMs": 0,
+  "alive": true,
+  "text": "Global",
+  "a": {
+   "frames": 88,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-tab-boards",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 231,
+  "y": 817,
+  "uiMs": 958,
+  "showMs": 0,
+  "alive": true,
+  "text": "Boards",
+  "a": {
+   "frames": 92,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-tab-league",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 149,
+  "y": 365,
+  "uiMs": 1121,
+  "showMs": 0,
+  "alive": true,
+  "text": "League",
+  "a": {
+   "frames": 175,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-own-row",
+  "phase": "ranks",
+  "kind": "missing",
+  "want": [
+   "Amina"
+  ]
+ },
+ {
+  "name": "ranks-own-back",
+  "phase": "ranks",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 775,
+  "alive": true,
+  "a": {
+   "frames": 401,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2467,
+   "blank": "14 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "me-open",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 3897,
+  "showMs": 2276,
+  "alive": true,
+  "a": {
+   "frames": 254,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 67,
+   "settleMs": 1500
+  }
+ },
+ {
+  "name": "me-room",
+  "phase": "me",
+  "kind": "missing",
+  "want": [
+   "Room",
+   "room"
+  ]
+ },
+ {
+  "name": "me-wardrobe",
+  "phase": "me",
+  "kind": "missing",
+  "want": [
+   "Wardrobe",
+   "wardrobe",
+   "Outfits"
+  ]
+ },
+ {
+  "name": "shop-open",
+  "phase": "shop",
+  "kind": "missing",
+  "want": [
+   "Shop",
+   "shop"
+  ]
+ },
+ {
+  "name": "back-sheet",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "Goals -> duel sheet -> back -> #/me"
+ },
+ {
+  "name": "back-tasbih-open",
+  "phase": "back",
+  "kind": "missing",
+  "want": [
+   "Count",
+   "COUNT"
+  ]
+ },
+ {
+  "name": "back-pushed",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "Me -> streak screen -> back -> #/me"
+ },
+ {
+  "name": "back-from-ranks-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "ranks + back -> #/me (expected the home tab)"
+ },
+ {
+  "name": "back-from-me-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "me + back -> #/me (expected the home tab)"
+ },
+ {
+  "name": "back-from-learn-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "learn + back -> #/me (expected the home tab)"
+ },
+ {
+  "name": "back-from-goals-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "goals + back -> #/me (expected the home tab)"
+ },
+ {
+  "name": "back-no-walk-through-tabs",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "5 tab switches + back -> #/me"
+ },
+ {
+  "name": "back-home-first-stays",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "home + 1 back -> focus mCurrentFocus=Window{becc0d1 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity} (one back must never leave)"
+ },
+ {
+  "name": "back-home-says-again",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "\"Press back again to exit\" after the first back"
+ },
+ {
+  "name": "back-home-second-leaves",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "home + back + back -> focus mCurrentFocus=Window{46d96f4 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
