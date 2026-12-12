@@ -604,7 +604,7 @@ if (!ONLY.length || ONLY.includes(phase)) {
     // TikTok rule (074f3336, Marwan 8 Dec): on home the first back stays and says "Press back again to exit"; a second
     // back within 2.5 s puts the app away. Wait 3 s first so an earlier back does not count as the first press.
     await sleep(3000);
-    shq('adb shell input keyevent KEYCODE_BACK'); await sleep(700);
+    shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1400); // the note slides in over ~1 s at 6x (run 127 shot at 0.7 s was too early)
     const f1 = focus(), s1 = shot('back-home-1');
     shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1500);
     const f2 = focus(), w1 = ocr('back-home-1', s1);
