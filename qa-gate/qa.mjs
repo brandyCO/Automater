@@ -231,6 +231,8 @@ async function lessonRun(p) {
     if (p === 'fin' && !/learn\/c\/[^/]+\/[^/]+\/\d/.test((await run('location.hash')) ?? '')) { log(`fin: the lesson page left at step ${k} -> ${await run('location.hash')}`); break; }
     const words = ocr(`${p}-${k}`);
     const all = words.map((w) => w.t).join(' ');
+    // 'fin': kinds the rig can't answer by taps yet (matching pairs, order...) move on through the run's own continueRead.
+    if (p === 'fin' && !/Great!|Well done|Excellent!|Good guess|solution/i.test(all)) { const kd = await run(`(() => { const r = window.__qaRun, c = r && r.card; return c ? c.k : ''; })()`); if (kd && !/^(choice|read)$/.test(kd)) { log(`fin ${k}: ${kd} card moved on by the rig`); await run('window.__qaRun.continueRead()'); await sleep(2500); continue; } }
     // Marwan 7 Dec: progress bar, character and question stay put; a long hadith scrolls on its own, the options on their own.
     // The lesson's intro (goal, the character's lines) and any coachmark: their Continue (OCR misses white on green).
     if (/Goal|questions in this|This is your path|This card shows/i.test(all) && !find(words, 'Check', { ymin: 1500 })) {
@@ -678,7 +680,8 @@ await picker('path-memorise-picker', false);
 // 5de1b200: the Memorise path's START bubble opens the current step's "Start lesson" card, like its coin.
 if (!ONLY.length || ONLY.includes(phase)) { const w = ocr('path-memorise-start-find'), b = find(w, 'START', { ymin: 300, ymax: 1700 });
   if (b) { const h0 = await run('location.hash'); await step('path-memorise-start', 'tap', tap(b[0], b[1]), { wait: 3000 }); const w2 = ocr('path-memorise-start-after'), h1 = await run('location.hash');
-    const ok = h1 !== h0 || /lesson/i.test(w2.map((z) => z.t).join(' ')) && !!(find(w2, 'LESSON') || find(w2, 'lesson') || find(w2, 'Lesson'));
+    // The step's card ("Ayah 1 ... Meaning, listen, repeat ... START LESSON"; OCR misses the white-on-green button text).
+    const ok = h1 !== h0 || !!(find(w2, 'Meaning,', { ymin: 1300 }) || find(w2, 'Meaning', { ymin: 1300 }) || find(w2, 'LESSON', { ymin: 1300 }));
     check('path-memorise-start-bubble-opens', ok, `START bubble at ${b[0]},${b[1]}: ${h0} -> ${h1}; ${ok ? 'the Start lesson card / step opened' : 'nothing opened'}`);
     if (h1 !== h0) { shq('adb shell input keyevent KEYCODE_BACK'); await sleep(2000); } else if (ok) { shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1500); } }
   else steps.push({ name: 'path-memorise-start', phase, kind: 'missing', want: ['START'] }); }
