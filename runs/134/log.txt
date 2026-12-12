@@ -1,0 +1,30 @@
+[0:14] origin https://localhost
+[0:35] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:25] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:26] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[1:45] cold-start-1: first screen - ms (app's own clock), first frame 1491 ms (Android Displayed), CDP attach 2195 ms
+[2:07] cold-start-2: first screen - ms (app's own clock), first frame 1613 ms (Android Displayed), CDP attach 2261 ms
+[2:21] cold cold-tab-goals: ui - ms, show - ms
+[2:23] (reader bars hidden before the learn tab: page tap to show them)
+[2:32] cold cold-tab-learn: ui 399 ms, show 63 ms
+[2:41] cold cold-tab-ranks: ui 1441 ms, show 1 ms
+[2:51] cold cold-tab-me: ui 1565 ms, show 44 ms
+[3:30] cold cold-tab-read: ui - ms, show 217 ms
+[3:32] (reader bars hidden before the goals tab: page tap to show them)
+[3:41] cold warm-tab-goals: ui 1397 ms, show 154 ms
+[3:50] cold warm-tab-learn: ui 943 ms, show 1 ms
+[4:00] cold warm-tab-ranks: ui 1092 ms, show 74 ms
+[4:09] cold warm-tab-me: ui 1068 ms, show 65 ms
+[4:21] cold warm-tab-read: ui - ms, show 298 ms
+[4:38] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[4:38] PASS console console-no-page-errors: 0 lines
+[4:38] budget screen:cold-tab-learn: 63 (no baseline yet: this run sets it)
+[4:38] budget screen:cold-tab-ranks: 1 (no baseline yet: this run sets it)
+[4:38] budget screen:cold-tab-me: 44 (no baseline yet: this run sets it)
+[4:38] budget screen:cold-tab-read: 217 (no baseline yet: this run sets it)
+[4:38] budget screen:warm-tab-goals: 154 (no baseline yet: this run sets it)
+[4:38] budget screen:warm-tab-learn: 1 (no baseline yet: this run sets it)
+[4:38] budget screen:warm-tab-ranks: 74 (no baseline yet: this run sets it)
+[4:38] budget screen:warm-tab-me: 65 (no baseline yet: this run sets it)
+[4:38] budget screen:warm-tab-read: 298 (no baseline yet: this run sets it)
+[4:38] done
