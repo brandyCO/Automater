@@ -82,7 +82,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Drive the app on the emulator
         # the runner's own emulator shutdown can hang 40+ min after the driver is done: cap the step (later steps still run)
-        timeout-minutes: 70
+        timeout-minutes: 85
         uses: reactivecircus/android-emulator-runner@v2
         env:
           QA_ONLY: ${{ steps.t.outputs.only }}

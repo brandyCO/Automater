@@ -19,7 +19,7 @@ const sh = (c, t = 90000) => execSync(c, { encoding: 'utf8', stdio: ['ignore', '
 const shq = (c, t) => { try { return sh(c, t); } catch { return ''; } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let logged = 0;
-const log = (s) => { if ((logged += String(s).length) > 20e6) return; fs.appendFileSync(`${OUT}/log.txt`, `${s}\n`); try { console.log(s); } catch { /* stdout gone */ } };
+const log = (s) => { if ((logged += String(s).length) > 20e6) return; fs.appendFileSync(`${OUT}/log.txt`, `[${Math.floor((Date.now() - T_START) / 60000)}:${String(Math.floor((Date.now() - T_START) / 1000) % 60).padStart(2, '0')}] ${s}\n`); try { console.log(s); } catch { /* stdout gone */ } };
 process.stdout.on('error', () => {}); process.stderr.on('error', () => {});
 const steps = [];
 let phase = '', cur = '';
@@ -161,7 +161,7 @@ async function step(name, kind, act, o = {}) {
 }
 const tab = (t) => async () => {
   const h = await run('location.hash');
-  if (/^#\/s\//.test(h ?? '') && !barsUp()) { log(`(reader bars hidden before the ${t} tab: page tap to show them)`); shq('adb shell input tap 540 1250'); await sleep(1800); }
+  if (/^#\/s\/|^#\/?$|^#\/read|^$/.test(h ?? '') && !barsUp()) { log(`(reader bars hidden before the ${t} tab: page tap to show them)`); shq('adb shell input tap 540 1250'); await sleep(1800); }
   return tap(...TAB[t])();
 };
 const greenBtn = (name, ymin, ymax, mode = 'green') => { const f = shot(name); const v = shq(`python3 ${new URL('.', import.meta.url).pathname}greenbtn.py ${f} ${ymin ?? 1440} ${ymax ?? 2340} ${mode}`).trim().split(' ').map(Number); return v.length === 2 && v[1] ? v : null; };
@@ -758,7 +758,7 @@ async function hadithRun(t, o = {}) {
     // Copy -> "Copied".
     if (!find(w, 'Copy', { ymin: 300 })) w = await actFind(`${t}-actions-3`, ['Copy']);
     const cp = find(w, 'Copy', { ymin: 300 });
-    if (cp) { await step(`${t}-copy`, 'tap', tap(...cp), { wait: 300, uiWait: 1200 }); const wc = ocr(`${t}-copy-toast`); check(`${t}-copy-works`, !!find(wc, 'Copied'), 'Copy -> "Copied"'); }
+    if (cp) { await step(`${t}-copy`, 'tap', tap(...cp), { wait: 300, uiWait: 1200 }); const wc = ocr(`${t}-copy-toast`); check(`${t}-copy-works`, !!find(wc, 'Copied'), 'Copy -> "Copied"'); if (find(wc, 'Copied')) await noteContinue(`${t}-copy-close`); /* else the next tap only closes the note (run 132) */ }
     else check(`${t}-copy-works`, false, 'no Copy button on the hadith page');
     // The Arabic original opens under its row.
     for (let i = 0; i < 4; i++) {
