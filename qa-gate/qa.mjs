@@ -353,6 +353,13 @@ async function scrollTap(name, wants, o = {}) {
   await step(name, 'tap', tap(...at), o); steps[steps.length - 1].text = String(wants); save(); return true;
 }
 // A note's Continue (white on teal: OCR misses it): by words, else by the colour of the button.
+async function pathCoach(name) {
+  const w = ocr(name);
+  if (!(w.some((z) => /^path/i.test(z.t)) && w.some((z) => /glowing|coin/i.test(z.t)))) return false;
+  const at = find(w, 'CONTINUE', { ymin: 900 }) || greenBtn(`${name}-btn`, 900, 2100, 'green');
+  if (!at) return false;
+  await step(`${name}-continue`, 'tap', tap(...at), { wait: 1500 }); return true;
+}
 async function noteContinue(name) {
   if (ONLY.length && !ONLY.includes(phase)) return false;
   const w = ocr(name), at = find(w, 'CONTINUE', { ymin: 1500 }) || find(w, 'Continue', { ymin: 1500 }) || greenBtn(`${name}-btn`, 1900, 2340, 'accent');
@@ -632,7 +639,7 @@ if (!ONLY.length || ONLY.includes(phase)) {
 phase = 'path';
 await step('path-open', 'tap', tab('learn'));
 // The first-open path coachmark ("This is your path ... CONTINUE"): note it, then dismiss it.
-if (!ONLY.length || ONLY.includes(phase)) { await sleep(1500); const w = ocr('path-coach'); if (find(w, 'path') && find(w, 'CONTINUE')) { shot('path-coachmark'); await tapText('path-coach-continue', ['CONTINUE']); await sleep(1500); const w2 = ocr('path-coach-after'); if (find(w2, 'path') && find(w2, 'CONTINUE')) await tapText('path-coach-continue-2', ['CONTINUE']); } }
+if (!ONLY.length || ONLY.includes(phase)) { await sleep(1500); if (await pathCoach('path-coach')) { shot('path-coachmark-after'); } const w = ocr('path-coach-old'); if (find(w, 'path') && find(w, 'CONTINUE')) { shot('path-coachmark'); await tapText('path-coach-continue', ['CONTINUE']); await sleep(1500); const w2 = ocr('path-coach-after'); if (find(w2, 'path') && find(w2, 'CONTINUE')) await tapText('path-coach-continue-2', ['CONTINUE']); } }
 await step('path-scroll', 'swipe', async () => { for (let i = 0; i < 8; i++) { swipe(540, 1900, 540, 1150, 700); await sleep(1300); } for (let i = 0; i < 8; i++) { swipe(540, 1100, 540, 1850, 700); await sleep(1300); } return {}; }, { wait: 1000 });
 shot('path-top-after-scroll');
 await guidebook('path-course-guidebook');
@@ -661,7 +668,7 @@ for (let i = 0; i < 3 && (!ONLY.length || ONLY.includes(phase)); i++) {
 }
 await clearPopups('lesson-clear');
 await sleep(5000); await clearPopups('lesson-clear2');
-{ const w = ocr('lesson-coach'); if (find(w, 'path') && find(w, 'CONTINUE')) { await tapText('lesson-coach-continue', ['CONTINUE']); await sleep(1500); } }
+await pathCoach('lesson-coach'); await pathCoach('lesson-coach-2');
 if (await tapText('lesson-open', ['START', 'Start'])) await lessonRun('lesson');
 // A long hadith (Arba'in unit a1, hadith 2, Jibril; courses thread 7 Dec): the hadith scrolls on its own, options stay.
 if (!ONLY.length || ONLY.includes(phase)) { await step('long-open', 'route', route('#/learn/c/arbain/a1/1'), { wait: 5000 }); await clearPopups('long-clear'); await lessonRun('long'); }
@@ -1483,9 +1490,10 @@ if (ONLY.includes(phase) && !over()) {
   const fpsL = med(steps.filter((x) => x.fps > 0 && x.phase === 'lesson' && /green-button/.test(x.name) && x.frames > 25).map((x) => x.fps)); // answer steps that animated (>25 frames): the others are a still sheet (native thread 12 Dec) if (fpsL) cur['fps:lesson'] = fpsL;
   phase = 'budget';
   for (const [k, v] of Object.entries(cur)) {
-    const b = base.values?.[k];
+    let b = base.values?.[k];
     if (!b) { log(`budget ${k}: ${v} (no baseline yet: this run sets it)`); continue; }
     const isFps = k.startsWith('fps:'), floor = k.startsWith('start:') ? 100 : isFps ? 1.5 : 40;
+    const b0 = b; if (k.startsWith('screen:')) b = Math.max(b, 80); // the tab clock resolves ~80 ms (from the adb command's return)
     const bad = isFps ? v < b * 0.9 && b - v > floor : v > b * 1.1 && v - b > floor;
     steps.push({ name: `budget-${k.replace(/[:]/g, '-')}`, phase, kind: 'check', ok: !bad, note: `${v}${isFps ? ' fps' : ' ms'} vs baseline ${b} (${base.from ?? '?'})` }); save();
     log(`${bad ? 'FAIL' : 'PASS'} budget ${k}: ${v} vs ${b}`);
