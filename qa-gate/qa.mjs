@@ -695,7 +695,10 @@ for (let i = 0; i < 5; i++) if (!(await pathCoach(`lesson-coach-${i}`))) break;
 // The current coin opens the lesson (its START bubble is only a label, and the coin carries the hero move to the
 // lesson header); the pinned START LESSON card is the fallback (run 147 tapped the bubble and nothing opened).
 { const w = ocr('lesson-open-find'), b = find(w, 'START', { ymin: 300, ymax: 1700 }); let opened = false;
-  if (b) { const cy = b[1] + 190; await step('lesson-open', 'tap', tap(b[0], cy), { wait: 4000 }); for (let i = 0; i < 12 && !opened; i++) { opened = /learn\/c\/[^/]+\/[^/]+\/\d/.test((await run('location.hash')) ?? ''); if (!opened) await sleep(1000); } log(`lesson: coin tap at ${b[0]},${cy} -> ${await run('location.hash')}`); }
+  // 5de1b200: the START bubble opens the step like its coin (Duolingo way, with the hero move): tap the bubble first.
+  const inLesson = async () => { for (let i = 0; i < 12; i++) { if (/learn\/c\/[^/]+\/[^/]+\/\d/.test((await run('location.hash')) ?? '')) return true; await sleep(1000); } return false; };
+  if (b) { await step('lesson-open', 'tap', tap(b[0], b[1]), { wait: 4000 }); opened = await inLesson(); check('lesson-start-bubble-opens', opened, `START bubble tap at ${b[0]},${b[1]} -> ${await run('location.hash')}`); }
+  if (b && !opened) { const cy = b[1] + 190; await step('lesson-open-coin', 'tap', tap(b[0], cy), { wait: 4000 }); opened = await inLesson(); log(`lesson: coin tap at ${b[0]},${cy} -> ${await run('location.hash')}`); }
   if (!opened) opened = !!(await tapText('lesson-open-card', ['LESSON', 'Lesson']));
   if (opened) await lessonRun('lesson'); }
 // A long hadith (Arba'in unit a1, hadith 2, Jibril; courses thread 7 Dec): the hadith scrolls on its own, options stay.
