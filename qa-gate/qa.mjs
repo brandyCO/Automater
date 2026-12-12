@@ -133,6 +133,10 @@ async function step(name, kind, act, o = {}) {
   unblock();
   const r = recStart(name);
   await sleep(1600);
+  // Moments: frames the app drew while it played (dumpsys gfxinfo), for the fps budget (12 Dec).
+  const gfx = (/moment|chest|harvest|medal|streak|^pu-|powerup/i.test(name) && !/close|continue|clear|open|goals|back|reopen|before/i.test(name)) || (phase === 'lesson' && /green-button|-check$/.test(name));
+  if (gfx) shq(`adb shell dumpsys gfxinfo ${PKG} reset`);
+  const tg = Date.now();
   await run('globalThis.__uiAt = 0');
   const p0 = await run('performance.now()');
   const t0 = Date.now();
@@ -142,12 +146,18 @@ async function step(name, kind, act, o = {}) {
   const show = p0 != null ? await run(`(() => { const h = (window.__calls || []).find((c) => c[2] >= ${p0} && ((c[0] === 'NativeUi' && c[1] === 'show') || (c[0] === 'Moment' && c[1] === 'play'))); return h ? Math.round(h[2] - ${p0}) : 0; })()`) : 0;
   await sleep(o.wait ?? 2500);
   if (o.during) await o.during();
+  let fx = {};
+  if (gfx) {
+    const g = shq(`adb shell dumpsys gfxinfo ${PKG}`), num = (re) => Number((re.exec(g) || [])[1] ?? NaN);
+    const fr = num(/Total frames rendered: (\d+)/), sec = (Date.now() - tg) / 1000;
+    if (fr > 0) fx = { frames: fr, fps: Math.round((fr / sec) * 10) / 10, jankPct: num(/Janky frames: \d+ \(([\d.]+)%\)/), p50: num(/50th percentile: (\d+)ms/), p90: num(/90th percentile: (\d+)ms/) };
+  }
   await recStop(r);
   if (o.shot !== false) shot(name);
   const ok = await checkAlive(name);
-  steps.push({ name, phase, kind, rate, ...info, uiMs: ui, showMs: show, alive: ok });
+  steps.push({ name, phase, kind, rate, ...info, uiMs: ui, showMs: show, alive: ok, ...fx });
   save();
-  log(`${phase} ${name}: ui ${ui || '-'} ms, show ${show || '-'} ms${ok ? '' : ' CRASH'}`);
+  log(`${phase} ${name}: ui ${ui || '-'} ms, show ${show || '-'} ms${fx.fps ? `, ${fx.fps} fps (${fx.frames} frames, jank ${fx.jankPct}%)` : ''}${ok ? '' : ' CRASH'}`);
 }
 const tab = (t) => async () => {
   const h = await run('location.hash');
@@ -465,7 +475,11 @@ for (const k of [1, 2]) {
   const t0 = Date.now(); await attach(rate); const att = Date.now() - t0;
   await run(HOOK);
   await sleep(9000); unblock(); await recStop(r); shot(cur);
-  steps.push({ name: cur, phase, kind: 'launch', rate, attachMs: att }); save();
+  const first = await run(`(() => { try { const l = JSON.parse(localStorage.getItem('perfLog') || '[]').filter((e) => /first screen/i.test(e.name) && e.at >= performance.timeOrigin - 2000); return l.length ? l[l.length - 1].ms : 0; } catch { return 0; } })()`);
+  const disp = (/Displayed [^ ]*ayahstudio[^ ]*: \+(?:(\d+)s)?(\d+)ms/.exec(shq('adb logcat -d -v brief ActivityTaskManager:I *:S | grep Displayed | tail -1')) || []);
+  const displayedMs = disp.length ? (Number(disp[1] || 0) * 1000 + Number(disp[2])) : 0;
+  log(`${cur}: first screen ${first || '-'} ms (app's own clock), first frame ${displayedMs || '-'} ms (Android Displayed), CDP attach ${att} ms`);
+  steps.push({ name: cur, phase, kind: 'launch', rate, attachMs: att, firstScreenMs: first || 0, displayedMs }); save();
 }
 const ORDER = ['goals', 'learn', 'ranks', 'me', 'read'];
 for (const t of ORDER) await step(`cold-tab-${t}`, 'tap', tab(t));
@@ -1362,6 +1376,22 @@ if (ONLY.includes(phase)) {
   await step('rg-moment-away', 'hook', hook('moment:medal'), { wait: 800 });
   await step('rg-moment-away-route', 'route', route('#/ranks'), { wait: 4000 }); shot('rg-moment-away-ranks');
   await noteContinue('rg-moment-away-close');
+  // R6 (12 Dec batch): the native picture cap + onTrimMemory: pictures repaint after the app comes back from the background.
+  shq('adb shell input keyevent KEYCODE_HOME'); await sleep(3000);
+  for (const lv of ['RUNNING_CRITICAL', 'COMPLETE']) shq(`adb shell am send-trim-memory ${PKG} ${lv}`);
+  await sleep(3000); shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`); await sleep(4000);
+  for (const t of ['goals', 'me', 'ranks', 'learn']) {
+    await step(`rg-trim-${t}`, 'tap', tab(t), { wait: 3000 });
+    const c = std(`${OUT}/shots/rg-trim-${t}.png`); check(`rg-trim-${t}-repaints`, c > 8, `after trim memory + back: ${t} page contrast ${c}`);
+  }
+  // R7 (12 Dec batch, dc5a9832): a Ranks write made offline is kept on the phone and sent when the connection is back.
+  shq('adb shell cmd connectivity airplane-mode enable'); shq('adb shell svc wifi disable'); shq('adb shell svc data disable'); await sleep(5000);
+  await run(`globalThis.__check && globalThis.__check.run('qa:rank-flag')`); await sleep(4000);
+  const q1 = (await run(`localStorage.getItem('rankOutbox') || ''`)) ?? '';
+  shq('adb shell cmd connectivity airplane-mode disable'); shq('adb shell svc wifi enable'); shq('adb shell svc data enable'); await sleep(25000);
+  const q2 = (await run(`localStorage.getItem('rankOutbox') || ''`)) ?? '', refused = await run(`window.__qaRefused || ''`);
+  check('rg-ranks-offline-kept', /flag/.test(q1), `offline flag change -> outbox ${q1.slice(0, 120) || '(empty)'}`);
+  check('rg-ranks-offline-sent', /flag/.test(q1) && !/flag/.test(q2) && !refused, `25 s after the connection came back -> outbox ${q2.slice(0, 120) || '(empty)'}${refused ? `, refused: ${refused}` : ''}`);
   // R5 (frame thread 8 Dec): the new quest rows (chest at the bar's end, hours left, hourglass, clock, +30): shots to review.
   await step('rg-quests', 'route', route('#/goals'), { wait: 3000 }); await clearPopups('rg-quests-clear');
   const q = await scrollFind('rg-quests-find', ['HOURS', 'hours', 'Hours']);
@@ -1408,6 +1438,51 @@ if (ONLY.includes(phase) && !over()) {
   const n = bad.split('\n').filter(Boolean).length; phase = 'console';
   steps.push({ name: 'console-no-page-errors', phase, kind: 'check', ok: n === 0, note: n ? `${n} page errors (page-errors.txt): ${bad.split('\n')[0].slice(0, 160)}` : 'no uncaught page errors or bad selectors in the log' }); save();
   log(`${n ? 'FAIL' : 'PASS'} console console-no-page-errors: ${n} lines`); }
+// 10b. The phone's text size at 130% (12 Dec batch: kit text follows it): Goals, Learn, a lesson, Me, the Read bars.
+phase = 'fontscale';
+if (ONLY.includes(phase) && !over()) {
+  shq('adb shell settings put system font_scale 1.3'); await sleep(1500);
+  await start(rate, 8000);
+  const cut = (w) => w.filter((z) => /…$|\.\.\.$/.test(z.t)).map((z) => z.t);
+  for (const [t, open] of [['goals', tab('goals')], ['learn', tab('learn')], ['me', tab('me')], ['read', tab('read')]]) {
+    await step(`fs13-${t}`, 'tap', open, { wait: 3000 }); await clearPopups(`fs13-${t}-clear`);
+    if (t === 'read') { shq('adb shell input tap 540 1250'); await sleep(1800); }
+    const w = ocr(`fs13-${t}`, shot(`fs13-${t}-shot`)), c = cut(w);
+    check(`fs13-${t}-no-cut-text`, !c.length, c.length ? `cut with dots: ${c.slice(0, 6).join(' | ')}` : 'no word ends in dots');
+    if (t !== 'read') { swipe(540, 1900, 540, 900); await sleep(1500); const w2 = ocr(`fs13-${t}-2`, shot(`fs13-${t}-scrolled`)), c2 = cut(w2); check(`fs13-${t}-no-cut-text-2`, !c2.length, c2.length ? `scrolled: ${c2.slice(0, 6).join(' | ')}` : 'scrolled: no word ends in dots'); }
+  }
+  await step('fs13-lesson-open', 'route', route('#/learn/c/arbain/a1/1'), { wait: 5000 }); await clearPopups('fs13-lesson-clear');
+  { const w = ocr('fs13-lesson', shot('fs13-lesson')), c = cut(w); check('fs13-lesson-no-cut-text', !c.length, c.length ? `cut with dots: ${c.slice(0, 6).join(' | ')}` : 'no word ends in dots'); }
+  shq('adb shell settings put system font_scale 1.0');
+}
+
+// 11. Speed budgets (12 Dec): fail when a measure is more than 10% worse than the last green run of its phase
+// (perf-baseline.json). Cold start to first screen (the app's own clock, also sent to Sentry), tab to screen shown,
+// and moment fps median. A small floor keeps emulator noise from failing: 100 ms (start), 40 ms (screens), 1.5 fps.
+{
+  const base = (() => { try { return JSON.parse(fs.readFileSync(new URL('./perf-baseline.json', import.meta.url), 'utf8')); } catch { return {}; } })();
+  const cur = {}, med = (a) => { const b = a.filter((x) => x > 0).sort((x, y) => x - y); return b.length ? b[b.length >> 1] : 0; };
+  const st = (re) => steps.filter((x) => re.test(x.name));
+  const start = med(st(/^cold-start-\d/).map((x) => x.firstScreenMs || 0)); if (start) cur['start:first-screen'] = start;
+  for (const x of st(/^(cold|warm)-tab-/)) if (x.showMs > 0) cur[`screen:${x.name}`] = x.showMs;
+  const fps = med(steps.filter((x) => x.fps > 0 && ['moments', 'momscroll', 'powerups'].includes(x.phase)).map((x) => x.fps)); if (fps) cur['fps:moments'] = fps;
+  const fpsL = med(steps.filter((x) => x.fps > 0 && x.phase === 'lesson').map((x) => x.fps)); if (fpsL) cur['fps:lesson'] = fpsL;
+  phase = 'budget';
+  for (const [k, v] of Object.entries(cur)) {
+    const b = base.values?.[k];
+    if (!b) { log(`budget ${k}: ${v} (no baseline yet: this run sets it)`); continue; }
+    const isFps = k.startsWith('fps:'), floor = k.startsWith('start:') ? 100 : isFps ? 1.5 : 40;
+    const bad = isFps ? v < b * 0.9 && b - v > floor : v > b * 1.1 && v - b > floor;
+    steps.push({ name: `budget-${k.replace(/[:]/g, '-')}`, phase, kind: 'check', ok: !bad, note: `${v}${isFps ? ' fps' : ' ms'} vs baseline ${b} (${base.from ?? '?'})` }); save();
+    log(`${bad ? 'FAIL' : 'PASS'} budget ${k}: ${v} vs ${b}`);
+  }
+  // Next baseline: this run's values for every phase with no failed check (I commit it after review).
+  const failed = new Set(steps.filter((x) => x.kind === 'check' && !x.ok).map((x) => x.phase));
+  const ph = { 'start:': 'cold', 'screen:': 'cold', 'fps:moments': 'moments', 'fps:lesson': 'lesson' };
+  const next = { from: `run ${process.env.GITHUB_RUN_NUMBER ?? '?'} on ${process.env.APP_SHA ?? (fs.existsSync(`${OUT}/APP_COMMIT`) ? fs.readFileSync(`${OUT}/APP_COMMIT`, 'utf8').trim() : '?')}`, values: { ...(base.values ?? {}) } };
+  for (const [k, v] of Object.entries(cur)) { const p = Object.entries(ph).find(([pre]) => k.startsWith(pre))?.[1]; if (!failed.has(p)) next.values[k] = v; }
+  fs.writeFileSync(`${OUT}/perf.json`, JSON.stringify({ current: cur, baseline: base, next }, null, 1));
+}
 fs.writeFileSync(`${OUT}/logcat-full.txt`, shq('adb logcat -d -v time | grep -iE "AndroidRuntime|FATAL|NativeUi|Moment|Stage|chromium" | tail -800'));
 logcat.kill();
 save();
