@@ -1,0 +1,19 @@
+{
+ "current": {},
+ "baseline": {
+  "from": "run 126 on 730dbe6a (the build Marwan has, 8 Dec); start:first-screen and fps:lesson from runs 127/128 on 474d607d (the old build has no such number); screen times dropped 12 Dec 10:00 (tab clock changed: starts after the bar prep and after the adb tap command); re-measured on 730dbe6a in the next run",
+  "values": {
+   "start:first-screen": 3748,
+   "fps:moments": 4,
+   "fps:lesson": 5.4
+  }
+ },
+ "next": {
+  "from": "run 136 on ?",
+  "values": {
+   "start:first-screen": 3748,
+   "fps:moments": 4,
+   "fps:lesson": 5.4
+  }
+ }
+}

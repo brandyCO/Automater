@@ -1,0 +1,66 @@
+[0:08] origin https://localhost
+[0:29] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:22] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:22] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[1:49] goals goals-open: ui 17711 ms, show 15734 ms
+[3:47] goals goals-clear-later-0: ui 4896 ms, show - ms
+[5:47] goals goals-top-read: ui 5097 ms, show - ms
+[14:47] goals goals-read: ui - ms, show 1027 ms
+[14:47] goals-read: screen changed after 1016 ms
+[14:48] PASS goals goals-read-goes: read: #/goals -> #/s/1/1 [NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update ]
+[14:55] goals goals-read-back: ui 321 ms, show 180 ms
+[14:56] goals-read: Back 1 -> #/goals
+[14:56] PASS goals goals-read-back-to-goals: read + back -> #/goals
+[15:15] goals goals-top-go: ui - ms, show - ms
+[26:56] ?? goals goals-go: none of ["New ayat Go"] after scrolling
+[27:05] me me-open: ui - ms, show - ms
+[27:35] ?? me me-room: none of ["Room","room"] after scrolling
+[27:41] me me-room-route: ui 795 ms, show 341 ms
+[27:48] me me-room-back: ui 942 ms, show 278 ms
+[27:57] me me-open-w: ui - ms, show - ms
+[28:19] ?? me me-wardrobe: none of ["Wardrobe","wardrobe","Outfits"] after scrolling
+[28:26] me me-wardrobe-route: ui 643 ms, show 253 ms
+[28:33] me me-wardrobe-back: ui 838 ms, show 272 ms
+[28:42] shop me-open-2: ui - ms, show - ms
+[28:44] ?? shop shop-open: none of ["Shop","shop"] on screen (ocr/shop-open.txt)
+[28:53] shop shop-open-hook: ui 2340 ms, show 786 ms
+[29:16] shop shop-scroll: ui - ms, show - ms
+[29:34] shop shop-back-button: ui - ms, show - ms
+[29:40] shop shop-open-again: ui 394 ms, show 222 ms
+[29:49] shop shop-back-key: ui - ms, show - ms
+[29:57] back back-goals: ui 1318 ms, show 810 ms
+[30:04] back back-sheet-open: ui 456 ms, show 344 ms
+[30:18] back back-sheet-close: ui - ms, show - ms
+[30:18] FAIL back back-sheet: Goals -> duel sheet -> back -> #/hadith/8383
+[30:34] ?? back back-tasbih-open: none of ["Count","COUNT"] after scrolling
+[30:43] back back-pushed-open: ui 1640 ms, show 1038 ms
+[30:51] back back-pushed-back: ui 1426 ms, show 430 ms
+[30:51] FAIL back back-pushed: Me -> streak screen -> back -> #/hadith/8383
+[31:00] back back-from-ranks-open: ui - ms, show - ms
+[31:08] back back-from-ranks: ui 403 ms, show 150 ms
+[31:08] FAIL back back-from-ranks-home: ranks + back -> #/goals (expected the home tab)
+[31:18] back back-from-me-open: ui 1272 ms, show 1 ms
+[31:33] back back-from-me: ui - ms, show 463 ms
+[31:33] PASS back back-from-me-home: me + back -> #/s/1/1 (expected the home tab)
+[31:36] (reader bars hidden before the learn tab: page tap to show them)
+[31:44] back back-from-learn-open: ui 663 ms, show 66 ms
+[31:57] back back-from-learn: ui - ms, show 747 ms
+[31:57] PASS back back-from-learn-home: learn + back -> #/s/1/1 (expected the home tab)
+[31:59] (reader bars hidden before the goals tab: page tap to show them)
+[32:08] back back-from-goals-open: ui 799 ms, show 100 ms
+[32:20] back back-from-goals: ui - ms, show 353 ms
+[32:20] PASS back back-from-goals-home: goals + back -> #/s/1/1 (expected the home tab)
+[32:22] (reader bars hidden before the goals tab: page tap to show them)
+[32:31] back back-switch-goals: ui 1576 ms, show 177 ms
+[32:39] back back-switch-ranks: ui 1445 ms, show 201 ms
+[32:48] back back-switch-me: ui 1582 ms, show 1 ms
+[32:57] back back-switch-learn: ui 1265 ms, show 1 ms
+[33:06] back back-switch-ranks: ui 1320 ms, show 1 ms
+[33:18] back back-after-switches: ui - ms, show 549 ms
+[33:18] PASS back back-no-walk-through-tabs: 5 tab switches + back -> #/s/1/1
+[33:33] PASS back back-home-first-stays: home + 1 back -> focus mCurrentFocus=Window{d81ceca u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity} (one back must never leave)
+[33:33] PASS back back-home-says-again: "Press back again to exit" after the first back
+[33:33] FAIL back back-home-second-leaves: home + back + back -> focus mCurrentFocus=Window{d81ceca u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}
+[34:26] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[34:26] PASS console console-no-page-errors: 0 lines
+[34:26] done
