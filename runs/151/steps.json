@@ -1,0 +1,372 @@
+[
+ {
+  "name": "path-open-landed",
+  "phase": "path",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/s/1/1\",\"html\":\"calm nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0} (bar-probe.txt, shots/probe-path-open.jpg)"
+ },
+ {
+  "name": "path-open",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 221,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3700
+  }
+ },
+ {
+  "name": "path-scroll",
+  "phase": "path",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 736,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-course-guidebook",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 6,
+  "x": 855,
+  "y": 420,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 69,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 167
+  }
+ },
+ {
+  "name": "path-course-guidebook-opens",
+  "phase": "path",
+  "kind": "check",
+  "ok": false,
+  "note": "book button -> guidebook sheet"
+ },
+ {
+  "name": "path-course-guidebook-close",
+  "phase": "path",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 208,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 4833
+  }
+ },
+ {
+  "name": "path-course-picker",
+  "phase": "path",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/courses",
+  "uiMs": 1481,
+  "showMs": 418,
+  "alive": true,
+  "a": {
+   "frames": 88,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 567,
+   "blank": "12 frames, first at +167 ms"
+  }
+ },
+ {
+  "name": "path-course-picker-topics-tap",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 6,
+  "x": 328,
+  "y": 412,
+  "uiMs": 1627,
+  "showMs": 1155,
+  "alive": true,
+  "a": {
+   "frames": 116,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 133
+  }
+ },
+ {
+  "name": "path-course-picker-topics-opens",
+  "phase": "path",
+  "kind": "check",
+  "ok": true,
+  "note": "Topics row -> #/learn/c/arbain/topics"
+ },
+ {
+  "name": "path-course-picker-back",
+  "phase": "path",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 1288,
+  "showMs": 108,
+  "alive": true,
+  "a": {
+   "frames": 153,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-course-jump",
+  "phase": "path",
+  "kind": "missing",
+  "want": [
+   "Jump",
+   "JUMP"
+  ]
+ },
+ {
+  "name": "path-course-jump-back",
+  "phase": "path",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 466,
+  "alive": true,
+  "a": {
+   "frames": 147,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 900
+  }
+ },
+ {
+  "name": "path-jump-leave",
+  "phase": "path",
+  "kind": "missing",
+  "want": [
+   "Quit",
+   "Leave",
+   "End",
+   "QUIT",
+   "LEAVE",
+   "END"
+  ]
+ },
+ {
+  "name": "path-memorise",
+  "phase": "path",
+  "kind": "route",
+  "rate": 6,
+  "route": "memorise path",
+  "uiMs": 843,
+  "showMs": 57,
+  "alive": true,
+  "a": {
+   "frames": 201,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2367
+  }
+ },
+ {
+  "name": "path-memorise-guidebook",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 6,
+  "x": 855,
+  "y": 420,
+  "uiMs": 18485,
+  "showMs": 102,
+  "alive": true,
+  "a": {
+   "frames": 866,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 733
+  }
+ },
+ {
+  "name": "path-memorise-guidebook-opens",
+  "phase": "path",
+  "kind": "check",
+  "ok": true,
+  "note": "book button -> guidebook sheet"
+ },
+ {
+  "name": "path-memorise-guidebook-close",
+  "phase": "path",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 462,
+   "reactMs": 0,
+   "switchMs": 233,
+   "settleMs": 233
+  }
+ },
+ {
+  "name": "path-memorise-picker",
+  "phase": "path",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/courses",
+  "uiMs": 1174,
+  "showMs": 491,
+  "alive": true,
+  "a": {
+   "frames": 100,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-memorise-picker-no-topics",
+  "phase": "path",
+  "kind": "check",
+  "ok": true,
+  "note": "no Topics row on Memorise"
+ },
+ {
+  "name": "path-memorise-picker-back",
+  "phase": "path",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 354,
+  "showMs": 118,
+  "alive": true,
+  "a": {
+   "frames": 132,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-memorise-start",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1064,
+  "uiMs": 1588,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 205,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-memorise-start-bubble-opens",
+  "phase": "path",
+  "kind": "check",
+  "ok": false,
+  "note": "START bubble at 540,1063.5: #/learn -> #/learn; nothing opened"
+ },
+ {
+  "name": "path-memorise-scroll",
+  "phase": "path",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 837,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5067
+  }
+ },
+ {
+  "name": "path-memorise-jump",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 6,
+  "x": 458,
+  "y": 1331,
+  "uiMs": 1505,
+  "showMs": 0,
+  "alive": true,
+  "text": "Jump",
+  "a": {
+   "frames": 178,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-memorise-jump-back",
+  "phase": "path",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 566,
+  "alive": true,
+  "a": {
+   "frames": 148,
+   "reactMs": 0,
+   "switchMs": 267,
+   "settleMs": 933,
+   "blank": "8 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "path-memorise-jump-leave",
+  "phase": "path",
+  "kind": "missing",
+  "want": [
+   "Quit",
+   "Leave",
+   "End",
+   "QUIT",
+   "LEAVE",
+   "END"
+  ]
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
