@@ -1,0 +1,1636 @@
+[
+ {
+  "name": "back-goals",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 3102,
+  "showMs": 2391,
+  "alive": true,
+  "a": {
+   "frames": 364,
+   "finger": true,
+   "reactMs": 2200,
+   "switchMs": 3333,
+   "settleMs": 3767,
+   "blank": "34 frames, first at +2200 ms"
+  }
+ },
+ {
+  "name": "back-sheet-open",
+  "phase": "back",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 6590,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1118,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-sheet-close",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 2933,
+  "showMs": 68,
+  "alive": true,
+  "a": {
+   "frames": 1218,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-sheet",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "Goals -> duel sheet -> back -> #/goals"
+ },
+ {
+  "name": "back-tasbih-open",
+  "phase": "back",
+  "kind": "missing",
+  "want": [
+   "Count",
+   "COUNT"
+  ]
+ },
+ {
+  "name": "back-pushed-open",
+  "phase": "back",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/streak",
+  "uiMs": 2040,
+  "showMs": 1189,
+  "alive": true,
+  "a": {
+   "frames": 214,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1767,
+   "blank": "20 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "back-pushed-back",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 2315,
+  "showMs": 258,
+  "alive": true,
+  "a": {
+   "frames": 220,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-pushed",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "Me -> streak screen -> back -> #/goals"
+ },
+ {
+  "name": "back-from-ranks-open",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1735,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 248,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-from-ranks",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 1160,
+  "alive": true,
+  "a": {
+   "frames": 238,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3500
+  }
+ },
+ {
+  "name": "back-from-ranks-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "ranks + back -> #/s/1/1 (expected the home tab)"
+ },
+ {
+  "name": "back-from-me-open",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 832,
+  "showMs": 176,
+  "alive": true,
+  "a": {
+   "frames": 283,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1133,
+   "settleMs": 3067
+  }
+ },
+ {
+  "name": "back-from-me",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 2076,
+  "showMs": 892,
+  "alive": true,
+  "a": {
+   "frames": 579,
+   "reactMs": 0,
+   "switchMs": 15233,
+   "settleMs": 0,
+   "blank": "13 frames, first at +15233 ms"
+  }
+ },
+ {
+  "name": "back-from-me-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "me + back -> #/s/1/1 (expected the home tab)"
+ },
+ {
+  "name": "back-from-learn-open",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1770,
+  "showMs": 130,
+  "alive": true,
+  "a": {
+   "frames": 299,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1433,
+   "settleMs": 1867
+  }
+ },
+ {
+  "name": "back-from-learn",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 565,
+  "alive": true,
+  "a": {
+   "frames": 495,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2033
+  }
+ },
+ {
+  "name": "back-from-learn-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "learn + back -> #/s/1/1 (expected the home tab)"
+ },
+ {
+  "name": "back-from-goals-open",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1067,
+  "showMs": 85,
+  "alive": true,
+  "a": {
+   "frames": 288,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1633,
+   "settleMs": 1967
+  }
+ },
+ {
+  "name": "back-from-goals",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 166,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1500
+  }
+ },
+ {
+  "name": "back-from-goals-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "goals + back -> #/s/1/1 (expected the home tab)"
+ },
+ {
+  "name": "back-switch-goals",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 835,
+  "showMs": 201,
+  "alive": true,
+  "a": {
+   "frames": 251,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1333,
+   "settleMs": 1733
+  }
+ },
+ {
+  "name": "back-switch-ranks",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1923,
+  "showMs": 122,
+  "alive": true,
+  "a": {
+   "frames": 204,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-switch-me",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1917,
+  "showMs": 97,
+  "alive": true,
+  "a": {
+   "frames": 211,
+   "finger": true,
+   "reactMs": 100,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-switch-learn",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2077,
+  "showMs": 140,
+  "alive": true,
+  "a": {
+   "frames": 218,
+   "finger": true,
+   "reactMs": 300,
+   "switchMs": 300,
+   "settleMs": 300
+  }
+ },
+ {
+  "name": "back-switch-ranks",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1634,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 204,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-after-switches",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 798,
+  "alive": true,
+  "a": {
+   "frames": 188,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2533,
+   "blank": "12 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "back-no-walk-through-tabs",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "5 tab switches + back -> #/s/1/1"
+ },
+ {
+  "name": "back-home-first-stays",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "home + 1 back -> focus mCurrentFocus=Window{d042050 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity} (one back must never leave)"
+ },
+ {
+  "name": "back-home-says-again",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "\"Press back again to exit\" after the first back"
+ },
+ {
+  "name": "back-home-second-leaves",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "home + back + back -> focus mCurrentFocus=Window{bd55c18 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}"
+ },
+ {
+  "name": "path-open",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 3431,
+  "showMs": 2350,
+  "alive": true,
+  "a": {
+   "frames": 397,
+   "finger": true,
+   "reactMs": 2300,
+   "switchMs": 4367,
+   "settleMs": 4600,
+   "blank": "62 frames, first at +2300 ms"
+  }
+ },
+ {
+  "name": "path-coach-continue",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2031,
+  "uiMs": 2122,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 186,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-scroll",
+  "phase": "path",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 39490,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1296,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5033
+  }
+ },
+ {
+  "name": "path-course-guidebook",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 6,
+  "x": 855,
+  "y": 420,
+  "uiMs": 3627,
+  "showMs": 1949,
+  "alive": true,
+  "a": {
+   "frames": 195,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 600,
+   "settleMs": 1300,
+   "blank": "18 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "path-course-guidebook-opens",
+  "phase": "path",
+  "kind": "check",
+  "ok": true,
+  "note": "book button -> guidebook sheet"
+ },
+ {
+  "name": "path-course-guidebook-close",
+  "phase": "path",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1007,
+  "showMs": 217,
+  "alive": true,
+  "a": {
+   "frames": 155,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-course-picker",
+  "phase": "path",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/courses",
+  "uiMs": 1483,
+  "showMs": 637,
+  "alive": true,
+  "a": {
+   "frames": 127,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-course-picker-topics-tap",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 6,
+  "x": 328,
+  "y": 412,
+  "uiMs": 2370,
+  "showMs": 1705,
+  "alive": true,
+  "a": {
+   "frames": 159,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 567
+  }
+ },
+ {
+  "name": "path-course-picker-topics-opens",
+  "phase": "path",
+  "kind": "check",
+  "ok": true,
+  "note": "Topics row -> #/learn/c/arbain/topics"
+ },
+ {
+  "name": "path-course-picker-back",
+  "phase": "path",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 1000,
+  "showMs": 195,
+  "alive": true,
+  "a": {
+   "frames": 153,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-course-jump",
+  "phase": "path",
+  "kind": "missing",
+  "want": [
+   "Jump",
+   "JUMP"
+  ]
+ },
+ {
+  "name": "path-course-jump-back",
+  "phase": "path",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 960,
+  "alive": true,
+  "a": {
+   "frames": 466,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3667
+  }
+ },
+ {
+  "name": "path-jump-leave",
+  "phase": "path",
+  "kind": "missing",
+  "want": [
+   "Quit",
+   "Leave",
+   "End",
+   "QUIT",
+   "LEAVE",
+   "END"
+  ]
+ },
+ {
+  "name": "path-memorise",
+  "phase": "path",
+  "kind": "route",
+  "rate": 6,
+  "route": "memorise path",
+  "uiMs": 1010,
+  "showMs": 55,
+  "alive": true,
+  "a": {
+   "frames": 213,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2333,
+   "blank": "34 frames, first at +1200 ms"
+  }
+ },
+ {
+  "name": "path-memorise-guidebook",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 6,
+  "x": 855,
+  "y": 420,
+  "uiMs": 30083,
+  "showMs": 328,
+  "alive": true,
+  "a": {
+   "frames": 1438,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1433
+  }
+ },
+ {
+  "name": "path-memorise-guidebook-opens",
+  "phase": "path",
+  "kind": "check",
+  "ok": true,
+  "note": "book button -> guidebook sheet"
+ },
+ {
+  "name": "path-memorise-guidebook-close",
+  "phase": "path",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 676,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-memorise-picker",
+  "phase": "path",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/courses",
+  "uiMs": 1468,
+  "showMs": 750,
+  "alive": true,
+  "a": {
+   "frames": 104,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-memorise-picker-no-topics",
+  "phase": "path",
+  "kind": "check",
+  "ok": true,
+  "note": "no Topics row on Memorise"
+ },
+ {
+  "name": "path-memorise-picker-back",
+  "phase": "path",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 1015,
+  "showMs": 219,
+  "alive": true,
+  "a": {
+   "frames": 150,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-memorise-scroll",
+  "phase": "path",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1015,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5667
+  }
+ },
+ {
+  "name": "path-memorise-jump",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 6,
+  "x": 458,
+  "y": 1439,
+  "uiMs": 2685,
+  "showMs": 0,
+  "alive": true,
+  "text": "Jump",
+  "a": {
+   "frames": 235,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-memorise-jump-back",
+  "phase": "path",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 378,
+  "alive": true,
+  "a": {
+   "frames": 177,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2200,
+   "blank": "14 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "path-memorise-jump-leave",
+  "phase": "path",
+  "kind": "missing",
+  "want": [
+   "Quit",
+   "Leave",
+   "End",
+   "QUIT",
+   "LEAVE",
+   "END"
+  ]
+ },
+ {
+  "name": "player-start",
+  "phase": "lesson",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 4460,
+  "alive": true,
+  "a": {
+   "frames": 593,
+   "reactMs": 0,
+   "switchMs": 4167,
+   "settleMs": 4167
+  }
+ },
+ {
+  "name": "lesson-clear0-toast-0",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 315,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5800
+  }
+ },
+ {
+  "name": "path-open-playing-landed",
+  "phase": "lesson",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/s/1/1\",\"html\":\"reciting\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"div.done-row\",\"a.chip\",\"button.primary.brand-btn\",\"button.primary.brand-btn\",\"button.primary.brand-btn\"],\"w\":360,\"h\":734,\"cel\" (bar-probe.txt, shots/probe-path-open-playing.jpg)"
+ },
+ {
+  "name": "path-open-playing",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 112,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-open-again-0-landed",
+  "phase": "lesson",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/s/1/1\",\"html\":\"reciting\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"div.done-row\",\"a.chip\",\"button.primary.brand-btn\",\"button.primary.brand-btn\",\"button.primary.brand-btn\"],\"w\":360,\"h\":734,\"cel\" (bar-probe.txt, shots/probe-path-open-again-0.jpg)"
+ },
+ {
+  "name": "path-open-again-0",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 168,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-open-again-1-landed",
+  "phase": "lesson",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/s/1/1\",\"html\":\"reciting\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"div.done-row\",\"a.chip\",\"button.primary.brand-btn\",\"button.primary.brand-btn\",\"button.primary.brand-btn\"],\"w\":360,\"h\":734,\"cel\" (bar-probe.txt, shots/probe-path-open-again-1.jpg)"
+ },
+ {
+  "name": "path-open-again-1",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 308,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-open-again-2-landed",
+  "phase": "lesson",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/s/1/1\",\"html\":\"reciting\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"div.done-row\",\"a.chip\",\"button.primary.brand-btn\",\"button.primary.brand-btn\",\"button.primary.brand-btn\"],\"w\":360,\"h\":734,\"cel\" (bar-probe.txt, shots/probe-path-open-again-2.jpg)"
+ },
+ {
+  "name": "path-open-again-2",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 249,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "lesson-open",
+  "phase": "lesson",
+  "kind": "missing",
+  "want": [
+   "START",
+   "Start"
+  ]
+ },
+ {
+  "name": "long-open",
+  "phase": "lesson",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/c/arbain/a1/1",
+  "uiMs": 0,
+  "showMs": 570,
+  "alive": true,
+  "a": {
+   "frames": 343,
+   "reactMs": 0,
+   "switchMs": 267,
+   "settleMs": 3033,
+   "blank": "60 frames, first at +1033 ms"
+  }
+ },
+ {
+  "name": "long-1-intro-continue",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 193,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 167
+  }
+ },
+ {
+  "name": "long-2-option",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 532,
+  "y": 1989,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 353,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "long-3-green-button",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 10,
+  "fps": 1.5,
+  "jankPct": 100,
+  "p50": 350,
+  "p90": 600,
+  "a": {
+   "frames": 103,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 100
+  }
+ },
+ {
+  "name": "long-4-any-green",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 129,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 300
+  }
+ },
+ {
+  "name": "long-5-scroll-hadith",
+  "phase": "lesson",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 74,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "long-5-hadith-scrolls-alone",
+  "phase": "lesson",
+  "kind": "check",
+  "ok": false,
+  "note": "swipe in the hadith: question/bar moved 0 px, hadith moved ? px, options moved ? px"
+ },
+ {
+  "name": "long-5-scroll-options",
+  "phase": "lesson",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "long-5-options-scroll-alone",
+  "phase": "lesson",
+  "kind": "check",
+  "ok": false,
+  "note": "swipe in the options: question/bar moved ? px, hadith moved ? px"
+ },
+ {
+  "name": "long-6-option",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 349,
+  "y": 1644,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 240,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1233
+  }
+ },
+ {
+  "name": "long-7-green-button",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 1410,
+  "alive": true,
+  "frames": 20,
+  "fps": 2.5,
+  "jankPct": 100,
+  "p50": 350,
+  "p90": 600,
+  "a": {
+   "frames": 332,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 200,
+   "settleMs": 200
+  }
+ },
+ {
+  "name": "long-8-report",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 951,
+  "y": 1772,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 83,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "long-8-report-opens",
+  "phase": "lesson",
+  "kind": "check",
+  "ok": true,
+  "note": "the report sheet opened"
+ },
+ {
+  "name": "long-8-report-reason",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 748,
+  "y": 1270,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 90,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "long-8-report-send",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2093,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 131,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 633
+  }
+ },
+ {
+  "name": "long-8-report-sent",
+  "phase": "lesson",
+  "kind": "check",
+  "ok": true,
+  "note": "Send reached send_report"
+ },
+ {
+  "name": "long-9-option",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 357,
+  "y": 1816,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 214,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 100
+  }
+ },
+ {
+  "name": "long-10-sheet-continue",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2207,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 105,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 300
+  }
+ },
+ {
+  "name": "long-11-option",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 516,
+  "y": 1406,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 605,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "long-12-option",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 487,
+  "y": 1581,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 286,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 100
+  }
+ },
+ {
+  "name": "long-13-green-button",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2027,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 10,
+  "fps": 1.5,
+  "jankPct": 100,
+  "p50": 300,
+  "p90": 400,
+  "a": {
+   "frames": 206,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 600
+  }
+ },
+ {
+  "name": "long-14-option",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 542,
+  "y": 1782,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 221,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "long-15-intro-continue",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 150,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "long-16-intro-continue",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2207,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 99,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "long-17-check",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2207,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 113,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "long-18-option",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 180,
+  "y": 1013,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 132,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1200
+  }
+ },
+ {
+  "name": "long-19-green-button",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 13,
+  "fps": 1.7,
+  "jankPct": 100,
+  "p50": 400,
+  "p90": 650,
+  "a": {
+   "frames": 136,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "long-answers-stay",
+  "phase": "lesson",
+  "kind": "check",
+  "ok": false,
+  "note": "options above the \"Excellent!\" sheet moved ? px"
+ },
+ {
+  "name": "long-20-sheet-continue",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2207,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 105,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 233
+  }
+ },
+ {
+  "name": "long-21-option",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1596,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 98,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "long-22-green-button",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 83,
+  "fps": 5.1,
+  "jankPct": 100,
+  "p50": 400,
+  "p90": 550,
+  "a": {
+   "frames": 551,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "long-23-sheet-continue",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2207,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 321,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "long-24-option",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 443,
+  "y": 1274,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 206,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1300
+  }
+ },
+ {
+  "name": "long-25-green-button",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 84,
+  "fps": 4.6,
+  "jankPct": 100,
+  "p50": 450,
+  "p90": 650,
+  "a": {
+   "frames": 590,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 467
+  }
+ },
+ {
+  "name": "long-26-option",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 443,
+  "y": 1274,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 579,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "long-27-green-button",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2207,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 16,
+  "fps": 2,
+  "jankPct": 100,
+  "p50": 400,
+  "p90": 650,
+  "a": {
+   "frames": 140,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 100
+  }
+ },
+ {
+  "name": "long-28-option",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1781,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 97,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "long-29-green-button",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 81,
+  "fps": 5.4,
+  "jankPct": 100,
+  "p50": 350,
+  "p90": 500,
+  "a": {
+   "frames": 511,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "long-30-sheet-continue",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2207,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 118,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 300
+  }
+ },
+ {
+  "name": "long-leave",
+  "phase": "lesson",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 121,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "long-back-asks",
+  "phase": "lesson",
+  "kind": "check",
+  "ok": true,
+  "note": "Back mid-lesson shows the quit sheet"
+ },
+ {
+  "name": "long-leave-confirm",
+  "phase": "lesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 436,
+  "y": 2230,
+  "uiMs": 2525,
+  "showMs": 961,
+  "alive": true,
+  "a": {
+   "frames": 210,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1967
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
