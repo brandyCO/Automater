@@ -137,13 +137,18 @@ async function step(name, kind, act, o = {}) {
   const gfx = (/moment|chest|harvest|medal|streak|^pu-|powerup/i.test(name) && !/close|continue|clear|open|goals|back|reopen|before/i.test(name)) || (phase === 'lesson' && /green-button|-check$/.test(name));
   if (gfx) shq(`adb shell dumpsys gfxinfo ${PKG} reset`);
   const tg = Date.now();
+  // A tab's own preparation (the page tap that brings the bars up, and its wait) happens before the clock starts.
+  if (act.pre) { try { await act.pre(); } catch { /* none */ } }
   await run('globalThis.__uiAt = 0');
   const p0 = await run('performance.now()');
   const t0 = Date.now();
   let info = {};
   try { info = (await act()) ?? {}; } catch (e) { log(`!! ${name}: ${e}`); }
+  // The adb input command's own start-up is not the app's time: count from when the command came back (the tap is
+  // in by then), less ~80 ms for the trip back (courses/native thread 12 Dec).
+  const p1 = await run('performance.now()'), from = p0 != null && p1 != null ? Math.max(p0, p1 - 80) : p0;
   const ui = await waitUi(t0, o.uiWait ?? 3000);
-  const show = p0 != null ? await run(`(() => { const h = (window.__calls || []).find((c) => c[2] >= ${p0} && ((c[0] === 'NativeUi' && c[1] === 'show') || (c[0] === 'Moment' && c[1] === 'play'))); return h ? Math.round(h[2] - ${p0}) : 0; })()`) : 0;
+  const show = p0 != null ? await run(`(() => { const h = (window.__calls || []).find((c) => c[2] >= ${p0} && ((c[0] === 'NativeUi' && c[1] === 'show') || (c[0] === 'Moment' && c[1] === 'play'))); return h ? Math.max(1, Math.round(h[2] - ${from})) : 0; })()`) : 0;
   await sleep(o.wait ?? 2500);
   if (o.during) await o.during();
   let fx = {};
@@ -159,10 +164,13 @@ async function step(name, kind, act, o = {}) {
   save();
   log(`${phase} ${name}: ui ${ui || '-'} ms, show ${show || '-'} ms${fx.fps ? `, ${fx.fps} fps (${fx.frames} frames, jank ${fx.jankPct}%)` : ''}${ok ? '' : ' CRASH'}`);
 }
-const tab = (t) => async () => {
-  const h = await run('location.hash');
-  if (/^#\/s\/|^#\/?$|^#\/read|^$/.test(h ?? '') && !barsUp()) { log(`(reader bars hidden before the ${t} tab: page tap to show them)`); shq('adb shell input tap 540 1250'); await sleep(1800); }
-  return tap(...TAB[t])();
+const tab = (t) => {
+  const f = async () => tap(...TAB[t])();
+  f.pre = async () => {
+    const h = await run('location.hash');
+    if (/^#\/s\/|^#\/?$|^#\/read|^$/.test(h ?? '') && !barsUp()) { log(`(reader bars hidden before the ${t} tab: page tap to show them)`); shq('adb shell input tap 540 1250'); await sleep(1800); }
+  };
+  return f;
 };
 const greenBtn = (name, ymin, ymax, mode = 'green') => { const f = shot(name); const v = shq(`python3 ${new URL('.', import.meta.url).pathname}greenbtn.py ${f} ${ymin ?? 1440} ${ymax ?? 2340} ${mode}`).trim().split(' ').map(Number); return v.length === 2 && v[1] ? v : null; };
 const barsUp = () => { const f = shot('_bars'); const v = shq(`python3 -c "import numpy as n;from PIL import Image as I;a=n.asarray(I.open('${f}').convert('L'),dtype=n.float32);y=${Math.round(TAB.read?.[1] ?? 2234)};print(round(float(a[y-60:y+60,40:-40].std()),1))"`); return Number(v) > 15; };
