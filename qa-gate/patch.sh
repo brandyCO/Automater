@@ -39,6 +39,7 @@ Object.assign(CHECKS, {
   'qa:pu-friend-none': () => import('./ui/powerUp').then((m) => void m.powerUp(12, { friend: { code: null, name: 'Maryam' } })),
   'qa:pu-level': () => import('./ui/powerUp').then((m) => void m.powerUp(5, { custom: { kicker: 'Level up!', label: 'Level', sub: 'Level 5', aura: 2 } } as any)),
   'qa:rank-flag': () => import('./together/ranks').then((m) => { window.addEventListener('outbox-refused', (e: any) => { (window as any).__qaRefused = String(e.detail?.message ?? 'refused'); }); return m.setFlag('LB'); }),
+  'qa:quiet-popups': () => import('./data/readLog').then((r) => { localStorage.setItem('weekGiftPopped', r.dayKey()); localStorage.setItem('seasonTeaserYear', '9999'); }),
   'qa:stop': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).stop()),
   'qa:play': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).playFrom(2, 1)),
 });

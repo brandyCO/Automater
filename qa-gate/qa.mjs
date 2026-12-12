@@ -167,7 +167,9 @@ async function step(name, kind, act, o = {}) {
 const tab = (t) => {
   const f = async () => tap(...TAB[t])();
   f.pre = async () => {
-    const h = await run('location.hash');
+    let h = await run('location.hash');
+    // Full pages have no tab bar (8 Dec): leave one first, or the tap lands on the page (run 136 sat on a hadith).
+    if (h && !/^#\/(goals|learn|ranks|me|s\/|read)|^#\/?$/.test(h)) { log(`(on ${h} before the ${t} tab: back to the tabs first)`); shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1500); h = await run('location.hash'); if (h && !/^#\/(goals|learn|ranks|me|s\/|read)|^#\/?$/.test(h)) { await run(`location.hash = '#/goals'`); await sleep(2000); h = '#/goals'; } }
     if (/^#\/s\/|^#\/?$|^#\/read|^$/.test(h ?? '') && !barsUp()) { log(`(reader bars hidden before the ${t} tab: page tap to show them)`); shq('adb shell input tap 540 1250'); await sleep(1800); }
   };
   return f;
@@ -472,6 +474,9 @@ fs.writeFileSync(`${OUT}/geometry.json`, JSON.stringify({ geo, off, TAB, BACK },
 // 1. Cold starts, then every tab right after a start (cold) and again (warm), with real taps on the tab bar.
 // Setup ran at 1x: from here every step runs at the asked rate, also when the cold phase is skipped (runs 21, 22, 24 ran at 1x).
 rate = RATE; await send('Emulation.setCPUThrottlingRate', { rate });
+// The shared QA account brings back cleared pop-up flags from other runs: mark today's gifts and this year's teaser as
+// shown, unless this run tests them (runs 128/138 lost taps to the Ramadan teaser).
+if (!ONLY.some((p) => ['popups', 'fresh', 'welcome'].includes(p))) { await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(9000); await start(rate, 6000); log('pop-up flags set to shown (week gifts today, season teaser)'); }
 phase = 'cold';
 log(`state before cold: ${await run(flagState)}, CPU ${rate}x`);
 for (const k of [1, 2]) {
@@ -656,7 +661,8 @@ for (let i = 0; i < 3 && (!ONLY.length || ONLY.includes(phase)); i++) {
 }
 await clearPopups('lesson-clear');
 await sleep(5000); await clearPopups('lesson-clear2');
-if (await tapText('lesson-open', ['START', 'Start', 'Continue', 'CONTINUE'])) await lessonRun('lesson');
+{ const w = ocr('lesson-coach'); if (find(w, 'path') && find(w, 'CONTINUE')) { await tapText('lesson-coach-continue', ['CONTINUE']); await sleep(1500); } }
+if (await tapText('lesson-open', ['START', 'Start'])) await lessonRun('lesson');
 // A long hadith (Arba'in unit a1, hadith 2, Jibril; courses thread 7 Dec): the hadith scrolls on its own, options stay.
 if (!ONLY.length || ONLY.includes(phase)) { await step('long-open', 'route', route('#/learn/c/arbain/a1/1'), { wait: 5000 }); await clearPopups('long-clear'); await lessonRun('long'); }
 
@@ -1472,7 +1478,7 @@ if (ONLY.includes(phase) && !over()) {
   const cur = {}, med = (a) => { const b = a.filter((x) => x > 0).sort((x, y) => x - y); return b.length ? b[b.length >> 1] : 0; };
   const st = (re) => steps.filter((x) => re.test(x.name));
   const start = med(st(/^cold-start-\d/).map((x) => x.firstScreenMs || 0)); if (start) cur['start:first-screen'] = start;
-  for (const x of st(/^(cold|warm)-tab-/)) if (x.showMs > 0) cur[`screen:${x.name}`] = x.showMs;
+  for (const x of st(/^(cold|warm)-tab-(?!read)/)) if (x.showMs > 0) cur[`screen:${x.name}`] = x.showMs; // Read's show is its bars, not the page
   const fps = med(steps.filter((x) => x.fps > 0 && ['moments', 'momscroll', 'powerups'].includes(x.phase)).map((x) => x.fps)); if (fps) cur['fps:moments'] = fps;
   const fpsL = med(steps.filter((x) => x.fps > 0 && x.phase === 'lesson').map((x) => x.fps)); if (fpsL) cur['fps:lesson'] = fpsL;
   phase = 'budget';

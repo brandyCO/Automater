@@ -1,8 +1,15 @@
 {
- "from": "run 126 on 730dbe6a (the build Marwan has, 8 Dec); start:first-screen and fps:lesson from runs 127/128 on 474d607d (the old build has no such number); screen times dropped 12 Dec 10:00 (tab clock changed: starts after the bar prep and after the adb tap command); re-measured on 730dbe6a in the next run",
+ "from": "run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page.",
  "values": {
   "start:first-screen": 3748,
   "fps:moments": 4.0,
-  "fps:lesson": 5.4
+  "fps:lesson": 5.4,
+  "screen:cold-tab-learn": 63,
+  "screen:cold-tab-ranks": 1,
+  "screen:cold-tab-me": 44,
+  "screen:warm-tab-goals": 154,
+  "screen:warm-tab-learn": 1,
+  "screen:warm-tab-ranks": 74,
+  "screen:warm-tab-me": 65
  }
 }
