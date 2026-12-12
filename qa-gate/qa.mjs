@@ -225,8 +225,10 @@ function find(words, want, o = {}) {
 // Close app-open popups that are up (Ramadan teaser "Later", gift calendar X) so a phase starts from a clear screen.
 async function lessonRun(p) {
   let misses = 0;
-  let layoutDone = false, fullDone = false, reported = false, rightPick = null, stayDone = false;
-  for (let k = 1; k <= (p === 'long' ? 30 : 16); k++) {
+  // 'fin' (c7856fef): answer right all the way to the end, to see the last card move into the reward; no Report, no leaving.
+  let layoutDone = false, fullDone = p === 'fin', reported = p === 'fin', rightPick = null, stayDone = false;
+  for (let k = 1; k <= (p === 'long' ? 30 : p === 'fin' ? 40 : 16); k++) {
+    if (p === 'fin' && !/learn\/c\/[^/]+\/[^/]+\/\d/.test((await run('location.hash')) ?? '')) { log(`fin: the lesson page left at step ${k} -> ${await run('location.hash')}`); break; }
     const words = ocr(`${p}-${k}`);
     const all = words.map((w) => w.t).join(' ');
     // Marwan 7 Dec: progress bar, character and question stay put; a long hadith scrolls on its own, the options on their own.
@@ -305,6 +307,7 @@ async function lessonRun(p) {
     picked = true;
     await step(`${p}-${k}-option`, 'tap', tap(o.x + o.w / 2, o.y + o.h / 2), { wait: 1500 });
   }
+  if (p === 'fin') { shot('fin-end'); ocr('fin-end'); return; }
   // Back in the middle of a lesson asks first ("Wait, don't go"); Back again keeps going; then leave for real.
   await step(`${p}-leave`, 'key', key('KEYCODE_BACK'), { wait: 2000 });
   const lw = ocr(`${p}-leave-sheet`); const lt = lw.map((w) => w.t).join(' ');
@@ -672,6 +675,13 @@ await tapText('path-jump-leave', ['Quit', 'Leave', 'End', 'QUIT', 'LEAVE', 'END'
 await step('path-memorise', 'route', async () => { await run(`localStorage.setItem('courseNow', 'memorise'); dispatchEvent(new Event('course-changed')); location.hash = '#/goals'; setTimeout(() => { location.hash = '#/learn'; }, 400)`); return { route: 'memorise path' }; }, { wait: 3500 });
 await guidebook('path-memorise-guidebook');
 await picker('path-memorise-picker', false);
+// 5de1b200: the Memorise path's START bubble opens the current step's "Start lesson" card, like its coin.
+if (!ONLY.length || ONLY.includes(phase)) { const w = ocr('path-memorise-start-find'), b = find(w, 'START', { ymin: 300, ymax: 1700 });
+  if (b) { const h0 = await run('location.hash'); await step('path-memorise-start', 'tap', tap(b[0], b[1]), { wait: 3000 }); const w2 = ocr('path-memorise-start-after'), h1 = await run('location.hash');
+    const ok = h1 !== h0 || /lesson/i.test(w2.map((z) => z.t).join(' ')) && !!(find(w2, 'LESSON') || find(w2, 'lesson') || find(w2, 'Lesson'));
+    check('path-memorise-start-bubble-opens', ok, `START bubble at ${b[0]},${b[1]}: ${h0} -> ${h1}; ${ok ? 'the Start lesson card / step opened' : 'nothing opened'}`);
+    if (h1 !== h0) { shq('adb shell input keyevent KEYCODE_BACK'); await sleep(2000); } else if (ok) { shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1500); } }
+  else steps.push({ name: 'path-memorise-start', phase, kind: 'missing', want: ['START'] }); }
 await step('path-memorise-scroll', 'swipe', async () => { for (let i = 0; i < 6; i++) { swipe(540, 1900, 540, 1150, 700); await sleep(1300); } return {}; }, { wait: 1000 });
 await tapText('path-memorise-jump', ['Jump', 'JUMP'], { ymin: 300 });
 await step('path-memorise-jump-back', 'key', key('KEYCODE_BACK'));
@@ -703,6 +713,8 @@ for (let i = 0; i < 5; i++) if (!(await pathCoach(`lesson-coach-${i}`))) break;
   if (opened) await lessonRun('lesson'); }
 // A long hadith (Arba'in unit a1, hadith 2, Jibril; courses thread 7 Dec): the hadith scrolls on its own, options stay.
 if (!ONLY.length || ONLY.includes(phase)) { await step('long-open', 'route', route('#/learn/c/arbain/a1/1'), { wait: 5000 }); await clearPopups('long-clear'); await lessonRun('long'); }
+// A whole lesson to its end (named only): the last card's move into the reward (native thread 12 Dec, c7856fef).
+if (ONLY.includes('finish') && !over()) { phase = 'finish'; await step('fin-open', 'route', route('#/learn/c/arbain/a1/1'), { wait: 5000 }); await clearPopups('fin-clear'); await lessonRun('fin'); phase = 'lesson'; }
 
 // 8. Notes (the one pop-up that replaced toasts): call to first frame, a long one, Continue.
 phase = 'notes';
