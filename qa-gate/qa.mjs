@@ -227,7 +227,7 @@ async function lessonRun(p) {
   let misses = 0;
   // 'fin' (c7856fef): answer right all the way to the end, to see the last card move into the reward; no Report, no leaving.
   let layoutDone = false, fullDone = p === 'fin', reported = p === 'fin', rightPick = null, stayDone = false;
-  for (let k = 1; k <= (p === 'long' ? 30 : p === 'fin' ? 40 : 16); k++) {
+  for (let k = 1; k <= (p === 'long' ? 30 : p === 'fin' ? 75 : 16); k++) {
     if (p === 'fin' && !/learn\/c\/[^/]+\/[^/]+\/\d/.test((await run('location.hash')) ?? '')) { log(`fin: the lesson page left at step ${k} -> ${await run('location.hash')}`); break; }
     const words = ocr(`${p}-${k}`);
     const all = words.map((w) => w.t).join(' ');
