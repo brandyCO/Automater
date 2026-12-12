@@ -370,10 +370,11 @@ async function scrollTap(name, wants, o = {}) {
 async function pathCoach(name) {
   const w = ocr(name);
   // Any tour coachmark on the path (run 143: a second one, "This card shows the unit you are on... Guidebook").
-  const words = w.some((z) => /^path/i.test(z.t)) && w.some((z) => /glowing|coin/i.test(z.t)) || w.some((z) => /^shows$/i.test(z.t)) && w.some((z) => /guidebook|unit/i.test(z.t));
+  // The 4 tour tips on a course path (courseModel TIPS: path, unit + Guidebook, level + Download, Topics; run 145 met the 3rd).
+  const words = w.filter((z) => /glowing|coin|guidebook|grouped|download|internet|topics?|shows/i.test(z.t)).length >= 2;
   const cont = find(w, 'CONTINUE', { ymin: 900 });
   if (!words && !cont) return false;
-  const at = cont || greenBtn(`${name}-btn`, 900, 2100, 'green');
+  const at = cont || greenBtn(`${name}-btn`, 1200, 2100, 'green');
   if (!at) return false;
   await step(`${name}-continue`, 'tap', tap(...at), { wait: 1500 }); return true;
 }
@@ -451,7 +452,9 @@ const FLAGS = { onboarded: '1', guideSeen: '1', tourSeen: '1', seasonTeaser: '1'
   whyHere: '[]', comebackSeen: '9999-12-31', appCheck: '1', qaFake: '1', liteMode: 'off', courseNow: 'arbain' };
 const logcat = spawn('sh', ['-c', `adb logcat -c; adb logcat -v time NativeUiCheck:W AndroidRuntime:E DEBUG:F *:S > ${OUT}/logcat.txt`]);
 // The native thread's bar/Goals lines, kept as they come (the phone's log ring wraps in a long run).
-const natLines = spawn('sh', ['-c', `sleep 2; adb logcat -v time | grep --line-buffered -E "\\[nbar\\]|\\[kit\\] goals slow|\\[goals\\] card|native screen slow" > ${OUT}/native-lines.txt`]);
+// Own process group, no pipes to us: killing only sh left adb+grep holding node open, so every run sat to the 75-min timeout (runs 142-146).
+const natLines = spawn('sh', ['-c', `sleep 2; adb logcat -v time | grep --line-buffered -E "\\[nbar\\]|\\[kit\\] goals slow|\\[goals\\] card|native screen slow" > ${OUT}/native-lines.txt`], { detached: true, stdio: 'ignore' });
+natLines.unref();
 
 phase = 'setup';
 for (const s of ['system show_touches 1', 'global window_animation_scale 1', 'global transition_animation_scale 1', 'global animator_duration_scale 1', 'global hide_error_dialogs 1']) shq(`adb shell settings put ${s}`);
@@ -687,7 +690,8 @@ for (let i = 0; i < 3 && (!ONLY.length || ONLY.includes(phase)); i++) {
 }
 await clearPopups('lesson-clear');
 await sleep(5000); await clearPopups('lesson-clear2');
-for (let i = 0; i < 4; i++) if (!(await pathCoach(`lesson-coach-${i}`))) break;
+for (let i = 0; i < 5; i++) if (!(await pathCoach(`lesson-coach-${i}`))) break;
+{ const n = Number(await run(`localStorage.getItem('courseTips') ?? 0`)); if (n < 4) { log(`lesson: ${4 - n} path tips still up after the taps; rig marks them seen`); await run(`localStorage.setItem('courseTips', '4'); dispatchEvent(new Event('course-tip'))`); await sleep(2000); } }
 if (await tapText('lesson-open', ['START', 'Start'])) await lessonRun('lesson');
 // A long hadith (Arba'in unit a1, hadith 2, Jibril; courses thread 7 Dec): the hadith scrolls on its own, options stay.
 if (!ONLY.length || ONLY.includes(phase)) { await step('long-open', 'route', route('#/learn/c/arbain/a1/1'), { wait: 5000 }); await clearPopups('long-clear'); await lessonRun('long'); }
@@ -1554,7 +1558,7 @@ if (ONLY.includes(phase) && !over()) {
   fs.writeFileSync(`${OUT}/perf.json`, JSON.stringify({ current: cur, baseline: base, next }, null, 1));
 }
 fs.writeFileSync(`${OUT}/logcat-full.txt`, shq('adb logcat -d -v time | grep -iE "AndroidRuntime|FATAL|NativeUi|Moment|Stage|chromium" | tail -800'));
-logcat.kill(); try { natLines.kill(); } catch { /* gone */ }
+logcat.kill(); try { process.kill(-natLines.pid, 'SIGKILL'); } catch { /* gone */ }
 save();
 log('done');
 process.exit(0);

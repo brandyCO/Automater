@@ -33,6 +33,9 @@ jobs:
           echo "gpu=${QA_GPU:-swangle_indirect}" >> "$GITHUB_OUTPUT"
           echo "api=${QA_API:-33}" >> "$GITHUB_OUTPUT"
           echo "minutes=${QA_MINUTES:-40}" >> "$GITHUB_OUTPUT"
+          # The driver ends itself at its budget; the emulator action's own "emu kill" then hangs until the step times out
+          # (runs 141-146 each sat ~50 min there): give the step only budget + 12 min.
+          echo "drive=$(( ${QA_MINUTES:-40} + 12 ))" >> "$GITHUB_OUTPUT"
           echo "build=${QA_BUILD:-release}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
@@ -82,7 +85,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Drive the app on the emulator
         # the runner's own emulator shutdown can hang 40+ min after the driver is done: cap the step (later steps still run)
-        timeout-minutes: 75
+        timeout-minutes: ${{ fromJSON(steps.t.outputs.drive) }}
         uses: reactivecircus/android-emulator-runner@v2
         env:
           QA_ONLY: ${{ steps.t.outputs.only }}
