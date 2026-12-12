@@ -1,0 +1,61 @@
+== Goals open 2 (20 s after the tap)
+metrics before {"Nodes":2347,"LayoutCount":1944,"LayoutDuration":1.559,"RecalcStyleDuration":1.821,"ScriptDuration":13.73,"TaskDuration":61.745,"JSHeapUsedSize":15783536}
+metrics after  {"Nodes":2468,"LayoutCount":2191,"LayoutDuration":1.893,"RecalcStyleDuration":2.669,"ScriptDuration":16.333,"TaskDuration":74.45,"JSHeapUsedSize":13041540}
+delta (s)      {"Nodes":121,"LayoutCount":247,"LayoutDuration":0.334,"RecalcStyleDuration":0.848,"ScriptDuration":2.603,"TaskDuration":12.705,"JSHeapUsedSize":-2741996}
+top self time:
+18673 ms  (idle) :0:0
+5077 ms  (program) :0:0
+1181 ms  elementFromPoint :0:0
+1099 ms  toDataURL :0:0
+979 ms  j shellBar-DYc9DXNG.js:1:1388
+607 ms  querySelectorAll :0:0
+554 ms  getBoundingClientRect :0:0
+511 ms  toBlob :0:0
+347 ms  (garbage collector) :0:0
+328 ms  D mushafNative-BILzqsnw.js:2:7143
+313 ms  querySelector :0:0
+236 ms  matchMedia :0:0
+198 ms  append :0:0
+135 ms  getClientRects :0:0
+135 ms  remove :0:0
+135 ms  s mushafNative-BILzqsnw.js:2:469
+130 ms  E mushafNative-BILzqsnw.js:2:6767
+121 ms  setTimeout :0:0
+121 ms  O mushafNative-BILzqsnw.js:2:7289
+121 ms  getPropertyValue :0:0
+121 ms  URL :0:0
+111 ms  w shellBar-DYc9DXNG.js:1:338
+96 ms  dx prod-DQlNTPZT.js:495:614
+92 ms  g domPicture-6WSd7irQ.js:1:3701
+87 ms  (anon) :322:48
+
+== Goals open 3 (20 s after the tap)
+metrics before {"Nodes":3142,"LayoutCount":2795,"LayoutDuration":2.657,"RecalcStyleDuration":4,"ScriptDuration":20.749,"TaskDuration":86.361,"JSHeapUsedSize":13624480}
+metrics after  {"Nodes":3092,"LayoutCount":3066,"LayoutDuration":3.114,"RecalcStyleDuration":5.07,"ScriptDuration":23.954,"TaskDuration":97.026,"JSHeapUsedSize":13637040}
+delta (s)      {"Nodes":-50,"LayoutCount":271,"LayoutDuration":0.457,"RecalcStyleDuration":1.07,"ScriptDuration":3.205,"TaskDuration":10.665,"JSHeapUsedSize":12560}
+top self time:
+16543 ms  (idle) :0:0
+4362 ms  (program) :0:0
+1576 ms  elementFromPoint :0:0
+1286 ms  j shellBar-DYc9DXNG.js:1:1388
+1119 ms  getBoundingClientRect :0:0
+648 ms  querySelectorAll :0:0
+385 ms  D mushafNative-BILzqsnw.js:2:7143
+263 ms  append :0:0
+263 ms  querySelector :0:0
+226 ms  (garbage collector) :0:0
+208 ms  URL :0:0
+199 ms  toDataURL :0:0
+172 ms  remove :0:0
+163 ms  i mushafNative-BILzqsnw.js:2:8168
+149 ms  setTimeout :0:0
+140 ms  matchMedia :0:0
+131 ms  getClientRects :0:0
+131 ms  getComputedStyle :0:0
+131 ms  getPropertyValue :0:0
+127 ms  w shellBar-DYc9DXNG.js:1:338
+127 ms  s mushafNative-BILzqsnw.js:2:469
+118 ms  (anon) :346:46
+118 ms  E mushafNative-BILzqsnw.js:2:6767
+86 ms  i prod-DQlNTPZT.js:495:858
+72 ms  E shellBar-DYc9DXNG.js:1:816

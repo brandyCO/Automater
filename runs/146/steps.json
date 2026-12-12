@@ -1,0 +1,109 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "prof-goals-1-landed",
+  "phase": "goalsprof",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/s/1/1\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"div.mushaf-page.opening\",\"div.mushaf-page.opening\",\"div.mushaf-page.opening\",\"div.mushaf-page.opening\",\"div.mushaf-page.opening\"], (bar-probe.txt, shots/probe-prof-goals-1.jpg)"
+ },
+ {
+  "name": "prof-goals-1",
+  "phase": "goalsprof",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 1573,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "prof-read-2",
+  "phase": "goalsprof",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "prof-goals-2-landed",
+  "phase": "goalsprof",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/me\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar nb-hide\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0} (bar-probe.txt, shots/probe-prof-goals-2.jpg)"
+ },
+ {
+  "name": "prof-goals-2",
+  "phase": "goalsprof",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1453,
+  "showMs": 119,
+  "alive": true,
+  "a": {
+   "frames": 895,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1567
+  }
+ },
+ {
+  "name": "prof-read-3",
+  "phase": "goalsprof",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 685,
+  "alive": true,
+  "a": {
+   "frames": 216,
+   "finger": true,
+   "reactMs": 1300,
+   "switchMs": null,
+   "settleMs": 1367
+  }
+ },
+ {
+  "name": "prof-goals-3",
+  "phase": "goalsprof",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 687,
+  "showMs": 102,
+  "alive": true,
+  "a": {
+   "frames": 804,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 100,
+   "settleMs": 2733
+  }
+ }
+]
