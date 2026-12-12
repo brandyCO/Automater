@@ -1,0 +1,800 @@
+[
+ {
+  "name": "reader-no-moment-while-tapping",
+  "phase": "reader",
+  "kind": "check",
+  "ok": true,
+  "note": "a reward moment played during the taps: ........."
+ },
+ {
+  "name": "reader-bars-together",
+  "phase": "reader",
+  "kind": "check",
+  "ok": true,
+  "note": "first tap toggles both: true; per shot top/bottom: AA BB ?? ?? BB BB BB ?? BB"
+ },
+ {
+  "name": "reader-bars-together-playing",
+  "phase": "reader",
+  "kind": "check",
+  "ok": false,
+  "note": "listening: first tap toggles both: false; per shot top/bottom: AA AB ?A AB ?A"
+ },
+ {
+  "name": "mt-play",
+  "phase": "mediatheme",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 256,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "appearance-light-same-place",
+  "phase": "mediatheme",
+  "kind": "check",
+  "ok": true,
+  "note": "light: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "appearance-system-same-place",
+  "phase": "mediatheme",
+  "kind": "check",
+  "ok": true,
+  "note": "system: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "appearance-dark-same-place",
+  "phase": "mediatheme",
+  "kind": "check",
+  "ok": true,
+  "note": "dark: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "appearance-light-same-place",
+  "phase": "mediatheme",
+  "kind": "check",
+  "ok": true,
+  "note": "light: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "appearance-dark-same-place",
+  "phase": "mediatheme",
+  "kind": "check",
+  "ok": true,
+  "note": "dark: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "room-open",
+  "phase": "decor",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 19834,
+  "showMs": 18819,
+  "alive": true,
+  "a": {
+   "frames": 828,
+   "reactMs": 0,
+   "switchMs": 18733,
+   "settleMs": 0,
+   "blank": "320 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "room-place-wall",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Wall"
+  ]
+ },
+ {
+  "name": "room-place-floor",
+  "phase": "decor",
+  "kind": "tap",
+  "rate": 6,
+  "x": 349,
+  "y": 2063,
+  "uiMs": 1348,
+  "showMs": 383,
+  "alive": true,
+  "a": {
+   "frames": 196,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 900
+  }
+ },
+ {
+  "name": "room-place-floor-close",
+  "phase": "decor",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 942,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 102,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 467
+  }
+ },
+ {
+  "name": "room-place-view",
+  "phase": "decor",
+  "kind": "tap",
+  "rate": 6,
+  "x": 560,
+  "y": 2043,
+  "uiMs": 861,
+  "showMs": 239,
+  "alive": true,
+  "a": {
+   "frames": 156,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 400
+  }
+ },
+ {
+  "name": "room-try-view-1",
+  "phase": "decor",
+  "kind": "tap",
+  "rate": 6,
+  "x": 561,
+  "y": 1828,
+  "uiMs": 1077,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 81,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "room-try-view-2",
+  "phase": "decor",
+  "kind": "tap",
+  "rate": 6,
+  "x": 561,
+  "y": 1828,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "room-try-view-scrolled",
+  "phase": "decor",
+  "kind": "tap",
+  "rate": 6,
+  "x": 894,
+  "y": 2122,
+  "uiMs": 941,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 77,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "room-place-view-close",
+  "phase": "decor",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 735,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 69,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 433
+  }
+ },
+ {
+  "name": "room-place-rug",
+  "phase": "decor",
+  "kind": "tap",
+  "rate": 6,
+  "x": 771,
+  "y": 2066,
+  "uiMs": 873,
+  "showMs": 398,
+  "alive": true,
+  "a": {
+   "frames": 168,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 200
+  }
+ },
+ {
+  "name": "room-place-rug-close",
+  "phase": "decor",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1078,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 82,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 600
+  }
+ },
+ {
+  "name": "room-place-seat",
+  "phase": "decor",
+  "kind": "tap",
+  "rate": 6,
+  "x": 555,
+  "y": 2065,
+  "uiMs": 1216,
+  "showMs": 435,
+  "alive": true,
+  "a": {
+   "frames": 196,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "room-place-seat-close",
+  "phase": "decor",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 625,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 69,
+   "reactMs": 0,
+   "switchMs": 200,
+   "settleMs": 500
+  }
+ },
+ {
+  "name": "builder-room",
+  "phase": "builder",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/wardrobe",
+  "uiMs": 564,
+  "showMs": 168,
+  "alive": true,
+  "a": {
+   "frames": 87,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1033
+  }
+ },
+ {
+  "name": "builder-open",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 544,
+  "y": 1289,
+  "uiMs": 2655,
+  "showMs": 1862,
+  "alive": true,
+  "text": "Dress",
+  "a": {
+   "frames": 296,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 400
+  }
+ },
+ {
+  "name": "builder-persona",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 693,
+  "y": 1390,
+  "uiMs": 1004,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 251,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "persona-Calm",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 372,
+  "y": 1576,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 499,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": 867,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "persona-Calm-no-dim",
+  "phase": "builder",
+  "kind": "check",
+  "ok": true,
+  "note": "brightness before 72.8, after the tap 75.3"
+ },
+ {
+  "name": "persona-Calm-scrolls",
+  "phase": "builder",
+  "kind": "check",
+  "ok": true,
+  "note": "screen change after a swipe right after the tap: 21.2"
+ },
+ {
+  "name": "persona-Cheerful",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 795,
+  "y": 1928,
+  "uiMs": 2456,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 171,
+   "finger": false,
+   "reactMs": 300,
+   "switchMs": null,
+   "settleMs": 1867
+  }
+ },
+ {
+  "name": "persona-Cheerful-no-dim",
+  "phase": "builder",
+  "kind": "check",
+  "ok": true,
+  "note": "brightness before 75.3, after the tap 76.5"
+ },
+ {
+  "name": "persona-Cheerful-scrolls",
+  "phase": "builder",
+  "kind": "check",
+  "ok": true,
+  "note": "screen change after a swipe right after the tap: 20.8"
+ },
+ {
+  "name": "persona-Thoughtful",
+  "phase": "builder",
+  "kind": "missing",
+  "want": [
+   "Thoughtful"
+  ]
+ },
+ {
+  "name": "persona-Playful",
+  "phase": "builder",
+  "kind": "missing",
+  "want": [
+   "Playful"
+  ]
+ },
+ {
+  "name": "builder-wardrobe",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 383,
+  "y": 1392,
+  "uiMs": 2439,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 233,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "builder-close",
+  "phase": "builder",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 129,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "persona-path",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2370,
+  "showMs": 720,
+  "alive": true,
+  "a": {
+   "frames": 895,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 67,
+   "settleMs": 433
+  }
+ },
+ {
+  "name": "persona-room",
+  "phase": "builder",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 1948,
+  "showMs": 1025,
+  "alive": true,
+  "a": {
+   "frames": 234,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 500,
+   "blank": "2 frames, first at +233 ms",
+   "dark": "dark flash at +233 ms"
+  }
+ },
+ {
+  "name": "persona-goals",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1433,
+  "showMs": 1157,
+  "alive": true,
+  "a": {
+   "frames": 860,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 400
+  }
+ },
+ {
+  "name": "persona-me",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1913,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 725,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "mushaf-open",
+  "phase": "mushaf",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/2",
+  "uiMs": 0,
+  "showMs": 649,
+  "alive": true,
+  "a": {
+   "frames": 148,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1967
+  }
+ },
+ {
+  "name": "mushaf-play",
+  "phase": "mushaf",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 1951,
+  "alive": true,
+  "a": {
+   "frames": 450,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 133
+  }
+ },
+ {
+  "name": "mushaf-tap-hide",
+  "phase": "mushaf",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 224,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "mushaf-tap-show",
+  "phase": "mushaf",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 211,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 2833,
+   "settleMs": 200
+  }
+ },
+ {
+  "name": "player-away-goals",
+  "phase": "mushaf",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 8318,
+  "showMs": 7496,
+  "alive": true,
+  "a": {
+   "frames": 509,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5933
+  }
+ },
+ {
+  "name": "back-to-recitation",
+  "phase": "mushaf",
+  "kind": "missing",
+  "want": [
+   "recitation",
+   "Back",
+   "Return",
+   "page"
+  ]
+ },
+ {
+  "name": "media-play-with-character",
+  "phase": "mushaf",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 2121,
+  "alive": true,
+  "a": {
+   "frames": 899,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 33
+  }
+ },
+ {
+  "name": "offline-cold-start",
+  "phase": "offline",
+  "kind": "launch",
+  "rate": 6,
+  "a": {
+   "frames": 388,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5300,
+   "blank": "119 frames, first at +67 ms"
+  }
+ },
+ {
+  "name": "offline-tab-goals",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2658,
+  "showMs": 2240,
+  "alive": true,
+  "a": {
+   "frames": 225,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1800,
+   "settleMs": 2067,
+   "blank": "7 frames, first at +1567 ms",
+   "dark": "dark flash at +1567 ms"
+  }
+ },
+ {
+  "name": "offline-tab-learn",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1332,
+  "showMs": 595,
+  "alive": true,
+  "a": {
+   "frames": 181,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "offline-tab-ranks",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1587,
+  "showMs": 915,
+  "alive": true,
+  "a": {
+   "frames": 216,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 200
+  }
+ },
+ {
+  "name": "offline-tab-me",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1478,
+  "showMs": 666,
+  "alive": true,
+  "a": {
+   "frames": 187,
+   "finger": true,
+   "reactMs": 233,
+   "switchMs": null,
+   "settleMs": 500
+  }
+ },
+ {
+  "name": "offline-tab-read",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 2173,
+  "alive": true,
+  "a": {
+   "frames": 801,
+   "finger": true,
+   "reactMs": 2500,
+   "switchMs": null,
+   "settleMs": 2567,
+   "blank": "1 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "offline-news",
+  "phase": "offline",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 355,
+  "showMs": 181,
+  "alive": true,
+  "a": {
+   "frames": 75,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 800,
+   "blank": "6 frames, first at +100 ms"
+  }
+ },
+ {
+  "name": "offline-shop",
+  "phase": "offline",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 1340,
+  "showMs": 295,
+  "alive": true,
+  "a": {
+   "frames": 198,
+   "reactMs": 0,
+   "switchMs": 67,
+   "settleMs": 1700
+  }
+ },
+ {
+  "name": "offline-shop-back",
+  "phase": "offline",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 69,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 233
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]

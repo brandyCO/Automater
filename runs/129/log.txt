@@ -1,0 +1,63 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+reader cold hash: #/s/1/1
+PASS reader reader-no-moment-while-tapping: a reward moment played during the taps: .........
+PASS reader reader-bars-together: first tap toggles both: true; per shot top/bottom: AA BB ?? ?? BB BB BB ?? BB
+FAIL reader reader-bars-together-playing: listening: first tap toggles both: false; per shot top/bottom: AA AB ?A AB ?A
+mediatheme mt-play: ui - ms, show - ms
+PASS mediatheme appearance-light-same-place: light: #/s/1/1 -> #/s/1/1
+PASS mediatheme appearance-system-same-place: system: #/s/1/1 -> #/s/1/1
+PASS mediatheme appearance-dark-same-place: dark: #/s/1/1 -> #/s/1/1
+PASS mediatheme appearance-light-same-place: light: #/s/1/1 -> #/s/1/1
+PASS mediatheme appearance-dark-same-place: dark: #/s/1/1 -> #/s/1/1
+decor room-open: ui 19834 ms, show 18819 ms
+decor room-place-floor: ui 1348 ms, show 383 ms
+decor room-place-floor-close: ui 942 ms, show - ms
+decor room-place-view: ui 861 ms, show 239 ms
+decor room-try-view-1: ui 1077 ms, show - ms
+decor room-try-view-2: ui - ms, show - ms
+decor room-try-view-scrolled: ui 941 ms, show - ms
+decor room-place-view-close: ui 735 ms, show - ms
+decor room-place-rug: ui 873 ms, show 398 ms
+decor room-place-rug-close: ui 1078 ms, show - ms
+decor room-place-seat: ui 1216 ms, show 435 ms
+decor room-place-seat-close: ui 625 ms, show - ms
+builder builder-room: ui 564 ms, show 168 ms
+builder builder-open: ui 2655 ms, show 1862 ms
+builder builder-persona: ui 1004 ms, show - ms
+builder persona-Calm: ui - ms, show - ms
+PASS builder persona-Calm-no-dim: brightness before 72.8, after the tap 75.3
+PASS builder persona-Calm-scrolls: screen change after a swipe right after the tap: 21.2
+builder persona-Cheerful: ui 2456 ms, show - ms
+PASS builder persona-Cheerful-no-dim: brightness before 75.3, after the tap 76.5
+PASS builder persona-Cheerful-scrolls: screen change after a swipe right after the tap: 20.8
+builder builder-wardrobe: ui 2439 ms, show - ms
+builder builder-close: ui - ms, show - ms
+builder persona-path: ui 2370 ms, show 720 ms
+builder persona-room: ui 1948 ms, show 1025 ms
+builder persona-goals: ui 1433 ms, show 1157 ms
+builder persona-me: ui 1913 ms, show - ms
+mushaf mushaf-open: ui - ms, show 649 ms
+mushaf mushaf-play: ui - ms, show 1951 ms
+mushaf mushaf-tap-hide: ui - ms, show - ms
+mushaf mushaf-tap-show: ui - ms, show - ms
+(reader bars hidden before the goals tab: page tap to show them)
+mushaf player-away-goals: ui 8318 ms, show 7496 ms
+?? mushaf back-to-recitation: none of ["recitation","Back","Return","page"] on screen (ocr/back-to-recitation.txt)
+character before: 02011010001000
+mushaf media-play-with-character: ui - ms, show 2121 ms
+character after: 02011010001000
+(reader bars hidden before the goals tab: page tap to show them)
+offline offline-tab-goals: ui 2658 ms, show 2240 ms
+offline offline-tab-learn: ui 1332 ms, show 595 ms
+offline offline-tab-ranks: ui 1587 ms, show 915 ms
+offline offline-tab-me: ui 1478 ms, show 666 ms
+offline offline-tab-read: ui - ms, show 2173 ms
+offline offline-news: ui 355 ms, show 181 ms
+offline offline-shop: ui 1340 ms, show 295 ms
+offline offline-shop-back: ui - ms, show - ms
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+PASS console console-no-page-errors: 0 lines
+done
