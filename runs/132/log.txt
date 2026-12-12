@@ -1,0 +1,82 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+hd: today's hadith 65463
+hadith hd-goals: ui 356 ms, show 35 ms
+PASS hadith hd-card-shows: the hadith of the day card is on Goals (title at y 1391)
+hadith hd-open: ui 1350 ms, show 1179 ms
+PASS hadith hd-opens: Read on the card -> #/hadith/65463 (show 1179 ms)
+hd: hadith 65463
+hadith hd-mode-arabic: ui 1572 ms, show - ms
+hadith hd-mode-translation: ui 1298 ms, show - ms
+hadith hd-mode-both: ui 814 ms, show - ms
+hadith hd-save: ui 922 ms, show - ms
+PASS hadith hd-save-works: Save -> Saved / "Saved to My hadiths"
+hadith hd-mine: ui 773 ms, show 263 ms
+PASS hadith hd-mine-lists-it: My hadiths lists the saved hadith (not the empty line)
+hadith hd-mine-back: ui 529 ms, show 193 ms
+hadith hd-copy: ui - ms, show - ms
+PASS hadith hd-copy-works: Copy -> "Copied"
+hadith hd-both-link-share: ui - ms, show - ms
+FAIL hadith hd-both-link-sheet-opens: Share tapped: no "Share this hadith" sheet (see shots)
+hadith hd-ar-card-share: ui - ms, show 432 ms
+PASS hadith hd-ar-card-sheet-opens: Share -> the "Share this hadith" sheet
+?? hadith hd-ar-card: no "Arabic" in the sheet
+?? hadith hd-ar-card: no "Card" in the sheet
+hadith hd-ar-card-sheet-share: ui - ms, show - ms
+PASS hadith hd-ar-card-chooser: Android's share sheet: mCurrentFocus=Window{2c231b2 u0 android/com.android.internal.app.ChooserActivity}
+PASS hadith hd-ar-card-image: the hadith picture (cards/hd-ar-card.png): 1080x1350 1441 KB
+hadith hd-ar-card-chooser-back: ui - ms, show - ms
+PASS hadith hd-ar-card-back-on-hadith: after the share sheet: #/hadith/65463
+hadith hd-tr-card-share: ui - ms, show 327 ms
+PASS hadith hd-tr-card-sheet-opens: Share -> the "Share this hadith" sheet
+hadith hd-tr-card-pick-translation: ui - ms, show - ms
+hadith hd-tr-card-pick-card: ui - ms, show - ms
+hadith hd-tr-card-sheet-share: ui - ms, show - ms
+PASS hadith hd-tr-card-chooser: Android's share sheet: mCurrentFocus=Window{e510d3a u0 android/com.android.internal.app.ChooserActivity}
+PASS hadith hd-tr-card-image: the hadith picture (cards/hd-tr-card.png): 1080x1350 1411 KB
+hadith hd-tr-card-chooser-back: ui - ms, show - ms
+PASS hadith hd-tr-card-back-on-hadith: after the share sheet: #/hadith/65463
+hadith hd-back: ui 972 ms, show - ms
+PASS hadith hd-back-to-goals: hadith + Back -> #/goals
+?? hadith hd-warm-card: no Read on the card after Back
+hdoff: today's hadith 65463
+hadithoff hdoff-goals: ui 379 ms, show 94 ms
+PASS hadithoff hdoff-card-shows: the hadith of the day card is on Goals (title at y 1841)
+hadithoff hdoff-open: ui 1361 ms, show 1001 ms
+PASS hadithoff hdoff-opens: Read on the card -> #/hadith/65463 (show 1001 ms)
+hdoff: hadith 65463
+hadithoff hdoff-both-link-share: ui - ms, show 517 ms
+PASS hadithoff hdoff-both-link-sheet-opens: Share -> the "Share this hadith" sheet
+hadithoff hdoff-both-link-sheet-share: ui - ms, show - ms
+PASS hadithoff hdoff-both-link-chooser: Android's share sheet: mCurrentFocus=Window{910587d u0 android/com.android.internal.app.ChooserActivity}
+PASS hadithoff hdoff-both-link-image: the hadith picture (cards/hdoff-both-link.png): 1080x1350 1437 KB
+hadithoff hdoff-both-link-chooser-back: ui - ms, show - ms
+PASS hadithoff hdoff-both-link-back-on-hadith: after the share sheet: #/hadith/65463
+hadithoff hdoff-back: ui 316 ms, show 98 ms
+PASS hadithoff hdoff-back-to-goals: hadith + Back -> #/goals
+hadithoff hdoff-warm-open: ui 1816 ms, show 905 ms
+PASS hadithoff hdoff-warm-opens: again from Goals -> #/hadith/65463 (show 905 ms)
+hadithoff hdoff-warm-back-button: ui 1015 ms, show 694 ms
+PASS hadithoff hdoff-page-back-to-goals: the page's own back -> #/goals
+hdar: today's hadith 66154
+hadithar hdar-goals: ui 775 ms, show 60 ms
+PASS hadithar hdar-card-shows: the hadith of the day card is on Goals (title at y 1909)
+hadithar hdar-open: ui 1380 ms, show - ms
+FAIL hadithar hdar-opens: Read on the card -> #/goals (show - ms)
+hadithar hdar-open-route: ui 1102 ms, show 801 ms
+hdar: hadith 66154
+hadithar hdar-both-link-share: ui - ms, show 402 ms
+PASS hadithar hdar-both-link-sheet-opens: Share -> the "Share this hadith" sheet
+hadithar hdar-both-link-sheet-share: ui - ms, show - ms
+PASS hadithar hdar-both-link-chooser: Android's share sheet: mCurrentFocus=Window{6129619 u0 android/com.android.internal.app.ChooserActivity}
+PASS hadithar hdar-both-link-image: the hadith picture (cards/hdar-both-link.png): 1080x1350 1125 KB
+hadithar hdar-both-link-chooser-back: ui - ms, show - ms
+PASS hadithar hdar-both-link-back-on-hadith: after the share sheet: #/hadith/66154
+hadithar hdar-back: ui 732 ms, show 149 ms
+PASS hadithar hdar-back-to-goals: hadith + Back -> #/goals
+?? hadithar hdar-warm-card: no Read on the card after Back
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+PASS console console-no-page-errors: 0 lines
+done
