@@ -1,0 +1,63 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+cold-start-1: first screen - ms (app's own clock), first frame 2025 ms (Android Displayed), CDP attach 2177 ms
+cold-start-2: first screen - ms (app's own clock), first frame 1777 ms (Android Displayed), CDP attach 2440 ms
+(reader bars hidden before the goals tab: page tap to show them)
+cold cold-tab-goals: ui 2970 ms, show 2432 ms
+cold cold-tab-learn: ui 2635 ms, show 1318 ms
+cold cold-tab-ranks: ui 1407 ms, show 1302 ms
+cold cold-tab-me: ui 2035 ms, show 1703 ms
+cold cold-tab-read: ui - ms, show 8150 ms
+(reader bars hidden before the goals tab: page tap to show them)
+cold warm-tab-goals: ui 3350 ms, show 2436 ms
+cold warm-tab-learn: ui 2064 ms, show 1140 ms
+cold warm-tab-ranks: ui 1785 ms, show 1122 ms
+cold warm-tab-me: ui 1987 ms, show 1224 ms
+cold warm-tab-read: ui - ms, show 1848 ms
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+(reader bars hidden before the goals tab: page tap to show them)
+moments goals-before-moments: ui 2569 ms, show 2304 ms
+moments duel-sheet: ui 1625 ms, show 867 ms
+moments duel-quest-pages: ui 1718 ms, show 1428 ms
+PASS moments duel-quest-pages-goes: "pages" (pages): #/goals -> #/s/1/1 [Mushaf.paper Mushaf.draw Mushaf.arm Mushaf.draw Mushaf.arm Mushaf.draw]
+moments duel-reopen: ui 358 ms, show 216 ms
+moments duel-quest-listen: ui - ms, show 2533 ms
+FAIL moments duel-quest-listen-goes: "Listen" (listen): #/s/1/1 -> #/s/1/1 [NativeUi.move Mushaf.paper Mushaf.paper Mushaf.draw Mushaf.draw Mushaf.draw]
+moments duel-reopen: ui 378 ms, show 274 ms
+moments duel-quest-lessons: ui 2575 ms, show 1644 ms
+PASS moments duel-quest-lessons-goes: "lessons" (lessons): #/s/1/1 -> #/learn [Stage.move NativeUi.update Mushaf.paper Stage.parts Stage.parts Stage.parts]
+moments duel-reopen: ui 1217 ms, show 611 ms
+moments duel-close: ui 2004 ms, show - ms
+moments streak-moment: ui - ms, show 3285 ms, 5.1 fps (121 frames, jank 100%)
+moments streak-close: ui - ms, show - ms
+moments gift-calendar: ui - ms, show 698 ms
+moments gift-calendar-close: ui - ms, show - ms
+moments harvest-moment: ui - ms, show 2458 ms, 4.8 fps (99 frames, jank 97.98%)
+?? moments harvest-continue: none of ["Continue","CONTINUE","Collect","COLLECT","Claim","CLAIM"] on screen (ocr/harvest-continue.txt)
+moments medal-moment: ui - ms, show 2384 ms, 3.9 fps (93 frames, jank 98.92%)
+moments streak-moment-2: ui - ms, show 3122 ms, 3.5 fps (96 frames, jank 100%)
+(reader bars hidden before the goals tab: page tap to show them)
+moments goals-before-chests: ui 2763 ms, show 2355 ms
+moments chest-1-show: ui - ms, show 2193 ms, 4.6 fps (102 frames, jank 99.02%)
+moments chest-1-taps: ui - ms, show - ms, 4 fps (121 frames, jank 98.35%)
+?? moments chest-1-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT","Alhamdulillah"] on screen (ocr/chest-1-continue.txt)
+FAIL moments chest-1-ends-in-6s: no Continue/Alhamdulillah 6 s after the taps
+moments chest-2-show: ui - ms, show 749 ms, 3.3 fps (103 frames, jank 95.15%)
+moments chest-2-taps: ui 5754 ms, show - ms, 3.8 fps (56 frames, jank 100%)
+moments chest-2-continue: ui 11022 ms, show - ms
+PASS moments chest-2-ends-in-6s: the closing button was up 6 s after the taps
+PASS console console-no-page-errors: 0 lines
+budget screen:cold-tab-goals: 2432 (no baseline yet: this run sets it)
+budget screen:cold-tab-learn: 1318 (no baseline yet: this run sets it)
+budget screen:cold-tab-ranks: 1302 (no baseline yet: this run sets it)
+budget screen:cold-tab-me: 1703 (no baseline yet: this run sets it)
+budget screen:cold-tab-read: 8150 (no baseline yet: this run sets it)
+budget screen:warm-tab-goals: 2436 (no baseline yet: this run sets it)
+budget screen:warm-tab-learn: 1140 (no baseline yet: this run sets it)
+budget screen:warm-tab-ranks: 1122 (no baseline yet: this run sets it)
+budget screen:warm-tab-me: 1224 (no baseline yet: this run sets it)
+budget screen:warm-tab-read: 1848 (no baseline yet: this run sets it)
+budget fps:moments: 4 (no baseline yet: this run sets it)
+done
