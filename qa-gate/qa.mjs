@@ -692,7 +692,12 @@ await clearPopups('lesson-clear');
 await sleep(5000); await clearPopups('lesson-clear2');
 for (let i = 0; i < 5; i++) if (!(await pathCoach(`lesson-coach-${i}`))) break;
 { const n = Number(await run(`localStorage.getItem('courseTips') ?? 0`)); if (n < 4) { log(`lesson: ${4 - n} path tips still up after the taps; rig marks them seen`); await run(`localStorage.setItem('courseTips', '4'); dispatchEvent(new Event('course-tip'))`); await sleep(2000); } }
-if (await tapText('lesson-open', ['START', 'Start'])) await lessonRun('lesson');
+// The current coin opens the lesson (its START bubble is only a label, and the coin carries the hero move to the
+// lesson header); the pinned START LESSON card is the fallback (run 147 tapped the bubble and nothing opened).
+{ const w = ocr('lesson-open-find'), b = find(w, 'START', { ymin: 300, ymax: 1700 }); let opened = false;
+  if (b) { const cy = b[1] + 190; await step('lesson-open', 'tap', tap(b[0], cy), { wait: 4000 }); for (let i = 0; i < 12 && !opened; i++) { opened = /learn\/c\/[^/]+\/[^/]+\/\d/.test((await run('location.hash')) ?? ''); if (!opened) await sleep(1000); } log(`lesson: coin tap at ${b[0]},${cy} -> ${await run('location.hash')}`); }
+  if (!opened) opened = !!(await tapText('lesson-open-card', ['LESSON', 'Lesson']));
+  if (opened) await lessonRun('lesson'); }
 // A long hadith (Arba'in unit a1, hadith 2, Jibril; courses thread 7 Dec): the hadith scrolls on its own, options stay.
 if (!ONLY.length || ONLY.includes(phase)) { await step('long-open', 'route', route('#/learn/c/arbain/a1/1'), { wait: 5000 }); await clearPopups('long-clear'); await lessonRun('long'); }
 
