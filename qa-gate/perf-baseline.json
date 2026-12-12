@@ -1,9 +1,9 @@
 {
- "from": "run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page.",
+ "from": "run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).",
  "values": {
   "start:first-screen": 3748,
   "fps:moments": 4.0,
-  "fps:lesson": 5.4,
+  "fps:lesson": 5.5,
   "screen:cold-tab-learn": 63,
   "screen:cold-tab-ranks": 1,
   "screen:cold-tab-me": 44,

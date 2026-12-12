@@ -1479,8 +1479,8 @@ if (ONLY.includes(phase) && !over()) {
   const st = (re) => steps.filter((x) => re.test(x.name));
   const start = med(st(/^cold-start-\d/).map((x) => x.firstScreenMs || 0)); if (start) cur['start:first-screen'] = start;
   for (const x of st(/^(cold|warm)-tab-(?!read)/)) if (x.showMs > 0) cur[`screen:${x.name}`] = x.showMs; // Read's show is its bars, not the page
-  const fps = med(steps.filter((x) => x.fps > 0 && ['moments', 'momscroll', 'powerups'].includes(x.phase)).map((x) => x.fps)); if (fps) cur['fps:moments'] = fps;
-  const fpsL = med(steps.filter((x) => x.fps > 0 && x.phase === 'lesson').map((x) => x.fps)); if (fpsL) cur['fps:lesson'] = fpsL;
+  const fps = med(steps.filter((x) => x.fps > 0 && x.frames > 25 && ['moments', 'momscroll', 'powerups'].includes(x.phase)).map((x) => x.fps)); if (fps) cur['fps:moments'] = fps;
+  const fpsL = med(steps.filter((x) => x.fps > 0 && x.phase === 'lesson' && /green-button/.test(x.name) && x.frames > 25).map((x) => x.fps)); // answer steps that animated (>25 frames): the others are a still sheet (native thread 12 Dec) if (fpsL) cur['fps:lesson'] = fpsL;
   phase = 'budget';
   for (const [k, v] of Object.entries(cur)) {
     const b = base.values?.[k];
