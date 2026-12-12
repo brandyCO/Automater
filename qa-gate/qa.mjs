@@ -716,6 +716,19 @@ for (let i = 0; i < 5; i++) if (!(await pathCoach(`lesson-coach-${i}`))) break;
   if (opened) await lessonRun('lesson'); }
 // A long hadith (Arba'in unit a1, hadith 2, Jibril; courses thread 7 Dec): the hadith scrolls on its own, options stay.
 if (!ONLY.length || ONLY.includes(phase)) { await step('long-open', 'route', route('#/learn/c/arbain/a1/1'), { wait: 5000 }); await clearPopups('long-clear'); await lessonRun('long'); }
+// Lesson open right after a fresh app start, before the path has rested (native thread 12 Dec, 4c9768d9), named only.
+if (ONLY.includes('coldlesson') && !over()) { phase = 'coldlesson';
+  for (const i of [1, 2]) {
+    await start(rate, 6000);
+    await step(`cl-${i}-learn`, 'tap', tab('learn'), { wait: 900 });
+    const w = ocr(`cl-${i}-find`), b = find(w, 'START', { ymin: 300, ymax: 1700 });
+    if (!b) { steps.push({ name: `cl-${i}-open`, phase, kind: 'missing', want: ['START'] }); save(); continue; }
+    await step(`cl-${i}-open`, 'tap', tap(b[0], b[1]), { wait: 5000 });
+    let ok = false; for (let j = 0; j < 10 && !ok; j++) { ok = /learn\/c\/[^/]+\/[^/]+\/\d/.test((await run('location.hash')) ?? ''); if (!ok) await sleep(1000); }
+    check(`cl-${i}-lesson-opens`, ok, `fresh start -> Learn -> START at once -> ${await run('location.hash')} (strip sheets/cl-${i}-open.jpg)`);
+    await run(`location.hash = '#/learn'`); await sleep(2500);
+  }
+  phase = 'lesson'; }
 // A whole lesson to its end (named only): the last card's move into the reward (native thread 12 Dec, c7856fef).
 if (ONLY.includes('finish') && !over()) { phase = 'finish'; await step('fin-open', 'route', route('#/learn/c/arbain/a1/1'), { wait: 5000 }); await clearPopups('fin-clear'); await lessonRun('fin'); phase = 'lesson'; }
 
