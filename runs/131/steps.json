@@ -1,0 +1,1089 @@
+[
+ {
+  "name": "rv-player",
+  "phase": "rival",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 5810,
+  "alive": true,
+  "a": {
+   "frames": 697,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 3800
+  }
+ },
+ {
+  "name": "rv-goals",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 4843,
+  "showMs": 270,
+  "alive": true,
+  "a": {
+   "frames": 319,
+   "reactMs": 0,
+   "switchMs": 733,
+   "settleMs": 1433
+  }
+ },
+ {
+  "name": "rv-goals-has-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "Goals itself shows its tab bar (4235 lit px; the check's own sanity) and the player bar"
+ },
+ {
+  "name": "rv-card",
+  "phase": "rival",
+  "kind": "check",
+  "ok": false,
+  "note": "no \"This week's rival\" card found on Goals"
+ },
+ {
+  "name": "fp-news",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1463,
+  "showMs": 1240,
+  "alive": true,
+  "a": {
+   "frames": 221,
+   "reactMs": 0,
+   "switchMs": 467,
+   "settleMs": 1167,
+   "blank": "7 frames, first at +467 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "fp-news-no-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "no player bar, no tab bar"
+ },
+ {
+  "name": "fp-news-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 606,
+  "showMs": 215,
+  "alive": true,
+  "a": {
+   "frames": 143,
+   "reactMs": 0,
+   "switchMs": 400,
+   "settleMs": 1733
+  }
+ },
+ {
+  "name": "fp-notifications",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/notifications",
+  "uiMs": 2956,
+  "showMs": 2729,
+  "alive": true,
+  "a": {
+   "frames": 278,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1500,
+   "blank": "24 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "fp-notifications-no-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "no player bar, no tab bar"
+ },
+ {
+  "name": "fp-notifications-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1124,
+  "showMs": 165,
+  "alive": true,
+  "a": {
+   "frames": 163,
+   "reactMs": 0,
+   "switchMs": 467,
+   "settleMs": 1533
+  }
+ },
+ {
+  "name": "fp-room",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 1451,
+  "showMs": 1042,
+  "alive": true,
+  "a": {
+   "frames": 116,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "5 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "fp-room-no-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "no player bar, no tab bar"
+ },
+ {
+  "name": "fp-room-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 467,
+  "showMs": 134,
+  "alive": true,
+  "a": {
+   "frames": 140,
+   "reactMs": 0,
+   "switchMs": 467,
+   "settleMs": 1667
+  }
+ },
+ {
+  "name": "fp-wardrobe",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/wardrobe",
+  "uiMs": 1555,
+  "showMs": 945,
+  "alive": true,
+  "a": {
+   "frames": 126,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 500,
+   "blank": "12 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "fp-wardrobe-no-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "no player bar, no tab bar"
+ },
+ {
+  "name": "fp-wardrobe-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 703,
+  "showMs": 142,
+  "alive": true,
+  "a": {
+   "frames": 158,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1533
+  }
+ },
+ {
+  "name": "fp-hadith",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/hadith/5545",
+  "uiMs": 1716,
+  "showMs": 807,
+  "alive": true,
+  "a": {
+   "frames": 212,
+   "reactMs": 0,
+   "switchMs": 400,
+   "settleMs": 1433,
+   "blank": "20 frames, first at +400 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "fp-hadith-no-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "no player bar, no tab bar"
+ },
+ {
+  "name": "fp-hadith-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 592,
+  "showMs": 147,
+  "alive": true,
+  "a": {
+   "frames": 146,
+   "reactMs": 0,
+   "switchMs": 567,
+   "settleMs": 1167
+  }
+ },
+ {
+  "name": "fp-myhadiths",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/hadith",
+  "uiMs": 1578,
+  "showMs": 843,
+  "alive": true,
+  "a": {
+   "frames": 124,
+   "reactMs": 0,
+   "switchMs": 100,
+   "settleMs": 500,
+   "blank": "9 frames, first at +100 ms"
+  }
+ },
+ {
+  "name": "fp-myhadiths-no-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "no player bar, no tab bar"
+ },
+ {
+  "name": "fp-myhadiths-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 410,
+  "showMs": 120,
+  "alive": true,
+  "a": {
+   "frames": 142,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 867
+  }
+ },
+ {
+  "name": "fp-shop",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 7804,
+  "showMs": 1889,
+  "alive": true,
+  "a": {
+   "frames": 420,
+   "reactMs": 0,
+   "switchMs": 1733,
+   "settleMs": 1900
+  }
+ },
+ {
+  "name": "fp-shop-no-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "no player bar, no tab bar"
+ },
+ {
+  "name": "fp-shop-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 5442,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 324,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 733
+  }
+ },
+ {
+  "name": "fp-duel-hook",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 3551,
+  "showMs": 1690,
+  "alive": true,
+  "a": {
+   "frames": 458,
+   "reactMs": 0,
+   "switchMs": 2167,
+   "settleMs": 2167
+  }
+ },
+ {
+  "name": "fp-duel-hook-no-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "no player bar, no tab bar"
+ },
+ {
+  "name": "fp-duel-hook-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 2762,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 237,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1033
+  }
+ },
+ {
+  "name": "rd-up-read",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/1",
+  "uiMs": 0,
+  "showMs": 1242,
+  "alive": true,
+  "a": {
+   "frames": 353,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1833
+  }
+ },
+ {
+  "name": "rd-up-rival",
+  "phase": "rival",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 1341,
+  "showMs": 461,
+  "alive": true,
+  "a": {
+   "frames": 199,
+   "reactMs": 0,
+   "switchMs": 1367,
+   "settleMs": 2000
+  }
+ },
+ {
+  "name": "rd-up-rival-clean",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "rival over Read (bars up): no reader bar, no player bar, no tab bar"
+ },
+ {
+  "name": "rd-up-rival-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 360,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rd-up-shop",
+  "phase": "rival",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 3961,
+  "showMs": 1035,
+  "alive": true,
+  "a": {
+   "frames": 294,
+   "reactMs": 0,
+   "switchMs": 1267,
+   "settleMs": 1900
+  }
+ },
+ {
+  "name": "rd-up-shop-clean",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "shop over Read (bars up): no reader bar, no player bar, no tab bar"
+ },
+ {
+  "name": "rd-up-shop-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 198,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rd-hidden-read",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/1",
+  "uiMs": 0,
+  "showMs": 967,
+  "alive": true,
+  "a": {
+   "frames": 174,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 2133
+  }
+ },
+ {
+  "name": "rd-hidden-rival",
+  "phase": "rival",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 813,
+  "showMs": 327,
+  "alive": true,
+  "a": {
+   "frames": 201,
+   "reactMs": 0,
+   "switchMs": 500,
+   "settleMs": 600
+  }
+ },
+ {
+  "name": "rd-hidden-rival-clean",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "rival over Read (bars hidden): no reader bar, no player bar, no tab bar"
+ },
+ {
+  "name": "rd-hidden-rival-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 349,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rd-hidden-shop",
+  "phase": "rival",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 1328,
+  "showMs": 432,
+  "alive": true,
+  "a": {
+   "frames": 115,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1067
+  }
+ },
+ {
+  "name": "rd-hidden-shop-clean",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "shop over Read (bars hidden): no reader bar, no player bar, no tab bar"
+ },
+ {
+  "name": "rd-hidden-shop-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 288,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ms-goals-chest-open",
+  "phase": "momscroll",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 1892,
+  "showMs": 427,
+  "alive": true,
+  "a": {
+   "frames": 219,
+   "reactMs": 0,
+   "switchMs": 1133,
+   "settleMs": 1233,
+   "blank": "34 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "ms-goals-chest-show",
+  "phase": "momscroll",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:chest",
+  "uiMs": 14129,
+  "showMs": 2910,
+  "alive": true,
+  "a": {
+   "frames": 700,
+   "reactMs": 0,
+   "switchMs": 867,
+   "settleMs": 1300
+  }
+ },
+ {
+  "name": "ms-goals-chest-taps",
+  "phase": "momscroll",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 830,
+  "uiMs": 7846,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 503,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5533
+  }
+ },
+ {
+  "name": "ms-goals-chest-continue",
+  "phase": "momscroll",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT",
+   "Alhamdulillah"
+  ]
+ },
+ {
+  "name": "ms-goals-chest-ends-in-6s",
+  "phase": "momscroll",
+  "kind": "check",
+  "ok": false,
+  "note": "no Continue/Alhamdulillah 6 s after the taps"
+ },
+ {
+  "name": "ms-goals-chest-continue-btn",
+  "phase": "momscroll",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "ms-goals-medal-open",
+  "phase": "momscroll",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 5342,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 355,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 4933
+  }
+ },
+ {
+  "name": "ms-goals-medal",
+  "phase": "momscroll",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:medal",
+  "uiMs": 0,
+  "showMs": 2177,
+  "alive": true,
+  "a": {
+   "frames": 775,
+   "reactMs": 0,
+   "switchMs": 667,
+   "settleMs": 5133
+  }
+ },
+ {
+  "name": "ms-goals-medal-close",
+  "phase": "momscroll",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "ms-goals-harvest-open",
+  "phase": "momscroll",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 11046,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 476,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5833
+  }
+ },
+ {
+  "name": "ms-goals-harvest",
+  "phase": "momscroll",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:harvest",
+  "uiMs": 2915,
+  "showMs": 2666,
+  "alive": true,
+  "a": {
+   "frames": 276,
+   "reactMs": 0,
+   "switchMs": 100,
+   "settleMs": 100
+  }
+ },
+ {
+  "name": "ms-goals-harvest-continue",
+  "phase": "momscroll",
+  "kind": "missing",
+  "want": [
+   "Alhamdulillah",
+   "Continue",
+   "CONTINUE",
+   "Collect",
+   "COLLECT",
+   "Claim",
+   "CLAIM"
+  ]
+ },
+ {
+  "name": "ms-me-chest-open",
+  "phase": "momscroll",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me",
+  "uiMs": 1487,
+  "showMs": 824,
+  "alive": true,
+  "a": {
+   "frames": 195,
+   "reactMs": 0,
+   "switchMs": 2333,
+   "settleMs": 2433
+  }
+ },
+ {
+  "name": "ms-me-chest-show",
+  "phase": "momscroll",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:chest",
+  "uiMs": 0,
+  "showMs": 2581,
+  "alive": true,
+  "frames": 97,
+  "fps": 3.1,
+  "jankPct": 98.97,
+  "p50": 650,
+  "p90": 1100,
+  "a": {
+   "frames": 993,
+   "reactMs": 0,
+   "switchMs": 1167,
+   "settleMs": 3800
+  }
+ },
+ {
+  "name": "ms-me-chest-taps",
+  "phase": "momscroll",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 808,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 102,
+  "fps": 2.7,
+  "jankPct": 99.02,
+  "p50": 750,
+  "p90": 1200,
+  "a": {
+   "frames": 1198,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5667
+  }
+ },
+ {
+  "name": "ms-me-chest-continue",
+  "phase": "momscroll",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1905,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "text": "Alhamdulillah",
+  "a": {
+   "frames": 710,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ms-me-chest-ends-in-6s",
+  "phase": "momscroll",
+  "kind": "check",
+  "ok": true,
+  "note": "the closing button was up 6 s after the taps"
+ },
+ {
+  "name": "ms-ranks-medal-open",
+  "phase": "momscroll",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/ranks",
+  "uiMs": 1276,
+  "showMs": 457,
+  "alive": true,
+  "a": {
+   "frames": 197,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 267
+  }
+ },
+ {
+  "name": "ms-ranks-medal",
+  "phase": "momscroll",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:medal",
+  "uiMs": 7626,
+  "showMs": 2514,
+  "alive": true,
+  "frames": 48,
+  "fps": 3.4,
+  "jankPct": 95.83,
+  "p50": 600,
+  "p90": 950,
+  "a": {
+   "frames": 465,
+   "reactMs": 0,
+   "switchMs": 567,
+   "settleMs": 5967
+  }
+ },
+ {
+  "name": "ms-ranks-medal-close",
+  "phase": "momscroll",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "rg-goals",
+  "phase": "regress",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 1530,
+  "showMs": 296,
+  "alive": true,
+  "a": {
+   "frames": 206,
+   "reactMs": 0,
+   "switchMs": 900,
+   "settleMs": 900,
+   "blank": "27 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "rg-moment",
+  "phase": "regress",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:streak",
+  "uiMs": 0,
+  "showMs": 3546,
+  "alive": true,
+  "frames": 85,
+  "fps": 3.5,
+  "jankPct": 97.65,
+  "p50": 600,
+  "p90": 900,
+  "a": {
+   "frames": 779,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3500,
+   "blank": "71 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "rg-back-during-moment",
+  "phase": "regress",
+  "kind": "check",
+  "ok": true,
+  "note": "Goals + streak moment + back -> #/goals"
+ },
+ {
+  "name": "rg-moment-close",
+  "phase": "regress",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "rg-me",
+  "phase": "regress",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me",
+  "uiMs": 660,
+  "showMs": 595,
+  "alive": true,
+  "a": {
+   "frames": 188,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 933
+  }
+ },
+ {
+  "name": "rg-mushaf",
+  "phase": "regress",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/2",
+  "uiMs": 0,
+  "showMs": 1355,
+  "alive": true,
+  "a": {
+   "frames": 154,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1600
+  }
+ },
+ {
+  "name": "rg-mushaf-not-blank-after-resume",
+  "phase": "regress",
+  "kind": "check",
+  "ok": true,
+  "note": "page contrast 40.3 before, 34.5 after home + back to the app"
+ },
+ {
+  "name": "rg-play",
+  "phase": "regress",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 1160,
+  "alive": true,
+  "a": {
+   "frames": 439,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rg-history-page",
+  "phase": "regress",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/50",
+  "uiMs": 0,
+  "showMs": 4070,
+  "alive": true,
+  "a": {
+   "frames": 697,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 2367,
+   "blank": "62 frames, first at +300 ms"
+  }
+ },
+ {
+  "name": "rg-history-page-stays",
+  "phase": "regress",
+  "kind": "check",
+  "ok": true,
+  "note": "opened Qaf while 2:1 plays, after 12 s -> #/s/50/1"
+ },
+ {
+  "name": "rg-learn-with-player",
+  "phase": "regress",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 3269,
+  "showMs": 2025,
+  "alive": true,
+  "a": {
+   "frames": 262,
+   "finger": true,
+   "reactMs": 300,
+   "switchMs": 667,
+   "settleMs": 300
+  }
+ },
+ {
+  "name": "rg-moment-away",
+  "phase": "regress",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:medal",
+  "uiMs": 0,
+  "showMs": 3292,
+  "alive": true,
+  "frames": 131,
+  "fps": 3.2,
+  "jankPct": 100,
+  "p50": 600,
+  "p90": 950,
+  "a": {
+   "frames": 1279,
+   "reactMs": 0,
+   "switchMs": 600,
+   "settleMs": 3367
+  }
+ },
+ {
+  "name": "rg-moment-away-close",
+  "phase": "regress",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "rg-trim-goals-repaints",
+  "phase": "regress",
+  "kind": "check",
+  "ok": false,
+  "note": "after trim memory + back: goals page contrast 0"
+ },
+ {
+  "name": "rg-trim-me-repaints",
+  "phase": "regress",
+  "kind": "check",
+  "ok": false,
+  "note": "after trim memory + back: me page contrast 0"
+ },
+ {
+  "name": "rg-trim-ranks-repaints",
+  "phase": "regress",
+  "kind": "check",
+  "ok": false,
+  "note": "after trim memory + back: ranks page contrast 0"
+ },
+ {
+  "name": "rg-trim-learn-repaints",
+  "phase": "regress",
+  "kind": "check",
+  "ok": false,
+  "note": "after trim memory + back: learn page contrast 0"
+ },
+ {
+  "name": "rg-ranks-offline-kept",
+  "phase": "regress",
+  "kind": "check",
+  "ok": true,
+  "note": "offline flag change -> outbox {\"who\":\"11111111-1111-4111-8111-111111111111\",\"q\":[{\"key\":\"set:flag\",\"fn\":\"rank_set_flag\",\"args\":{\"code\":\"LB\"},\"at\":1797"
+ },
+ {
+  "name": "rg-ranks-offline-sent",
+  "phase": "regress",
+  "kind": "check",
+  "ok": true,
+  "note": "25 s after the connection came back -> outbox (empty)"
+ },
+ {
+  "name": "rg-quests-time-left",
+  "phase": "regress",
+  "kind": "check",
+  "ok": false,
+  "note": "no \"HOURS\" on Goals"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]

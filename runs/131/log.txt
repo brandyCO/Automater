@@ -1,0 +1,91 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+rival rv-player: ui - ms, show 5810 ms
+rival rv-goals: ui 4843 ms, show 270 ms
+PASS rival rv-goals-has-bars: Goals itself shows its tab bar (4235 lit px; the check's own sanity) and the player bar
+FAIL rival rv-card: no "This week's rival" card found on Goals
+rival fp-news: ui 1463 ms, show 1240 ms
+PASS rival fp-news-no-bars: no player bar, no tab bar
+rival fp-news-back: ui 606 ms, show 215 ms
+rival fp-notifications: ui 2956 ms, show 2729 ms
+PASS rival fp-notifications-no-bars: no player bar, no tab bar
+rival fp-notifications-back: ui 1124 ms, show 165 ms
+rival fp-room: ui 1451 ms, show 1042 ms
+PASS rival fp-room-no-bars: no player bar, no tab bar
+rival fp-room-back: ui 467 ms, show 134 ms
+rival fp-wardrobe: ui 1555 ms, show 945 ms
+PASS rival fp-wardrobe-no-bars: no player bar, no tab bar
+rival fp-wardrobe-back: ui 703 ms, show 142 ms
+rival fp-hadith: ui 1716 ms, show 807 ms
+PASS rival fp-hadith-no-bars: no player bar, no tab bar
+rival fp-hadith-back: ui 592 ms, show 147 ms
+rival fp-myhadiths: ui 1578 ms, show 843 ms
+PASS rival fp-myhadiths-no-bars: no player bar, no tab bar
+rival fp-myhadiths-back: ui 410 ms, show 120 ms
+rival fp-shop: ui 7804 ms, show 1889 ms
+PASS rival fp-shop-no-bars: no player bar, no tab bar
+rival fp-shop-back: ui 5442 ms, show - ms
+rival fp-duel-hook: ui 3551 ms, show 1690 ms
+PASS rival fp-duel-hook-no-bars: no player bar, no tab bar
+rival fp-duel-hook-back: ui 2762 ms, show - ms
+rival rd-up-read: ui - ms, show 1242 ms
+rival rd-up-rival: ui 1341 ms, show 461 ms
+PASS rival rd-up-rival-clean: rival over Read (bars up): no reader bar, no player bar, no tab bar
+rival rd-up-rival-back: ui - ms, show - ms
+rival rd-up-shop: ui 3961 ms, show 1035 ms
+PASS rival rd-up-shop-clean: shop over Read (bars up): no reader bar, no player bar, no tab bar
+rival rd-up-shop-back: ui - ms, show - ms
+rival rd-hidden-read: ui - ms, show 967 ms
+rival rd-hidden-rival: ui 813 ms, show 327 ms
+PASS rival rd-hidden-rival-clean: rival over Read (bars hidden): no reader bar, no player bar, no tab bar
+rival rd-hidden-rival-back: ui - ms, show - ms
+rival rd-hidden-shop: ui 1328 ms, show 432 ms
+PASS rival rd-hidden-shop-clean: shop over Read (bars hidden): no reader bar, no player bar, no tab bar
+rival rd-hidden-shop-back: ui - ms, show - ms
+momscroll ms-goals-chest-open: ui 1892 ms, show 427 ms
+ms-goals-chest: page scrolled 0 (web), native screen swiped 3 x 900 px
+momscroll ms-goals-chest-show: ui 14129 ms, show 2910 ms
+momscroll ms-goals-chest-taps: ui 7846 ms, show - ms
+?? momscroll ms-goals-chest-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT","Alhamdulillah"] on screen (ocr/ms-goals-chest-continue.txt)
+FAIL momscroll ms-goals-chest-ends-in-6s: no Continue/Alhamdulillah 6 s after the taps
+momscroll ms-goals-medal-open: ui 5342 ms, show - ms
+ms-goals-medal: page scrolled 0 (web), native screen swiped 3 x 900 px
+momscroll ms-goals-medal: ui - ms, show 2177 ms
+momscroll ms-goals-harvest-open: ui 11046 ms, show - ms
+ms-goals-harvest: page scrolled 0 (web), native screen swiped 3 x 900 px
+momscroll ms-goals-harvest: ui 2915 ms, show 2666 ms
+?? momscroll ms-goals-harvest-continue: none of ["Alhamdulillah","Continue","CONTINUE","Collect","COLLECT","Claim","CLAIM"] on screen (ocr/ms-goals-harvest-continue.txt)
+momscroll ms-me-chest-open: ui 1487 ms, show 824 ms
+ms-me-chest: page scrolled 0 (web), native screen swiped 3 x 900 px
+momscroll ms-me-chest-show: ui - ms, show 2581 ms, 3.1 fps (97 frames, jank 98.97%)
+momscroll ms-me-chest-taps: ui - ms, show - ms, 2.7 fps (102 frames, jank 99.02%)
+momscroll ms-me-chest-continue: ui - ms, show - ms
+PASS momscroll ms-me-chest-ends-in-6s: the closing button was up 6 s after the taps
+momscroll ms-ranks-medal-open: ui 1276 ms, show 457 ms
+ms-ranks-medal: page scrolled 0 (web), native screen swiped 3 x 900 px
+momscroll ms-ranks-medal: ui 7626 ms, show 2514 ms, 3.4 fps (48 frames, jank 95.83%)
+regress rg-goals: ui 1530 ms, show 296 ms
+regress rg-moment: ui - ms, show 3546 ms, 3.5 fps (85 frames, jank 97.65%)
+PASS regress rg-back-during-moment: Goals + streak moment + back -> #/goals
+regress rg-me: ui 660 ms, show 595 ms
+rg-me-flame: no streak word found on Me, skipped
+regress rg-mushaf: ui - ms, show 1355 ms
+PASS regress rg-mushaf-not-blank-after-resume: page contrast 40.3 before, 34.5 after home + back to the app
+regress rg-play: ui - ms, show 1160 ms
+regress rg-history-page: ui - ms, show 4070 ms
+PASS regress rg-history-page-stays: opened Qaf while 2:1 plays, after 12 s -> #/s/50/1
+regress rg-learn-with-player: ui 3269 ms, show 2025 ms
+regress rg-moment-away: ui - ms, show 3292 ms, 3.2 fps (131 frames, jank 100%)
+FAIL regress rg-trim-goals-repaints: after trim memory + back: goals page contrast 0
+FAIL regress rg-trim-me-repaints: after trim memory + back: me page contrast 0
+FAIL regress rg-trim-ranks-repaints: after trim memory + back: ranks page contrast 0
+FAIL regress rg-trim-learn-repaints: after trim memory + back: learn page contrast 0
+PASS regress rg-ranks-offline-kept: offline flag change -> outbox {"who":"11111111-1111-4111-8111-111111111111","q":[{"key":"set:flag","fn":"rank_set_flag","args":{"code":"LB"},"at":1797
+PASS regress rg-ranks-offline-sent: 25 s after the connection came back -> outbox (empty)
+FAIL regress rg-quests-time-left: no "HOURS" on Goals
+PASS console console-no-page-errors: 0 lines
+budget fps:moments: 3.1 (no baseline yet: this run sets it)
+done
