@@ -369,8 +369,11 @@ async function scrollTap(name, wants, o = {}) {
 // A note's Continue (white on teal: OCR misses it): by words, else by the colour of the button.
 async function pathCoach(name) {
   const w = ocr(name);
-  if (!(w.some((z) => /^path/i.test(z.t)) && w.some((z) => /glowing|coin/i.test(z.t)))) return false;
-  const at = find(w, 'CONTINUE', { ymin: 900 }) || greenBtn(`${name}-btn`, 900, 2100, 'green');
+  // Any tour coachmark on the path (run 143: a second one, "This card shows the unit you are on... Guidebook").
+  const words = w.some((z) => /^path/i.test(z.t)) && w.some((z) => /glowing|coin/i.test(z.t)) || w.some((z) => /^shows$/i.test(z.t)) && w.some((z) => /guidebook|unit/i.test(z.t));
+  const cont = find(w, 'CONTINUE', { ymin: 900 });
+  if (!words && !cont) return false;
+  const at = cont || greenBtn(`${name}-btn`, 900, 2100, 'green');
   if (!at) return false;
   await step(`${name}-continue`, 'tap', tap(...at), { wait: 1500 }); return true;
 }
@@ -684,7 +687,7 @@ for (let i = 0; i < 3 && (!ONLY.length || ONLY.includes(phase)); i++) {
 }
 await clearPopups('lesson-clear');
 await sleep(5000); await clearPopups('lesson-clear2');
-await pathCoach('lesson-coach'); await pathCoach('lesson-coach-2');
+for (let i = 0; i < 4; i++) if (!(await pathCoach(`lesson-coach-${i}`))) break;
 if (await tapText('lesson-open', ['START', 'Start'])) await lessonRun('lesson');
 // A long hadith (Arba'in unit a1, hadith 2, Jibril; courses thread 7 Dec): the hadith scrolls on its own, options stay.
 if (!ONLY.length || ONLY.includes(phase)) { await step('long-open', 'route', route('#/learn/c/arbain/a1/1'), { wait: 5000 }); await clearPopups('long-clear'); await lessonRun('long'); }
