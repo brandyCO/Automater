@@ -1,0 +1,731 @@
+[
+ {
+  "name": "in-tab-goals",
+  "phase": "insets",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1180,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "in-tab-learn",
+  "phase": "insets",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 3900,
+  "showMs": 2702,
+  "alive": true,
+  "a": {
+   "frames": 285,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 1500
+  }
+ },
+ {
+  "name": "in-tab-ranks",
+  "phase": "insets",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2352,
+  "showMs": 1418,
+  "alive": true,
+  "a": {
+   "frames": 253,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 567
+  }
+ },
+ {
+  "name": "in-tab-me",
+  "phase": "insets",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 2607,
+  "showMs": 1849,
+  "alive": true,
+  "a": {
+   "frames": 249,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1033
+  }
+ },
+ {
+  "name": "in-tab-read",
+  "phase": "insets",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1898,
+   "finger": true,
+   "reactMs": 2267,
+   "switchMs": null,
+   "settleMs": 2400
+  }
+ },
+ {
+  "name": "in-read-bars",
+  "phase": "insets",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 177,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 333,
+   "settleMs": 133
+  }
+ },
+ {
+  "name": "in-rival",
+  "phase": "insets",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 1930,
+  "showMs": 632,
+  "alive": true,
+  "a": {
+   "frames": 177,
+   "reactMs": 0,
+   "switchMs": 1267,
+   "settleMs": 2967
+  }
+ },
+ {
+  "name": "in-rival-back",
+  "phase": "insets",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 2684,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 255,
+   "reactMs": 0,
+   "switchMs": 6000,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "in-shop",
+  "phase": "insets",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 3419,
+  "showMs": 2225,
+  "alive": true,
+  "a": {
+   "frames": 290,
+   "reactMs": 0,
+   "switchMs": 2633,
+   "settleMs": 5567
+  }
+ },
+ {
+  "name": "in-shop-back",
+  "phase": "insets",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 102,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 767
+  }
+ },
+ {
+  "name": "in-calendar",
+  "phase": "insets",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:week-gifts",
+  "uiMs": 0,
+  "showMs": 619,
+  "alive": true,
+  "a": {
+   "frames": 749,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "in-calendar-back",
+  "phase": "insets",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 268,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1667
+  }
+ },
+ {
+  "name": "in-news",
+  "phase": "insets",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1746,
+  "showMs": 779,
+  "alive": true,
+  "a": {
+   "frames": 220,
+   "reactMs": 0,
+   "switchMs": 233,
+   "settleMs": 3167,
+   "blank": "14 frames, first at +1033 ms"
+  }
+ },
+ {
+  "name": "in-news-back",
+  "phase": "insets",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 1922,
+  "alive": true,
+  "a": {
+   "frames": 238,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4433,
+   "blank": "13 frames, first at +467 ms"
+  }
+ },
+ {
+  "name": "in-notifications",
+  "phase": "insets",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/notifications",
+  "uiMs": 3307,
+  "showMs": 3116,
+  "alive": true,
+  "a": {
+   "frames": 258,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 4067,
+   "blank": "77 frames, first at +767 ms"
+  }
+ },
+ {
+  "name": "in-notifications-back",
+  "phase": "insets",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 1171,
+  "alive": true,
+  "a": {
+   "frames": 153,
+   "reactMs": 0,
+   "switchMs": 3000,
+   "settleMs": 3167,
+   "blank": "12 frames, first at +433 ms"
+  }
+ },
+ {
+  "name": "in-room",
+  "phase": "insets",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 2309,
+  "showMs": 1704,
+  "alive": true,
+  "a": {
+   "frames": 134,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 300,
+   "blank": "38 frames, first at +300 ms"
+  }
+ },
+ {
+  "name": "in-room-back",
+  "phase": "insets",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 944,
+  "alive": true,
+  "a": {
+   "frames": 149,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 3167,
+   "blank": "24 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "in-hadiths",
+  "phase": "insets",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/hadith",
+  "uiMs": 471,
+  "showMs": 231,
+  "alive": true,
+  "a": {
+   "frames": 94,
+   "reactMs": 0,
+   "switchMs": 933,
+   "settleMs": 1167
+  }
+ },
+ {
+  "name": "in-hadiths-back",
+  "phase": "insets",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 585,
+  "alive": true,
+  "a": {
+   "frames": 144,
+   "reactMs": 0,
+   "switchMs": 333,
+   "settleMs": 2833
+  }
+ },
+ {
+  "name": "in-toast",
+  "phase": "insets",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:toast",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 233,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 700
+  }
+ },
+ {
+  "name": "in-lesson",
+  "phase": "insets",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/c/arbain/a1/1",
+  "uiMs": 0,
+  "showMs": 896,
+  "alive": true,
+  "a": {
+   "frames": 401,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 733,
+   "blank": "235 frames, first at +733 ms"
+  }
+ },
+ {
+  "name": "in-lesson-quit",
+  "phase": "insets",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 622,
+  "showMs": 284,
+  "alive": true,
+  "a": {
+   "frames": 137,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "in-lesson-end-route",
+  "phase": "insets",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 982,
+  "showMs": 336,
+  "alive": true,
+  "a": {
+   "frames": 182,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 433
+  }
+ },
+ {
+  "name": "in-streak",
+  "phase": "insets",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:streak",
+  "uiMs": 17819,
+  "showMs": 4675,
+  "alive": true,
+  "frames": 82,
+  "fps": 3.4,
+  "jankPct": 100,
+  "p50": 650,
+  "p90": 950,
+  "a": {
+   "frames": 774,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4233,
+   "blank": "71 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "in-streak-close",
+  "phase": "insets",
+  "kind": "tap",
+  "rate": 6,
+  "x": 539,
+  "y": 2164,
+  "uiMs": 15616,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 636,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 533
+  }
+ },
+ {
+  "name": "in-medal",
+  "phase": "insets",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:medal",
+  "uiMs": 20382,
+  "showMs": 3179,
+  "alive": true,
+  "frames": 79,
+  "fps": 2.9,
+  "jankPct": 100,
+  "p50": 700,
+  "p90": 1150,
+  "a": {
+   "frames": 877,
+   "reactMs": 0,
+   "switchMs": 467,
+   "settleMs": 3567
+  }
+ },
+ {
+  "name": "in-medal-close",
+  "phase": "insets",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "in-chest-show",
+  "phase": "insets",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:chest",
+  "uiMs": 24155,
+  "showMs": 2682,
+  "alive": true,
+  "frames": 85,
+  "fps": 2.5,
+  "jankPct": 100,
+  "p50": 900,
+  "p90": 1400,
+  "a": {
+   "frames": 1068,
+   "reactMs": 0,
+   "switchMs": 7033,
+   "settleMs": 567
+  }
+ },
+ {
+  "name": "in-chest-taps",
+  "phase": "insets",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 740,
+  "uiMs": 5611,
+  "showMs": 0,
+  "alive": true,
+  "frames": 37,
+  "fps": 2.7,
+  "jankPct": 100,
+  "p50": 900,
+  "p90": 1250,
+  "a": {
+   "frames": 470,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5767
+  }
+ },
+ {
+  "name": "in-chest-continue",
+  "phase": "insets",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1974,
+  "uiMs": 14486,
+  "showMs": 0,
+  "alive": true,
+  "text": "Alhamdulillah",
+  "a": {
+   "frames": 590,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "in-chest-ends-in-6s",
+  "phase": "insets",
+  "kind": "check",
+  "ok": true,
+  "note": "the closing button was up 6 s after the taps"
+ },
+ {
+  "name": "fresh-launch",
+  "phase": "fresh",
+  "kind": "launch",
+  "rate": 6,
+  "a": {
+   "frames": 459,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 267,
+   "blank": "322 frames, first at +267 ms"
+  }
+ },
+ {
+  "name": "fresh-no-permission-ask",
+  "phase": "fresh",
+  "kind": "check",
+  "ok": true,
+  "note": "focus at 3 s: mCurrentFocus=Window{6c5f2f3 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}; at 12 s: mCurrentFocus=Window{6c5f2f3 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}"
+ },
+ {
+  "name": "fresh-no-popup-first",
+  "phase": "fresh",
+  "kind": "check",
+  "ok": true,
+  "note": "no week gifts or season teaser on a new install"
+ },
+ {
+  "name": "fresh-onboarding-first",
+  "phase": "fresh",
+  "kind": "check",
+  "ok": true,
+  "note": "the first screen (Get started / I already have an account) comes first"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "fs13-goals",
+  "phase": "fontscale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2897,
+  "showMs": 2189,
+  "alive": true,
+  "a": {
+   "frames": 237,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 600,
+   "blank": "18 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "fs13-goals-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "no word ends in dots"
+ },
+ {
+  "name": "fs13-goals-no-cut-text-2",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "scrolled: no word ends in dots"
+ },
+ {
+  "name": "fs13-learn",
+  "phase": "fontscale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 10171,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1046,
+   "finger": false,
+   "reactMs": 2767,
+   "switchMs": null,
+   "settleMs": 5467
+  }
+ },
+ {
+  "name": "fs13-learn-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "no word ends in dots"
+ },
+ {
+  "name": "fs13-learn-no-cut-text-2",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "scrolled: no word ends in dots"
+ },
+ {
+  "name": "fs13-me",
+  "phase": "fontscale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 5646,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 351,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2933,
+   "settleMs": 2933
+  }
+ },
+ {
+  "name": "fs13-me-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "no word ends in dots"
+ },
+ {
+  "name": "fs13-me-no-cut-text-2",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "scrolled: no word ends in dots"
+ },
+ {
+  "name": "fs13-read",
+  "phase": "fontscale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 6035,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 352,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs13-read-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "no word ends in dots"
+ },
+ {
+  "name": "fs13-lesson-open",
+  "phase": "fontscale",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/c/arbain/a1/1",
+  "uiMs": 2195,
+  "showMs": 1067,
+  "alive": true,
+  "a": {
+   "frames": 283,
+   "reactMs": 0,
+   "switchMs": 700,
+   "settleMs": 5333,
+   "blank": "135 frames, first at +700 ms"
+  }
+ },
+ {
+  "name": "fs13-lesson-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "no word ends in dots"
+ }
+]

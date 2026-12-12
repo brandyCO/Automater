@@ -1,0 +1,58 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+insets:       mDisplayCutout=DisplayCutout{insets=Rect(0, 128 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(492, 0 - 610, 128), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={2.625} cutoutSpec={M 507,64 a 33,33 0 1 
+insets overlays: [x] com.android.internal.display.cutout.emulation.tall | [x] com.android.internal.systemui.navbar.gestural
+insets cutout:     * HideDisplayCutout:32:35 |       * HideDisplayCutout:26:31
+insets in-tab-goals: ui - ms, show - ms
+(reader bars hidden before the learn tab: page tap to show them)
+insets in-tab-learn: ui 3900 ms, show 2702 ms
+insets in-tab-ranks: ui 2352 ms, show 1418 ms
+insets in-tab-me: ui 2607 ms, show 1849 ms
+insets in-tab-read: ui - ms, show - ms
+insets in-read-bars: ui - ms, show - ms
+insets in-rival: ui 1930 ms, show 632 ms
+insets in-rival-back: ui 2684 ms, show - ms
+insets in-shop: ui 3419 ms, show 2225 ms
+insets in-shop-back: ui - ms, show - ms
+insets in-calendar: ui - ms, show 619 ms
+insets in-calendar-back: ui - ms, show - ms
+insets in-news: ui 1746 ms, show 779 ms
+insets in-news-back: ui - ms, show 1922 ms
+insets in-notifications: ui 3307 ms, show 3116 ms
+insets in-notifications-back: ui - ms, show 1171 ms
+insets in-room: ui 2309 ms, show 1704 ms
+insets in-room-back: ui - ms, show 944 ms
+insets in-hadiths: ui 471 ms, show 231 ms
+insets in-hadiths-back: ui - ms, show 585 ms
+insets in-toast: ui - ms, show - ms
+insets in-lesson: ui - ms, show 896 ms
+insets in-lesson-quit: ui 622 ms, show 284 ms
+insets in-lesson-end-route: ui 982 ms, show 336 ms
+insets in-streak: ui 17819 ms, show 4675 ms, 3.4 fps (82 frames, jank 100%)
+insets in-streak-close: ui 15616 ms, show - ms
+insets in-medal: ui 20382 ms, show 3179 ms, 2.9 fps (79 frames, jank 100%)
+insets in-chest-show: ui 24155 ms, show 2682 ms, 2.5 fps (85 frames, jank 100%)
+insets in-chest-taps: ui 5611 ms, show - ms, 2.7 fps (37 frames, jank 100%)
+insets in-chest-continue: ui 14486 ms, show - ms
+PASS insets in-chest-ends-in-6s: the closing button was up 6 s after the taps
+PASS fresh fresh-no-permission-ask: focus at 3 s: mCurrentFocus=Window{6c5f2f3 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}; at 12 s: mCurrentFocus=Window{6c5f2f3 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}
+PASS fresh fresh-no-popup-first: no week gifts or season teaser on a new install
+PASS fresh fresh-onboarding-first: the first screen (Get started / I already have an account) comes first
+PASS console console-no-page-errors: 0 lines
+fontscale fs13-goals: ui 2897 ms, show 2189 ms
+PASS fontscale fs13-goals-no-cut-text: no word ends in dots
+PASS fontscale fs13-goals-no-cut-text-2: scrolled: no word ends in dots
+fontscale fs13-learn: ui 10171 ms, show - ms
+PASS fontscale fs13-learn-no-cut-text: no word ends in dots
+PASS fontscale fs13-learn-no-cut-text-2: scrolled: no word ends in dots
+fontscale fs13-me: ui 5646 ms, show - ms
+PASS fontscale fs13-me-no-cut-text: no word ends in dots
+PASS fontscale fs13-me-no-cut-text-2: scrolled: no word ends in dots
+fontscale fs13-read: ui 6035 ms, show - ms
+PASS fontscale fs13-read-no-cut-text: no word ends in dots
+fontscale fs13-lesson-open: ui 2195 ms, show 1067 ms
+PASS fontscale fs13-lesson-no-cut-text: no word ends in dots
+done
