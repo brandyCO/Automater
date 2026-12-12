@@ -1,0 +1,77 @@
+[0:07] origin https://localhost
+[0:29] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:20] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:32] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[14:48] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[15:34] rival rv-player: ui - ms, show 2281 ms
+[16:19] rival rv-goals: ui 296 ms, show 107 ms
+[19:27] PASS rival rv-goals-has-bars: Goals itself shows its tab bar (4235 lit px; the check's own sanity) and the player bar
+[26:28] rival rv-open: ui 3420 ms, show 1347 ms
+[28:18] PASS rival rv-page-no-bars: rival page: no player bar, no tab bar
+[28:42] rival rv-back: ui 1639 ms, show - ms
+[28:42] PASS rival rv-back-to-goals: rival page + Back -> #/goals
+[28:54] rival fp-news: ui 1175 ms, show 671 ms
+[28:59] PASS rival fp-news-no-bars: no player bar, no tab bar
+[29:06] rival fp-news-back: ui 362 ms, show 90 ms
+[29:16] rival fp-notifications: ui 2499 ms, show 2294 ms
+[29:23] PASS rival fp-notifications-no-bars: no player bar, no tab bar
+[29:30] rival fp-notifications-back: ui 724 ms, show 149 ms
+[29:39] rival fp-room: ui 1403 ms, show 967 ms
+[29:40] PASS rival fp-room-no-bars: no player bar, no tab bar
+[29:47] rival fp-room-back: ui 516 ms, show 86 ms
+[29:56] rival fp-wardrobe: ui 1081 ms, show 477 ms
+[30:00] PASS rival fp-wardrobe-no-bars: no player bar, no tab bar
+[30:08] rival fp-wardrobe-back: ui 617 ms, show 122 ms
+[30:18] rival fp-hadith: ui 1096 ms, show 528 ms
+[30:24] PASS rival fp-hadith-no-bars: no player bar, no tab bar
+[30:31] rival fp-hadith-back: ui 590 ms, show 110 ms
+[30:40] rival fp-myhadiths: ui 1255 ms, show 362 ms
+[30:44] PASS rival fp-myhadiths-no-bars: no player bar, no tab bar
+[30:51] rival fp-myhadiths-back: ui 335 ms, show 92 ms
+[31:09] rival fp-shop: ui 9187 ms, show 3338 ms
+[33:04] PASS rival fp-shop-no-bars: no player bar, no tab bar
+[33:15] rival fp-shop-back: ui 2609 ms, show - ms
+[33:24] rival fp-duel-hook: ui 776 ms, show 121 ms
+[34:55] PASS rival fp-duel-hook-no-bars: no player bar, no tab bar
+[35:04] rival fp-duel-hook-back: ui 2264 ms, show - ms
+[35:18] rival rd-up-read: ui - ms, show 1237 ms
+[35:28] rival rd-up-rival: ui 889 ms, show 156 ms
+[37:06] PASS rival rd-up-rival-clean: rival over Read (bars up): no reader bar, no player bar, no tab bar
+[37:17] rival rd-up-rival-back: ui - ms, show - ms
+[37:25] rival rd-up-shop: ui 282 ms, show 109 ms
+[37:32] PASS rival rd-up-shop-clean: shop over Read (bars up): no reader bar, no player bar, no tab bar
+[37:41] rival rd-up-shop-back: ui - ms, show - ms
+[37:53] rival rd-hidden-read: ui - ms, show 483 ms
+[38:05] rival rd-hidden-rival: ui 795 ms, show 150 ms
+[39:41] PASS rival rd-hidden-rival-clean: rival over Read (bars hidden): no reader bar, no player bar, no tab bar
+[39:53] rival rd-hidden-rival-back: ui - ms, show - ms
+[40:00] rival rd-hidden-shop: ui 738 ms, show 135 ms
+[40:05] PASS rival rd-hidden-shop-clean: shop over Read (bars hidden): no reader bar, no player bar, no tab bar
+[40:15] rival rd-hidden-shop-back: ui - ms, show - ms
+[40:39] regress rg-goals: ui 2803 ms, show 52 ms
+[42:34] regress rg-moment: ui 8795 ms, show 2824 ms, 5.2 fps (67 frames, jank 100%)
+[42:38] PASS regress rg-back-during-moment: Goals + streak moment + back -> #/goals
+[43:27] regress rg-me: ui 691 ms, show 136 ms
+[46:22] rg-me-flame: no streak word found on Me, skipped
+[46:36] regress rg-mushaf: ui - ms, show 688 ms
+[46:46] PASS regress rg-mushaf-not-blank-after-resume: page contrast 40.3 before, 40.3 after home + back to the app
+[47:08] regress rg-play: ui - ms, show 521 ms
+[47:30] regress rg-history-page: ui - ms, show 3334 ms
+[47:31] PASS regress rg-history-page-stays: opened Qaf while 2:1 plays, after 12 s -> #/s/50/1
+[47:41] regress rg-learn-with-player: ui 694 ms, show 181 ms
+[48:18] regress rg-moment-away: ui - ms, show 2112 ms, 4.7 fps (130 frames, jank 99.23%)
+[48:31] regress rg-moment-away-route: ui 1004 ms, show 89 ms, 4.7 fps (33 frames, jank 100%)
+[51:32] regress rg-trim-goals: ui 1501 ms, show 172 ms
+[51:32] PASS regress rg-trim-goals-repaints: after trim memory + back: goals page contrast 63.2
+[51:43] regress rg-trim-me: ui 1506 ms, show 147 ms
+[51:43] PASS regress rg-trim-me-repaints: after trim memory + back: me page contrast 44.9
+[51:53] regress rg-trim-ranks: ui 1049 ms, show 23 ms
+[51:53] PASS regress rg-trim-ranks-repaints: after trim memory + back: ranks page contrast 60.2
+[52:03] regress rg-trim-learn: ui 914 ms, show 5 ms
+[52:04] PASS regress rg-trim-learn-repaints: after trim memory + back: learn page contrast 51.3
+[52:40] PASS regress rg-ranks-offline-kept: offline flag change -> outbox {"who":"11111111-1111-4111-8111-111111111111","q":[{"key":"set:flag","fn":"rank_set_flag","args":{"code":"LB"},"at":1797
+[52:40] PASS regress rg-ranks-offline-sent: 25 s after the connection came back -> outbox (empty)
+[52:50] regress rg-quests: ui 1029 ms, show 118 ms
+[56:25] FAIL regress rg-quests-time-left: no "HOURS" on Goals
+[56:26] PASS console console-no-page-errors: 0 lines
+[56:27] done
