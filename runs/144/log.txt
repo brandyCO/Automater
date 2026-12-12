@@ -1,0 +1,71 @@
+[0:20] origin https://localhost
+[0:43] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:37] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:04] pop-up flags set to shown (week gifts today, season teaser)
+[2:04] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:08] (reader bars hidden before the goals tab: page tap to show them)
+[2:27] back back-goals: ui 2847 ms, show 1968 ms
+[3:37] back back-sheet-open: ui 41374 ms, show 41270 ms
+[5:00] back back-sheet-close: ui 69803 ms, show 43982 ms
+[5:06] PASS back back-sheet: Goals -> duel sheet -> back -> #/goals
+[11:39] ?? back back-tasbih-open: none of ["Count","COUNT"] after scrolling
+[11:49] back back-pushed-open: ui 1438 ms, show 632 ms
+[12:00] back back-pushed-back: ui 2246 ms, show 215 ms
+[12:01] PASS back back-pushed: Me -> streak screen -> back -> #/goals
+[12:13] back back-from-ranks-open: ui 1647 ms, show 79 ms
+[12:26] back back-from-ranks: ui - ms, show 453 ms
+[12:26] PASS back back-from-ranks-home: ranks + back -> #/s/1/1 (expected the home tab)
+[12:28] (reader bars hidden before the me tab: page tap to show them)
+[12:39] back back-from-me-open: ui 1541 ms, show 220 ms
+[12:58] back back-from-me: ui 1535 ms, show 456 ms
+[12:58] PASS back back-from-me-home: me + back -> #/s/1/1 (expected the home tab)
+[13:00] (reader bars hidden before the learn tab: page tap to show them)
+[13:10] back back-from-learn-open: ui 1040 ms, show 68 ms
+[13:23] back back-from-learn: ui - ms, show 245 ms
+[13:23] PASS back back-from-learn-home: learn + back -> #/s/1/1 (expected the home tab)
+[13:25] (reader bars hidden before the goals tab: page tap to show them)
+[13:35] back back-from-goals-open: ui 835 ms, show 102 ms
+[13:47] back back-from-goals: ui - ms, show 1 ms
+[13:48] PASS back back-from-goals-home: goals + back -> #/s/1/1 (expected the home tab)
+[13:50] (reader bars hidden before the goals tab: page tap to show them)
+[13:58] back back-switch-goals: ui 969 ms, show 62 ms
+[14:09] back back-switch-ranks: ui 1377 ms, show 1 ms
+[14:21] back back-switch-me: ui 2229 ms, show 139 ms
+[14:31] back back-switch-learn: ui 1075 ms, show 1 ms
+[14:42] back back-switch-ranks: ui 2171 ms, show 73 ms
+[14:55] back back-after-switches: ui - ms, show 1 ms
+[14:55] PASS back back-no-walk-through-tabs: 5 tab switches + back -> #/s/1/1
+[15:06] PASS back back-home-first-stays: home + 1 back -> focus mCurrentFocus=Window{310def3 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mCurrentFocus=Window{f421e5e u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity} (one back must never leave)
+[15:06] FAIL back back-home-says-again: "Press back again to exit" after the first back
+[15:06] PASS back back-home-second-leaves: home + back + back -> focus mCurrentFocus=Window{310def3 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mCurrentFocus=Window{4c893d6 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+[15:19] (reader bars hidden before the learn tab: page tap to show them)
+[15:31] path path-open: ui 2928 ms, show 2126 ms
+[16:36] path path-coach-continue: ui 2171 ms, show - ms
+[18:02] path path-scroll: ui 39009 ms, show - ms
+[18:36] path path-course-guidebook: ui 2149 ms, show 892 ms
+[18:41] PASS path path-course-guidebook-opens: book button -> guidebook sheet
+[18:49] path path-course-guidebook-close: ui 631 ms, show 167 ms
+[18:58] path path-course-picker: ui 1454 ms, show 824 ms
+[19:08] path path-course-picker-topics-tap: ui 1840 ms, show 1045 ms
+[19:08] PASS path path-course-picker-topics-opens: Topics row -> #/learn/c/arbain/topics
+[19:16] path path-course-picker-back: ui 917 ms, show 124 ms
+[20:02] ?? path path-course-jump: none of ["Jump","JUMP"] on screen (ocr/path-course-jump.txt)
+[20:15] path path-course-jump-back: ui - ms, show 468 ms
+[20:34] ?? path path-jump-leave: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/path-jump-leave.txt)
+[20:54] path path-memorise: ui 1208 ms, show 69 ms
+[22:17] path path-memorise-guidebook: ui 26703 ms, show 91 ms
+[22:40] PASS path path-memorise-guidebook-opens: book button -> guidebook sheet
+[23:05] path path-memorise-guidebook-close: ui - ms, show - ms
+[23:14] path path-memorise-picker: ui 1642 ms, show 610 ms
+[23:20] PASS path path-memorise-picker-no-topics: no Topics row on Memorise
+[23:28] path path-memorise-picker-back: ui 618 ms, show 131 ms
+[24:07] path path-memorise-scroll: ui - ms, show - ms
+[24:20] ?? path path-memorise-jump: none of ["Jump","JUMP"] on screen (ocr/path-memorise-jump.txt)
+[24:37] path path-memorise-jump-back: ui - ms, show 1 ms
+[24:44] ?? path path-memorise-jump-leave: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/path-memorise-jump-leave.txt)
+[25:25] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[25:25] PASS console console-no-page-errors: 0 lines
+[25:25] native lines ([nbar], goals slow, card times): 23 (native-lines.txt)
+[25:25] done
