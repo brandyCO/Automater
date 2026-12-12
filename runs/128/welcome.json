@@ -1,0 +1,188 @@
+{
+ "timeline": [
+  {
+   "i": 0,
+   "ms": 6744,
+   "welcome": false,
+   "continueLit": false,
+   "pulled": null
+  },
+  {
+   "i": 1,
+   "ms": 13648,
+   "welcome": true,
+   "continueLit": true,
+   "pulled": 9857
+  },
+  {
+   "i": 2,
+   "ms": 20201,
+   "welcome": true,
+   "continueLit": true,
+   "pulled": 9857
+  },
+  {
+   "i": 3,
+   "ms": 26008,
+   "welcome": true,
+   "continueLit": true,
+   "pulled": 9857
+  }
+ ],
+ "earlyTap": null,
+ "stayed": null,
+ "raw": {
+  "ev": [
+   [
+    0,
+    "ok",
+    false
+   ],
+   [
+    386,
+    "syncing",
+    true
+   ],
+   [
+    9857,
+    "syncing",
+    false
+   ],
+   [
+    18208,
+    "ok",
+    false
+   ],
+   [
+    18208,
+    "syncing",
+    false
+   ],
+   [
+    24434,
+    "ok",
+    false
+   ]
+  ],
+  "docs": [
+   [
+    "pull",
+    365110
+   ],
+   [
+    "pull",
+    371548
+   ],
+   [
+    "push",
+    374655
+   ],
+   [
+    "pull",
+    382938
+   ],
+   [
+    "pull",
+    385943
+   ]
+  ],
+  "t0": 364722.8999999999,
+  "calls": [
+   [
+    "NativeUi",
+    "show",
+    115
+   ],
+   [
+    "Stage",
+    "barOff",
+    379
+   ],
+   [
+    "NativeUi",
+    "art",
+    1091
+   ],
+   [
+    "NativeUi",
+    "art",
+    6605
+   ],
+   [
+    "NativeUi",
+    "update",
+    7370
+   ],
+   [
+    "NativeUi",
+    "update",
+    8274
+   ],
+   [
+    "NativeUi",
+    "update",
+    8875
+   ],
+   [
+    "NativeUi",
+    "update",
+    10427
+   ],
+   [
+    "Stage",
+    "actor",
+    10805
+   ],
+   [
+    "Stage",
+    "show",
+    10805
+   ],
+   [
+    "Stage",
+    "move",
+    11089
+   ],
+   [
+    "NativeUi",
+    "art",
+    17966
+   ],
+   [
+    "Stage",
+    "parts",
+    18525
+   ],
+   [
+    "Stage",
+    "parts",
+    21267
+   ],
+   [
+    "Stage",
+    "track",
+    21272
+   ],
+   [
+    "Stage",
+    "act",
+    21273
+   ],
+   [
+    "Stage",
+    "parts",
+    21356
+   ],
+   [
+    "Stage",
+    "parts",
+    24486
+   ],
+   [
+    "NativeUi",
+    "update",
+    32492
+   ]
+  ]
+ }
+}

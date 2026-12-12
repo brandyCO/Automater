@@ -1,0 +1,126 @@
+origin https://localhost
+flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+path path-open: ui 8670 ms, show 7633 ms
+path path-scroll: ui 40665 ms, show 3873 ms
+path path-course-guidebook: ui 9323 ms, show - ms
+FAIL path path-course-guidebook-opens: book button -> guidebook sheet
+path path-course-guidebook-close: ui - ms, show 903 ms
+path path-course-picker: ui 939 ms, show 381 ms
+path path-course-picker-topics-tap: ui 1599 ms, show 1142 ms
+PASS path path-course-picker-topics-opens: Topics row -> #/learn/c/arbain/topics
+path path-course-picker-back: ui 1034 ms, show 181 ms
+?? path path-course-jump: none of ["Jump","JUMP"] on screen (ocr/path-course-jump.txt)
+path path-course-jump-back: ui - ms, show 1835 ms
+?? path path-jump-leave: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/path-jump-leave.txt)
+path path-memorise: ui 3447 ms, show 2920 ms
+path path-memorise-guidebook: ui 1324 ms, show 799 ms
+PASS path path-memorise-guidebook-opens: book button -> guidebook sheet
+path path-memorise-guidebook-close: ui - ms, show - ms
+path path-memorise-picker: ui 1170 ms, show 720 ms
+PASS path path-memorise-picker-no-topics: no Topics row on Memorise
+path path-memorise-picker-back: ui 294 ms, show 74 ms
+path path-memorise-scroll: ui - ms, show - ms
+path path-memorise-jump: ui 1747 ms, show - ms
+path path-memorise-jump-back: ui - ms, show 908 ms
+?? path path-memorise-jump-leave: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/path-memorise-jump-leave.txt)
+lesson player-start: ui - ms, show 2701 ms
+lesson path-open-playing: ui 2772 ms, show 1411 ms
+lesson lesson-open: ui 11789 ms, show - ms
+PASS lesson lesson-1-coachmark-button-clear: the coachmark button is fully visible
+lesson lesson-1-intro-continue: ui 2254 ms, show - ms
+PASS lesson lesson-2-coachmark-button-clear: the coachmark button is fully visible
+lesson lesson-2-intro-continue: ui 1949 ms, show - ms
+lesson lesson-3-option: ui 12362 ms, show - ms
+lesson lesson-4-green-button: ui 1879 ms, show - ms, 5.4 fps (30 frames, jank 100%)
+lesson lesson-5-option: ui 13381 ms, show - ms
+lesson lesson-6-green-button: ui 2308 ms, show - ms, 5.4 fps (30 frames, jank 100%)
+lesson lesson-7-option: ui 4623 ms, show - ms
+lesson lesson-8-option: ui 11489 ms, show - ms
+lesson lesson-9-option: ui 5326 ms, show - ms
+lesson lesson-10-option: ui 5687 ms, show - ms
+lesson lesson-11-option: ui - ms, show - ms
+lesson lesson-12-option: ui 13215 ms, show - ms
+lesson lesson-13-option: ui 5856 ms, show - ms
+lesson lesson-14-option: ui 5625 ms, show - ms
+lesson lesson-15-option: ui 2198 ms, show - ms
+lesson lesson-16-option: ui 6421 ms, show - ms
+lesson lesson-leave: ui - ms, show 1348 ms
+FAIL lesson lesson-back-asks: Back mid-lesson: no quit sheet (left at once?)
+lesson long-open: ui - ms, show 610 ms
+lesson long-1-intro-continue: ui - ms, show - ms
+lesson long-2-green-button: ui - ms, show - ms, 1.6 fps (10 frames, jank 100%)
+lesson 3: nothing to tap
+lesson long-3-any-green: ui - ms, show - ms
+lesson long-4-option: ui - ms, show - ms
+lesson long-5-intro-continue: ui - ms, show - ms
+lesson long-6-intro-continue: ui - ms, show - ms
+lesson long-7-green-button: ui - ms, show - ms, 2.1 fps (13 frames, jank 100%)
+lesson long-8-option: ui - ms, show - ms
+lesson long-9-green-button: ui - ms, show - ms, 2 fps (13 frames, jank 100%)
+lesson long-10-report: ui - ms, show - ms
+PASS lesson long-10-report-opens: the report sheet opened
+lesson long-10-report-reason: ui - ms, show - ms
+lesson long-10-report-send: ui - ms, show - ms
+PASS lesson long-10-report-sent: Send reached send_report
+lesson long-11-option: ui - ms, show - ms
+lesson long-12-sheet-continue: ui - ms, show - ms
+lesson 13: right answer "False"
+lesson long-13-option: ui - ms, show - ms
+lesson long-14-green-button: ui - ms, show - ms, 6.2 fps (83 frames, jank 100%)
+lesson long-15-option: ui - ms, show - ms
+lesson long-16-green-button: ui - ms, show - ms, 2.1 fps (15 frames, jank 100%)
+lesson long-17-scroll-hadith: ui - ms, show - ms
+FAIL lesson long-17-hadith-scrolls-alone: swipe in the hadith: question/bar moved ? px, hadith moved ? px, options moved ? px
+lesson long-17-scroll-options: ui - ms, show - ms
+FAIL lesson long-17-options-scroll-alone: swipe in the options: question/bar moved ? px, hadith moved 0 px
+lesson 18: right answer "Islam is to testify that there is no god"
+lesson long-18-option: ui - ms, show - ms
+lesson long-19-green-button: ui - ms, show - ms, 5.5 fps (77 frames, jank 100%)
+FAIL lesson long-answers-stay: options above the "Well done!" sheet moved ? px
+lesson long-20-sheet-continue: ui - ms, show - ms
+lesson 21: right answer "If a legally accountable person performs"
+lesson long-21-option: ui - ms, show - ms
+lesson long-22-green-button: ui - ms, show - ms, 5.8 fps (81 frames, jank 97.53%)
+lesson long-23-sheet-continue: ui - ms, show - ms
+lesson 24: right answer "Verily, the reward of deeds depends on i"
+lesson long-24-option: ui - ms, show - ms
+lesson long-25-check: ui - ms, show - ms
+lesson 26: right answer "Verily, the reward of deeds depends on i"
+lesson long-26-option: ui - ms, show - ms
+lesson long-27-check: ui - ms, show - ms
+lesson 28: right answer "Verily, the reward of deeds depends on i"
+lesson long-28-option: ui - ms, show - ms
+lesson long-29-check: ui - ms, show - ms
+lesson 30: right answer "Verily, the reward of deeds depends on i"
+lesson long-30-option: ui - ms, show - ms
+lesson long-leave: ui - ms, show - ms
+PASS lesson long-back-asks: Back mid-lesson shows the quit sheet
+lesson long-leave-confirm: ui 1522 ms, show 670 ms
+notes goals-for-notes: ui 1972 ms, show 1745 ms
+notes note-short: ui 10180 ms, show - ms
+notes note-continue: ui 6927 ms, show - ms
+notes note-long: ui 7361 ms, show - ms
+notes note-long-continue: ui 6001 ms, show - ms
+popups state before: {"weekGiftPopped":"Sat Dec 12 2026","seasonTeaserYear":"1448","weekGift":"{\"got\":7,\"last\":null,\"from\":\"2026-12-12\",\"wfrom\":\"2026-12-12\",\"old\":true}"}
+popups state after restart: {"weekGiftPopped":null,"seasonTeaserYear":null,"weekGift":"{\"got\":7,\"last\":null,\"from\":\"2026-12-12\",\"wfrom\":\"2026-12-12\",\"old\":true}"}
+popups popups-goals: ui 8732 ms, show 600 ms
+popups timeline [{"i":0,"s":30,"gifts":false,"ramadan":false},{"i":1,"s":65,"gifts":true,"ramadan":false},{"i":2,"s":130,"gifts":true,"ramadan":false},{"i":3,"s":175,"gifts":true,"ramadan":false},{"i":4,"s":212,"gifts":false,"ramadan":true},{"i":5,"s":266,"gifts":false,"ramadan":true}]
+popups state at the end: {"weekGiftPopped":"Sat Dec 12 2026","seasonTeaserYear":"1448","weekGift":"{\"got\":7,\"last\":null,\"from\":\"2026-12-12\",\"wfrom\":\"2026-12-12\",\"old\":true}"}
+PASS popups popups-one-at-a-time: never both on screen
+PASS popups popups-gifts-first: gift calendar at 65 s, Ramadan teaser at 212 s
+PASS popups popups-ramadan-after-close: the teaser came after the calendar closed
+welcome welcome-goals: ui - ms, show - ms
+welcome welcome-back: ui 30136 ms, show 596 ms
+welcome timeline [{"i":0,"ms":6744,"welcome":false,"continueLit":false,"pulled":null},{"i":1,"ms":13648,"welcome":true,"continueLit":true,"pulled":9857},{"i":2,"ms":20201,"welcome":true,"continueLit":true,"pulled":9857},{"i":3,"ms":26008,"welcome":true,"continueLit":true,"pulled":9857}]
+PASS welcome welcome-shows: the welcome is up 13648 ms after the sign-in round began
+PASS welcome welcome-ready-after-pull: first pull done at 9857 ms; the push (8 s) started at 9932 ms (pull 2 x 3 s)
+PASS welcome welcome-continue-dead-while-waiting: Continue was not lit while the pull ran
+PASS welcome welcome-continue-unlocked: after the pull: Continue lit
+welcome welcome-continue: ui - ms, show - ms
+PASS welcome welcome-continue-closes: Continue after the pull closes the welcome
+state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+PASS console console-no-page-errors: 0 lines
+budget fps:lesson: 5.4 (no baseline yet: this run sets it)
+done
