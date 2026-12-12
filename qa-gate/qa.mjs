@@ -1481,6 +1481,32 @@ if (ONLY.includes(phase) && !over()) {
 // The phone's own bar and Goals lines for the native thread (12 Dec round 3): [nbar], [kit] goals slow, [goals] card.
 { const nb = fs.existsSync(`${OUT}/native-lines.txt`) ? fs.readFileSync(`${OUT}/native-lines.txt`, 'utf8') : '';
   log(`native lines ([nbar], goals slow, card times): ${nb.split('\n').filter(Boolean).length} (native-lines.txt)`); }
+// 10a. Goals' second open with a CPU profile (native thread 12 Dec: fresh build arrives 40-66 s late; what eats the page thread?).
+phase = 'goalsprof';
+if (ONLY.includes('goalsprof') && !over()) {
+  const metr = async () => { const m = (await send('Performance.getMetrics')).result?.metrics ?? []; const o = {}; for (const x of m) if (/TaskDuration|ScriptDuration|LayoutDuration|RecalcStyleDuration|JSHeapUsedSize|Nodes|LayoutCount/.test(x.name)) o[x.name] = Math.round(x.value * 1000) / 1000; return o; };
+  await send('Performance.enable'); await send('Profiler.enable'); await send('Profiler.setSamplingInterval', { interval: 1000 });
+  await step('prof-goals-1', 'tap', tab('goals'), { wait: 25000 });
+  const sum = [];
+  for (const i of [2, 3]) {
+    await step(`prof-read-${i}`, 'tap', tab('read'), { wait: 5000 });
+    const m0 = await metr(); await send('Profiler.start');
+    await step(`prof-goals-${i}`, 'tap', tab('goals'), { wait: 20000, shot: true });
+    const pr = (await send('Profiler.stop')).result?.profile; const m1 = await metr();
+    const d = {}; for (const k of Object.keys(m1)) d[k] = Math.round(((m1[k] ?? 0) - (m0[k] ?? 0)) * 1000) / 1000;
+    let top = [];
+    if (pr) {
+      fs.writeFileSync(`${OUT}/goals-open-${i}.cpuprofile`, JSON.stringify(pr));
+      const dt = pr.samples?.length ? (pr.endTime - pr.startTime) / pr.samples.length / 1000 : 1, agg = new Map();
+      for (const n of pr.nodes) { const c = n.callFrame, k = `${c.functionName || '(anon)'} ${String(c.url).split('/').pop()}:${c.lineNumber + 1}:${c.columnNumber + 1}`; agg.set(k, (agg.get(k) ?? 0) + (n.hitCount ?? 0) * dt); }
+      top = [...agg].sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, v]) => `${Math.round(v)} ms  ${k}`);
+    }
+    sum.push(`== Goals open ${i} (20 s after the tap)\nmetrics before ${JSON.stringify(m0)}\nmetrics after  ${JSON.stringify(m1)}\ndelta (s)      ${JSON.stringify(d)}\ntop self time:\n${top.join('\n')}\n`);
+    log(`goalsprof ${i}: TaskDuration +${d.TaskDuration} s, ScriptDuration +${d.ScriptDuration} s, LayoutDuration +${d.LayoutDuration} s; top: ${top.slice(0, 3).join(' | ')}`);
+  }
+  fs.writeFileSync(`${OUT}/goals-prof.txt`, sum.join('\n'));
+  await send('Profiler.disable');
+}
 // 10b. The phone's text size at 130% (12 Dec batch: kit text follows it): Goals, Learn, a lesson, Me, the Read bars.
 phase = 'fontscale';
 if (ONLY.includes(phase) && !over()) {
