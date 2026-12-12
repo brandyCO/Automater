@@ -1,0 +1,39 @@
+[0:06] origin https://localhost
+[0:27] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:17] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:36] pop-up flags set to shown (week gifts today, season teaser)
+[1:36] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[1:56] cold-start-1: first screen 3409 ms (app's own clock), first frame 1695 ms (Android Displayed), CDP attach 1814 ms
+[2:15] cold-start-2: first screen 2496 ms (app's own clock), first frame 1704 ms (Android Displayed), CDP attach 2331 ms
+[2:17] (reader bars hidden before the goals tab: page tap to show them)
+[2:25] cold cold-tab-goals: ui 835 ms, show 117 ms
+[2:34] cold cold-tab-learn: ui 1713 ms, show 78 ms
+[2:44] cold cold-tab-ranks: ui 1402 ms, show 91 ms
+[2:54] cold cold-tab-me: ui 1607 ms, show 74 ms
+[3:25] cold cold-tab-read: ui 1392 ms, show 120 ms
+[3:27] (reader bars hidden before the goals tab: page tap to show them)
+[3:36] cold warm-tab-goals: ui 738 ms, show 70 ms
+[3:45] cold warm-tab-learn: ui 1333 ms, show 1 ms
+[3:54] cold warm-tab-ranks: ui 989 ms, show 27 ms
+[4:03] cold warm-tab-me: ui 1087 ms, show 1 ms
+[4:15] cold warm-tab-read: ui - ms, show 273 ms
+[4:17] (reader bars hidden before the me tab: page tap to show them)
+[4:25] me me-open: ui 560 ms, show 103 ms
+[7:32] ?? me me-room: none of ["Room","room"] after scrolling
+[7:39] me me-room-route: ui 1075 ms, show 569 ms
+[7:46] me me-room-back: ui 281 ms, show 173 ms
+[8:06] me me-open-w: ui - ms, show - ms
+[8:37] me me-wardrobe: ui 1361 ms, show 722 ms
+[8:45] me me-wardrobe-back: ui 521 ms, show 182 ms
+[10:23] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[10:23] PASS console console-no-page-errors: 0 lines
+[10:23] PASS budget start:first-screen: 3409 vs 3748
+[10:23] budget screen:cold-tab-goals: 117 (no baseline yet: this run sets it)
+[10:23] PASS budget screen:cold-tab-learn: 78 vs 63
+[10:23] FAIL budget screen:cold-tab-ranks: 91 vs 1
+[10:23] PASS budget screen:cold-tab-me: 74 vs 44
+[10:23] PASS budget screen:warm-tab-goals: 70 vs 154
+[10:23] PASS budget screen:warm-tab-learn: 1 vs 1
+[10:23] PASS budget screen:warm-tab-ranks: 27 vs 74
+[10:23] PASS budget screen:warm-tab-me: 1 vs 65
+[10:24] done
