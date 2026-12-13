@@ -26,6 +26,17 @@ for m in map(json.loads, open('crowd/metadata.jsonl', encoding='utf-8')):
     if m['riwayah'] == 'Hafs' and k in text and os.path.exists(f):
         clips.append(('everyday', m['recording_id'], (lambda f=f: wav(f)), k, m['errors']))
 
+# tlog test clips (Tarteel, CC BY 4.0): shards never used in training; a clip is kept only when the BASE model hears
+# its ayah in it (likeness >= 0.6, the file names are not checked by Tarteel); the same list is then used for every model
+if os.path.exists('tlog_test/list.jsonl'):
+    keep = json.load(open('tlog_keep.json')) if os.path.exists('tlog_keep.json') else None
+    for l in open('tlog_test/list.jsonl', encoding='utf-8'):
+        t = json.loads(l); k = (t['s'], t['a'])
+        if k in text and (keep is None or t['f'] in keep):
+            clips.append(('tlog', t['f'], (lambda f=t['f']: wav(f)), k, {}))
+WRITE_KEEP = os.path.exists('tlog_test/list.jsonl') and not os.path.exists('tlog_keep.json')
+kept_tlog = []
+
 def lined(lp, words):
     """alignment of `words`: spans, per-word mean log-prob of the path, clip mean, share of free frames"""
     toks, owner = [], []
@@ -58,6 +69,9 @@ for ci, (g, who, load, k, errs) in enumerate(clips):
     heard = skel(H.greedy(lp).replace(' ', '')); want = skel(''.join(words))
     import difflib
     gsim = difflib.SequenceMatcher(None, heard, want).ratio()
+    if g == 'tlog' and WRITE_KEEP:
+        if gsim < 0.6: continue
+        kept_tlog.append(who)
     base = {'g': g, 'who': who, 'k': f'{k[0]}:{k[1]}', 'n': len(words), 'sec': round(len(x) / 16000, 2), 'cq': cq, 'free': free, 'gsim': round(gsim, 3)}
     real = {skel_find(words, w): kinds[0] for w, kinds in errs.items()}
     for wi in range(len(words)):
@@ -74,4 +88,5 @@ for ci, (g, who, load, k, errs) in enumerate(clips):
             items.append({**base, 'cq': cq2, 'free': free2, 'kind': 'planted:' + lab, 'wi': wi, 'last': False, 'm': mg, 'wq': wq2.get(wi), 'len': (sp2[wi][1] - sp2[wi][0] + 1) if wi in sp2 else None})
     if ci % 100 == 0: print(ci, len(clips), f'{time.time()-t0:.0f}s', flush=True)
 json.dump(items, open('features.json', 'w'), ensure_ascii=False)
+if WRITE_KEEP: json.dump(kept_tlog, open('tlog_keep.json', 'w'))
 print('items', len(items))
