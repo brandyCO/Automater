@@ -1,0 +1,501 @@
+[
+ {
+  "name": "rg-goals",
+  "phase": "regress",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 93,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0,
+   "blank": "27 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "rg-moment",
+  "phase": "regress",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:streak",
+  "uiMs": 21669,
+  "showMs": 3461,
+  "alive": true,
+  "frames": 70,
+  "fps": 2.7,
+  "jankPct": 100,
+  "p50": 950,
+  "p90": 1300,
+  "a": {
+   "frames": 841,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3867,
+   "blank": "78 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "rg-back-during-moment",
+  "phase": "regress",
+  "kind": "check",
+  "ok": true,
+  "note": "Goals + streak moment + back -> #/goals"
+ },
+ {
+  "name": "rg-moment-close",
+  "phase": "regress",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "rg-me",
+  "phase": "regress",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me",
+  "uiMs": 1653,
+  "showMs": 139,
+  "alive": true,
+  "a": {
+   "frames": 229,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 567
+  }
+ },
+ {
+  "name": "rg-mushaf",
+  "phase": "regress",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/2",
+  "uiMs": 0,
+  "showMs": 2015,
+  "alive": true,
+  "a": {
+   "frames": 473,
+   "reactMs": 0,
+   "switchMs": 267,
+   "settleMs": 5000,
+   "blank": "13 frames, first at +267 ms"
+  }
+ },
+ {
+  "name": "rg-mushaf-not-blank-after-resume",
+  "phase": "regress",
+  "kind": "check",
+  "ok": true,
+  "note": "page contrast 34.5 before, 34.5 after home + back to the app"
+ },
+ {
+  "name": "rg-play",
+  "phase": "regress",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 3474,
+  "alive": true,
+  "a": {
+   "frames": 541,
+   "reactMs": 0,
+   "switchMs": 3300,
+   "settleMs": 3533
+  }
+ },
+ {
+  "name": "rg-history-page",
+  "phase": "regress",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/50",
+  "uiMs": 0,
+  "showMs": 10937,
+  "alive": true,
+  "a": {
+   "frames": 960,
+   "reactMs": 0,
+   "switchMs": 567,
+   "settleMs": 3200,
+   "blank": "33 frames, first at +833 ms"
+  }
+ },
+ {
+  "name": "rg-history-page-stays",
+  "phase": "regress",
+  "kind": "check",
+  "ok": true,
+  "note": "opened Qaf while 2:1 plays, after 12 s -> #/s/50/1"
+ },
+ {
+  "name": "rg-learn-with-player",
+  "phase": "regress",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 966,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 289,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1300
+  }
+ },
+ {
+  "name": "rg-moment-away",
+  "phase": "regress",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:medal",
+  "uiMs": 0,
+  "showMs": 3409,
+  "alive": true,
+  "frames": 91,
+  "fps": 3.3,
+  "jankPct": 98.9,
+  "p50": 550,
+  "p90": 1000,
+  "a": {
+   "frames": 902,
+   "reactMs": 0,
+   "switchMs": 433,
+   "settleMs": 3333
+  }
+ },
+ {
+  "name": "rg-moment-away-route",
+  "phase": "regress",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/ranks",
+  "uiMs": 1610,
+  "showMs": 105,
+  "alive": true,
+  "frames": 22,
+  "fps": 3,
+  "jankPct": 100,
+  "p50": 800,
+  "p90": 950,
+  "a": {
+   "frames": 270,
+   "reactMs": 0,
+   "switchMs": 3133,
+   "settleMs": 3400
+  }
+ },
+ {
+  "name": "rg-moment-away-close",
+  "phase": "regress",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "rg-trim-goals",
+  "phase": "regress",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1491,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 265,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rg-trim-goals-repaints",
+  "phase": "regress",
+  "kind": "check",
+  "ok": true,
+  "note": "after trim memory + back: goals page contrast 47.2"
+ },
+ {
+  "name": "rg-trim-me",
+  "phase": "regress",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 2011,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 286,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 233
+  }
+ },
+ {
+  "name": "rg-trim-me-repaints",
+  "phase": "regress",
+  "kind": "check",
+  "ok": true,
+  "note": "after trim memory + back: me page contrast 44.9"
+ },
+ {
+  "name": "rg-trim-ranks",
+  "phase": "regress",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1890,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 272,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rg-trim-ranks-repaints",
+  "phase": "regress",
+  "kind": "check",
+  "ok": true,
+  "note": "after trim memory + back: ranks page contrast 60.2"
+ },
+ {
+  "name": "rg-trim-learn",
+  "phase": "regress",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2105,
+  "showMs": 134,
+  "alive": true,
+  "a": {
+   "frames": 273,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rg-trim-learn-repaints",
+  "phase": "regress",
+  "kind": "check",
+  "ok": true,
+  "note": "after trim memory + back: learn page contrast 43.7"
+ },
+ {
+  "name": "rg-ranks-offline-kept",
+  "phase": "regress",
+  "kind": "check",
+  "ok": true,
+  "note": "offline flag change -> outbox {\"who\":\"11111111-1111-4111-8111-111111111111\",\"q\":[{\"key\":\"set:flag\",\"fn\":\"rank_set_flag\",\"args\":{\"code\":\"LB\"},\"at\":1797"
+ },
+ {
+  "name": "rg-ranks-offline-sent",
+  "phase": "regress",
+  "kind": "check",
+  "ok": true,
+  "note": "25 s after the connection came back -> outbox (empty)"
+ },
+ {
+  "name": "rg-quests",
+  "phase": "regress",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 1756,
+  "showMs": 313,
+  "alive": true,
+  "a": {
+   "frames": 221,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rg-quests-time-left",
+  "phase": "regress",
+  "kind": "check",
+  "ok": false,
+  "note": "no \"HOURS\" on Goals"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "fs13-goals-landed",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/s/50/1\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0} (bar-probe.txt, shots/probe-fs13-goals.jpg)"
+ },
+ {
+  "name": "fs13-goals",
+  "phase": "fontscale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 6979,
+  "alive": true,
+  "a": {
+   "frames": 432,
+   "finger": true,
+   "reactMs": 4567,
+   "switchMs": 5133,
+   "settleMs": 5133
+  }
+ },
+ {
+  "name": "fs13-goals-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "no word ends in dots"
+ },
+ {
+  "name": "fs13-goals-no-cut-text-2",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "scrolled: no word ends in dots"
+ },
+ {
+  "name": "fs13-learn",
+  "phase": "fontscale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2349,
+  "showMs": 78,
+  "alive": true,
+  "a": {
+   "frames": 317,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs13-learn-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": false,
+  "note": "cut with dots: Hadit..."
+ },
+ {
+  "name": "fs13-learn-no-cut-text-2",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": false,
+  "note": "scrolled: Hadit..."
+ },
+ {
+  "name": "fs13-me",
+  "phase": "fontscale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1470,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 262,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1267,
+   "blank": "3 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "fs13-me-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "no word ends in dots"
+ },
+ {
+  "name": "fs13-me-no-cut-text-2",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "scrolled: no word ends in dots"
+ },
+ {
+  "name": "fs13-read",
+  "phase": "fontscale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 1373,
+  "alive": true,
+  "a": {
+   "frames": 406,
+   "finger": true,
+   "reactMs": 233,
+   "switchMs": null,
+   "settleMs": 3633
+  }
+ },
+ {
+  "name": "fs13-read-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "no word ends in dots"
+ },
+ {
+  "name": "fs13-lesson-open",
+  "phase": "fontscale",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/c/arbain/a1/1",
+  "uiMs": 0,
+  "showMs": 554,
+  "alive": true,
+  "a": {
+   "frames": 101,
+   "reactMs": 0,
+   "switchMs": 167,
+   "settleMs": 1433,
+   "blank": "24 frames, first at +167 ms"
+  }
+ },
+ {
+  "name": "fs13-lesson-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "no word ends in dots"
+ }
+]
