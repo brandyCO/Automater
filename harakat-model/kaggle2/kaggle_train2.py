@@ -5,6 +5,7 @@
 #     (labels come from file names and are not checked by Tarteel)
 #   - 8 professional reciters (everyayah)
 #   - everyday ayat a teacher marked correct (sobolev210/quran-recitation-errors, MIT), train speakers only, x3
+#   - discriminative loss: one-mark changes planted in the expected text of each real recording must score MARGIN nats worse
 #   - practice recordings made from those: one madd cut short (30%), one word cut out (15%), labels changed to match
 # Never used: test speakers / ayat in split.json and the tlog test shards. Checkpoints are chosen on held-out voices
 # by what matters: planted mistakes caught vs correct ayat wrongly flagged (with the confident-or-listen-again rule).
@@ -121,7 +122,7 @@ train = []
 for c in clips:
     if c['role'] != 'train': continue
     rep = 3 if c['g'] == 'everyday' else 1
-    for _ in range(rep): train.append({'g': c['g'], 'kind': 'ok', 'w': c['w'], 'y': ids(c['s'])})
+    for _ in range(rep): train.append({'g': c['g'], 'kind': 'ok', 'w': c['w'], 's': c['s'], 'y': ids(c['s'])})
     u = rnd.random()
     if u > 0.45: continue
     s = c['s']; w = c['w']
@@ -134,14 +135,14 @@ for c in clips:
             i = rnd.choice(sp); j_h, j_n = i - 1, i + 1 + (1 if s[i + 1] == 'ْ' else 0)
             if j_h in fr and j_n in fr and fr[j_n][0] - fr[j_h][0] >= 8:
                 a, b = fr[j_h][0], fr[j_n][0]
-                train.append({'g': c['g'], 'kind': 'madd', 'w': cut(w, (a + 4) * 320, b * 320), 'y': ids(s[:i] + (s[i + 2:] if s[i + 1] == 'ْ' else s[i + 1:]))})
+                train.append({'g': c['g'], 'kind': 'madd', 'w': cut(w, (a + 4) * 320, b * 320), 's': s[:i] + (s[i + 2:] if s[i + 1] == 'ْ' else s[i + 1:]), 'y': ids(s[:i] + (s[i + 2:] if s[i + 1] == 'ْ' else s[i + 1:]))})
     else:
         words = s.split()
         if len(words) >= 4:
             wi = rnd.randrange(1, len(words) - 1)
             st = sum(len(x) + 1 for x in words[:wi]); en = st + len(words[wi])
             if st in fr and en + 1 in fr:
-                train.append({'g': c['g'], 'kind': 'skip', 'w': cut(w, fr[st][0] * 320, fr[en + 1][0] * 320), 'y': ids(' '.join(words[:wi] + words[wi + 1:]))})
+                train.append({'g': c['g'], 'kind': 'skip', 'w': cut(w, fr[st][0] * 320, fr[en + 1][0] * 320), 's': ' '.join(words[:wi] + words[wi + 1:]), 'y': ids(' '.join(words[:wi] + words[wi + 1:]))})
 dev = [c for c in clips if c['role'] == 'dev']
 print('train', len(train), Counter((t['g'], t['kind']) for t in train), '| dev', Counter(c['g'] for c in dev), flush=True)
 
@@ -200,13 +201,32 @@ steps = EPOCHS * len(train) // ACC; warm = max(1, steps // 10)
 sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / warm) * max(0.05, 1 - s / steps))
 scaler = torch.cuda.amp.GradScaler()
 ctc = torch.nn.CTCLoss(blank=BL, zero_infinity=True)
+ctcn = torch.nn.CTCLoss(blank=BL, zero_infinity=True, reduction='none')
+LAMBDA, MARGIN, NALT = 0.3, 10.0, 3
+def planted_alts(s):
+    words = s.split(); out = []
+    for _ in range(12):
+        if len(out) >= NALT: break
+        wi = rnd.randrange(len(words) - 1) if len(words) > 1 else 0
+        vs = [v for v, lab in variants(words[wi], False).items() if lab]
+        if not vs: continue
+        a = ids(' '.join(words[:wi] + [rnd.choice(vs)] + words[wi + 1:]))
+        if a and a not in out: out.append(a)
+    return out
 for ep in range(EPOCHS):
     model.train(); rnd.shuffle(train); t1 = time.time(); tot = 0
     for n, it in enumerate(train):
         with torch.autocast('cuda', dtype=torch.float16):
             lg = model(torch.from_numpy(norm(it['w']))[None].to(dev_)).logits[0]
         lp = lg.float().log_softmax(-1); y = torch.tensor(it['y'], device=dev_)
-        l = ctc(lp[:, None], y[None], torch.tensor([lp.shape[0]]), torch.tensor([len(y)])) / ACC
+        l = ctc(lp[:, None], y[None], torch.tensor([lp.shape[0]]), torch.tensor([len(y)]))
+        # planted one-mark changes to the EXPECTED text of this real recording: the true text must beat each by MARGIN nats
+        alts = planted_alts(it['s'])
+        if alts:
+            T = torch.tensor([lp.shape[0]] * (len(alts) + 1)); ys = [y] + [torch.tensor(a, device=dev_) for a in alts]
+            nll = ctcn(lp[:, None].expand(-1, len(ys), -1), torch.cat(ys), T, torch.tensor([len(v) for v in ys]))
+            l = l + LAMBDA * torch.relu(MARGIN - (nll[1:] - nll[0])).mean()
+        l = l / ACC
         scaler.scale(l).backward(); tot += l.item() * ACC
         if (n + 1) % ACC == 0:
             scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
