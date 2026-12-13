@@ -29,7 +29,7 @@ jobs:
           [ -n "$U" ] || { echo "Could not find the Kaggle user name: add it as secret KAGGLE_USERNAME"; kaggle config view; exit 1; }
           echo "Kaggle user found"
           cd harakat-model/kaggle && sed -i "s/KAGGLE_USER/$U/" kernel-metadata.json
-          kaggle kernels push -p .
+          kaggle kernels push -p . 2>&1 | tee push.txt; if grep -qi error push.txt; then exit 1; fi
           K="$U/monaya-harakat-ft"
           for i in $(seq 1 64); do
             sleep 300; s=$(kaggle kernels status "$K" 2>&1 | tail -1); echo "$(date -u +%H:%M) $s"
