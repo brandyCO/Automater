@@ -1,0 +1,95 @@
+[
+ {
+  "name": "cl-1-learn",
+  "phase": "coldlesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 919,
+  "showMs": 65,
+  "alive": true,
+  "a": {
+   "frames": 273,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2300,
+   "settleMs": 2300
+  }
+ },
+ {
+  "name": "cl-1-open",
+  "phase": "coldlesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 745,
+  "uiMs": 0,
+  "showMs": 762,
+  "alive": true,
+  "a": {
+   "frames": 146,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cl-1-lesson-opens",
+  "phase": "coldlesson",
+  "kind": "check",
+  "ok": true,
+  "note": "fresh start -> Learn -> START at once -> #/learn/c/arbain/a1/0 (strip sheets/cl-1-open.jpg)"
+ },
+ {
+  "name": "cl-2-learn",
+  "phase": "coldlesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 858,
+  "showMs": 82,
+  "alive": true,
+  "a": {
+   "frames": 243,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 567,
+   "settleMs": 2200
+  }
+ },
+ {
+  "name": "cl-2-open",
+  "phase": "coldlesson",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 730,
+  "uiMs": 0,
+  "showMs": 889,
+  "alive": true,
+  "a": {
+   "frames": 134,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 67
+  }
+ },
+ {
+  "name": "cl-2-lesson-opens",
+  "phase": "coldlesson",
+  "kind": "check",
+  "ok": true,
+  "note": "fresh start -> Learn -> START at once -> #/learn/c/arbain/a1/0 (strip sheets/cl-2-open.jpg)"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
