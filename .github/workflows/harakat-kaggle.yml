@@ -1,7 +1,7 @@
 name: Harakat fine-tune (Kaggle GPU, full model)
 # Pushes harakat-model/kaggle/kaggle_train.py to Kaggle as a private GPU script, waits for it, downloads the model,
 # exports ONNX and measures it with features.py (same test speakers as the CPU runs); results to harakat-results.
-# Needs secrets KAGGLE_USERNAME and KAGGLE_KEY. Start: push a change to harakat-model/kaggle/trigger.
+# Needs secret KAGGLE_API_TOKEN (Kaggle Settings > API Tokens; kaggle CLI >= 1.8 reads it); optional KAGGLE_USERNAME. Start: push a change to harakat-model/kaggle/trigger.
 permissions:
   contents: write
 on:
@@ -13,19 +13,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - name: Run on Kaggle
         run: |
-          test -n "$KAGGLE_USERNAME" -a -n "$KAGGLE_KEY" || { echo "KAGGLE_USERNAME / KAGGLE_KEY secrets missing"; exit 1; }
-          pip install -q kaggle
-          cd harakat-model/kaggle && sed -i "s/KAGGLE_USER/$KAGGLE_USERNAME/" kernel-metadata.json
+          test -n "$KAGGLE_API_TOKEN" || { echo "KAGGLE_API_TOKEN secret missing"; exit 1; }
+          [ -n "$KAGGLE_USERNAME" ] || unset KAGGLE_USERNAME
+          pip install -q "kaggle>=1.8.0"
+          U="${KAGGLE_USERNAME:-$(kaggle config view 2>/dev/null | sed -n 's/.*username: *//p' | head -1)}"
+          [ -n "$U" ] || U=$(kaggle kernels list --mine --csv 2>/dev/null | sed -n 2p | cut -d/ -f1)
+          [ -n "$U" ] || { echo "Could not find the Kaggle user name: add it as secret KAGGLE_USERNAME"; kaggle config view; exit 1; }
+          echo "Kaggle user found"
+          cd harakat-model/kaggle && sed -i "s/KAGGLE_USER/$U/" kernel-metadata.json
           kaggle kernels push -p .
-          K="$KAGGLE_USERNAME/monaya-harakat-ft"
+          K="$U/monaya-harakat-ft"
           for i in $(seq 1 64); do
             sleep 300; s=$(kaggle kernels status "$K" 2>&1 | tail -1); echo "$(date -u +%H:%M) $s"
             case "$s" in *complete*|*COMPLETE*) break;; *error*|*ERROR*|*cancel*|*CANCEL*) kaggle kernels output "$K" -p out || true; tail -50 out/*.log 2>/dev/null; exit 1;; esac
