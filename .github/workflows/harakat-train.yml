@@ -1,0 +1,37 @@
+name: Harakat fine-tune (CPU)
+permissions:
+  contents: write
+on:
+  push:
+    branches: [claude/project-thread-6abf09]
+    paths: [harakat-model/train-trigger]
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "transformers<5" onnx onnxruntime numpy
+          mkdir hk && R=https://raw.githubusercontent.com/brandyCO/ayah-studio/main/server/harakat
+          for f in harakat.py follow.py vocab.json thresholds.json; do curl -sfL -o hk/$f $R/$f; done
+          curl -sfL -o quran_text.txt https://github.com/brandyCO/automater/releases/download/harakat-model-v1/quran_text.txt
+          D=https://huggingface.co/datasets/sobolev210/quran-recitation-errors/resolve/main
+          mkdir -p crowd && curl -sfL -o crowd/metadata.jsonl $D/metadata.jsonl
+          python3 -c "import json;[print(m['file_name']) for m in map(json.loads,open('crowd/metadata.jsonl')) if m['riwayah']=='Hafs']" > files.txt
+          cat files.txt | xargs -P 8 -I{} sh -c 'mkdir -p "crowd/$(dirname {})" && curl -sfL -o "crowd/{}" "'$D'/{}" || echo miss {}'
+          free -g; nproc
+      - run: cd harakat-model && cp -r ../hk ../quran_text.txt ../crowd . && python train.py
+      - run: cd harakat-model && python features.py ft.onnx && mv features.json features_ft.json
+      - env: { TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir /tmp/r && cd /tmp/r && git init -q && git remote add o "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          git fetch -q o harakat-results && git checkout -q -b harakat-results FETCH_HEAD
+          cp $GITHUB_WORKSPACE/harakat-model/features_ft.json . && git add features_ft.json
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "features ft $GITHUB_RUN_ID" && git push -q o harakat-results
+      - uses: actions/upload-artifact@v4
+        with: { name: harakat-ft, path: harakat-model/ft.onnx, retention-days: 14 }
