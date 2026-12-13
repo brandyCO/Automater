@@ -1,0 +1,102 @@
+[0:09] origin https://localhost
+[0:33] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:27] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:48] pop-up flags set to shown (week gifts today, season teaser)
+[1:48] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:12] lesson player-start: ui - ms, show 3481 ms
+[3:10] lesson path-open-playing: ui 1552 ms, show 260 ms
+[7:03] lesson lesson-coach-0-continue: ui 2244 ms, show - ms
+[8:23] lesson lesson-coach-1-continue: ui 2040 ms, show - ms
+[9:57] lesson lesson-coach-2-continue: ui 1901 ms, show - ms
+[11:10] lesson lesson-coach-3-continue: ui 2292 ms, show - ms
+[12:10] lesson lesson-open: ui - ms, show 982 ms
+[12:10] PASS lesson lesson-start-bubble-opens: START bubble tap at 540,731.5 -> #/learn/c/arbain/a1/0
+[12:24] lesson lesson-1-intro-continue: ui - ms, show - ms
+[12:26] lesson 2: nothing to tap
+[12:36] lesson lesson-2-any-green: ui - ms, show - ms
+[12:49] lesson lesson-3-option: ui - ms, show - ms
+[13:06] lesson lesson-4-green-button: ui - ms, show - ms, 1.7 fps (11 frames, jank 100%)
+[13:21] lesson lesson-5-option: ui - ms, show - ms
+[13:38] lesson lesson-6-green-button: ui - ms, show 1417 ms, 3 fps (25 frames, jank 100%)
+[13:55] lesson lesson-7-report: ui - ms, show - ms
+[13:58] PASS lesson lesson-7-report-opens: the report sheet opened
+[14:07] lesson lesson-7-report-reason: ui - ms, show - ms
+[14:30] lesson lesson-7-report-send: ui - ms, show - ms
+[14:30] PASS lesson lesson-7-report-sent: Send reached send_report
+[14:45] lesson lesson-8-option: ui - ms, show - ms
+[15:00] lesson lesson-9-sheet-continue: ui - ms, show - ms
+[15:03] lesson 10: right answer "person"
+[15:12] lesson lesson-10-option: ui - ms, show - ms
+[15:26] lesson lesson-11-green-button: ui - ms, show - ms, 2 fps (13 frames, jank 100%)
+[15:31] FAIL lesson lesson-answers-stay: options above the "Well done" sheet moved ? px
+[15:41] lesson lesson-12-sheet-continue: ui - ms, show - ms
+[15:57] lesson lesson-13-option: ui - ms, show - ms
+[16:12] lesson lesson-14-green-button: ui - ms, show - ms, 2 fps (13 frames, jank 100%)
+[16:15] lesson 15: right answer "migration"
+[16:24] lesson lesson-15-option: ui - ms, show - ms
+[16:40] lesson lesson-16-green-button: ui - ms, show - ms, 2.2 fps (15 frames, jank 100%)
+[16:48] lesson lesson-leave: ui - ms, show - ms
+[16:51] PASS lesson lesson-back-asks: Back mid-lesson shows the quit sheet
+[17:00] lesson lesson-leave-confirm: ui 1387 ms, show 793 ms
+[17:11] lesson long-open: ui 1253 ms, show 658 ms
+[17:30] lesson long-1-intro-continue: ui - ms, show - ms
+[17:48] lesson long-2-option: ui - ms, show - ms
+[18:19] lesson long-3-green-button: ui - ms, show - ms, 1.6 fps (10 frames, jank 100%)
+[18:23] lesson 4: nothing to tap
+[18:33] lesson long-4-any-green: ui - ms, show - ms
+[18:51] lesson long-5-scroll-hadith: ui - ms, show - ms
+[19:00] FAIL lesson long-5-hadith-scrolls-alone: swipe in the hadith: question/bar moved ? px, hadith moved ? px, options moved ? px
+[19:09] lesson long-5-scroll-options: ui - ms, show - ms
+[19:18] FAIL lesson long-5-options-scroll-alone: swipe in the options: question/bar moved ? px, hadith moved ? px
+[19:33] lesson long-6-option: ui - ms, show - ms
+[19:58] lesson long-7-green-button: ui - ms, show - ms, 2 fps (13 frames, jank 100%)
+[20:15] lesson long-8-report: ui - ms, show - ms
+[20:19] PASS lesson long-8-report-opens: the report sheet opened
+[20:27] lesson long-8-report-reason: ui - ms, show - ms
+[20:46] lesson long-8-report-send: ui - ms, show - ms
+[20:46] PASS lesson long-8-report-sent: Send reached send_report
+[20:52] lesson 9: right answer "The Hadīth shows the Prophet’s good mann"
+[21:00] lesson long-9-option: ui - ms, show - ms
+[21:09] FAIL lesson long-answers-stay: options above the "Well done" sheet moved ? px
+[21:19] lesson long-10-sheet-continue: ui - ms, show - ms
+[21:45] lesson long-11-option: ui - ms, show - ms
+[22:31] lesson long-12-option: ui - ms, show - ms
+[22:44] lesson long-13-green-button: ui - ms, show - ms, 1.6 fps (10 frames, jank 100%)
+[22:48] lesson 14: right answer "False"
+[22:57] lesson long-14-option: ui - ms, show - ms
+[23:13] lesson long-15-green-button: ui - ms, show - ms, 1.4 fps (8 frames, jank 100%)
+[23:30] lesson long-16-sheet-continue: ui - ms, show - ms
+[23:37] lesson 17: right answer "Islam is to testify that there is no god"
+[23:46] lesson long-17-option: ui - ms, show - ms
+[24:17] lesson long-18-green-button: ui - ms, show - ms, 5.4 fps (82 frames, jank 100%)
+[26:29] lesson long-19-sheet-continue: ui - ms, show - ms
+[26:36] lesson 20: right answer "able"
+[26:45] lesson long-20-option: ui - ms, show - ms
+[27:09] lesson long-21-green-button: ui - ms, show - ms, 6.3 fps (81 frames, jank 100%)
+[29:00] lesson long-22-option: ui - ms, show - ms
+[31:19] lesson long-23-green-button: ui - ms, show - ms, 2.4 fps (18 frames, jank 100%)
+[31:25] lesson 24: right answer "Verily, the reward of deeds depends on i"
+[31:34] lesson long-24-option: ui - ms, show - ms
+[32:01] lesson long-25-green-button: ui - ms, show - ms, 5.8 fps (88 frames, jank 100%)
+[34:16] lesson long-26-sheet-continue: ui - ms, show - ms
+[34:25] lesson 27: right answer "person"
+[34:33] lesson long-27-option: ui - ms, show - ms
+[34:57] lesson long-28-green-button: ui - ms, show - ms, 6.4 fps (86 frames, jank 98.84%)
+[36:39] lesson long-29-sheet-continue: ui - ms, show - ms
+[36:47] lesson 30: right answer "If a legally accountable person performs"
+[36:56] lesson long-30-option: ui - ms, show - ms
+[37:05] lesson long-leave: ui - ms, show - ms
+[37:11] PASS lesson long-back-asks: Back mid-lesson shows the quit sheet
+[37:19] lesson long-leave-confirm: ui 1773 ms, show 703 ms
+[37:51] (reader bars hidden before the learn tab: page tap to show them)
+[38:01] coldlesson cl-1-learn: ui 804 ms, show 87 ms
+[38:33] coldlesson cl-1-open: ui - ms, show 1011 ms
+[38:33] PASS coldlesson cl-1-lesson-opens: fresh start -> Learn -> START at once -> #/learn/c/arbain/a1/0 (strip sheets/cl-1-open.jpg)
+[38:58] (reader bars hidden before the learn tab: page tap to show them)
+[39:08] coldlesson cl-2-learn: ui 1023 ms, show 99 ms
+[39:32] coldlesson cl-2-open: ui - ms, show 887 ms
+[39:32] PASS coldlesson cl-2-lesson-opens: fresh start -> Learn -> START at once -> #/learn/c/arbain/a1/0 (strip sheets/cl-2-open.jpg)
+[39:35] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[39:36] PASS console console-no-page-errors: 0 lines
+[39:36] native lines ([nbar], goals slow, card times): 9 (native-lines.txt)
+[39:37] done
