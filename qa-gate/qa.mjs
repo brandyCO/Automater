@@ -720,6 +720,8 @@ if (!ONLY.length || ONLY.includes(phase)) { await step('long-open', 'route', rou
 if (ONLY.includes('coldlesson') && !over()) { phase = 'coldlesson';
   for (const i of [1, 2]) {
     await start(rate, 6000);
+    // The account syncs the pop-up flags back after a start (run 155 cl-1: the Ramadan teaser took the START tap).
+    await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups(`cl-${i}-clear`);
     await step(`cl-${i}-learn`, 'tap', tab('learn'), { wait: 900 });
     const w = ocr(`cl-${i}-find`), b = find(w, 'START', { ymin: 300, ymax: 1700 });
     if (!b) { steps.push({ name: `cl-${i}-open`, phase, kind: 'missing', want: ['START'] }); save(); continue; }
