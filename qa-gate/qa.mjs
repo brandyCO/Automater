@@ -295,6 +295,8 @@ async function lessonRun(p) {
     // an option: the last one on screen (often a wrong answer, so the Report button shows too)
     const opt = words.filter((w) => w.y > 900 && w.y < (chk ? chk[1] - 80 : 2000) && w.t.length > 1);
     if (!opt.length) { log(`lesson ${k}: nothing to tap`); if ((misses = (misses || 0) + 1) > 2) break; const gb2 = greenBtn(`${p}-${k}-any`, 1500); if (gb2) await step(`${p}-${k}-any-green`, 'tap', tap(...gb2), { wait: 2000 }); else await sleep(2500); continue; }
+    if (p === 'fin' && (lessonRun.same = (lessonRun.lastK === all.slice(0, 120) ? (lessonRun.same || 0) + 1 : 0)) >= 3) { lessonRun.same = 0; log(`fin ${k}: same card 3 times, moved on by the rig`); await run('window.__qaRun.continueRead()'); await sleep(2500); continue; }
+    lessonRun.lastK = all.slice(0, 120);
     let o = opt.reduce((x, y) => (y.y > x.y ? y : x));
     // After the one wrong answer (for Report), answer right: the running lesson's own right option, found by its words.
     if (reported) {
@@ -302,7 +304,7 @@ async function lessonRun(p) {
       if (rl) {
         const [lab, others] = JSON.parse(rl); const oth = new Set(others.split(/\s+/).map(norm));
         const key = lab.split(/\s+/).map(norm).filter((x) => x.length >= 4 && !oth.has(x));
-        const hit = opt.find((w) => key.includes(norm(w.t)));
+        const hit = opt.filter((w) => key.includes(norm(w.t))).sort((a, b) => b.y - a.y)[0]; // the option itself, not the same word in the passage above (run 157)
         if (hit) { o = hit; rightPick = words; log(`lesson ${k}: right answer "${lab.slice(0, 40)}"`); }
       }
     }
