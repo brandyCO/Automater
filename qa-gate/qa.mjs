@@ -694,6 +694,33 @@ await tapText('path-memorise-jump-leave', ['Quit', 'Leave', 'End', 'QUIT', 'LEAV
 if (!ONLY.length || ONLY.includes(phase)) await run(`localStorage.setItem('courseNow', 'arbain'); dispatchEvent(new Event('course-changed'))`);
 
 // 7. A lesson while the player is on (Continue above the player bar), its answers and feedback.
+// 13 Dec (PR 422 path upgrade + Goals focus), named only: the upgraded path's pictures, a path chest sent by the
+// lesson's end (course-path-return) opening on the path, no friends' faces or errors, Goals lighting a waiting chest.
+phase = 'pathup';
+if (ONLY.includes('pathup') && !over()) {
+  await run(`localStorage.setItem('courseNow', 'arbain'); dispatchEvent(new Event('course-changed'))`);
+  await step('pu-path', 'tap', tab('learn'), { wait: 3500 });
+  for (let i = 1; i <= 4; i++) { swipe(540, 1900, 540, 1000, 700); await sleep(2200); shot(`pu-path-scroll-${i}`); }
+  for (let i = 0; i < 4; i++) { swipe(540, 900, 540, 2000, 500); await sleep(800); }
+  await sleep(1500); shot('pu-path-top');
+  const fe = shq('adb logcat -d -v time | grep -iE "friend|face" | grep -iE "error|fail|denied|42P01|PGRST" | tail -5');
+  check('pu-no-friend-face-errors', !fe.trim(), fe.trim() ? `friend/face errors in the log: ${fe.split('\n')[0].slice(0, 160)}` : 'no friend or face errors in the log (faces need a database update that is not live)');
+  // The lesson's end sends its ready path chests; they open on the path once the learner is back on it.
+  const units = await run(`(() => { try { return JSON.stringify(Object.keys(JSON.parse(localStorage.getItem('courseRounds') || '{}')).slice(0, 3)); } catch { return '[]'; } })()`);
+  await step('pu-goals', 'tap', tab('goals'), { wait: 2500 });
+  await run(`dispatchEvent(new CustomEvent('course-path-return', { detail: { c: 'arbain', chests: ['a1', 'a2', 'a3', 'a4', 'ch-a1', 'ch-a2'] } }))`);
+  const due = await run(`sessionStorage.getItem('cpChestsDue')`);
+  log(`pathup: course-path-return fired; cpChestsDue = ${due}; courseRounds keys ${units}`);
+  await step('pu-return-to-path', 'tap', tab('learn'), { wait: 7000 });
+  shot('pu-return-after');
+  log(`pathup: after the path, cpChestsDue = ${await run(`sessionStorage.getItem('cpChestsDue')`)}`);
+  // Goals turns to a chest left for later and lights its row for 3.5 s (meFocus 'claim' with no id = the first waiting one).
+  await step('pu-goals-back', 'tap', tab('learn'), { wait: 1000 });
+  await run(`sessionStorage.setItem('meFocus', 'claim'); sessionStorage.setItem('meFocusId', '')`);
+  await step('pu-goals-focus', 'tap', tab('goals'), { wait: 1200 });
+  shot('pu-goals-focus-lit'); await sleep(4000); shot('pu-goals-focus-after');
+}
+
 phase = 'lesson';
 await step('player-start', 'hook', hook('qa:play'), { wait: 6000 });
 await clearPopups('lesson-clear0');
