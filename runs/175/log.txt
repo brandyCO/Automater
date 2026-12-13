@@ -1,0 +1,25 @@
+[0:09] origin https://localhost
+[0:34] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:05] geometry {"off":[0,0],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,90]}
+[2:44] pop-up flags set to shown (week gifts today, season teaser)
+[2:44] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[3:58] lesson: 4 path tips still up after the taps; rig marks them seen
+[4:06] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[4:06] PASS console console-no-page-errors: 0 lines
+[4:06] native lines ([nbar], goals slow, card times): 8 (native-lines.txt)
+[4:22] (reader bars hidden before the goals tab: page tap to show them)
+[4:49] !! fs13-goals: the goals tap landed on (no page): tab bar probe
+[5:09] fontscale fs13-goals: ui 2925 ms, show 2733 ms
+[6:48] FAIL fontscale fs13-goals-no-cut-text: cut with dots: y... | Aya... | S... | B... | y... | Aya...
+[7:24] FAIL fontscale fs13-goals-no-cut-text-2: scrolled: Aya... | Aya...
+[7:37] fontscale fs13-learn: ui 1631 ms, show 1 ms
+[8:22] FAIL fontscale fs13-learn-no-cut-text: cut with dots: Hadit...
+[8:58] FAIL fontscale fs13-learn-no-cut-text-2: scrolled: Hadit...
+[9:11] fontscale fs13-me: ui 1685 ms, show 1 ms
+[11:01] PASS fontscale fs13-me-no-cut-text: no word ends in dots
+[12:16] PASS fontscale fs13-me-no-cut-text-2: scrolled: no word ends in dots
+[12:30] fontscale fs13-read: ui - ms, show 462 ms
+[12:45] PASS fontscale fs13-read-no-cut-text: no word ends in dots
+[12:58] fontscale fs13-lesson-open: ui - ms, show 403 ms
+[13:02] PASS fontscale fs13-lesson-no-cut-text: no word ends in dots
+[13:03] done

@@ -1,0 +1,162 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "fs13-goals-landed",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/goals\",\"html\":\"calm nbar\",\"dialogs\":[],\"nav\":\"tabbar nb-hide\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0} (bar-probe.txt, shots/probe-fs13-goals.jpg)"
+ },
+ {
+  "name": "fs13-goals",
+  "phase": "fontscale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2925,
+  "showMs": 2733,
+  "alive": true,
+  "a": {
+   "frames": 1355,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4433,
+   "blank": "65 frames, first at +2167 ms"
+  }
+ },
+ {
+  "name": "fs13-goals-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": false,
+  "note": "cut with dots: y... | Aya... | S... | B... | y... | Aya..."
+ },
+ {
+  "name": "fs13-goals-no-cut-text-2",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": false,
+  "note": "scrolled: Aya... | Aya..."
+ },
+ {
+  "name": "fs13-learn",
+  "phase": "fontscale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1631,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 276,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs13-learn-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": false,
+  "note": "cut with dots: Hadit..."
+ },
+ {
+  "name": "fs13-learn-no-cut-text-2",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": false,
+  "note": "scrolled: Hadit..."
+ },
+ {
+  "name": "fs13-me",
+  "phase": "fontscale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1685,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 270,
+   "finger": true,
+   "reactMs": 233,
+   "switchMs": null,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "fs13-me-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "no word ends in dots"
+ },
+ {
+  "name": "fs13-me-no-cut-text-2",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "scrolled: no word ends in dots"
+ },
+ {
+  "name": "fs13-read",
+  "phase": "fontscale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 462,
+  "alive": true,
+  "a": {
+   "frames": 214,
+   "finger": true,
+   "reactMs": 967,
+   "switchMs": null,
+   "settleMs": 1067
+  }
+ },
+ {
+  "name": "fs13-read-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "no word ends in dots"
+ },
+ {
+  "name": "fs13-lesson-open",
+  "phase": "fontscale",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/c/arbain/a1/1",
+  "uiMs": 0,
+  "showMs": 403,
+  "alive": true,
+  "a": {
+   "frames": 532,
+   "reactMs": 0,
+   "switchMs": 200,
+   "settleMs": 1300,
+   "blank": "30 frames, first at +200 ms"
+  }
+ },
+ {
+  "name": "fs13-lesson-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "no word ends in dots"
+ }
+]
