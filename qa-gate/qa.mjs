@@ -172,7 +172,8 @@ const tab = (t) => {
   f.pre = async () => {
     let h = await run('location.hash');
     // Full pages have no tab bar (8 Dec): leave one first, or the tap lands on the page (run 136 sat on a hadith).
-    if (h && !/^#\/(goals|learn|ranks|me|s\/|read)|^#\/?$/.test(h)) { log(`(on ${h} before the ${t} tab: back to the tabs first)`); shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1500); h = await run('location.hash'); if (h && !/^#\/(goals|learn|ranks|me|s\/|read)|^#\/?$/.test(h)) { await run(`location.hash = '#/goals'`); await sleep(2000); h = '#/goals'; } }
+    // Lesson pages and Me's sub-pages have no tab bar either (runs 164/165: taps landed on #/learn/c/.../1 and #/me/wardrobe).
+    if (h && (!/^#\/(goals|learn|ranks|me|s\/|read)|^#\/?$/.test(h) || /^#\/learn\/c\/[^/]+\/[^/]+\/\d|^#\/me\/./.test(h))) { log(`(on ${h} before the ${t} tab: back to the tabs first)`); shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1500); h = await run('location.hash'); if (h && (!/^#\/(goals|learn|ranks|me|s\/|read)|^#\/?$/.test(h) || /^#\/learn\/c\/[^/]+\/[^/]+\/\d|^#\/me\/./.test(h))) { await run(`location.hash = '#/goals'`); await sleep(2000); h = '#/goals'; } }
     if (/^#\/s\/|^#\/?$|^#\/read|^$/.test(h ?? '') && !barsUp()) { log(`(reader bars hidden before the ${t} tab: page tap to show them)`); shq('adb shell input tap 540 1250'); await sleep(1800); for (let i = 0; i < 5 && !barsUp(); i++) await sleep(1000); }
   };
   return f;
@@ -703,7 +704,7 @@ if (ONLY.includes('pathup') && !over()) {
   for (let i = 1; i <= 4; i++) { swipe(540, 1900, 540, 1000, 700); await sleep(2200); shot(`pu-path-scroll-${i}`); }
   for (let i = 0; i < 4; i++) { swipe(540, 900, 540, 2000, 500); await sleep(800); }
   await sleep(1500); shot('pu-path-top');
-  const fe = shq('adb logcat -d -v time | grep -iE "friend|face" | grep -iE "error|fail|denied|42P01|PGRST" | tail -5');
+  const fe = shq('adb logcat -d -v time | grep -iE "friend|[^r]face" | grep -viE "E/Surface|queueBuffer" | grep -iE "error|fail|denied|42P01|PGRST" | tail -5');
   check('pu-no-friend-face-errors', !fe.trim(), fe.trim() ? `friend/face errors in the log: ${fe.split('\n')[0].slice(0, 160)}` : 'no friend or face errors in the log (faces need a database update that is not live)');
   // The lesson's end sends its ready path chests; they open on the path once the learner is back on it.
   const units = await run(`(() => { try { return JSON.stringify(Object.keys(JSON.parse(localStorage.getItem('courseRounds') || '{}')).slice(0, 3)); } catch { return '[]'; } })()`);
