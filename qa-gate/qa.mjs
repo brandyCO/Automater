@@ -629,6 +629,8 @@ if (!ONLY.length || ONLY.includes(phase)) {
   const back = async (name) => { await step(name, 'key', key('KEYCODE_BACK')); const ok = inApp(); const h = ok ? await hash() : 'LEFT THE APP'; if (!ok) { await start(rate, 6000); await step(`${name}-relaunch`, 'tap', tab('goals')); } return h; };
   await step('back-goals', 'tap', tab('goals'));
   await step('back-sheet-open', 'hook', hook('sheet:duel'), { wait: 2500 });
+  // At 6x the duel page can take longer than 2.5 s (run 173: Back went in first, then the page opened over Read).
+  for (let i = 0; i < 6; i++) { const ww = ocr(`back-sheet-wait-${i}`); if (find(ww, 'RIVAL') || find(ww, 'VS') || find(ww, 'duel')) break; await sleep(1000); }
   let h = await back('back-sheet-close');
   check('back-sheet', /goals/.test(h), `Goals -> duel sheet -> back -> ${h}`);
   // Tasbih the way a user opens it: the dhikr goal's Count on Goals.
