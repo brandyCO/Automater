@@ -1,0 +1,160 @@
+{
+ "timeline": [
+  {
+   "i": 0,
+   "ms": 1876,
+   "welcome": false,
+   "continueLit": false,
+   "pulled": null
+  },
+  {
+   "i": 1,
+   "ms": 8991,
+   "welcome": true,
+   "continueLit": false,
+   "pulled": null
+  },
+  {
+   "i": 2,
+   "ms": 54376,
+   "welcome": true,
+   "continueLit": true,
+   "pulled": 15668
+  },
+  {
+   "i": 3,
+   "ms": 63456,
+   "welcome": true,
+   "continueLit": true,
+   "pulled": 15668
+  }
+ ],
+ "earlyTap": null,
+ "stayed": null,
+ "raw": {
+  "ev": [
+   [
+    0,
+    "ok",
+    false
+   ],
+   [
+    477,
+    "syncing",
+    true
+   ],
+   [
+    15668,
+    "syncing",
+    false
+   ],
+   [
+    31476,
+    "ok",
+    false
+   ]
+  ],
+  "docs": [
+   [
+    "pull",
+    1167833
+   ],
+   [
+    "pull",
+    1176491
+   ],
+   [
+    "push",
+    1190790
+   ]
+  ],
+  "t0": 1167335.4,
+  "calls": [
+   [
+    "NativeUi",
+    "show",
+    271
+   ],
+   [
+    "Stage",
+    "barOff",
+    510
+   ],
+   [
+    "NativeUi",
+    "art",
+    8848
+   ],
+   [
+    "NativeUi",
+    "art",
+    9100
+   ],
+   [
+    "NativeUi",
+    "update",
+    10780
+   ],
+   [
+    "Stage",
+    "actor",
+    11654
+   ],
+   [
+    "Stage",
+    "show",
+    11654
+   ],
+   [
+    "Stage",
+    "move",
+    15368
+   ],
+   [
+    "NativeUi",
+    "art",
+    20609
+   ],
+   [
+    "Stage",
+    "parts",
+    22435
+   ],
+   [
+    "NativeUi",
+    "update",
+    23571
+   ],
+   [
+    "Stage",
+    "parts",
+    29482
+   ],
+   [
+    "Stage",
+    "track",
+    29483
+   ],
+   [
+    "Stage",
+    "act",
+    29484
+   ],
+   [
+    "Stage",
+    "parts",
+    31427
+   ],
+   [
+    "Stage",
+    "parts",
+    41577
+   ],
+   [
+    "NativeUi",
+    "update",
+    53732
+   ]
+  ]
+ }
+}

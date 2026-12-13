@@ -1,0 +1,60 @@
+[0:13] origin https://localhost
+[0:37] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:35] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:42] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[13:12] lesson: 4 path tips still up after the taps; rig marks them seen
+[14:30] welcome welcome-goals: ui 1526 ms, show - ms
+[16:34] welcome welcome-clear-x-0: ui 18131 ms, show 7786 ms
+[18:19] welcome welcome-clear-later-1: ui - ms, show - ms
+[21:12] welcome welcome-back: ui 69382 ms, show 1 ms
+[21:12] welcome timeline [{"i":0,"ms":1876,"welcome":false,"continueLit":false,"pulled":null},{"i":1,"ms":8991,"welcome":true,"continueLit":false,"pulled":null},{"i":2,"ms":54376,"welcome":true,"continueLit":true,"pulled":15668},{"i":3,"ms":63456,"welcome":true,"continueLit":true,"pulled":15668}]
+[21:12] PASS welcome welcome-shows: the welcome is up 8991 ms after the sign-in round began
+[21:12] PASS welcome welcome-ready-after-pull: first pull done at 15668 ms; the push (8 s) started at 23455 ms (pull 2 x 3 s)
+[21:12] PASS welcome welcome-continue-dead-while-waiting: Continue was not lit while the pull ran
+[21:12] PASS welcome welcome-waiting-says-so: while the pull ran: "Bringing your progress" shown
+[21:23] PASS welcome welcome-continue-unlocked: after the pull: Continue lit
+[21:52] welcome welcome-continue: ui - ms, show - ms
+[21:55] PASS welcome welcome-continue-closes: Continue after the pull closes the welcome
+[22:20] (reader bars hidden before the goals tab: page tap to show them)
+[22:36] offline offline-tab-goals: ui 1879 ms, show 906 ms
+[23:07] offline offline-tab-learn: ui 2222 ms, show 1 ms
+[23:21] offline offline-tab-ranks: ui 2007 ms, show 109 ms
+[23:41] offline offline-tab-me: ui 1634 ms, show 1 ms
+[24:30] offline offline-tab-read: ui - ms, show 1078 ms
+[24:37] offline offline-news: ui 871 ms, show 556 ms
+[24:46] offline offline-shop: ui 2432 ms, show 1043 ms
+[24:57] offline offline-shop-back: ui - ms, show - ms
+[25:26] (reader bars hidden before the goals tab: page tap to show them)
+[25:48] x12 x12-tab-goals: ui 6403 ms, show 4319 ms
+[26:01] x12 x12-tab-learn: ui 1613 ms, show 1 ms
+[26:14] x12 x12-tab-ranks: ui 2309 ms, show 1 ms
+[26:26] x12 x12-tab-me: ui 1248 ms, show 1 ms
+[26:42] x12 x12-tab-read: ui - ms, show 771 ms
+[26:54] x12 x12-shop: ui 3846 ms, show 2888 ms
+[27:08] x12 x12-shop-back: ui - ms, show - ms
+[27:39] (reader bars hidden before the goals tab: page tap to show them)
+[27:54] lite lite-tab-goals: ui 3797 ms, show 3561 ms
+[28:07] lite lite-tab-learn: ui 1825 ms, show 1 ms
+[28:22] lite lite-tab-ranks: ui 3583 ms, show 1 ms
+[28:35] lite lite-tab-me: ui 2019 ms, show 1 ms
+[28:49] lite lite-tab-read: ui - ms, show 542 ms
+[28:51] (reader bars hidden before the learn tab: page tap to show them)
+[29:01] lite lite-path: ui 1301 ms, show 146 ms
+[29:37] lite lite-path-scroll: ui - ms, show - ms
+[30:07] lite lite-chest: ui - ms, show 2155 ms, 3.7 fps (85 frames, jank 100%)
+[30:40] lite lite-chest-tap: ui - ms, show - ms, 3.4 fps (92 frames, jank 98.91%)
+[31:52] arabic ar-goals: ui - ms, show - ms
+[32:45] arabic ar-learn: ui 44350 ms, show 1 ms
+[33:39] arabic ar-ranks: ui 23993 ms, show 1 ms
+[34:09] arabic ar-me: ui 1159 ms, show - ms
+[34:20] arabic ar-news: ui 2504 ms, show 1030 ms
+[34:30] arabic ar-notifications: ui 3395 ms, show 3114 ms
+[34:45] arabic ar-read: ui - ms, show 4084 ms
+[34:52] arabic ar-room: ui 1120 ms, show 752 ms
+[35:00] arabic ar-wardrobe: ui 1255 ms, show 503 ms
+[35:09] arabic ar-shop: ui 2235 ms, show 1146 ms
+[35:25] arabic ar-note: ui - ms, show - ms
+[35:35] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[35:35] PASS console console-no-page-errors: 0 lines
+[35:35] native lines ([nbar], goals slow, card times): 350 (native-lines.txt)
+[35:35] done
