@@ -14,11 +14,11 @@ def sh(c): subprocess.run(c, shell=True, check=True)
 if subprocess.run('which ffmpeg', shell=True).returncode: sh('apt-get -qq update && apt-get -qq install -y ffmpeg > /dev/null')
 R = 'https://raw.githubusercontent.com/brandyCO/ayah-studio/main/server/harakat'
 A = 'https://raw.githubusercontent.com/brandyCO/automater/claude/project-thread-6abf09/harakat-model'
-sh(f'mkdir -p hk && for f in harakat.py follow.py vocab.json thresholds.json; do curl -sfL -o hk/$f {R}/$f; done')
-sh(f'curl -sfL -o acc.py {A}/acc.py && curl -sfL -o split.json {A}/split.json')
-sh('curl -sfL -o quran_text.txt https://github.com/brandyCO/automater/releases/download/harakat-model-v1/quran_text.txt')
+sh(f'mkdir -p hk && for f in harakat.py follow.py vocab.json thresholds.json; do curl -sfL --retry 6 --retry-all-errors --retry-delay 10 -o hk/$f {R}/$f; done')
+sh(f'curl -sfL --retry 6 --retry-all-errors --retry-delay 10 -o acc.py {A}/acc.py && curl -sfL --retry 6 --retry-all-errors --retry-delay 10 -o split.json {A}/split.json')
+sh('curl -sfL --retry 6 --retry-all-errors --retry-delay 10 -o quran_text.txt https://github.com/brandyCO/automater/releases/download/harakat-model-v1/quran_text.txt')
 D = 'https://huggingface.co/datasets/sobolev210/quran-recitation-errors/resolve/main'
-sh(f'mkdir -p crowd && curl -sfL -o crowd/metadata.jsonl {D}/metadata.jsonl')
+sh(f'mkdir -p crowd && curl -sfL --retry 6 --retry-all-errors --retry-delay 10 -o crowd/metadata.jsonl {D}/metadata.jsonl')
 sh("python3 -c \"import json;[print(m['file_name']) for m in map(json.loads,open('crowd/metadata.jsonl')) if m['riwayah']=='Hafs']\" > files.txt")
 sh(f"cat files.txt | xargs -P 8 -I{{}} sh -c 'mkdir -p \"crowd/$(dirname {{}})\" && curl -sfL -o \"crowd/{{}}\" \"{D}/{{}}\" || true'")
 sys.path.insert(0, 'hk'); sys.path.insert(0, W)
