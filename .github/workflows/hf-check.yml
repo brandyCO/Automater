@@ -14,3 +14,10 @@ jobs:
           code=$(curl -s -o /tmp/p -w '%{http_code}' -L -H "Authorization: Bearer $HF_TOKEN" -r 0-1000 https://huggingface.co/datasets/tarteel-ai/tlog/resolve/main/data/clean-00000-of-00411.parquet); echo "tlog clean file: HTTP $code"
           curl -sI -L -H "Authorization: Bearer $HF_TOKEN" https://huggingface.co/datasets/tarteel-ai/tlog/resolve/main/data/clean-00000-of-00411.parquet | grep -i content-length | tail -1
           curl -s -H "Authorization: Bearer $HF_TOKEN" https://huggingface.co/datasets/tarteel-ai/tlog/raw/main/README.md | head -80
+          pip install -q pyarrow
+          curl -s -L -H "Authorization: Bearer $HF_TOKEN" -o /tmp/c.parquet https://huggingface.co/datasets/tarteel-ai/tlog/resolve/main/data/clean-00000-of-00411.parquet
+          python3 -c "
+          import pyarrow.parquet as pq; t=pq.read_table('/tmp/c.parquet'); print(t.schema); print('rows',t.num_rows)
+          d=t.slice(0,5).to_pylist()
+          for r in d: print({k:(v if not isinstance(v,(dict,bytes)) else (list(v.keys()) if isinstance(v,dict) else len(v))) for k,v in r.items()}, (r['audio'] or {}).get('path') if isinstance(r.get('audio'),dict) else '')
+          "
