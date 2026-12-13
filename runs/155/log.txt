@@ -1,0 +1,59 @@
+[0:09] origin https://localhost
+[0:36] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:48] geometry {"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:11] pop-up flags set to shown (week gifts today, season teaser)
+[2:11] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[14:53] lesson: 4 path tips still up after the taps; rig marks them seen
+[16:16] (reader bars hidden before the learn tab: page tap to show them)
+[16:39] coldlesson cl-1-learn: ui 7029 ms, show 6448 ms
+[17:38] coldlesson cl-1-open: ui - ms, show 3749 ms
+[17:51] FAIL coldlesson cl-1-lesson-opens: fresh start -> Learn -> START at once -> #/learn (strip sheets/cl-1-open.jpg)
+[18:07] (reader bars hidden before the learn tab: page tap to show them)
+[18:20] coldlesson cl-2-learn: ui 2850 ms, show 2320 ms
+[18:53] coldlesson cl-2-open: ui - ms, show 1759 ms
+[18:53] PASS coldlesson cl-2-lesson-opens: fresh start -> Learn -> START at once -> #/learn/c/arbain/a1/0 (strip sheets/cl-2-open.jpg)
+[19:10] finish fin-open: ui - ms, show 888 ms
+[19:24] finish fin-1-intro-continue: ui - ms, show - ms
+[19:36] finish fin-2-option: ui - ms, show - ms
+[19:50] finish fin-3-green-button: ui - ms, show - ms
+[19:52] lesson 4: nothing to tap
+[20:02] finish fin-4-any-green: ui - ms, show - ms
+[20:15] finish fin-5-scroll-hadith: ui - ms, show - ms
+[20:18] FAIL finish fin-5-hadith-scrolls-alone: swipe in the hadith: question/bar moved ? px, hadith moved ? px, options moved ? px
+[20:26] finish fin-5-scroll-options: ui - ms, show - ms
+[20:30] FAIL finish fin-5-options-scroll-alone: swipe in the options: question/bar moved ? px, hadith moved ? px
+[20:33] lesson 6: right answer "The Hadīth shows the Prophet’s good mann"
+[20:43] finish fin-6-option: ui - ms, show - ms
+[20:58] finish fin-7-green-button: ui - ms, show - ms
+[21:02] FAIL finish fin-answers-stay: options above the "Well done" sheet moved ? px
+[21:13] finish fin-8-sheet-continue: ui - ms, show - ms
+[21:37] finish fin-9-option: ui - ms, show - ms
+[22:17] finish fin-10-option: ui - ms, show - ms
+[22:29] finish fin-11-green-button: ui - ms, show - ms
+[22:33] lesson 12: right answer "Islam is to testify that there is no god"
+[22:42] finish fin-12-option: ui - ms, show - ms
+[22:57] finish fin-13-green-button: ui - ms, show - ms
+[23:12] finish fin-14-sheet-continue: ui - ms, show - ms
+[23:14] lesson 15: right answer "False"
+[23:23] finish fin-15-option: ui - ms, show - ms
+[23:47] finish fin-16-green-button: ui - ms, show - ms
+[25:32] finish fin-17-option: ui - ms, show - ms
+[27:25] finish fin-18-green-button: ui - ms, show - ms
+[27:27] lesson 19: right answer "Islam"
+[27:36] finish fin-19-option: ui - ms, show - ms
+[27:58] finish fin-20-green-button: ui - ms, show - ms
+[29:29] finish fin-21-option: ui - ms, show - ms
+[30:46] finish fin-22-green-button: ui - ms, show - ms
+[30:49] lesson 23: right answer "Verily, the reward of deeds depends on i"
+[30:58] finish fin-23-option: ui - ms, show - ms
+[31:23] finish fin-24-green-button: ui - ms, show - ms
+[33:16] finish fin-25-sheet-continue: ui - ms, show - ms
+[33:18] lesson 26: right answer "True"
+[33:27] finish fin-26-option: ui - ms, show - ms
+[33:50] finish fin-27-green-button: ui - ms, show - ms
+[35:34] lesson 30: nothing to tap
+[35:36] lesson 31: nothing to tap
+[35:37] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[35:38] PASS console console-no-page-errors: 0 lines
+[35:38] native lines ([nbar], goals slow, card times): 70 (native-lines.txt)
+[35:39] done
