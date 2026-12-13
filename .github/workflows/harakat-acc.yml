@@ -1,4 +1,6 @@
 name: Harakat accuracy test
+permissions:
+  contents: write
 on:
   push:
     branches: [claude/project-thread-6abf09]
@@ -27,6 +29,9 @@ jobs:
           python3 -c "import json;[print(m['file_name']) for m in map(json.loads,open('crowd/metadata.jsonl')) if m['riwayah']=='Hafs']" > files.txt
           wc -l files.txt
           cat files.txt | xargs -P 8 -I{} sh -c 'mkdir -p "crowd/$(dirname {})" && curl -sfL -o "crowd/{}" "'$D'/{}" || echo miss {}'
-      - run: cd harakat-model && cp -r ../hk ../quran_text.txt ../crowd . && python combo.py ../q4.onnx ../full.onnx
-      - uses: actions/upload-artifact@v4
-        with: { name: harakat-acc, path: harakat-model/combo.json }
+      - run: cd harakat-model && cp -r ../hk ../quran_text.txt ../crowd . && python features.py ../q4.onnx
+      - env: { TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir /tmp/r && cp harakat-model/features.json /tmp/r/ && cd /tmp/r && git init -q && git checkout -q -b harakat-results
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "features $GITHUB_RUN_ID" --allow-empty && git add features.json && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "features $GITHUB_RUN_ID"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" harakat-results
