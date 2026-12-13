@@ -1,0 +1,16 @@
+name: HF tlog access check
+on:
+  push:
+    branches: [claude/project-thread-6abf09]
+    paths: [harakat-model/hf-trigger]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}' }
+    steps:
+      - run: |
+          [ -n "$HF_TOKEN" ] && echo "HF_TOKEN present" || { echo "HF_TOKEN MISSING in Automater"; exit 1; }
+          curl -s -H "Authorization: Bearer $HF_TOKEN" https://huggingface.co/api/whoami-v2 | python3 -c "import json,sys;j=json.load(sys.stdin);print('token ok' if 'name' in j else j)"
+          code=$(curl -s -o /tmp/p -w '%{http_code}' -L -H "Authorization: Bearer $HF_TOKEN" -r 0-1000 https://huggingface.co/datasets/tarteel-ai/tlog/resolve/main/data/clean-00000-of-00411.parquet); echo "tlog clean file: HTTP $code"
+          curl -sI -L -H "Authorization: Bearer $HF_TOKEN" https://huggingface.co/datasets/tarteel-ai/tlog/resolve/main/data/clean-00000-of-00411.parquet | grep -i content-length | tail -1
+          curl -s -H "Authorization: Bearer $HF_TOKEN" https://huggingface.co/datasets/tarteel-ai/tlog/raw/main/README.md | head -80
