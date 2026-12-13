@@ -173,7 +173,7 @@ const tab = (t) => {
     let h = await run('location.hash');
     // Full pages have no tab bar (8 Dec): leave one first, or the tap lands on the page (run 136 sat on a hadith).
     if (h && !/^#\/(goals|learn|ranks|me|s\/|read)|^#\/?$/.test(h)) { log(`(on ${h} before the ${t} tab: back to the tabs first)`); shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1500); h = await run('location.hash'); if (h && !/^#\/(goals|learn|ranks|me|s\/|read)|^#\/?$/.test(h)) { await run(`location.hash = '#/goals'`); await sleep(2000); h = '#/goals'; } }
-    if (/^#\/s\/|^#\/?$|^#\/read|^$/.test(h ?? '') && !barsUp()) { log(`(reader bars hidden before the ${t} tab: page tap to show them)`); shq('adb shell input tap 540 1250'); await sleep(1800); }
+    if (/^#\/s\/|^#\/?$|^#\/read|^$/.test(h ?? '') && !barsUp()) { log(`(reader bars hidden before the ${t} tab: page tap to show them)`); shq('adb shell input tap 540 1250'); await sleep(1800); for (let i = 0; i < 5 && !barsUp(); i++) await sleep(1000); }
   };
   return f;
 };
