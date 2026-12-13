@@ -1,0 +1,64 @@
+name: Harakat fine-tune (Kaggle GPU, full model)
+# Pushes harakat-model/kaggle/kaggle_train.py to Kaggle as a private GPU script, waits for it, downloads the model,
+# exports ONNX and measures it with features.py (same test speakers as the CPU runs); results to harakat-results.
+# Needs secrets KAGGLE_USERNAME and KAGGLE_KEY. Start: push a change to harakat-model/kaggle/trigger.
+permissions:
+  contents: write
+on:
+  push:
+    branches: [claude/project-thread-6abf09]
+    paths: [harakat-model/kaggle/trigger]
+jobs:
+  kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Run on Kaggle
+        run: |
+          test -n "$KAGGLE_USERNAME" -a -n "$KAGGLE_KEY" || { echo "KAGGLE_USERNAME / KAGGLE_KEY secrets missing"; exit 1; }
+          pip install -q kaggle
+          cd harakat-model/kaggle && sed -i "s/KAGGLE_USER/$KAGGLE_USERNAME/" kernel-metadata.json
+          kaggle kernels push -p .
+          K="$KAGGLE_USERNAME/monaya-harakat-ft"
+          for i in $(seq 1 64); do
+            sleep 300; s=$(kaggle kernels status "$K" 2>&1 | tail -1); echo "$(date -u +%H:%M) $s"
+            case "$s" in *complete*|*COMPLETE*) break;; *error*|*ERROR*|*cancel*|*CANCEL*) kaggle kernels output "$K" -p out || true; tail -50 out/*.log 2>/dev/null; exit 1;; esac
+          done
+          mkdir -p out && kaggle kernels output "$K" -p out
+          ls -laR out | head -30; grep -hE "items|dev loss|epoch|saved|best" out/*.log | tail -20 || true
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "transformers<5" onnx onnxruntime numpy
+          mkdir hk && R=https://raw.githubusercontent.com/brandyCO/ayah-studio/main/server/harakat
+          for f in harakat.py follow.py vocab.json thresholds.json; do curl -sfL -o hk/$f $R/$f; done
+          curl -sfL -o quran_text.txt https://github.com/brandyCO/automater/releases/download/harakat-model-v1/quran_text.txt
+          D=https://huggingface.co/datasets/sobolev210/quran-recitation-errors/resolve/main
+          mkdir -p crowd && curl -sfL -o crowd/metadata.jsonl $D/metadata.jsonl
+          python3 -c "import json;[print(m['file_name']) for m in map(json.loads,open('crowd/metadata.jsonl')) if m['riwayah']=='Hafs']" > files.txt
+          cat files.txt | xargs -P 8 -I{} sh -c 'mkdir -p "crowd/$(dirname {})" && curl -sfL -o "crowd/{}" "'$D'/{}" || echo miss {}'
+      - run: |
+          python - <<'PY'
+          import torch
+          from transformers import Wav2Vec2ForCTC
+          import glob, os
+          d = os.path.dirname(glob.glob('harakat-model/kaggle/out/**/config.json', recursive=True)[0])
+          m = Wav2Vec2ForCTC.from_pretrained(d).eval()
+          torch.onnx.export(m, (torch.randn(1, 64000),), 'harakat-model/gpu.onnx', input_names=['input_values'], output_names=['logits'],
+                            dynamic_axes={'input_values': {1: 'n'}, 'logits': {1: 't'}}, opset_version=17, dynamo=False)
+          PY
+          cd harakat-model && cp -r ../hk ../quran_text.txt ../crowd . && python features.py gpu.onnx && mv features.json features_gpu.json
+      - env: { TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir /tmp/r && cd /tmp/r && git init -q && git remote add o "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          git fetch -q o harakat-results && git checkout -q -b harakat-results FETCH_HEAD
+          cp $GITHUB_WORKSPACE/harakat-model/features_gpu.json . && git add features_gpu.json
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "features gpu $GITHUB_RUN_ID" && git push -q o harakat-results
+      - uses: actions/upload-artifact@v4
+        with: { name: harakat-gpu-model, path: harakat-model/kaggle/out, retention-days: 30 }
