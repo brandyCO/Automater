@@ -1,0 +1,46 @@
+[0:11] origin https://localhost
+[0:41] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:55] geometry {"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:38] pop-up flags set to shown (week gifts today, season teaser)
+[2:39] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 12x
+[2:45] (reader bars hidden before the learn tab: page tap to show them)
+[3:23] path path-open: ui 18830 ms, show 16579 ms
+[6:11] path path-coach-continue: ui 25035 ms, show 7538 ms
+[9:00] path path-scroll: ui 46292 ms, show 1 ms
+[11:20] path path-course-guidebook: ui 3333 ms, show 1781 ms
+[11:45] PASS path path-course-guidebook-opens: book button -> guidebook sheet
+[11:55] path path-course-guidebook-close: ui 1819 ms, show 437 ms
+[12:05] path path-course-picker: ui 3378 ms, show 1647 ms
+[12:55] path path-course-picker-topics-tap: ui 3199 ms, show 2457 ms
+[12:55] PASS path path-course-picker-topics-opens: Topics row -> #/learn/c/arbain/topics
+[13:06] path path-course-picker-back: ui 1664 ms, show 377 ms
+[14:39] ?? path path-course-jump: none of ["Jump","JUMP"] on screen (ocr/path-course-jump.txt)
+[14:58] path path-course-jump-back: ui - ms, show 2111 ms
+[15:05] ?? path path-jump-leave: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/path-jump-leave.txt)
+[15:17] path path-memorise: ui 1253 ms, show 1 ms
+[16:53] path path-memorise-guidebook: ui 1850 ms, show 775 ms
+[18:45] PASS path path-memorise-guidebook-opens: book button -> guidebook sheet
+[19:15] path path-memorise-guidebook-close: ui - ms, show - ms
+[19:25] path path-memorise-picker: ui 1879 ms, show 872 ms
+[19:54] PASS path path-memorise-picker-no-topics: no Topics row on Memorise
+[20:02] path path-memorise-picker-back: ui 691 ms, show 278 ms
+[21:34] path path-memorise-start: ui 3133 ms, show - ms
+[22:54] PASS path path-memorise-start-bubble-opens: START bubble at 540,1066.5: #/learn -> #/learn; the Start lesson card / step opened
+[23:22] path path-memorise-scroll: ui - ms, show - ms
+[23:41] ?? path path-memorise-jump: none of ["Jump","JUMP"] on screen (ocr/path-memorise-jump.txt)
+[23:56] path path-memorise-jump-back: ui - ms, show - ms
+[24:16] ?? path path-memorise-jump-leave: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/path-memorise-jump-leave.txt)
+[24:19] (reader bars hidden before the learn tab: page tap to show them)
+[24:36] pathup pu-path: ui 2425 ms, show 249 ms, 2.6 fps (36 frames, jank 100%)
+[25:07] FAIL pathup pu-no-friend-face-errors: friend/face errors in the log: 12-13 20:23:42.513 E/Surface (  391): queueBuffer: error queuing buffer, -19
+[25:21] pathup pu-goals: ui 1641 ms, show 1 ms
+[25:23] pathup: course-path-return fired; cpChestsDue = {"arbain":["a1","a2","a3","a4"]}; courseRounds keys []
+[25:42] pathup pu-return-to-path: ui 2137 ms, show 1 ms, 3.3 fps (42 frames, jank 100%)
+[25:44] pathup: after the path, cpChestsDue = null
+[26:13] pathup pu-goals-back: ui - ms, show - ms
+[26:28] pathup pu-goals-focus: ui 2314 ms, show 30 ms
+[35:52] lesson: 3 path tips still up after the taps; rig marks them seen
+[37:58] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[38:00] PASS console console-no-page-errors: 0 lines
+[38:00] native lines ([nbar], goals slow, card times): 29 (native-lines.txt)
+[38:01] done

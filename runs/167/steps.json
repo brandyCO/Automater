@@ -1,0 +1,488 @@
+[
+ {
+  "name": "path-open",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 12,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 18830,
+  "showMs": 16579,
+  "alive": true,
+  "a": {
+   "frames": 1184,
+   "finger": true,
+   "reactMs": 8600,
+   "switchMs": 24633,
+   "settleMs": 0,
+   "blank": "481 frames, first at +8600 ms"
+  }
+ },
+ {
+  "name": "path-coach-continue",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 12,
+  "x": 540,
+  "y": 2031,
+  "uiMs": 25035,
+  "showMs": 7538,
+  "alive": true,
+  "a": {
+   "frames": 1729,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-scroll",
+  "phase": "path",
+  "kind": "swipe",
+  "rate": 12,
+  "uiMs": 46292,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 1979,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5667
+  }
+ },
+ {
+  "name": "path-course-guidebook",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 12,
+  "x": 855,
+  "y": 420,
+  "uiMs": 3333,
+  "showMs": 1781,
+  "alive": true,
+  "a": {
+   "frames": 187,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 867,
+   "settleMs": 1200,
+   "blank": "26 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "path-course-guidebook-opens",
+  "phase": "path",
+  "kind": "check",
+  "ok": true,
+  "note": "book button -> guidebook sheet"
+ },
+ {
+  "name": "path-course-guidebook-close",
+  "phase": "path",
+  "kind": "key",
+  "rate": 12,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1819,
+  "showMs": 437,
+  "alive": true,
+  "a": {
+   "frames": 200,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-course-picker",
+  "phase": "path",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/learn/courses",
+  "uiMs": 3378,
+  "showMs": 1647,
+  "alive": true,
+  "a": {
+   "frames": 174,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-course-picker-topics-tap",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 12,
+  "x": 328,
+  "y": 412,
+  "uiMs": 3199,
+  "showMs": 2457,
+  "alive": true,
+  "a": {
+   "frames": 171,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 167,
+   "blank": "3 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "path-course-picker-topics-opens",
+  "phase": "path",
+  "kind": "check",
+  "ok": true,
+  "note": "Topics row -> #/learn/c/arbain/topics"
+ },
+ {
+  "name": "path-course-picker-back",
+  "phase": "path",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/learn",
+  "uiMs": 1664,
+  "showMs": 377,
+  "alive": true,
+  "a": {
+   "frames": 208,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-course-jump",
+  "phase": "path",
+  "kind": "missing",
+  "want": [
+   "Jump",
+   "JUMP"
+  ]
+ },
+ {
+  "name": "path-course-jump-back",
+  "phase": "path",
+  "kind": "key",
+  "rate": 12,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 2111,
+  "alive": true,
+  "a": {
+   "frames": 368,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1033,
+   "blank": "31 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "path-jump-leave",
+  "phase": "path",
+  "kind": "missing",
+  "want": [
+   "Quit",
+   "Leave",
+   "End",
+   "QUIT",
+   "LEAVE",
+   "END"
+  ]
+ },
+ {
+  "name": "path-memorise",
+  "phase": "path",
+  "kind": "route",
+  "rate": 12,
+  "route": "memorise path",
+  "uiMs": 1253,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 196,
+   "reactMs": 0,
+   "switchMs": 867,
+   "settleMs": 2000,
+   "blank": "56 frames, first at +2000 ms"
+  }
+ },
+ {
+  "name": "path-memorise-guidebook",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 12,
+  "x": 855,
+  "y": 420,
+  "uiMs": 1850,
+  "showMs": 775,
+  "alive": true,
+  "a": {
+   "frames": 221,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-memorise-guidebook-opens",
+  "phase": "path",
+  "kind": "check",
+  "ok": true,
+  "note": "book button -> guidebook sheet"
+ },
+ {
+  "name": "path-memorise-guidebook-close",
+  "phase": "path",
+  "kind": "key",
+  "rate": 12,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 768,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-memorise-picker",
+  "phase": "path",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/learn/courses",
+  "uiMs": 1879,
+  "showMs": 872,
+  "alive": true,
+  "a": {
+   "frames": 137,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 133,
+   "blank": "4 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "path-memorise-picker-no-topics",
+  "phase": "path",
+  "kind": "check",
+  "ok": true,
+  "note": "no Topics row on Memorise"
+ },
+ {
+  "name": "path-memorise-picker-back",
+  "phase": "path",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/learn",
+  "uiMs": 691,
+  "showMs": 278,
+  "alive": true,
+  "a": {
+   "frames": 134,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-memorise-start",
+  "phase": "path",
+  "kind": "tap",
+  "rate": 12,
+  "x": 540,
+  "y": 1067,
+  "uiMs": 3133,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 254,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-memorise-start-bubble-opens",
+  "phase": "path",
+  "kind": "check",
+  "ok": true,
+  "note": "START bubble at 540,1066.5: #/learn -> #/learn; the Start lesson card / step opened"
+ },
+ {
+  "name": "path-memorise-scroll",
+  "phase": "path",
+  "kind": "swipe",
+  "rate": 12,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 327,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 300
+  }
+ },
+ {
+  "name": "path-memorise-jump",
+  "phase": "path",
+  "kind": "missing",
+  "want": [
+   "Jump",
+   "JUMP"
+  ]
+ },
+ {
+  "name": "path-memorise-jump-back",
+  "phase": "path",
+  "kind": "key",
+  "rate": 12,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 256,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "path-memorise-jump-leave",
+  "phase": "path",
+  "kind": "missing",
+  "want": [
+   "Quit",
+   "Leave",
+   "End",
+   "QUIT",
+   "LEAVE",
+   "END"
+  ]
+ },
+ {
+  "name": "pu-path",
+  "phase": "pathup",
+  "kind": "tap",
+  "rate": 12,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2425,
+  "showMs": 249,
+  "alive": true,
+  "frames": 36,
+  "fps": 2.6,
+  "jankPct": 100,
+  "p50": 550,
+  "p90": 800,
+  "a": {
+   "frames": 452,
+   "finger": true,
+   "reactMs": 600,
+   "switchMs": 733,
+   "settleMs": 3067,
+   "blank": "3 frames, first at +2967 ms"
+  }
+ },
+ {
+  "name": "pu-no-friend-face-errors",
+  "phase": "pathup",
+  "kind": "check",
+  "ok": false,
+  "note": "friend/face errors in the log: 12-13 20:23:42.513 E/Surface (  391): queueBuffer: error queuing buffer, -19"
+ },
+ {
+  "name": "pu-goals",
+  "phase": "pathup",
+  "kind": "tap",
+  "rate": 12,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1641,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 278,
+   "finger": true,
+   "reactMs": 367,
+   "switchMs": 367,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "pu-return-to-path",
+  "phase": "pathup",
+  "kind": "tap",
+  "rate": 12,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2137,
+  "showMs": 1,
+  "alive": true,
+  "frames": 42,
+  "fps": 3.3,
+  "jankPct": 100,
+  "p50": 750,
+  "p90": 950,
+  "a": {
+   "frames": 473,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 167,
+   "blank": "5 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "pu-goals-back",
+  "phase": "pathup",
+  "kind": "tap",
+  "rate": 12,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 736,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "pu-goals-focus",
+  "phase": "pathup",
+  "kind": "tap",
+  "rate": 12,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2314,
+  "showMs": 30,
+  "alive": true,
+  "a": {
+   "frames": 260,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
