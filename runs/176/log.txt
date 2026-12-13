@@ -1,0 +1,64 @@
+[0:08] origin https://localhost
+[0:29] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:47] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,816,"tab-btn read on"],[111.19791793823242,816,"tab-btn goals"],[180.0000114440918,816,"tab-btn learn"],[248.8020896911621,816,"tab-btn ranks"],[317.6041679382324,816,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:11] pop-up flags set to shown (week gifts today, season teaser)
+[2:11] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[3:26] lesson: 4 path tips still up after the taps; rig marks them seen
+[4:12] reader cold hash: #/s/1/1
+[4:39] PASS reader reader-no-moment-while-tapping: a reward moment played during the taps: .........
+[4:39] PASS reader reader-bars-together: first tap toggles both: true; per shot top/bottom: AA BB AA AA BB BB BB AA BB
+[5:02] PASS reader reader-bars-together-playing: listening: first tap toggles both: true; per shot top/bottom: AA BB AA BB AA
+[5:17] mediatheme mt-play: ui - ms, show - ms
+[6:27] PASS mediatheme appearance-light-same-place: light: #/s/1/1 -> #/s/1/1
+[6:46] PASS mediatheme appearance-system-same-place: system: #/s/1/1 -> #/s/1/1
+[7:05] PASS mediatheme appearance-dark-same-place: dark: #/s/1/1 -> #/s/1/1
+[8:17] PASS mediatheme appearance-light-same-place: light: #/s/1/1 -> #/s/1/1
+[8:35] PASS mediatheme appearance-dark-same-place: dark: #/s/1/1 -> #/s/1/1
+[9:09] decor room-open: ui 2009 ms, show 1705 ms
+[10:37] decor room-place-rug: ui 900 ms, show 388 ms
+[10:56] decor room-place-rug-close: ui 767 ms, show - ms
+[11:08] builder builder-room: ui 945 ms, show 294 ms
+[11:23] builder builder-open: ui 3205 ms, show 2070 ms
+[13:18] builder builder-persona: ui 7046 ms, show - ms
+[14:37] builder persona-Calm: ui - ms, show - ms
+[14:42] PASS builder persona-Calm-no-dim: brightness before 75.3, after the tap 75.3
+[14:42] PASS builder persona-Calm-scrolls: screen change after a swipe right after the tap: 24.2
+[16:11] builder persona-Cheerful: ui 2578 ms, show - ms
+[16:16] PASS builder persona-Cheerful-no-dim: brightness before 75.3, after the tap 76.5
+[16:16] PASS builder persona-Cheerful-scrolls: screen change after a swipe right after the tap: 19.5
+[19:59] builder builder-close: ui - ms, show - ms
+[20:01] (on #/me/wardrobe before the learn tab: back to the tabs first)
+[20:37] builder persona-path: ui 1878 ms, show 141 ms
+[21:08] builder persona-room: ui 1040 ms, show 524 ms
+[21:09] (on #/me/room before the goals tab: back to the tabs first)
+[21:42] builder persona-goals: ui 1157 ms, show 1 ms
+[22:15] builder persona-me: ui 1459 ms, show 1 ms
+[22:15] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[22:34] (reader bars hidden before the goals tab: page tap to show them)
+[23:02] !! goals-before-moments: the goals tap landed on (no page): tab bar probe
+[23:23] moments goals-before-moments: ui 4115 ms, show 160 ms
+[24:22] moments duel-sheet: ui 18726 ms, show - ms
+[25:13] FAIL moments duel-quest-found: no quest rows read on this screen
+[26:25] moments duel-close: ui 57246 ms, show - ms
+[26:43] moments streak-moment: ui 3409 ms, show - ms, 5.5 fps (68 frames, jank 95.59%)
+[27:37] moments gift-calendar: ui 28711 ms, show 697 ms
+[28:06] moments gift-calendar-close: ui - ms, show - ms
+[28:47] moments harvest-moment: ui 26271 ms, show 7862 ms, 3.2 fps (109 frames, jank 98.17%)
+[29:17] ?? moments harvest-continue: none of ["Continue","CONTINUE","Collect","COLLECT","Claim","CLAIM"] on screen (ocr/harvest-continue.txt)
+[29:40] moments medal-moment: ui 10326 ms, show 1925 ms, 2.6 fps (46 frames, jank 100%)
+[30:43] moments streak-moment-2: ui 8273 ms, show 544 ms, 2.3 fps (37 frames, jank 100%)
+[31:37] moments streak-close-2: ui 5780 ms, show - ms
+[32:08] (reader bars hidden before the goals tab: page tap to show them)
+[32:18] moments goals-before-chests: ui 777 ms, show 76 ms
+[32:50] moments chest-1-show: ui 18141 ms, show 14746 ms, 5.2 fps (135 frames, jank 100%)
+[33:48] moments chest-1-taps: ui 19217 ms, show - ms, 4.2 fps (162 frames, jank 99.38%)
+[33:59] ?? moments chest-1-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT","Alhamdulillah"] on screen (ocr/chest-1-continue.txt)
+[33:59] FAIL moments chest-1-ends-in-6s: no Continue/Alhamdulillah 6 s after the taps
+[34:48] moments chest-2-show: ui 15379 ms, show 320 ms, 3.4 fps (81 frames, jank 100%)
+[35:48] moments chest-2-taps: ui 19193 ms, show - ms, 3.9 fps (106 frames, jank 97.17%)
+[36:43] moments chest-2-continue: ui 3864 ms, show - ms
+[36:43] PASS moments chest-2-ends-in-6s: the closing button was up 6 s after the taps
+[36:43] PASS console console-no-page-errors: 0 lines
+[36:43] native lines ([nbar], goals slow, card times): 45 (native-lines.txt)
+[36:43] PASS budget fps:moments: 3.9 vs 4
+[36:44] done

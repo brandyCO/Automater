@@ -1,0 +1,794 @@
+[
+ {
+  "name": "reader-no-moment-while-tapping",
+  "phase": "reader",
+  "kind": "check",
+  "ok": true,
+  "note": "a reward moment played during the taps: ........."
+ },
+ {
+  "name": "reader-bars-together",
+  "phase": "reader",
+  "kind": "check",
+  "ok": true,
+  "note": "first tap toggles both: true; per shot top/bottom: AA BB AA AA BB BB BB AA BB"
+ },
+ {
+  "name": "reader-bars-together-playing",
+  "phase": "reader",
+  "kind": "check",
+  "ok": true,
+  "note": "listening: first tap toggles both: true; per shot top/bottom: AA BB AA BB AA"
+ },
+ {
+  "name": "mt-play",
+  "phase": "mediatheme",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 278,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "appearance-light-same-place",
+  "phase": "mediatheme",
+  "kind": "check",
+  "ok": true,
+  "note": "light: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "appearance-system-same-place",
+  "phase": "mediatheme",
+  "kind": "check",
+  "ok": true,
+  "note": "system: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "appearance-dark-same-place",
+  "phase": "mediatheme",
+  "kind": "check",
+  "ok": true,
+  "note": "dark: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "appearance-light-same-place",
+  "phase": "mediatheme",
+  "kind": "check",
+  "ok": true,
+  "note": "light: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "appearance-dark-same-place",
+  "phase": "mediatheme",
+  "kind": "check",
+  "ok": true,
+  "note": "dark: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "room-open",
+  "phase": "decor",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 2009,
+  "showMs": 1705,
+  "alive": true,
+  "a": {
+   "frames": 242,
+   "reactMs": 0,
+   "switchMs": 1633,
+   "settleMs": 2200,
+   "blank": "49 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "room-place-wall",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Wall"
+  ]
+ },
+ {
+  "name": "room-place-floor",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Floor"
+  ]
+ },
+ {
+  "name": "room-place-view",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Window",
+   "view"
+  ]
+ },
+ {
+  "name": "room-place-rug",
+  "phase": "decor",
+  "kind": "tap",
+  "rate": 6,
+  "x": 300,
+  "y": 2066,
+  "uiMs": 900,
+  "showMs": 388,
+  "alive": true,
+  "a": {
+   "frames": 172,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 467,
+   "settleMs": 767
+  }
+ },
+ {
+  "name": "room-place-rug-close",
+  "phase": "decor",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 767,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 72,
+   "reactMs": 0,
+   "switchMs": 300,
+   "settleMs": 500
+  }
+ },
+ {
+  "name": "room-place-seat",
+  "phase": "decor",
+  "kind": "missing",
+  "want": [
+   "Seating"
+  ]
+ },
+ {
+  "name": "builder-room",
+  "phase": "builder",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/wardrobe",
+  "uiMs": 945,
+  "showMs": 294,
+  "alive": true,
+  "a": {
+   "frames": 99,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1300
+  }
+ },
+ {
+  "name": "builder-open",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 544,
+  "y": 1289,
+  "uiMs": 3205,
+  "showMs": 2070,
+  "alive": true,
+  "text": "Dress",
+  "a": {
+   "frames": 304,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1367
+  }
+ },
+ {
+  "name": "builder-persona",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 693,
+  "y": 1390,
+  "uiMs": 7046,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 356,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "persona-Calm",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 372,
+  "y": 1576,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 587,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "persona-Calm-no-dim",
+  "phase": "builder",
+  "kind": "check",
+  "ok": true,
+  "note": "brightness before 75.3, after the tap 75.3"
+ },
+ {
+  "name": "persona-Calm-scrolls",
+  "phase": "builder",
+  "kind": "check",
+  "ok": true,
+  "note": "screen change after a swipe right after the tap: 24.2"
+ },
+ {
+  "name": "persona-Cheerful",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 795,
+  "y": 1928,
+  "uiMs": 2578,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 190,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "persona-Cheerful-no-dim",
+  "phase": "builder",
+  "kind": "check",
+  "ok": true,
+  "note": "brightness before 75.3, after the tap 76.5"
+ },
+ {
+  "name": "persona-Cheerful-scrolls",
+  "phase": "builder",
+  "kind": "check",
+  "ok": true,
+  "note": "screen change after a swipe right after the tap: 19.5"
+ },
+ {
+  "name": "persona-Thoughtful",
+  "phase": "builder",
+  "kind": "missing",
+  "want": [
+   "Thoughtful"
+  ]
+ },
+ {
+  "name": "persona-Playful",
+  "phase": "builder",
+  "kind": "missing",
+  "want": [
+   "Playful"
+  ]
+ },
+ {
+  "name": "builder-wardrobe",
+  "phase": "builder",
+  "kind": "missing",
+  "want": [
+   "Wardrobe"
+  ]
+ },
+ {
+  "name": "builder-close",
+  "phase": "builder",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 273,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "persona-path",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1878,
+  "showMs": 141,
+  "alive": true,
+  "a": {
+   "frames": 1038,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4833
+  }
+ },
+ {
+  "name": "persona-room",
+  "phase": "builder",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 1040,
+  "showMs": 524,
+  "alive": true,
+  "a": {
+   "frames": 566,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 533,
+   "blank": "8 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "persona-goals",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1157,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 936,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2800
+  }
+ },
+ {
+  "name": "persona-me",
+  "phase": "builder",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1459,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 908,
+   "finger": true,
+   "reactMs": 400,
+   "switchMs": null,
+   "settleMs": 400
+  }
+ },
+ {
+  "name": "goals-before-moments-landed",
+  "phase": "moments",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/goals\",\"html\":\"calm nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0} (bar-probe.txt, shots/probe-goals-before-moments.jpg)"
+ },
+ {
+  "name": "goals-before-moments",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 4115,
+  "showMs": 160,
+  "alive": true,
+  "a": {
+   "frames": 1430,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1800,
+   "settleMs": 2400
+  }
+ },
+ {
+  "name": "duel-sheet",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 18726,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1644,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1400
+  }
+ },
+ {
+  "name": "duel-quest-found",
+  "phase": "moments",
+  "kind": "check",
+  "ok": false,
+  "note": "no quest rows read on this screen"
+ },
+ {
+  "name": "duel-close",
+  "phase": "moments",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 57246,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 2050,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "streak-moment",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:streak",
+  "uiMs": 3409,
+  "showMs": 0,
+  "alive": true,
+  "frames": 68,
+  "fps": 5.5,
+  "jankPct": 95.59,
+  "p50": 350,
+  "p90": 550,
+  "a": {
+   "frames": 424,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 733,
+   "blank": "35 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "streak-close",
+  "phase": "moments",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "gift-calendar",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:week-gifts",
+  "uiMs": 28711,
+  "showMs": 697,
+  "alive": true,
+  "a": {
+   "frames": 1026,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "gift-calendar-close",
+  "phase": "moments",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 764,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "harvest-moment",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:harvest",
+  "uiMs": 26271,
+  "showMs": 7862,
+  "alive": true,
+  "frames": 109,
+  "fps": 3.2,
+  "jankPct": 98.17,
+  "p50": 700,
+  "p90": 1150,
+  "a": {
+   "frames": 1081,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "harvest-continue",
+  "phase": "moments",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Collect",
+   "COLLECT",
+   "Claim",
+   "CLAIM"
+  ]
+ },
+ {
+  "name": "medal-moment",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:medal",
+  "uiMs": 10326,
+  "showMs": 1925,
+  "alive": true,
+  "frames": 46,
+  "fps": 2.6,
+  "jankPct": 100,
+  "p50": 1000,
+  "p90": 1350,
+  "a": {
+   "frames": 580,
+   "reactMs": 0,
+   "switchMs": 1700,
+   "settleMs": 2600
+  }
+ },
+ {
+  "name": "medal-close",
+  "phase": "moments",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "streak-moment-2",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:streak",
+  "uiMs": 8273,
+  "showMs": 544,
+  "alive": true,
+  "frames": 37,
+  "fps": 2.3,
+  "jankPct": 100,
+  "p50": 950,
+  "p90": 1500,
+  "a": {
+   "frames": 546,
+   "reactMs": 0,
+   "switchMs": 3633,
+   "settleMs": 5800
+  }
+ },
+ {
+  "name": "streak-close-2",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 539,
+  "y": 2164,
+  "uiMs": 5780,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 354,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-before-chests",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 777,
+  "showMs": 76,
+  "alive": true,
+  "a": {
+   "frames": 260,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 533,
+   "settleMs": 2433,
+   "blank": "11 frames, first at +2067 ms"
+  }
+ },
+ {
+  "name": "chest-1-show",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:chest",
+  "uiMs": 18141,
+  "showMs": 14746,
+  "alive": true,
+  "frames": 135,
+  "fps": 5.2,
+  "jankPct": 100,
+  "p50": 350,
+  "p90": 550,
+  "a": {
+   "frames": 836,
+   "reactMs": 0,
+   "switchMs": 300,
+   "settleMs": 1667
+  }
+ },
+ {
+  "name": "chest-1-taps",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 830,
+  "uiMs": 19217,
+  "showMs": 0,
+  "alive": true,
+  "frames": 162,
+  "fps": 4.2,
+  "jankPct": 99.38,
+  "p50": 500,
+  "p90": 700,
+  "a": {
+   "frames": 1197,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5300
+  }
+ },
+ {
+  "name": "chest-1-continue",
+  "phase": "moments",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT",
+   "Alhamdulillah"
+  ]
+ },
+ {
+  "name": "chest-1-ends-in-6s",
+  "phase": "moments",
+  "kind": "check",
+  "ok": false,
+  "note": "no Continue/Alhamdulillah 6 s after the taps"
+ },
+ {
+  "name": "chest-1-continue-btn",
+  "phase": "moments",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "chest-2-show",
+  "phase": "moments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:chest",
+  "uiMs": 15379,
+  "showMs": 320,
+  "alive": true,
+  "frames": 81,
+  "fps": 3.4,
+  "jankPct": 100,
+  "p50": 600,
+  "p90": 1050,
+  "a": {
+   "frames": 761,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 4433
+  }
+ },
+ {
+  "name": "chest-2-taps",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 756,
+  "uiMs": 19193,
+  "showMs": 0,
+  "alive": true,
+  "frames": 106,
+  "fps": 3.9,
+  "jankPct": 97.17,
+  "p50": 600,
+  "p90": 900,
+  "a": {
+   "frames": 874,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5767
+  }
+ },
+ {
+  "name": "chest-2-continue",
+  "phase": "moments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1974,
+  "uiMs": 3864,
+  "showMs": 0,
+  "alive": true,
+  "text": "Alhamdulillah",
+  "a": {
+   "frames": 278,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 167
+  }
+ },
+ {
+  "name": "chest-2-ends-in-6s",
+  "phase": "moments",
+  "kind": "check",
+  "ok": true,
+  "note": "the closing button was up 6 s after the taps"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "budget-fps-moments",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "3.9 fps vs baseline 4 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ }
+]
