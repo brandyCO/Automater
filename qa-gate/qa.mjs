@@ -639,6 +639,7 @@ if (!ONLY.length || ONLY.includes(phase)) {
     h = await back('back-tasbih-close');
     check('back-tasbih', /goals/.test(h), `Goals -> tasbih (Count) -> back -> ${h}`);
   }
+  await step('back-pushed-from', 'tap', tab('goals'), { wait: 2000 }); // a known screen to come back to (native thread 13 Dec)
   await step('back-pushed-open', 'route', route('#/me/streak'), { wait: 2500 });
   h = await back('back-pushed-back');
   check('back-pushed', /goals|\/me$/.test(h), `Me -> streak screen -> back -> ${h}`);
