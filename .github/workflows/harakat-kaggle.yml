@@ -23,7 +23,7 @@ jobs:
         run: |
           test -n "$KAGGLE_API_TOKEN" || { echo "KAGGLE_API_TOKEN secret missing"; exit 1; }
           [ -n "$KAGGLE_USERNAME" ] || unset KAGGLE_USERNAME
-          pip install -q "kaggle>=1.8.0"
+          pip install -q "kaggle>=1.8.0" six
           U="${KAGGLE_USERNAME:-$(kaggle config view 2>/dev/null | sed -n 's/.*username: *//p' | head -1)}"
           [ -n "$U" ] || U=$(kaggle kernels list --mine --csv 2>/dev/null | sed -n 2p | cut -d/ -f1)
           [ -n "$U" ] || { echo "Could not find the Kaggle user name: add it as secret KAGGLE_USERNAME"; kaggle config view; exit 1; }
