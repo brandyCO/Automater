@@ -1,0 +1,429 @@
+[
+ {
+  "name": "ranks-open",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 3200,
+  "showMs": 2209,
+  "alive": true,
+  "a": {
+   "frames": 651,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 4700,
+   "settleMs": 5067,
+   "blank": "74 frames, first at +2233 ms"
+  }
+ },
+ {
+  "name": "ranks-tab-friends",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 362,
+  "y": 361,
+  "uiMs": 10230,
+  "showMs": 0,
+  "alive": true,
+  "text": "Friends",
+  "a": {
+   "frames": 440,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 2267,
+   "settleMs": 2267
+  }
+ },
+ {
+  "name": "ranks-tab-global",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 565,
+  "y": 361,
+  "uiMs": 1837,
+  "showMs": 0,
+  "alive": true,
+  "text": "Global",
+  "a": {
+   "frames": 113,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-tab-boards",
+  "phase": "ranks",
+  "kind": "missing",
+  "want": [
+   "Boards",
+   "Groups",
+   "Circles"
+  ]
+ },
+ {
+  "name": "ranks-tab-league",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 149,
+  "y": 365,
+  "uiMs": 1549,
+  "showMs": 0,
+  "alive": true,
+  "text": "League",
+  "a": {
+   "frames": 188,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-own-row",
+  "phase": "ranks",
+  "kind": "missing",
+  "want": [
+   "Amina"
+  ]
+ },
+ {
+  "name": "ranks-own-back",
+  "phase": "ranks",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 462,
+  "alive": true,
+  "a": {
+   "frames": 168,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1000
+  }
+ },
+ {
+  "name": "me-open",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 976,
+  "showMs": 104,
+  "alive": true,
+  "a": {
+   "frames": 258,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 300,
+   "settleMs": 3067
+  }
+ },
+ {
+  "name": "me-room",
+  "phase": "me",
+  "kind": "missing",
+  "want": [
+   "Room",
+   "room"
+  ]
+ },
+ {
+  "name": "me-room-route",
+  "phase": "me",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 1054,
+  "showMs": 511,
+  "alive": true,
+  "a": {
+   "frames": 95,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0,
+   "blank": "14 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "me-room-back",
+  "phase": "me",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 694,
+  "showMs": 182,
+  "alive": true,
+  "a": {
+   "frames": 151,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "me-open-w",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 552,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "me-wardrobe",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 214,
+  "y": 1421,
+  "uiMs": 1545,
+  "showMs": 727,
+  "alive": true,
+  "text": "Wardrobe,wardrobe,Outfits",
+  "a": {
+   "frames": 119,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 233,
+   "settleMs": 600,
+   "blank": "7 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "me-wardrobe-back",
+  "phase": "me",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 636,
+  "showMs": 208,
+  "alive": true,
+  "a": {
+   "frames": 165,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "me-open-2",
+  "phase": "shop",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 549,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "shop-open",
+  "phase": "shop",
+  "kind": "missing",
+  "want": [
+   "Shop",
+   "shop"
+  ]
+ },
+ {
+  "name": "shop-open-hook",
+  "phase": "shop",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 1824,
+  "showMs": 1039,
+  "alive": true,
+  "a": {
+   "frames": 326,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "shop-scroll",
+  "phase": "shop",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1834,
+   "reactMs": 0,
+   "switchMs": 633,
+   "settleMs": 4833
+  }
+ },
+ {
+  "name": "shop-back-button",
+  "phase": "shop",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 218,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1257,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "shop-open-again",
+  "phase": "shop",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 755,
+  "showMs": 249,
+  "alive": true,
+  "a": {
+   "frames": 164,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 33
+  }
+ },
+ {
+  "name": "shop-back-key",
+  "phase": "shop",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 547,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "news-open",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1161,
+  "showMs": 532,
+  "alive": true,
+  "a": {
+   "frames": 164,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 867,
+   "blank": "9 frames, first at +133 ms"
+  }
+ },
+ {
+  "name": "notifications-open",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/notifications",
+  "uiMs": 1898,
+  "showMs": 1324,
+  "alive": true,
+  "a": {
+   "frames": 135,
+   "reactMs": 0,
+   "switchMs": 900,
+   "settleMs": 2033,
+   "blank": "6 frames, first at +1333 ms"
+  }
+ },
+ {
+  "name": "notifications-back",
+  "phase": "news",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 476,
+  "showMs": 172,
+  "alive": true,
+  "a": {
+   "frames": 90,
+   "reactMs": 0,
+   "switchMs": 67,
+   "settleMs": 767
+  }
+ },
+ {
+  "name": "notifications-cold",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/notifications",
+  "uiMs": 714,
+  "showMs": 473,
+  "alive": true,
+  "a": {
+   "frames": 155,
+   "reactMs": 0,
+   "switchMs": 367,
+   "settleMs": 1467,
+   "blank": "37 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "news-cold",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 526,
+  "showMs": 156,
+  "alive": true,
+  "a": {
+   "frames": 88,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
