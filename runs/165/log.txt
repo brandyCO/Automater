@@ -1,0 +1,75 @@
+[0:21] origin https://localhost
+[0:44] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:32] geometry {"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:52] pop-up flags set to shown (week gifts today, season teaser)
+[1:52] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[9:33] lesson: 4 path tips still up after the taps; rig marks them seen
+[10:45] reader cold hash: #/s/1/1
+[11:16] PASS reader reader-no-moment-while-tapping: a reward moment played during the taps: .........
+[11:16] PASS reader reader-bars-together: first tap toggles both: true; per shot top/bottom: AA BB ?? ?? BB BB BB ?? BB
+[11:39] PASS reader reader-bars-together-playing: listening: first tap toggles both: true; per shot top/bottom: AA BB AA BB AA
+[11:54] mediatheme mt-play: ui - ms, show - ms
+[13:13] !! no DevTools socket
+[13:15] FAIL mediatheme appearance-light-same-place: light: #/s/1/1 -> undefined
+[13:59] !! no DevTools socket
+[14:01] PASS mediatheme appearance-system-same-place: system: undefined -> undefined
+[14:45] !! no DevTools socket
+[14:47] PASS mediatheme appearance-dark-same-place: dark: undefined -> undefined
+[15:39] !! no DevTools socket
+[15:41] PASS mediatheme appearance-light-same-place: light: undefined -> undefined
+[16:24] !! no DevTools socket
+[16:27] PASS mediatheme appearance-dark-same-place: dark: undefined -> undefined
+[18:30] decor room-open: ui 58964 ms, show 178 ms
+[19:22] builder builder-room: ui 1269 ms, show 254 ms
+[19:40] builder builder-open: ui 4219 ms, show 2761 ms
+[21:18] builder builder-persona: ui 4002 ms, show - ms
+[22:43] builder persona-Calm: ui - ms, show - ms
+[22:50] PASS builder persona-Calm-no-dim: brightness before 72.1, after the tap 74.9
+[22:50] PASS builder persona-Calm-scrolls: screen change after a swipe right after the tap: 23.4
+[23:38] builder persona-Cheerful: ui 4497 ms, show - ms
+[23:44] PASS builder persona-Cheerful-no-dim: brightness before 76.1, after the tap 77.3
+[23:45] FAIL builder persona-Cheerful-scrolls: screen change after a swipe right after the tap: 0.5
+[27:11] builder builder-close: ui - ms, show - ms
+[27:17] !! persona-path: the learn tap landed on #/me/wardrobe: tab bar probe
+[27:49] builder persona-path: ui 2721 ms, show 1368 ms
+[28:20] builder persona-room: ui 1741 ms, show 361 ms
+[28:26] !! persona-goals: the goals tap landed on #/me/room: tab bar probe
+[28:53] builder persona-goals: ui - ms, show - ms
+[29:25] builder persona-me: ui - ms, show - ms
+[29:25] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[30:08] (reader bars hidden before the goals tab: page tap to show them)
+[30:51] !! goals-before-moments: the goals tap landed on (no page): tab bar probe
+[30:56] !! goals-before-moments: the app is not running (crash?)
+[31:36] moments goals-before-moments: ui - ms, show - ms CRASH
+[31:56] moments duel-sheet: ui 7137 ms, show 6389 ms
+[33:29] moments duel-quest-pages: ui - ms, show 23186 ms
+[33:29] FAIL moments duel-quest-pages-goes: "pages" (pages): #/s/1/1 -> #/s/1/1 [NativeUi.art NativeUi.art Stage.saveOpening NativeUi.art NativeUi.art NativeUi.art]
+[33:45] moments duel-reopen: ui 5459 ms, show 656 ms
+[34:20] moments duel-quest-listen: ui - ms, show 2592 ms
+[34:20] FAIL moments duel-quest-listen-goes: "Listen" (listen): #/s/1/1 -> #/s/1/1 [Mushaf.arm Stage.barCheck Mushaf.paper Mushaf.draw Mushaf.draw Mushaf.draw]
+[34:27] moments duel-reopen: ui 669 ms, show 332 ms
+[34:40] moments duel-quest-lessons: ui 2854 ms, show 687 ms
+[34:42] PASS moments duel-quest-lessons-goes: "lessons" (lessons): #/s/1/1 -> #/learn [Stage.show Stage.move Mushaf.off NativeUi.update Mushaf.paper Stage.parts]
+[34:53] moments duel-reopen: ui 1225 ms, show 315 ms
+[35:04] moments duel-close: ui 2508 ms, show - ms
+[35:34] moments streak-moment: ui - ms, show 2849 ms, 3.7 fps (90 frames, jank 98.89%)
+[36:48] moments gift-calendar: ui - ms, show 540 ms
+[37:24] moments gift-calendar-close: ui - ms, show - ms
+[38:10] moments harvest-moment: ui - ms, show 2222 ms, 2.2 fps (86 frames, jank 100%)
+[38:17] ?? moments harvest-continue: none of ["Continue","CONTINUE","Collect","COLLECT","Claim","CLAIM"] on screen (ocr/harvest-continue.txt)
+[39:06] moments medal-moment: ui - ms, show 1962 ms, 1.8 fps (75 frames, jank 100%)
+[40:17] moments streak-moment-2: ui - ms, show 370 ms, 1.6 fps (78 frames, jank 100%)
+[42:28] (reader bars hidden before the goals tab: page tap to show them)
+[43:10] moments goals-before-chests: ui 2234 ms, show 1425 ms
+[43:26] moments chest-1-show: ui 2772 ms, show 2236 ms, 3.3 fps (37 frames, jank 100%)
+[43:57] moments chest-1-taps: ui 8978 ms, show - ms, 2.9 fps (52 frames, jank 98.08%)
+[44:08] ?? moments chest-1-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT","Alhamdulillah"] on screen (ocr/chest-1-continue.txt)
+[44:08] FAIL moments chest-1-ends-in-6s: no Continue/Alhamdulillah 6 s after the taps
+[44:58] moments chest-2-show: ui 11342 ms, show 413 ms, 2.3 fps (48 frames, jank 100%)
+[45:58] moments chest-2-taps: ui 24464 ms, show - ms, 2.7 fps (92 frames, jank 93.48%)
+[46:52] moments chest-2-continue: ui 4100 ms, show - ms
+[46:52] PASS moments chest-2-ends-in-6s: the closing button was up 6 s after the taps
+[46:52] PASS console console-no-page-errors: 0 lines
+[46:52] native lines ([nbar], goals slow, card times): 59 (native-lines.txt)
+[46:52] PASS budget fps:moments: 2.7 vs 4
+[46:52] done
