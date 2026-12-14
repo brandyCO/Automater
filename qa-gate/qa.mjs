@@ -238,7 +238,8 @@ function find(words, want, o = {}) {
 let LESSON = null;
 async function lessonHash() {
   if (LESSON) return LESSON;
-  for (const h of ['#/learn/c/arbain/h1/0', '#/learn/c/arbain/a1/1']) { await run(`location.hash = '${h}'`); await sleep(4000); if (((await run('location.hash')) ?? '') === h) { LESSON = h; break; } }
+  // fatiha (with finish/lesson): the Understand course's Al-Fatiha pilot (unit u1) instead of the Arba'in first lesson.
+  for (const h of [...(ONLY.includes('fatiha') ? ['#/learn/c/understand/u1/0', '#/learn/c/understand/u1/1'] : []), '#/learn/c/arbain/h1/0', '#/learn/c/arbain/a1/1']) { await run(`location.hash = '${h}'`); await sleep(4000); if (((await run('location.hash')) ?? '') === h) { LESSON = h; break; } }
   log(`first lesson page: ${LESSON ?? '(none found, a1/1)'}`);
   return LESSON ?? '#/learn/c/arbain/a1/1';
 }
