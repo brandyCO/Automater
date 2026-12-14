@@ -1514,6 +1514,30 @@ if (ONLY.includes(phase)) {
   check('rg-quests-time-left', !!q, q ? 'quest rows show the hours left' : 'no "HOURS" on Goals');
 }
 
+// Duel quests from Goals and from Read (named only, 14 Dec run 186: "Pass 3 Learn lessons" landed on Read; overlay close
+// raced history.back at 6x). Each quest is tapped from a fresh duel page over each origin; lessons must reach Learn, pages Read.
+if (ONLY.includes('duelq') && !over()) { phase = 'duelq';
+  await start(rate, 6000);
+  await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups('dq-clear');
+  const want = { pages: /^#\/s\//, lessons: /^#\/learn/ };
+  for (const [o, oh] of [['goals', '#/goals'], ['read', '#/s/1/1']]) {
+    const done = new Set();
+    for (let n = 0; n < 6 && !over(); n++) {
+      await step(`dq-${o}-${n}-origin`, 'route', route(oh), { wait: 3000 });
+      await step(`dq-${o}-${n}-duel`, 'hook', hook('sheet:duel'), { wait: 3000 });
+      const w = ocr(`dq-${o}-${n}`).find((z) => { const k = /page/i.test(z.t) ? 'pages' : /listen/i.test(z.t) ? 'listen' : /lesson/i.test(z.t) ? 'lessons' : /adhkar/i.test(z.t) ? 'adhkar' : /dhikr|tasbih/i.test(z.t) ? 'dhikr' : ''; z.k = k; return k && !done.has(k) && z.y > 350 && z.y < 2150; });
+      if (!w) break;
+      done.add(w.k);
+      await step(`dq-${o}-${w.k}`, 'tap', tap(w.x + w.w / 2, w.y + w.h / 2), { wait: 5000 });
+      const h = (await run('location.hash')) ?? '', calls = await run(`(window.__calls || []).slice(-6).map((c) => c[0] + '.' + c[1]).join(' ')`);
+      shot(`dq-${o}-${w.k}-after`);
+      const ok = want[w.k] ? want[w.k].test(h) : (h !== oh || /show/.test(calls ?? ''));
+      check(`dq-${o}-${w.k}-goes`, ok, `${oh} -> duel -> "${w.t}" (${w.k}) -> ${h} [${calls ?? ''}]`);
+    }
+    log(`duelq from ${o}: ${[...done].join(', ') || 'no quest rows read'}`);
+  }
+}
+
 // Devoted paid plan (PR 423, 14 Dec; named only). The server side is not live yet: missing answers are fine, but no
 // raw key, undefined/NaN or broken screen. Walks the join steps with Continue (never buys), Back, and Me -> settings row.
 if (ONLY.includes('devoted') && !over()) { phase = 'devoted';
