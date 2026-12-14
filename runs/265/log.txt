@@ -1,0 +1,48 @@
+[0:18] origin https://localhost
+[0:42] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:36] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:59] pop-up flags set to shown (week gifts today, season teaser)
+[2:00] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:03] (reader bars hidden before the goals tab: page tap to show them)
+[2:16] back back-goals: ui 1699 ms, show 430 ms
+[2:26] back back-sheet-open: ui 1514 ms, show 1119 ms
+[3:18] back back-sheet-close: ui 3952 ms, show - ms
+[3:19] PASS back back-sheet: Goals -> duel sheet -> back -> #/goals
+[8:22] ?? back back-tasbih-open: none of ["Count","COUNT"] after scrolling
+[8:44] back back-pushed-from: ui 12107 ms, show - ms
+[8:54] back back-pushed-open: ui 1471 ms, show 960 ms
+[9:06] back back-pushed-back: ui 2472 ms, show 305 ms
+[9:06] PASS back back-pushed: Me -> streak screen -> back -> #/goals
+[9:18] back back-from-ranks-open: ui 1826 ms, show 61 ms
+[9:38] back back-from-ranks: ui 10386 ms, show - ms
+[9:39] FAIL back back-from-ranks-home: ranks + back -> #/ranks (expected the home tab)
+[9:47] !! back-from-me-open: the me tap landed on #/ranks: tab bar probe
+[9:58] back back-from-me-open: ui 2742 ms, show - ms
+[10:10] back back-from-me: ui - ms, show 79 ms
+[10:10] PASS back back-from-me-home: me + back -> #/s/1/1 (expected the home tab)
+[10:12] (reader bars hidden before the learn tab: page tap to show them)
+[10:24] back back-from-learn-open: ui 1223 ms, show 74 ms
+[10:37] back back-from-learn: ui - ms, show 1 ms
+[10:37] PASS back back-from-learn-home: learn + back -> #/s/1/1 (expected the home tab)
+[10:39] (reader bars hidden before the goals tab: page tap to show them)
+[10:49] back back-from-goals-open: ui 1034 ms, show 111 ms
+[11:02] back back-from-goals: ui - ms, show 617 ms
+[11:02] PASS back back-from-goals-home: goals + back -> #/s/1/1 (expected the home tab)
+[11:04] (reader bars hidden before the goals tab: page tap to show them)
+[11:14] back back-switch-goals: ui 977 ms, show 106 ms
+[11:24] back back-switch-ranks: ui 1395 ms, show 1 ms
+[11:37] back back-switch-me: ui 1987 ms, show 1 ms
+[11:47] back back-switch-learn: ui 1382 ms, show 1 ms
+[11:59] back back-switch-ranks: ui 1845 ms, show 1 ms
+[12:11] back back-after-switches: ui - ms, show 1 ms
+[12:11] PASS back back-no-walk-through-tabs: 5 tab switches + back -> #/s/1/1
+[12:22] PASS back back-home-first-stays: home + 1 back -> focus mCurrentFocus=Window{5587129 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mCurrentFocus=Window{79030be u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity} (one back must never leave)
+[12:22] FAIL back back-home-says-again: "Press back again to exit" after the first back
+[12:22] PASS back back-home-second-leaves: home + back + back -> focus mCurrentFocus=Window{5587129 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mCurrentFocus=Window{a6e5536 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+[12:59] lesson: 4 path tips still up after the taps; rig marks them seen
+[13:05] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[13:05] PASS console console-no-page-errors: 0 lines
+[13:05] native lines ([nbar], goals slow, card times): 14 (native-lines.txt)
+[13:05] done
