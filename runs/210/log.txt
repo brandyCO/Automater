@@ -1,0 +1,41 @@
+[0:10] origin https://localhost
+[0:34] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:34] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:59] pop-up flags set to shown (week gifts today, season teaser)
+[2:00] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:50] lesson: 4 path tips still up after the taps; rig marks them seen
+[3:49] arabic ar-goals: ui 893 ms, show 199 ms
+[4:24] arabic ar-learn: ui 1979 ms, show 280 ms
+[5:24] arabic ar-ranks: ui 11150 ms, show - ms
+[5:53] arabic ar-me: ui 5244 ms, show 542 ms
+[6:10] arabic ar-news: ui 8112 ms, show 1988 ms
+[6:21] arabic ar-notifications: ui 3671 ms, show 3166 ms
+[6:33] arabic ar-read: ui - ms, show 2339 ms
+[6:40] arabic ar-room: ui 574 ms, show 235 ms
+[6:47] arabic ar-wardrobe: ui 911 ms, show 256 ms
+[6:56] arabic ar-streak: ui 1555 ms, show 936 ms, 4.6 fps (22 frames, jank 95.45%)
+[7:05] arabic ar-stats: ui 1363 ms, show 792 ms
+[7:13] arabic ar-level: ui 1885 ms, show 1207 ms
+[7:21] arabic ar-badges: ui 1162 ms, show 400 ms
+[7:30] arabic ar-path: ui 922 ms, show 182 ms
+[7:46] arabic ar-shop: ui 2275 ms, show 1273 ms
+[9:04] arabic ar-note: ui - ms, show - ms
+[9:23] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[9:24] PASS console console-no-page-errors: 0 lines
+[9:24] native lines ([nbar], goals slow, card times): 23 (native-lines.txt)
+[9:42] (reader bars hidden before the goals tab: page tap to show them)
+[10:15] !! fs13-goals: the goals tap landed on (no page): tab bar probe
+[10:33] fontscale fs13-goals: ui 5444 ms, show 4412 ms
+[12:02] FAIL fontscale fs13-goals-no-cut-text: cut with dots: ... | ...
+[13:04] PASS fontscale fs13-goals-no-cut-text-2: scrolled: no word ends in dots
+[13:34] fontscale fs13-learn: ui 7871 ms, show 1378 ms
+[14:32] PASS fontscale fs13-learn-no-cut-text: no word ends in dots
+[15:04] PASS fontscale fs13-learn-no-cut-text-2: scrolled: no word ends in dots
+[15:36] fontscale fs13-me: ui 10050 ms, show 853 ms
+[17:12] PASS fontscale fs13-me-no-cut-text: no word ends in dots
+[18:05] PASS fontscale fs13-me-no-cut-text-2: scrolled: no word ends in dots
+[18:19] fontscale fs13-read: ui - ms, show 651 ms
+[18:27] PASS fontscale fs13-read-no-cut-text: no word ends in dots
+[18:40] fontscale fs13-lesson-open: ui - ms, show 210 ms
+[18:44] PASS fontscale fs13-lesson-no-cut-text: no word ends in dots
+[18:45] done
