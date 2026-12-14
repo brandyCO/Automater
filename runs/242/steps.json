@@ -1,0 +1,92 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "sp-1-goals",
+  "phase": "startprof",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 8647,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 942,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 8133,
+   "settleMs": 0,
+   "blank": "83 frames, first at +14900 ms"
+  }
+ },
+ {
+  "name": "sp-1-ranks",
+  "phase": "startprof",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 42994,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1466,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0,
+   "blank": "14 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "sp-2-goals-landed",
+  "phase": "startprof",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page undefined (bar-probe.txt, shots/probe-sp-2-goals.jpg)"
+ },
+ {
+  "name": "sp-2-goals",
+  "phase": "startprof",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 4163,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 2544,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2700,
+   "settleMs": 2700,
+   "blank": "16 frames, first at +11700 ms"
+  }
+ },
+ {
+  "name": "sp-2-ranks",
+  "phase": "startprof",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 32222,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1336,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "8 frames, first at +0 ms"
+  }
+ }
+]
