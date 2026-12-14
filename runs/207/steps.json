@@ -1,0 +1,1239 @@
+[
+ {
+  "name": "me-open-2",
+  "phase": "shop",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 4482,
+  "showMs": 3885,
+  "alive": true,
+  "a": {
+   "frames": 791,
+   "finger": true,
+   "reactMs": 1100,
+   "switchMs": 1833,
+   "settleMs": 4267,
+   "blank": "104 frames, first at +4267 ms"
+  }
+ },
+ {
+  "name": "shop-open",
+  "phase": "shop",
+  "kind": "missing",
+  "want": [
+   "Shop",
+   "shop"
+  ]
+ },
+ {
+  "name": "shop-open-hook",
+  "phase": "shop",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 24360,
+  "showMs": 880,
+  "alive": true,
+  "a": {
+   "frames": 1447,
+   "reactMs": 0,
+   "switchMs": 19400,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "shop-scroll",
+  "phase": "shop",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 18146,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1145,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5667
+  }
+ },
+ {
+  "name": "shop-back-button",
+  "phase": "shop",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 218,
+  "uiMs": 0,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 2646,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "shop-open-again",
+  "phase": "shop",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 26154,
+  "showMs": 24727,
+  "alive": true,
+  "a": {
+   "frames": 1005,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "shop-back-key",
+  "phase": "shop",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 757,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "news-open",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1896,
+  "showMs": 972,
+  "alive": true,
+  "a": {
+   "frames": 220,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1567,
+   "blank": "6 frames, first at +667 ms",
+   "dark": "dark flash at +667 ms"
+  }
+ },
+ {
+  "name": "notifications-open",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/notifications",
+  "uiMs": 2389,
+  "showMs": 2166,
+  "alive": true,
+  "a": {
+   "frames": 164,
+   "reactMs": 0,
+   "switchMs": 767,
+   "settleMs": 2600,
+   "blank": "30 frames, first at +1033 ms"
+  }
+ },
+ {
+  "name": "notifications-back",
+  "phase": "news",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 715,
+  "showMs": 231,
+  "alive": true,
+  "a": {
+   "frames": 108,
+   "reactMs": 0,
+   "switchMs": 633,
+   "settleMs": 633
+  }
+ },
+ {
+  "name": "notifications-cold",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/notifications",
+  "uiMs": 973,
+  "showMs": 436,
+  "alive": true,
+  "a": {
+   "frames": 165,
+   "reactMs": 0,
+   "switchMs": 1633,
+   "settleMs": 3333,
+   "blank": "62 frames, first at +700 ms"
+  }
+ },
+ {
+  "name": "news-cold",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1409,
+  "showMs": 777,
+  "alive": true,
+  "a": {
+   "frames": 163,
+   "reactMs": 0,
+   "switchMs": 533,
+   "settleMs": 533,
+   "blank": "9 frames, first at +233 ms"
+  }
+ },
+ {
+  "name": "back-goals",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 729,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2133
+  }
+ },
+ {
+  "name": "back-sheet-open",
+  "phase": "back",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 2738,
+  "showMs": 469,
+  "alive": true,
+  "a": {
+   "frames": 215,
+   "reactMs": 0,
+   "switchMs": 567,
+   "settleMs": 567
+  }
+ },
+ {
+  "name": "back-sheet-close",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 2150,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 441,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-sheet",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "Goals -> duel sheet -> back -> #/goals"
+ },
+ {
+  "name": "back-tasbih-open",
+  "phase": "back",
+  "kind": "missing",
+  "want": [
+   "Count",
+   "COUNT"
+  ]
+ },
+ {
+  "name": "back-pushed-from",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1314,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 213,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-pushed-open",
+  "phase": "back",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/streak",
+  "uiMs": 2040,
+  "showMs": 1341,
+  "alive": true,
+  "a": {
+   "frames": 205,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1500,
+   "blank": "29 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "back-pushed-back",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 2208,
+  "showMs": 97,
+  "alive": true,
+  "a": {
+   "frames": 223,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-pushed",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "Me -> streak screen -> back -> #/goals"
+ },
+ {
+  "name": "back-from-ranks-open",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1265,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 218,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-from-ranks",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 588,
+  "alive": true,
+  "a": {
+   "frames": 333,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1467
+  }
+ },
+ {
+  "name": "back-from-ranks-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "ranks + back -> #/s/1/1 (expected the home tab)"
+ },
+ {
+  "name": "back-from-me-open",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1261,
+  "showMs": 227,
+  "alive": true,
+  "a": {
+   "frames": 286,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1967,
+   "settleMs": 3633
+  }
+ },
+ {
+  "name": "back-from-me",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 580,
+  "alive": true,
+  "a": {
+   "frames": 245,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1000
+  }
+ },
+ {
+  "name": "back-from-me-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "me + back -> #/s/1/1 (expected the home tab)"
+ },
+ {
+  "name": "back-from-learn-open",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1609,
+  "showMs": 147,
+  "alive": true,
+  "a": {
+   "frames": 320,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 100,
+   "settleMs": 2400
+  }
+ },
+ {
+  "name": "back-from-learn",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 321,
+  "alive": true,
+  "a": {
+   "frames": 239,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 967,
+   "blank": "10 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "back-from-learn-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "learn + back -> #/s/1/1 (expected the home tab)"
+ },
+ {
+  "name": "back-from-goals-open",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1093,
+  "showMs": 145,
+  "alive": true,
+  "a": {
+   "frames": 276,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1867,
+   "settleMs": 2267
+  }
+ },
+ {
+  "name": "back-from-goals",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 689,
+  "alive": true,
+  "a": {
+   "frames": 197,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 967
+  }
+ },
+ {
+  "name": "back-from-goals-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "goals + back -> #/s/1/1 (expected the home tab)"
+ },
+ {
+  "name": "back-switch-goals",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1467,
+  "showMs": 92,
+  "alive": true,
+  "a": {
+   "frames": 234,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1867,
+   "settleMs": 2300
+  }
+ },
+ {
+  "name": "back-switch-ranks",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1263,
+  "showMs": 186,
+  "alive": true,
+  "a": {
+   "frames": 205,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-switch-me",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1529,
+  "showMs": 88,
+  "alive": true,
+  "a": {
+   "frames": 194,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-switch-learn",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1581,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 215,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-switch-ranks",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1646,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 205,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-after-switches",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 2128,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 232,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1733,
+   "blank": "8 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "back-no-walk-through-tabs",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "5 tab switches + back -> #/s/1/1"
+ },
+ {
+  "name": "back-home-first-stays",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "home + 1 back -> focus mCurrentFocus=Window{9177fea u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity} (one back must never leave)"
+ },
+ {
+  "name": "back-home-says-again",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "\"Press back again to exit\" after the first back"
+ },
+ {
+  "name": "back-home-second-leaves",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "home + back + back -> focus mCurrentFocus=Window{563e666 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}"
+ },
+ {
+  "name": "rv-player",
+  "phase": "rival",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 1604,
+  "alive": true,
+  "a": {
+   "frames": 999,
+   "reactMs": 0,
+   "switchMs": 16467,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rv-clear0-toast-0",
+  "phase": "rival",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 230,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rv-goals",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 839,
+  "showMs": 137,
+  "alive": true,
+  "a": {
+   "frames": 167,
+   "reactMs": 0,
+   "switchMs": 367,
+   "settleMs": 767
+  }
+ },
+ {
+  "name": "rv-goals-has-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "Goals itself shows its tab bar (4235 lit px; the check's own sanity) and the player bar"
+ },
+ {
+  "name": "rv-open",
+  "phase": "rival",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1951,
+  "uiMs": 3906,
+  "showMs": 691,
+  "alive": true,
+  "a": {
+   "frames": 300,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 900,
+   "settleMs": 900
+  }
+ },
+ {
+  "name": "rv-page-no-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "rival page: no player bar, no tab bar"
+ },
+ {
+  "name": "rv-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 2649,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 232,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1033
+  }
+ },
+ {
+  "name": "rv-back-to-goals",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "rival page + Back -> #/goals"
+ },
+ {
+  "name": "fp-news",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1416,
+  "showMs": 611,
+  "alive": true,
+  "a": {
+   "frames": 132,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fp-news-no-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "no player bar, no tab bar"
+ },
+ {
+  "name": "fp-news-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 586,
+  "showMs": 196,
+  "alive": true,
+  "a": {
+   "frames": 147,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1200
+  }
+ },
+ {
+  "name": "fp-notifications",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/notifications",
+  "uiMs": 676,
+  "showMs": 452,
+  "alive": true,
+  "a": {
+   "frames": 116,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 433
+  }
+ },
+ {
+  "name": "fp-notifications-no-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "no player bar, no tab bar"
+ },
+ {
+  "name": "fp-notifications-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 493,
+  "showMs": 183,
+  "alive": true,
+  "a": {
+   "frames": 143,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1300
+  }
+ },
+ {
+  "name": "fp-room",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 1452,
+  "showMs": 507,
+  "alive": true,
+  "a": {
+   "frames": 118,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "20 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "fp-room-no-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "no player bar, no tab bar"
+ },
+ {
+  "name": "fp-room-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 877,
+  "showMs": 185,
+  "alive": true,
+  "a": {
+   "frames": 160,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1100
+  }
+ },
+ {
+  "name": "fp-wardrobe",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/wardrobe",
+  "uiMs": 1615,
+  "showMs": 498,
+  "alive": true,
+  "a": {
+   "frames": 126,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 500,
+   "blank": "3 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "fp-wardrobe-no-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "no player bar, no tab bar"
+ },
+ {
+  "name": "fp-wardrobe-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 592,
+  "showMs": 159,
+  "alive": true,
+  "a": {
+   "frames": 142,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1000
+  }
+ },
+ {
+  "name": "fp-hadith",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/hadith/11288",
+  "uiMs": 1781,
+  "showMs": 468,
+  "alive": true,
+  "a": {
+   "frames": 149,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 567,
+   "blank": "11 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "fp-hadith-no-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "no player bar, no tab bar"
+ },
+ {
+  "name": "fp-hadith-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 865,
+  "showMs": 195,
+  "alive": true,
+  "a": {
+   "frames": 138,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 933
+  }
+ },
+ {
+  "name": "fp-myhadiths",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/hadith",
+  "uiMs": 1503,
+  "showMs": 334,
+  "alive": true,
+  "a": {
+   "frames": 111,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 500,
+   "blank": "8 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "fp-myhadiths-no-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "no player bar, no tab bar"
+ },
+ {
+  "name": "fp-myhadiths-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 821,
+  "showMs": 204,
+  "alive": true,
+  "a": {
+   "frames": 148,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1100
+  }
+ },
+ {
+  "name": "fp-shop",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 1668,
+  "showMs": 524,
+  "alive": true,
+  "a": {
+   "frames": 227,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 533
+  }
+ },
+ {
+  "name": "fp-shop-no-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": false,
+  "note": "no player bar, TAB BAR over the page (7948 lit px)"
+ },
+ {
+  "name": "fp-shop-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 2672,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 214,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1300
+  }
+ },
+ {
+  "name": "fp-duel-hook",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 1103,
+  "showMs": 296,
+  "alive": true,
+  "a": {
+   "frames": 219,
+   "reactMs": 0,
+   "switchMs": 767,
+   "settleMs": 833
+  }
+ },
+ {
+  "name": "fp-duel-hook-no-bars",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "no player bar, no tab bar"
+ },
+ {
+  "name": "fp-duel-hook-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 2914,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 234,
+   "reactMs": 0,
+   "switchMs": 267,
+   "settleMs": 833
+  }
+ },
+ {
+  "name": "rd-up-read",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/1",
+  "uiMs": 0,
+  "showMs": 1292,
+  "alive": true,
+  "a": {
+   "frames": 375,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1667
+  }
+ },
+ {
+  "name": "rd-up-rival",
+  "phase": "rival",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 1103,
+  "showMs": 377,
+  "alive": true,
+  "a": {
+   "frames": 204,
+   "reactMs": 0,
+   "switchMs": 1067,
+   "settleMs": 1867
+  }
+ },
+ {
+  "name": "rd-up-rival-clean",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "rival over Read (bars up): no reader bar, no player bar, no tab bar"
+ },
+ {
+  "name": "rd-up-rival-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 349,
+   "reactMs": 0,
+   "switchMs": 100,
+   "settleMs": 100
+  }
+ },
+ {
+  "name": "rd-up-shop",
+  "phase": "rival",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 1191,
+  "showMs": 266,
+  "alive": true,
+  "a": {
+   "frames": 162,
+   "reactMs": 0,
+   "switchMs": 3233,
+   "settleMs": 3533
+  }
+ },
+ {
+  "name": "rd-up-shop-clean",
+  "phase": "rival",
+  "kind": "check",
+  "ok": false,
+  "note": "shop over Read (bars up): no reader bar, no player bar, TAB BAR"
+ },
+ {
+  "name": "rd-up-shop-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 345,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 933
+  }
+ },
+ {
+  "name": "rd-hidden-read",
+  "phase": "rival",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/1",
+  "uiMs": 0,
+  "showMs": 557,
+  "alive": true,
+  "a": {
+   "frames": 276,
+   "reactMs": 0,
+   "switchMs": 567,
+   "settleMs": 1633
+  }
+ },
+ {
+  "name": "rd-hidden-rival",
+  "phase": "rival",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 807,
+  "showMs": 176,
+  "alive": true,
+  "a": {
+   "frames": 178,
+   "reactMs": 0,
+   "switchMs": 367,
+   "settleMs": 800
+  }
+ },
+ {
+  "name": "rd-hidden-rival-clean",
+  "phase": "rival",
+  "kind": "check",
+  "ok": true,
+  "note": "rival over Read (bars hidden): no reader bar, no player bar, no tab bar"
+ },
+ {
+  "name": "rd-hidden-rival-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 347,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rd-hidden-shop",
+  "phase": "rival",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 991,
+  "showMs": 392,
+  "alive": true,
+  "a": {
+   "frames": 106,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 400
+  }
+ },
+ {
+  "name": "rd-hidden-shop-clean",
+  "phase": "rival",
+  "kind": "check",
+  "ok": false,
+  "note": "shop over Read (bars hidden): no reader bar, no player bar, TAB BAR"
+ },
+ {
+  "name": "rd-hidden-shop-back",
+  "phase": "rival",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 260,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
