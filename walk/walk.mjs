@@ -167,30 +167,66 @@ shq('adb shell input swipe 540 1800 540 1100 900'); await sleep(3000);
 shq('adb shell input swipe 540 1100 540 1800 900'); await sleep(3000);
 await recStop();
 
-// 2. Hadith 1, lesson 1: the opening scene, meet it, one wrong answer (lamp, the card comes back), the scene done right, rewards
-await recStart('2-hadith1-lesson');
-await lesson('#/learn/c/arbain/h1/0', { name: 'h1', wrongAt: 2 });
-await afterMoments(40000);
-await recStop();
-
-// 3. Hadith 2, lesson 1: the chat (Voice A on each bubble)
-await recStart('3-hadith2-chat');
-await lesson('#/learn/c/arbain/h2/0', { name: 'h2', chatWait: 9000 });
+// 2. Hadith 1, lesson 1 whole: the scene, the hadith met as its chat, its questions, the scene done right, rewards
+for (const u of ['h1', 'h2', 'h3']) await run(`(() => { const d = JSON.parse(localStorage.getItem('courseDone') || '{}'); d['arbain:${u}'] = Math.max(d['arbain:${u}'] || 0, 28); localStorage.setItem('courseDone', JSON.stringify(d)); })()`);
+await recStart('01-whole-lesson-hadith1');
+await lesson('#/learn/c/arbain/h1/0', { name: 'h1', wrongAt: 3 });
 await afterMoments(30000);
 await recStop();
 
-// 4. Hadith 3, lesson 1: its own scene (classroom, five pillars)
-await recStart('4-hadith3-lesson');
-await lesson('#/learn/c/arbain/h3/0', { name: 'h3' });
-await afterMoments(30000);
-await recStop();
-
-// 5. The Boss of unit 1 (after its 28 lessons), the hadith card won, the rewards
-await run(`(() => { const d = JSON.parse(localStorage.getItem('courseDone') || '{}'); d['arbain:h1'] = Math.max(d['arbain:h1'] || 0, 28); localStorage.setItem('courseDone', JSON.stringify(d)); })()`);
-await recStart('5-boss-card-win');
-await lesson('#/learn/c/arbain/h1/28', { name: 'boss', wrongAt: 4 });
-await afterMoments(60000);
-await recStop();
+// 3. One labelled clip per format: lessons holding them (from the generator's own list), each format recorded once
+const TAG = `(() => { const r = globalThis.__courseRun, c = r && r.card; if (!c || r.end) return ''; const v = c.view || [];
+  if (v.some((x) => x.t === 'hchat')) return 'meetchat'; if (v.some((x) => x.t === 'scene')) return 'scene'; if (c.speak) return 'speak';
+  if (c.chatOut) return 'chatout'; if (c.use !== undefined) return 'use'; if (c.reflect) return 'reflect'; if ((c.key || '').startsWith('tip:')) return 'tip:' + c.key.slice(4);
+  return c.fmt || c.k; })()`;
+const NAMES = { myth: 'myth-or-fact', sort: 'this-or-that-swipe', tot: 'this-or-that', scenario: 'what-would-you-do', flips: 'flip-cards', gapear: 'gap-by-ear', echo: 'echo',
+  pieces: 'puzzle-order', letters: 'first-letters', fade: 'fade-out', spell: 'spell', match: 'match-pairs', type: 'type-it', order: 'order-the-chat', chat: 'chat-question', chatout: 'chat-it-out', use: 'try-it-today', reflect: 'reflection', choice: 'pick-one' };
+const left = new Set(Object.keys(NAMES));
+const VISIT = ['h1/13', 'h1/16', 'h3/10', 'h2/22', 'h1/15', 'h2/2', 'h1/28', 'h1/4', 'h1/9', 'h3/0', 'h2/3', 'h1/14', 'h3/13', 'h2/5', 'h1/20', 'h2/28'];
+let nClip = 2;
+for (const L of VISIT) {
+  if (!left.size) break;
+  const hash = `#/learn/c/arbain/${L}`;
+  cur = hash;
+  await run(`location.hash = ${JSON.stringify(hash)}`);
+  let ok = false;
+  for (let i = 0; i < 60 && !ok; i++) { ok = await run('!!globalThis.__courseRun && location.hash === ' + JSON.stringify(hash)); if (!ok) await sleep(500); }
+  if (!ok) { log(`${L}: no lesson`); continue; }
+  await run(SOLVE);
+  for (let i = 0; i < 400; i++) {
+    const tag = await run(TAG), sheet = await run('!!(globalThis.__courseRun && globalThis.__courseRun.sheet)');
+    // the tip that introduces a format we still want is filmed with it
+    const want = tag.startsWith('tip:') ? tag.slice(4) : tag;
+    if (!sheet && left.has(want)) {
+      left.delete(want);
+      const name = `${String(nClip++).padStart(2, '0')}-${NAMES[want]}`;
+      await recStart(name); await sleep(1200);
+      const at0 = await run('globalThis.__courseRun.at');
+      const wrong = want === 'myth' || want === 'fade'; // these two show a wrong answer: the lamp, the right words, the card coming back later
+      for (let k = 0; k < 120; k++) {
+        const r0 = await run(`(() => { const r = globalThis.__courseRun; return r ? [r.at, !!r.sheet, !!r.end].join('|') : 'x'; })()`);
+        const [atNow, sh, en] = r0.split('|');
+        if (en === 'true' || Number(atNow) > at0 + (tag.startsWith('tip:') ? 1 : 0)) break;
+        if (wrong && sh !== 'true') await run('window.__wrongNext = 1');
+        const s = await run(`window.__walk(${wrong && sh !== 'true' ? 'true' : 'false'})`);
+        if (!s || s === 'none') break;
+        const base = s.split(':')[0];
+        await sleep(base === 'read' ? (want === 'flips' || want === 'echo' || want === 'chatout' ? 9000 : 3500) : (PAUSE[base] ?? 1500));
+      }
+      await sleep(1800); await recStop();
+      log(`clip ${name} from ${L}`);
+      continue;
+    }
+    const s = await run('window.__walk(false)');
+    if (!s || s === 'none' || s === 'norun' || s.startsWith('end')) break;
+    await sleep(250);
+  }
+  // finish the lesson quickly, then its moments
+  for (let i = 0; i < 300; i++) { const s = await run('window.__walk(false)'); if (!s || s === 'none' || s === 'norun') break; if (s.startsWith('end')) await sleep(600); else await sleep(120); }
+  await afterMoments(20000);
+}
+log(`formats not found: ${[...left].join(', ') || 'none'}`);
+fs.writeFileSync(`${OUT}/missing.txt`, [...left].join('\n'));
 
 // 6. Speed check: hadith 3 lesson 1 at 6x and 12x CPU (no clip): long tasks and frame gaps
 for (const rate of [6, 12]) {
