@@ -1,0 +1,297 @@
+[
+ {
+  "name": "reader-no-moment-while-tapping",
+  "phase": "reader",
+  "kind": "check",
+  "ok": true,
+  "note": "a reward moment played during the taps: ........."
+ },
+ {
+  "name": "reader-bars-together",
+  "phase": "reader",
+  "kind": "check",
+  "ok": true,
+  "note": "first tap toggles both: true; per shot top/bottom: AA BB AA AA BB BB BB AA BB"
+ },
+ {
+  "name": "reader-bars-together-playing",
+  "phase": "reader",
+  "kind": "check",
+  "ok": true,
+  "note": "listening: first tap toggles both: true; per shot top/bottom: AA BB AA BB AA"
+ },
+ {
+  "name": "mushaf-open",
+  "phase": "mushaf",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/2",
+  "uiMs": 0,
+  "showMs": 856,
+  "alive": true,
+  "a": {
+   "frames": 275,
+   "reactMs": 0,
+   "switchMs": 433,
+   "settleMs": 3200
+  }
+ },
+ {
+  "name": "mushaf-play",
+  "phase": "mushaf",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 331,
+   "reactMs": 0,
+   "switchMs": 67,
+   "settleMs": 67
+  }
+ },
+ {
+  "name": "mushaf-tap-hide",
+  "phase": "mushaf",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 268,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 233
+  }
+ },
+ {
+  "name": "mushaf-tap-show",
+  "phase": "mushaf",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 273,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 800,
+   "settleMs": 167
+  }
+ },
+ {
+  "name": "player-away-goals",
+  "phase": "mushaf",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1396,
+  "showMs": 454,
+  "alive": true,
+  "a": {
+   "frames": 236,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 267
+  }
+ },
+ {
+  "name": "back-to-recitation",
+  "phase": "mushaf",
+  "kind": "missing",
+  "want": [
+   "recitation",
+   "Back",
+   "Return",
+   "page"
+  ]
+ },
+ {
+  "name": "media-play-with-character",
+  "phase": "mushaf",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 1557,
+  "alive": true,
+  "a": {
+   "frames": 2699,
+   "reactMs": 0,
+   "switchMs": 1333,
+   "settleMs": 1333
+  }
+ },
+ {
+  "name": "offline-cold-start",
+  "phase": "offline",
+  "kind": "launch",
+  "rate": 6,
+  "a": {
+   "frames": 395,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5667,
+   "blank": "170 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "offline-tab-goals",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1172,
+  "showMs": 171,
+  "alive": true,
+  "a": {
+   "frames": 328,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2133,
+   "settleMs": 2867,
+   "blank": "8 frames, first at +2200 ms",
+   "dark": "dark flash at +2200 ms"
+  }
+ },
+ {
+  "name": "offline-tab-learn",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 10710,
+  "showMs": 535,
+  "alive": true,
+  "a": {
+   "frames": 2094,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "offline-tab-ranks",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1557,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 460,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "offline-tab-me",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 4276,
+  "showMs": 114,
+  "alive": true,
+  "a": {
+   "frames": 343,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "offline-tab-read",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 19528,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 940,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "offline-news",
+  "phase": "offline",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1108,
+  "showMs": 319,
+  "alive": true,
+  "a": {
+   "frames": 106,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1933,
+   "blank": "9 frames, first at +1067 ms"
+  }
+ },
+ {
+  "name": "offline-shop",
+  "phase": "offline",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 1535,
+  "showMs": 667,
+  "alive": true,
+  "a": {
+   "frames": 167,
+   "reactMs": 0,
+   "switchMs": 433,
+   "settleMs": 767
+  }
+ },
+ {
+  "name": "offline-shop-back",
+  "phase": "offline",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 87,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 500
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
