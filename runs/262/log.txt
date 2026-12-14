@@ -1,0 +1,32 @@
+[0:18] origin https://localhost
+[0:40] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:34] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:57] pop-up flags set to shown (week gifts today, season teaser)
+[1:57] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:16] cold-start-1: first screen 3455 ms (app's own clock), first frame 2205 ms (Android Displayed), CDP attach 2146 ms
+[2:36] cold-start-2: first screen 4745 ms (app's own clock), first frame 2701 ms (Android Displayed), CDP attach 3121 ms
+[2:39] (reader bars hidden before the goals tab: page tap to show them)
+[2:51] cold cold-tab-goals: ui 1093 ms, show 161 ms
+[3:04] cold cold-tab-learn: ui 1287 ms, show 1 ms
+[3:16] cold cold-tab-ranks: ui 1289 ms, show 1 ms
+[3:31] cold cold-tab-me: ui 2284 ms, show 1 ms
+[4:02] cold cold-tab-read: ui - ms, show - ms
+[4:14] cold warm-tab-goals: ui 1566 ms, show 124 ms
+[4:26] cold warm-tab-learn: ui 1802 ms, show 1 ms
+[4:39] cold warm-tab-ranks: ui 1863 ms, show 1 ms
+[4:51] cold warm-tab-me: ui 1835 ms, show 1 ms
+[5:03] cold warm-tab-read: ui - ms, show 168 ms
+[5:29] lesson: 4 path tips still up after the taps; rig marks them seen
+[5:34] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[5:34] PASS console console-no-page-errors: 0 lines
+[5:34] native lines ([nbar], goals slow, card times): 4 (native-lines.txt)
+[5:34] FAIL budget start:first-screen: 4745 vs 3748
+[5:34] budget screen:cold-tab-goals: 161 (no baseline yet: this run sets it)
+[5:34] PASS budget screen:cold-tab-learn: 1 vs 80
+[5:34] PASS budget screen:cold-tab-ranks: 1 vs 80
+[5:34] PASS budget screen:cold-tab-me: 1 vs 80
+[5:34] PASS budget screen:warm-tab-goals: 124 vs 154
+[5:34] PASS budget screen:warm-tab-learn: 1 vs 80
+[5:34] PASS budget screen:warm-tab-ranks: 1 vs 80
+[5:34] PASS budget screen:warm-tab-me: 1 vs 80
+[5:34] done
