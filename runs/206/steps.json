@@ -1,0 +1,933 @@
+[
+ {
+  "name": "dq-goals-0-origin",
+  "phase": "duelq",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 1444,
+  "showMs": 410,
+  "alive": true,
+  "a": {
+   "frames": 209,
+   "reactMs": 0,
+   "switchMs": 533,
+   "settleMs": 533,
+   "blank": "16 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "dq-goals-0-duel",
+  "phase": "duelq",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 1501,
+  "showMs": 687,
+  "alive": true,
+  "a": {
+   "frames": 198,
+   "reactMs": 0,
+   "switchMs": 767,
+   "settleMs": 1267
+  }
+ },
+ {
+  "name": "dq-goals-pages",
+  "phase": "duelq",
+  "kind": "tap",
+  "rate": 6,
+  "x": 509,
+  "y": 1529,
+  "uiMs": 11645,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 799,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1900,
+   "blank": "8 frames, first at +367 ms"
+  }
+ },
+ {
+  "name": "dq-goals-pages-goes",
+  "phase": "duelq",
+  "kind": "check",
+  "ok": true,
+  "note": "#/goals -> duel -> \"pages\" (pages) -> #/s/1/1 [Mushaf.arm Mushaf.fonts Mushaf.draw Mushaf.draw Mushaf.arm Mushaf.draw]"
+ },
+ {
+  "name": "dq-goals-1-origin",
+  "phase": "duelq",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 633,
+  "showMs": 92,
+  "alive": true,
+  "a": {
+   "frames": 170,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 567
+  }
+ },
+ {
+  "name": "dq-goals-1-duel",
+  "phase": "duelq",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 1326,
+  "showMs": 601,
+  "alive": true,
+  "a": {
+   "frames": 199,
+   "reactMs": 0,
+   "switchMs": 667,
+   "settleMs": 667
+  }
+ },
+ {
+  "name": "dq-goals-listen",
+  "phase": "duelq",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 1826,
+  "uiMs": 1979,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 229,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3833,
+   "blank": "8 frames, first at +233 ms"
+  }
+ },
+ {
+  "name": "dq-goals-listen-goes",
+  "phase": "duelq",
+  "kind": "check",
+  "ok": true,
+  "note": "#/goals -> duel -> \"Listen\" (listen) -> #/s/1/1 [Stage.barState NativeUi.show Mushaf.arm NativeUi.update NativeUi.move Mushaf.paper]"
+ },
+ {
+  "name": "dq-goals-2-origin",
+  "phase": "duelq",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 901,
+  "showMs": 124,
+  "alive": true,
+  "a": {
+   "frames": 194,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dq-goals-2-duel",
+  "phase": "duelq",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 1392,
+  "showMs": 320,
+  "alive": true,
+  "a": {
+   "frames": 238,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dq-goals-lessons",
+  "phase": "duelq",
+  "kind": "tap",
+  "rate": 6,
+  "x": 625,
+  "y": 2133,
+  "uiMs": 4343,
+  "showMs": 1257,
+  "alive": true,
+  "a": {
+   "frames": 363,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dq-goals-lessons-goes",
+  "phase": "duelq",
+  "kind": "check",
+  "ok": true,
+  "note": "#/goals -> duel -> \"lessons\" (lessons) -> #/learn [NativeUi.update Stage.parts Stage.parts Stage.parts Stage.track Stage.act]"
+ },
+ {
+  "name": "dq-goals-3-origin",
+  "phase": "duelq",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 781,
+  "showMs": 275,
+  "alive": true,
+  "a": {
+   "frames": 184,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dq-goals-3-duel",
+  "phase": "duelq",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 1047,
+  "showMs": 252,
+  "alive": true,
+  "a": {
+   "frames": 169,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dq-goals-adhkar",
+  "phase": "duelq",
+  "kind": "tap",
+  "rate": 6,
+  "x": 464,
+  "y": 1715,
+  "uiMs": 3687,
+  "showMs": 2495,
+  "alive": true,
+  "a": {
+   "frames": 327,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2300
+  }
+ },
+ {
+  "name": "dq-goals-adhkar-goes",
+  "phase": "duelq",
+  "kind": "check",
+  "ok": true,
+  "note": "#/goals -> duel -> \"adhkar\" (adhkar) -> #/goals [NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.show NativeUi.move]"
+ },
+ {
+  "name": "dq-goals-4-origin",
+  "phase": "duelq",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 674,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dq-goals-4-duel",
+  "phase": "duelq",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 1212,
+  "showMs": 279,
+  "alive": true,
+  "a": {
+   "frames": 208,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dq-read-0-origin",
+  "phase": "duelq",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/1/1",
+  "uiMs": 0,
+  "showMs": 487,
+  "alive": true,
+  "a": {
+   "frames": 149,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1167
+  }
+ },
+ {
+  "name": "dq-read-0-duel",
+  "phase": "duelq",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 511,
+  "showMs": 226,
+  "alive": true,
+  "a": {
+   "frames": 159,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 500
+  }
+ },
+ {
+  "name": "dq-read-pages",
+  "phase": "duelq",
+  "kind": "tap",
+  "rate": 6,
+  "x": 509,
+  "y": 1529,
+  "uiMs": 0,
+  "showMs": 1900,
+  "alive": true,
+  "a": {
+   "frames": 261,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1933
+  }
+ },
+ {
+  "name": "dq-read-pages-goes",
+  "phase": "duelq",
+  "kind": "check",
+  "ok": true,
+  "note": "#/s/1/1 -> duel -> \"pages\" (pages) -> #/s/1/1 [NativeUi.move Mushaf.paper Mushaf.paper Mushaf.draw Mushaf.draw Mushaf.draw]"
+ },
+ {
+  "name": "dq-read-1-origin",
+  "phase": "duelq",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/1/1",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "dq-read-1-duel",
+  "phase": "duelq",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 471,
+  "showMs": 257,
+  "alive": true,
+  "a": {
+   "frames": 158,
+   "reactMs": 0,
+   "switchMs": 100,
+   "settleMs": 567
+  }
+ },
+ {
+  "name": "dq-read-listen",
+  "phase": "duelq",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 1826,
+  "uiMs": 0,
+  "showMs": 2413,
+  "alive": true,
+  "a": {
+   "frames": 607,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4900
+  }
+ },
+ {
+  "name": "dq-read-listen-goes",
+  "phase": "duelq",
+  "kind": "check",
+  "ok": true,
+  "note": "#/s/1/1 -> duel -> \"Listen\" (listen) -> #/s/1/1 [PlaybackService.show NativeUi.update Mushaf.arm Mushaf.arm Mushaf.arm Mushaf.arm]"
+ },
+ {
+  "name": "dq-read-2-origin",
+  "phase": "duelq",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/1/1",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 259,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dq-read-2-duel",
+  "phase": "duelq",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 1406,
+  "showMs": 813,
+  "alive": true,
+  "a": {
+   "frames": 190,
+   "reactMs": 0,
+   "switchMs": 733,
+   "settleMs": 1300
+  }
+ },
+ {
+  "name": "dq-read-lessons",
+  "phase": "duelq",
+  "kind": "tap",
+  "rate": 6,
+  "x": 625,
+  "y": 2133,
+  "uiMs": 2650,
+  "showMs": 869,
+  "alive": true,
+  "a": {
+   "frames": 299,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1567
+  }
+ },
+ {
+  "name": "dq-read-lessons-goes",
+  "phase": "duelq",
+  "kind": "check",
+  "ok": true,
+  "note": "#/s/1/1 -> duel -> \"lessons\" (lessons) -> #/learn [PlaybackService.show NativeUi.update NativeUi.update PlaybackService.show NativeUi.update PlaybackService.show]"
+ },
+ {
+  "name": "dq-read-3-origin",
+  "phase": "duelq",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/1/1",
+  "uiMs": 1292,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 215,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3133
+  }
+ },
+ {
+  "name": "dq-read-3-duel",
+  "phase": "duelq",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 1232,
+  "showMs": 244,
+  "alive": true,
+  "a": {
+   "frames": 202,
+   "reactMs": 0,
+   "switchMs": 1100,
+   "settleMs": 1600
+  }
+ },
+ {
+  "name": "dq-read-adhkar",
+  "phase": "duelq",
+  "kind": "tap",
+  "rate": 6,
+  "x": 464,
+  "y": 2119,
+  "uiMs": 963,
+  "showMs": 768,
+  "alive": true,
+  "a": {
+   "frames": 160,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1600
+  }
+ },
+ {
+  "name": "dq-read-adhkar-goes",
+  "phase": "duelq",
+  "kind": "check",
+  "ok": false,
+  "note": "#/s/1/1 -> duel -> \"adhkar\" (adhkar) -> #/s/1/1 [Mushaf.arm Mushaf.arm Mushaf.arm Mushaf.arm Mushaf.arm Mushaf.arm]"
+ },
+ {
+  "name": "dq-read-4-origin",
+  "phase": "duelq",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/1/1",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 241,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dq-read-4-duel",
+  "phase": "duelq",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 558,
+  "showMs": 206,
+  "alive": true,
+  "a": {
+   "frames": 173,
+   "reactMs": 0,
+   "switchMs": 67,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "dv-cold-1-me",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 770,
+  "showMs": 118,
+  "alive": true,
+  "a": {
+   "frames": 266,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 267,
+   "settleMs": 2833
+  }
+ },
+ {
+  "name": "dv-cold-1-chip",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": false,
+  "note": "no Devoted chip in the top bar on Me"
+ },
+ {
+  "name": "dv-cold-2-me-landed",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/me\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar nb-hide\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0} (bar-probe.txt, shots/probe-dv-cold-2-me.jpg)"
+ },
+ {
+  "name": "dv-cold-2-me",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 762,
+  "showMs": 107,
+  "alive": true,
+  "a": {
+   "frames": 1156,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 233,
+   "settleMs": 2700
+  }
+ },
+ {
+  "name": "dv-cold-2-open",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 644,
+  "y": 211,
+  "uiMs": 2982,
+  "showMs": 779,
+  "alive": true,
+  "a": {
+   "frames": 201,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 733,
+   "blank": "9 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "dv-cold-2-opens-fast",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": false,
+  "note": "fresh start -> Me -> Devoted chip: screen changed after 2982 ms (show 779 ms) -> #/me/devoted"
+ },
+ {
+  "name": "dv-cold-2-back",
+  "phase": "devoted",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 3185,
+  "showMs": 1169,
+  "alive": true,
+  "a": {
+   "frames": 240,
+   "reactMs": 0,
+   "switchMs": 2933,
+   "settleMs": 2933
+  }
+ },
+ {
+  "name": "dv-me",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 574,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": 467,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dv-open",
+  "phase": "devoted",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/devoted",
+  "uiMs": 1089,
+  "showMs": 452,
+  "alive": true,
+  "a": {
+   "frames": 209,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 733,
+   "blank": "5 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "dv-warm-opens-fast",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": true,
+  "note": "warm open: screen changed after 1089 ms"
+ },
+ {
+  "name": "dv-opens",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": true,
+  "note": "#/me/devoted -> #/me/devoted"
+ },
+ {
+  "name": "dv-step-1-continue",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 2204,
+  "uiMs": 2700,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 190,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 1067,
+   "settleMs": 1133
+  }
+ },
+ {
+  "name": "dv-step-2-continue",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 2204,
+  "uiMs": 1448,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 166,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 400
+  }
+ },
+ {
+  "name": "dv-step-3-continue",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 2204,
+  "uiMs": 1584,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 127,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 2800
+  }
+ },
+ {
+  "name": "dv-step-4-continue",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 2204,
+  "uiMs": 1000,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 145,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 300
+  }
+ },
+ {
+  "name": "dv-step-5-continue",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2210,
+  "uiMs": 1144,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 102,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 333
+  }
+ },
+ {
+  "name": "dv-no-raw-text",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": true,
+  "note": "no raw keys, undefined or NaN on any step"
+ },
+ {
+  "name": "dv-back",
+  "phase": "devoted",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 556,
+  "showMs": 156,
+  "alive": true,
+  "a": {
+   "frames": 170,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dv-back-to-me",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": true,
+  "note": "Me -> Devoted -> back -> #/me"
+ },
+ {
+  "name": "dv-settings",
+  "phase": "devoted",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/settings",
+  "uiMs": 1455,
+  "showMs": 832,
+  "alive": true,
+  "a": {
+   "frames": 124,
+   "reactMs": 0,
+   "switchMs": 300,
+   "settleMs": 1033,
+   "blank": "10 frames, first at +300 ms"
+  }
+ },
+ {
+  "name": "dv-settings-tap",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 289,
+  "y": 448,
+  "uiMs": 1447,
+  "showMs": 1077,
+  "alive": true,
+  "a": {
+   "frames": 215,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 300
+  }
+ },
+ {
+  "name": "dv-settings-opens",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": true,
+  "note": "settings Devoted row -> #/me/devoted"
+ },
+ {
+  "name": "dv-settings-back",
+  "phase": "devoted",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1465,
+  "showMs": 384,
+  "alive": true,
+  "a": {
+   "frames": 116,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 433,
+   "blank": "3 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "dv-back-to-settings",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": true,
+  "note": "settings -> Devoted -> back -> #/me/settings"
+ },
+ {
+  "name": "dv-badge-me",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 808,
+  "showMs": 133,
+  "alive": true,
+  "a": {
+   "frames": 349,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 3167
+  }
+ },
+ {
+  "name": "dv-badge-goals",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1234,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 248,
+   "finger": true,
+   "reactMs": 267,
+   "switchMs": null,
+   "settleMs": 267
+  }
+ },
+ {
+  "name": "dv-badge-ranks",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1507,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 268,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dv-badge-page",
+  "phase": "devoted",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/devoted",
+  "uiMs": 1447,
+  "showMs": 571,
+  "alive": true,
+  "a": {
+   "frames": 269,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3700,
+   "blank": "11 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]

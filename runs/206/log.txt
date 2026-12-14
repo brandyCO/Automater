@@ -1,0 +1,80 @@
+[0:07] origin https://localhost
+[0:30] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:22] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:42] pop-up flags set to shown (week gifts today, season teaser)
+[1:42] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:20] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:23] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:47] duelq dq-goals-0-origin: ui 1444 ms, show 410 ms
+[2:57] duelq dq-goals-0-duel: ui 1501 ms, show 687 ms
+[4:13] duelq dq-goals-pages: ui 11645 ms, show - ms
+[4:13] PASS duelq dq-goals-pages-goes: #/goals -> duel -> "pages" (pages) -> #/s/1/1 [Mushaf.arm Mushaf.fonts Mushaf.draw Mushaf.draw Mushaf.arm Mushaf.draw]
+[4:22] duelq dq-goals-1-origin: ui 633 ms, show 92 ms
+[4:32] duelq dq-goals-1-duel: ui 1326 ms, show 601 ms
+[4:55] duelq dq-goals-listen: ui 1979 ms, show - ms
+[4:55] PASS duelq dq-goals-listen-goes: #/goals -> duel -> "Listen" (listen) -> #/s/1/1 [Stage.barState NativeUi.show Mushaf.arm NativeUi.update NativeUi.move Mushaf.paper]
+[5:04] duelq dq-goals-2-origin: ui 901 ms, show 124 ms
+[5:15] duelq dq-goals-2-duel: ui 1392 ms, show 320 ms
+[5:56] duelq dq-goals-lessons: ui 4343 ms, show 1257 ms
+[5:58] PASS duelq dq-goals-lessons-goes: #/goals -> duel -> "lessons" (lessons) -> #/learn [NativeUi.update Stage.parts Stage.parts Stage.parts Stage.track Stage.act]
+[6:08] duelq dq-goals-3-origin: ui 781 ms, show 275 ms
+[6:17] duelq dq-goals-3-duel: ui 1047 ms, show 252 ms
+[7:49] duelq dq-goals-adhkar: ui 3687 ms, show 2495 ms
+[7:51] PASS duelq dq-goals-adhkar-goes: #/goals -> duel -> "adhkar" (adhkar) -> #/goals [NativeUi.art NativeUi.art NativeUi.art NativeUi.art NativeUi.show NativeUi.move]
+[8:16] duelq dq-goals-4-origin: ui - ms, show - ms
+[8:26] duelq dq-goals-4-duel: ui 1212 ms, show 279 ms
+[9:39] duelq from goals: pages, listen, lessons, adhkar
+[9:52] duelq dq-read-0-origin: ui - ms, show 487 ms
+[10:00] duelq dq-read-0-duel: ui 511 ms, show 226 ms
+[10:56] duelq dq-read-pages: ui - ms, show 1900 ms
+[10:56] PASS duelq dq-read-pages-goes: #/s/1/1 -> duel -> "pages" (pages) -> #/s/1/1 [NativeUi.move Mushaf.paper Mushaf.paper Mushaf.draw Mushaf.draw Mushaf.draw]
+[11:06] duelq dq-read-1-origin: ui - ms, show - ms
+[11:13] duelq dq-read-1-duel: ui 471 ms, show 257 ms
+[12:04] duelq dq-read-listen: ui - ms, show 2413 ms
+[12:04] PASS duelq dq-read-listen-goes: #/s/1/1 -> duel -> "Listen" (listen) -> #/s/1/1 [PlaybackService.show NativeUi.update Mushaf.arm Mushaf.arm Mushaf.arm Mushaf.arm]
+[12:13] duelq dq-read-2-origin: ui - ms, show - ms
+[12:23] duelq dq-read-2-duel: ui 1406 ms, show 813 ms
+[13:03] duelq dq-read-lessons: ui 2650 ms, show 869 ms
+[13:04] PASS duelq dq-read-lessons-goes: #/s/1/1 -> duel -> "lessons" (lessons) -> #/learn [PlaybackService.show NativeUi.update NativeUi.update PlaybackService.show NativeUi.update PlaybackService.show]
+[13:13] duelq dq-read-3-origin: ui 1292 ms, show - ms
+[13:23] duelq dq-read-3-duel: ui 1232 ms, show 244 ms
+[14:34] duelq dq-read-adhkar: ui 963 ms, show 768 ms
+[14:35] FAIL duelq dq-read-adhkar-goes: #/s/1/1 -> duel -> "adhkar" (adhkar) -> #/s/1/1 [Mushaf.arm Mushaf.arm Mushaf.arm Mushaf.arm Mushaf.arm Mushaf.arm]
+[14:48] duelq dq-read-4-origin: ui - ms, show - ms
+[14:56] duelq dq-read-4-duel: ui 558 ms, show 206 ms
+[16:06] duelq from read: pages, listen, lessons, adhkar
+[16:27] (reader bars hidden before the me tab: page tap to show them)
+[16:37] devoted dv-cold-1-me: ui 770 ms, show 118 ms
+[17:08] FAIL devoted dv-cold-1-chip: no Devoted chip in the top bar on Me
+[17:27] (reader bars hidden before the me tab: page tap to show them)
+[17:51] !! dv-cold-2-me: the me tap landed on (no page): tab bar probe
+[18:06] devoted dv-cold-2-me: ui 762 ms, show 107 ms
+[18:38] devoted dv-cold-2-open: ui 2982 ms, show 779 ms
+[18:40] FAIL devoted dv-cold-2-opens-fast: fresh start -> Me -> Devoted chip: screen changed after 2982 ms (show 779 ms) -> #/me/devoted
+[18:51] devoted dv-cold-2-back: ui 3185 ms, show 1169 ms
+[19:13] devoted dv-me: ui - ms, show - ms
+[19:23] devoted dv-open: ui 1089 ms, show 452 ms
+[19:23] PASS devoted dv-warm-opens-fast: warm open: screen changed after 1089 ms
+[19:24] PASS devoted dv-opens: #/me/devoted -> #/me/devoted
+[20:07] devoted dv-step-1-continue: ui 2700 ms, show - ms
+[20:17] devoted dv-step-2-continue: ui 1448 ms, show - ms
+[20:53] devoted dv-step-3-continue: ui 1584 ms, show - ms
+[21:01] devoted dv-step-4-continue: ui 1000 ms, show - ms
+[21:09] devoted dv-step-5-continue: ui 1144 ms, show - ms
+[21:10] devoted: plans reached at step 6
+[21:13] PASS devoted dv-no-raw-text: no raw keys, undefined or NaN on any step
+[21:21] devoted dv-back: ui 556 ms, show 156 ms
+[21:21] PASS devoted dv-back-to-me: Me -> Devoted -> back -> #/me
+[21:30] devoted dv-settings: ui 1455 ms, show 832 ms
+[21:41] devoted dv-settings-tap: ui 1447 ms, show 1077 ms
+[21:42] PASS devoted dv-settings-opens: settings Devoted row -> #/me/devoted
+[21:50] devoted dv-settings-back: ui 1465 ms, show 384 ms
+[21:50] PASS devoted dv-back-to-settings: settings -> Devoted -> back -> #/me/settings
+[22:19] (reader bars hidden before the me tab: page tap to show them)
+[22:32] devoted dv-badge-me: ui 808 ms, show 133 ms
+[22:44] devoted dv-badge-goals: ui 1234 ms, show 1 ms
+[22:56] devoted dv-badge-ranks: ui 1507 ms, show 1 ms
+[23:08] devoted dv-badge-page: ui 1447 ms, show 571 ms
+[23:17] PASS console console-no-page-errors: 0 lines
+[23:17] native lines ([nbar], goals slow, card times): 14 (native-lines.txt)
+[23:18] done
