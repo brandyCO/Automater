@@ -1,0 +1,76 @@
+mode: dark
+== start 1: DevTools up 1641 ms after launch, profile from 4076 ms for 10 s
+scheme at attach {"forced":false,"mqDark":true,"mqLight":false,"html":"","body":"mushaf-mode","sheets":7,"hash":"#/s/1/1","ready":"complete"}
+perfLog [{"name":"Open app → mushaf page","ms":920,"at":1797267670253},{"name":"Start → first screen (phone)","ms":1935,"at":1797267672878},{"name":"Slow start → first screen","ms":1935,"at":1797267672878}]
+metrics {"Nodes":2499,"LayoutDuration":0.481,"RecalcStyleDuration":0.531,"ScriptDuration":1.483,"TaskDuration":8.512,"JSHeapUsedSize":14708972}
+requests 333, slow/failed/unfinished 0:
+
+top self time:
+3492 ms  (idle) :0:0
+2767 ms  (program) :0:0
+364 ms  appendChild :0:0
+252 ms  pe nativeUi-B1SwVrwX.js:2:12148
+213 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+204 ms  getBoundingClientRect :0:0
+124 ms  getClientRects :0:0
+116 ms  (anon) tokens-ms7kHjMY.js:1:3584
+112 ms  querySelectorAll :0:0
+106 ms  toDataURL :0:0
+91 ms  querySelector :0:0
+88 ms  elementFromPoint :0:0
+87 ms  URL :0:0
+87 ms  (garbage collector) :0:0
+85 ms  A shellBar-qnvYApPa.js:1:1250
+83 ms  append :0:0
+82 ms  (anon) :346:46
+72 ms  se nativeUi-B1SwVrwX.js:2:10333
+51 ms  (anon) tokens-ms7kHjMY.js:1:7541
+50 ms  remove :0:0
+47 ms  fetch :0:0
+43 ms  (anon) :0:0
+40 ms  (anon) tokens-ms7kHjMY.js:1:5749
+40 ms  removeEventListener :0:0
+35 ms  setTimeout :0:0
+32 ms  T shellBar-qnvYApPa.js:1:345
+32 ms  A mushafNative-DKvBezBM.js:2:7398
+29 ms  replaceChildren :0:0
+27 ms  (anon) preload-helper-BaNbYf_w.js:1:1303
+26 ms  (anon) :322:48
+
+== start 2: DevTools up 1572 ms after launch, profile from 4484 ms for 10 s
+scheme at attach {"forced":false,"mqDark":true,"mqLight":false,"html":"","body":"mushaf-mode","sheets":3,"hash":"#/s/1/1","ready":"interactive"}
+perfLog [{"name":"Open app → mushaf page","ms":830,"at":1797267710571},{"name":"Start → first screen (phone)","ms":1700,"at":1797267713776},{"name":"Slow start → first screen","ms":1700,"at":1797267713776}]
+metrics {"Nodes":2349,"LayoutDuration":0.538,"RecalcStyleDuration":0.572,"ScriptDuration":1.631,"TaskDuration":8.974,"JSHeapUsedSize":15268572}
+requests 335, slow/failed/unfinished 0:
+
+top self time:
+3414 ms  (idle) :0:0
+2677 ms  (program) :0:0
+396 ms  appendChild :0:0
+236 ms  pe nativeUi-B1SwVrwX.js:2:12148
+215 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+171 ms  getBoundingClientRect :0:0
+140 ms  querySelectorAll :0:0
+130 ms  getClientRects :0:0
+119 ms  toDataURL :0:0
+119 ms  (anon) tokens-ms7kHjMY.js:1:3584
+96 ms  querySelector :0:0
+93 ms  URL :0:0
+91 ms  elementFromPoint :0:0
+86 ms  (garbage collector) :0:0
+86 ms  append :0:0
+78 ms  (anon) :346:46
+67 ms  se nativeUi-B1SwVrwX.js:2:10333
+62 ms  (anon) :0:0
+59 ms  (anon) tokens-ms7kHjMY.js:1:5749
+52 ms  (anon) tokens-ms7kHjMY.js:1:7541
+51 ms  T shellBar-qnvYApPa.js:1:345
+49 ms  A shellBar-qnvYApPa.js:1:1250
+44 ms  (anon) index-nab08q_v.js:2:22034
+42 ms  (anon) :322:48
+42 ms  remove :0:0
+37 ms  setTimeout :0:0
+34 ms  replaceChildren :0:0
+33 ms  measureText :0:0
+33 ms  fetch :0:0
+33 ms  r tokens-ms7kHjMY.js:1:6659
