@@ -1,0 +1,192 @@
+mode: light
+== start 1: DevTools up 2616 ms after launch, profile from 10410 ms for 10 s
+scheme at attach {"forced":false,"mqDark":false,"mqLight":true,"html":"","body":"","sheets":3,"hash":"","ready":"interactive"}
+perfLog [{"name":"Open app → mushaf page","ms":3141,"at":1797270448390},{"name":"Start → first screen (phone)","ms":8456,"at":1797270456393},{"name":"Slow start → first screen","ms":8456,"at":1797270456400}]
+metrics {"Nodes":3815,"LayoutDuration":0.901,"RecalcStyleDuration":0.964,"ScriptDuration":2.436,"TaskDuration":15.861,"JSHeapUsedSize":14916056}
+requests 302, slow/failed/unfinished 35:
+  1457 ms  https://localhost/assets/treeScreen-qckNq0-d.js
+  1466 ms  https://localhost/assets/nativeUi-DpeNnAzQ.js
+  1468 ms  https://localhost/assets/late-CYQl97x5.js
+  1472 ms  https://localhost/assets/stage-ZYHleQcL.js
+  1476 ms  https://localhost/assets/rolldown-runtime-Dd_uD5pT.js
+  1437 ms  https://localhost/assets/qcfTtf-ClQ4drWw.js
+  1483 ms  https://localhost/assets/mushafNative-Ds-Bisnp.js
+  1500 ms  https://localhost/assets/tokens-ms7kHjMY.js
+  1444 ms  https://localhost/assets/kitTop-Dp0MG_02.js
+  1444 ms  https://localhost/assets/kit-BD0ent-u.js
+  1508 ms  https://localhost/assets/base-CtKLMCgz.js
+  1502 ms  https://localhost/assets/persona-Cw7tON-6.js
+  1500 ms  https://localhost/assets/devoted-Wlf4r3q4.js
+  1505 ms  https://localhost/assets/stageActor-6cWhueRa.js
+  1511 ms  https://localhost/assets/figure-7MeUQR-R.js
+  1523 ms  https://localhost/assets/juice-D13onl68.js
+  1524 ms  https://localhost/assets/rig-4_vpG7yH.js
+  1524 ms  https://localhost/assets/feelings-CEmwzTYY.js
+  1525 ms  https://localhost/assets/folkPlay-chDJ7DrC.js
+  1525 ms  https://localhost/assets/actor-Bxq-CiTP.js
+  1460 ms  https://localhost/assets/rankDay-DS6zIm7O.js
+  1447 ms  https://localhost/assets/nightCalm-ai1hKLOZ.js
+  1441 ms  https://localhost/assets/sfx-DeZIN3I4.js
+  1439 ms  https://localhost/assets/stageHost-DENGWO1g.js
+  1429 ms  https://localhost/assets/shakeReport-B4HRD2B-.js
+  1430 ms  https://localhost/assets/shakeReport-amKuIs74.js
+  1430 ms  https://localhost/assets/front-B2Fpwm8C.js
+  1429 ms  https://localhost/assets/appCheck-DLfckMhO.js
+  1426 ms  https://localhost/assets/nativeUi-CXB_Fojp.js
+  1426 ms  https://localhost/assets/appLinks-DoM-Ezb6.js
+  1426 ms  https://localhost/assets/backButton-D4WxXy-A.js
+  1427 ms  https://localhost/assets/backButton-CYyVOjbo.js
+  1425 ms  https://localhost/assets/notifTap-Bm_XalTd.js
+  1427 ms  https://localhost/assets/notifTap-DCkJH_Pr.js
+  2426 ms  https://localhost/assets/notePopup-h1yyezDk.js
+top self time:
+3248 ms  (program) :0:0
+637 ms  setTransform :0:0
+548 ms  appendChild :0:0
+543 ms  (idle) :0:0
+365 ms  toDataURL :0:0
+269 ms  getPropertyValue :0:0
+266 ms  getBoundingClientRect :0:0
+232 ms  se nativeUi-DpeNnAzQ.js:2:10333
+219 ms  getClientRects :0:0
+196 ms  toBlob :0:0
+188 ms  (anon) :346:46
+188 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+172 ms  B shellBar-pfH1DOgh.js:1:3322
+162 ms  setAttribute :0:0
+154 ms  (garbage collector) :0:0
+151 ms  pe nativeUi-DpeNnAzQ.js:2:12148
+146 ms  (anon) index-DRkE2OQf.js:2:22034
+128 ms  querySelectorAll :0:0
+99 ms  r domPicture-CWocsQ-U.js:1:563
+86 ms  elementFromPoint :0:0
+86 ms  a domPicture-CWocsQ-U.js:1:917
+81 ms  querySelector :0:0
+81 ms  (anon) :322:48
+78 ms  URL :0:0
+76 ms  removeEventListener :0:0
+70 ms  drawImage :0:0
+65 ms  measureText :0:0
+65 ms  (anon) tokens-ms7kHjMY.js:1:3584
+65 ms  g domPicture-CWocsQ-U.js:1:3710
+65 ms  fetch :0:0
+
+== first Goals tap after start 1: profile 39808 ms
+top self time:
+20138 ms  toDataURL :0:0
+8494 ms  (program) :0:0
+854 ms  getPropertyValue :0:0
+762 ms  drawImage :0:0
+725 ms  (idle) :0:0
+533 ms  appendChild :0:0
+487 ms  g domPicture-CWocsQ-U.js:1:3710
+487 ms  setAttribute :0:0
+478 ms  (garbage collector) :0:0
+432 ms  a domPicture-CWocsQ-U.js:1:917
+326 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+321 ms  (anon) :346:46
+298 ms  r domPicture-CWocsQ-U.js:1:563
+243 ms  getBoundingClientRect :0:0
+225 ms  B shellBar-pfH1DOgh.js:1:3322
+220 ms  serializeToString :0:0
+216 ms  getClientRects :0:0
+211 ms  elementFromPoint :0:0
+207 ms  querySelectorAll :0:0
+193 ms  (anon) tokens-ms7kHjMY.js:1:3584
+184 ms  pe nativeUi-DpeNnAzQ.js:2:12148
+174 ms  removeEventListener :0:0
+152 ms  URL :0:0
+147 ms  postToNative :844:32
+147 ms  (anon) :322:48
+
+== start 2: DevTools up 1966 ms after launch, profile from 7642 ms for 10 s
+scheme at attach {"forced":false,"mqDark":false,"mqLight":true,"html":"","body":"","sheets":3,"hash":"","ready":"interactive"}
+perfLog [{"name":"Open app → mushaf page","ms":2959,"at":1797270532066},{"name":"Start → first screen (phone)","ms":4592,"at":1797270536986},{"name":"Slow start → first screen","ms":4592,"at":1797270536986}]
+metrics {"Nodes":2710,"LayoutDuration":1.114,"RecalcStyleDuration":0.989,"ScriptDuration":2.17,"TaskDuration":13.242,"JSHeapUsedSize":14868400}
+requests 293, slow/failed/unfinished 27:
+  1068 ms  https://localhost/assets/seasonCard-CXWps4rp.js
+  2554 ms  https://localhost/assets/seasonCard-B4zG-U4D.js
+  2533 ms  https://localhost/assets/season-DnzdAI7r.js
+  2521 ms  https://localhost/assets/season-BraoGTmv.js
+  1902 ms  https://localhost/data/mushaf.json?v=8005052fc159
+  1350 ms  https://localhost/assets/claims-CTMX21Xx.js
+  1349 ms  https://localhost/assets/claims-D6AsVV3d.js
+  1349 ms  https://localhost/assets/goals-BRyhjtYv.js
+  1348 ms  https://localhost/assets/adhkar-D5QCggae.js
+  1281 ms  https://localhost/assets/devotedBoot-B7nS8vNL.js
+  1257 ms  https://localhost/assets/offers-C850sOqP.js
+  1249 ms  https://localhost/assets/pageMemory-CnZnbdu-.js
+  1240 ms  https://localhost/assets/shop-D5H_ouMi.js
+  1221 ms  https://localhost/assets/limited-DHooaZJv.js
+  1205 ms  https://localhost/assets/fireDays-CxI-T20A.js
+  1812 ms  https://localhost/assets/meTabAv-DNVczfKb.js
+  1812 ms  https://localhost/assets/rankAvatars-B-CneO5H.js
+  1811 ms  https://localhost/assets/flat-CNWvrrnr.js
+  1808 ms  https://localhost/assets/deco-ZZ4PpqTM.js
+  1808 ms  https://localhost/assets/frames-BzulIlTI.js
+  1467 ms  https://localhost/icon.svg
+  1493 ms  https://localhost/assets/dist-3ZEnw3b0.js
+  1493 ms  https://localhost/assets/tslib.es6-CHdXbnTP.js
+  1162 ms  https://localhost/assets/stage-BRN_6fIy.js
+  1154 ms  https://localhost/assets/notePopup-h1yyezDk.js
+  1108 ms  https://localhost/icon.svg
+  1078 ms  https://localhost/fonts/BalooBhaijaan2-Arabic-500.woff2
+top self time:
+3292 ms  (program) :0:0
+582 ms  appendChild :0:0
+477 ms  getBoundingClientRect :0:0
+422 ms  (idle) :0:0
+415 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+228 ms  getClientRects :0:0
+226 ms  toDataURL :0:0
+215 ms  (anon) tokens-ms7kHjMY.js:1:3584
+176 ms  (garbage collector) :0:0
+169 ms  (anon) index-DRkE2OQf.js:2:22034
+152 ms  pe nativeUi-DpeNnAzQ.js:2:12148
+147 ms  querySelectorAll :0:0
+136 ms  B shellBar-pfH1DOgh.js:1:3322
+134 ms  se nativeUi-DpeNnAzQ.js:2:10333
+123 ms  URL :0:0
+110 ms  elementFromPoint :0:0
+105 ms  (anon) tokens-ms7kHjMY.js:1:5749
+99 ms  (anon) tokens-ms7kHjMY.js:1:7541
+97 ms  on index-DRkE2OQf.js:2:24113
+86 ms  append :0:0
+81 ms  querySelector :0:0
+79 ms  Xt index-DRkE2OQf.js:2:21456
+75 ms  (anon) :346:46
+72 ms  measureText :0:0
+72 ms  removeEventListener :0:0
+59 ms  resolve :0:0
+59 ms  (anon) mushaf-BvucIDUj.js:1:1441
+57 ms  fetch :0:0
+57 ms  r tokens-ms7kHjMY.js:1:6659
+55 ms  postToNative :844:32
+
+== first Goals tap after start 2: profile 27192 ms
+top self time:
+14133 ms  toDataURL :0:0
+4551 ms  (program) :0:0
+973 ms  getPropertyValue :0:0
+568 ms  setAttribute :0:0
+514 ms  g domPicture-CWocsQ-U.js:1:3710
+471 ms  a domPicture-CWocsQ-U.js:1:917
+424 ms  (idle) :0:0
+385 ms  r domPicture-CWocsQ-U.js:1:563
+366 ms  drawImage :0:0
+296 ms  (garbage collector) :0:0
+280 ms  B shellBar-pfH1DOgh.js:1:3322
+272 ms  (anon) :346:46
+195 ms  pe nativeUi-DpeNnAzQ.js:2:12148
+195 ms  elementFromPoint :0:0
+191 ms  querySelectorAll :0:0
+136 ms  cloneNode :0:0
+128 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+117 ms  querySelector :0:0
+109 ms  append :0:0
+105 ms  appendChild :0:0
+105 ms  (anon) :322:48
+101 ms  fetch :0:0
+97 ms  getBoundingClientRect :0:0
+89 ms  URL :0:0
+86 ms  removeEventListener :0:0
