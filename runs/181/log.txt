@@ -1,0 +1,66 @@
+[0:07] origin https://localhost
+[0:27] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:40] geometry {"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:09] pop-up flags set to shown (week gifts today, season teaser)
+[2:09] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:27] cold-start-1: first screen 3387 ms (app's own clock), first frame 1852 ms (Android Displayed), CDP attach 2351 ms
+[2:46] cold-start-2: first screen 3132 ms (app's own clock), first frame 1721 ms (Android Displayed), CDP attach 1987 ms
+[2:48] (reader bars hidden before the goals tab: page tap to show them)
+[3:07] cold cold-tab-goals: ui 1688 ms, show 137 ms
+[3:49] cold cold-tab-learn: ui 22506 ms, show 22415 ms
+[4:10] cold cold-tab-ranks: ui 1802 ms, show 1 ms
+[4:38] cold cold-tab-me: ui 7573 ms, show 122 ms
+[4:58] cold cold-tab-read: ui - ms, show 2024 ms
+[5:00] (reader bars hidden before the goals tab: page tap to show them)
+[5:09] cold warm-tab-goals: ui 644 ms, show 131 ms
+[5:23] cold warm-tab-learn: ui 1355 ms, show 1 ms
+[5:34] cold warm-tab-ranks: ui 1250 ms, show 169 ms
+[5:45] cold warm-tab-me: ui 1404 ms, show 1 ms
+[5:57] cold warm-tab-read: ui - ms, show 554 ms
+[5:59] (reader bars hidden before the goals tab: page tap to show them)
+[6:09] goals goals-open: ui 680 ms, show 131 ms
+[8:11] goals goals-top-read: ui - ms, show - ms
+[17:20] goals goals-read: ui - ms, show 557 ms
+[17:20] goals-read: screen changed after 1014 ms
+[17:22] PASS goals goals-read-goes: read: #/goals -> #/s/1/1 [NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update ]
+[17:29] goals goals-read-back: ui 358 ms, show 125 ms
+[17:29] goals-read: Back 1 -> #/goals
+[17:30] PASS goals goals-read-back-to-goals: read + back -> #/goals
+[17:49] goals goals-top-go: ui - ms, show - ms
+[33:45] ?? goals goals-go: none of ["New ayat Go"] after scrolling
+[33:57] back back-goals: ui 1453 ms, show - ms
+[34:07] back back-sheet-open: ui 1472 ms, show 647 ms
+[35:37] back back-sheet-close: ui 2937 ms, show - ms
+[35:37] PASS back back-sheet: Goals -> duel sheet -> back -> #/goals
+[45:45] ?? back back-tasbih-open: none of ["Count","COUNT"] after scrolling
+[45:45] PASS back back-pushed: Me -> streak screen -> back -> #/goals
+[45:46] FAIL back back-from-ranks-home: ranks + back -> #/goals (expected the home tab)
+[45:46] FAIL back back-from-me-home: me + back -> #/goals (expected the home tab)
+[45:46] FAIL back back-from-learn-home: learn + back -> #/goals (expected the home tab)
+[45:47] FAIL back back-from-goals-home: goals + back -> #/goals (expected the home tab)
+[45:47] FAIL back back-no-walk-through-tabs: 5 tab switches + back -> #/goals
+[45:55] PASS back back-home-first-stays: home + 1 back -> focus mCurrentFocus=Window{d1822b4 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity} (one back must never leave)
+[45:55] FAIL back back-home-says-again: "Press back again to exit" after the first back
+[45:55] PASS back back-home-second-leaves: home + back + back -> focus mCurrentFocus=Window{a3e5fbe u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+[46:01] lesson: 4 path tips still up after the taps; rig marks them seen
+[46:03] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[46:13] PASS rival rv-goals-has-bars: Goals itself shows its tab bar (804 lit px; the check's own sanity) and no player bar
+[46:27] FAIL rival rv-card: no "This week's rival" card found on Goals
+[46:30] PASS rival fp-shop-no-bars: no player bar, no tab bar
+[46:31] PASS rival fp-duel-hook-no-bars: no player bar, no tab bar
+[46:32] PASS rival rd-up-rival-clean: rival over Read (bars up): no reader bar, no player bar, no tab bar
+[46:33] PASS rival rd-up-shop-clean: shop over Read (bars up): no reader bar, no player bar, no tab bar
+[46:36] PASS rival rd-hidden-rival-clean: rival over Read (bars hidden): no reader bar, no player bar, no tab bar
+[46:36] PASS rival rd-hidden-shop-clean: shop over Read (bars hidden): no reader bar, no player bar, no tab bar
+[46:37] PASS console console-no-page-errors: 0 lines
+[46:37] native lines ([nbar], goals slow, card times): 13 (native-lines.txt)
+[46:37] PASS budget start:first-screen: 3387 vs 3748
+[46:37] budget screen:cold-tab-goals: 137 (no baseline yet: this run sets it)
+[46:37] FAIL budget screen:cold-tab-learn: 22415 vs 80
+[46:37] PASS budget screen:cold-tab-ranks: 1 vs 80
+[46:37] FAIL budget screen:cold-tab-me: 122 vs 80
+[46:37] PASS budget screen:warm-tab-goals: 131 vs 154
+[46:37] PASS budget screen:warm-tab-learn: 1 vs 80
+[46:37] FAIL budget screen:warm-tab-ranks: 169 vs 80
+[46:37] PASS budget screen:warm-tab-me: 1 vs 80
+[46:37] done
