@@ -1,0 +1,23 @@
+[0:10] origin https://localhost
+[0:36] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:32] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:58] pop-up flags set to shown (week gifts today, season teaser)
+[1:58] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:37] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:42] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:42] PASS console console-no-page-errors: 0 lines
+[2:42] native lines ([nbar], goals slow, card times): 11 (native-lines.txt)
+[3:12] startprof: app set to light
+[3:21] startprof: lite mode on
+[3:28] scheme startprof 1 at attach (+2592 ms): {"forced":false,"mqDark":false,"mqLight":true,"html":"lite","body":"","sheets":4,"hash":"#/s/1/1","ready":"interactive"} (answered in 211 ms)
+[3:42] startprof 1: DevTools 2592 ms, 275 requests (7 slow/failed), ScriptDuration 1.495 s; top: 3638 ms  (program) :0:0 | 454 ms  appendChild :0:0 | 397 ms  (idle) :0:0
+[3:45] (reader bars hidden before the goals tab: page tap to show them)
+[4:06] startprof sp-1-goals: ui 5623 ms, show - ms
+[4:31] startprof sp-1-ranks: ui 7203 ms, show - ms
+[4:38] scheme startprof 2 at attach (+2209 ms): {"forced":false,"mqDark":false,"mqLight":true,"html":"lite","body":"","sheets":3,"hash":"","ready":"interactive"} (answered in 570 ms)
+[4:52] startprof 2: DevTools 2209 ms, 356 requests (33 slow/failed), ScriptDuration 1.597 s; top: 3281 ms  (program) :0:0 | 1169 ms  toDataURL :0:0 | 406 ms  appendChild :0:0
+[4:54] (reader bars hidden before the goals tab: page tap to show them)
+[5:12] startprof sp-2-goals: ui 1710 ms, show - ms
+[5:26] startprof sp-2-ranks: ui 1653 ms, show - ms
+[6:03] startprof: app set to dark
+[6:04] done
