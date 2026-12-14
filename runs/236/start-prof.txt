@@ -1,0 +1,93 @@
+mode: dark
+== start 1: DevTools up 2373 ms after launch, profile from 5797 ms for 10 s
+scheme at attach {"forced":false,"mqDark":true,"mqLight":false,"html":"","body":"","sheets":3,"hash":"","ready":"interactive"}
+perfLog [{"name":"Open app → mushaf page","ms":2052,"at":1797258671333},{"name":"Start → first screen (phone)","ms":3335,"at":1797258673272},{"name":"Slow start → first screen","ms":3335,"at":1797258673274}]
+metrics {"Nodes":2796,"LayoutDuration":0.831,"RecalcStyleDuration":0.909,"ScriptDuration":1.537,"TaskDuration":12.482,"JSHeapUsedSize":15868304}
+requests 349, slow/failed/unfinished 7:
+  1825 ms  https://localhost/assets/tslib.es6-CHdXbnTP.js
+  1731 ms  https://localhost/vendor/woff2/ttf-worker.js
+  1387 ms  https://localhost/assets/seasonCard-BdGk1Tai.js
+  1371 ms  https://localhost/assets/seasonCard-C7Unc-Qo.js
+  1365 ms  https://localhost/assets/season-DnzdAI7r.js
+  1369 ms  https://localhost/assets/season-BraoGTmv.js
+  1123 ms  https://localhost/assets/seasonCard-BZgKPXpS.css
+top self time:
+2811 ms  (program) :0:0
+709 ms  toBlob :0:0
+527 ms  toDataURL :0:0
+523 ms  appendChild :0:0
+327 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+309 ms  getBoundingClientRect :0:0
+295 ms  (idle) :0:0
+255 ms  (garbage collector) :0:0
+228 ms  getClientRects :0:0
+182 ms  (anon) tokens-ms7kHjMY.js:1:3584
+172 ms  on index-BSfLYLhA.js:2:24113
+160 ms  (anon) index-BSfLYLhA.js:2:22034
+150 ms  (anon) tokens-ms7kHjMY.js:1:5749
+139 ms  se nativeUi-WpMu8RFe.js:2:10333
+135 ms  setTransform :0:0
+117 ms  Vn index-BSfLYLhA.js:2:33684
+111 ms  (anon) :346:46
+111 ms  (anon) tokens-ms7kHjMY.js:1:7541
+107 ms  pe nativeUi-WpMu8RFe.js:2:12124
+95 ms  querySelectorAll :0:0
+93 ms  URL :0:0
+89 ms  elementFromPoint :0:0
+89 ms  r tokens-ms7kHjMY.js:1:6659
+85 ms  removeEventListener :0:0
+81 ms  (anon) :0:0
+69 ms  measureText :0:0
+67 ms  append :0:0
+65 ms  querySelector :0:0
+57 ms  (anon) mushaf-BvucIDUj.js:1:1441
+51 ms  E nativeUi-WpMu8RFe.js:2:3013
+
+== start 2: DevTools up 2806 ms after launch, profile from 7399 ms for 10 s
+scheme at attach {"forced":false,"mqDark":true,"mqLight":false,"html":"","body":"mushaf-mode","sheets":7,"hash":"#/s/1/1","ready":"interactive"}
+perfLog [{"name":"Open app → mushaf page","ms":1803,"at":1797258719805},{"name":"Start → first screen (phone)","ms":3147,"at":1797258724087},{"name":"Slow start → first screen","ms":3147,"at":1797258724088}]
+metrics {"Nodes":2141,"LayoutDuration":0.65,"RecalcStyleDuration":0.71,"ScriptDuration":1.886,"TaskDuration":12.055,"JSHeapUsedSize":14966244}
+requests 304, slow/failed/unfinished 12:
+  1685 ms  https://localhost/vendor/woff2/ttf-worker.js
+  1700 ms  https://localhost/assets/devotedBoot-yoqAXkH-.js
+  1683 ms  https://localhost/assets/offers-C850sOqP.js
+  1687 ms  https://localhost/assets/pageMemory-CnZnbdu-.js
+  1694 ms  https://localhost/assets/shop-D5H_ouMi.js
+  1704 ms  https://localhost/assets/limited-DHooaZJv.js
+  1704 ms  https://localhost/assets/fireDays-CxI-T20A.js
+  1462 ms  https://localhost/icon.svg
+  1500 ms  https://localhost/assets/dist-3ZEnw3b0.js
+  1490 ms  https://localhost/assets/tslib.es6-CHdXbnTP.js
+  1266 ms  https://localhost/data/en-sahih.json?v=8005052fc159
+  1376 ms  https://localhost/fonts/UthmanicHafs.woff2
+top self time:
+3054 ms  (program) :0:0
+824 ms  toDataURL :0:0
+596 ms  appendChild :0:0
+377 ms  (idle) :0:0
+359 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+332 ms  toBlob :0:0
+312 ms  getBoundingClientRect :0:0
+234 ms  (anon) tokens-ms7kHjMY.js:1:3584
+218 ms  getClientRects :0:0
+139 ms  (anon) index-BSfLYLhA.js:2:22034
+137 ms  pe nativeUi-WpMu8RFe.js:2:12124
+113 ms  querySelectorAll :0:0
+113 ms  (garbage collector) :0:0
+103 ms  on index-BSfLYLhA.js:2:24113
+103 ms  (anon) tokens-ms7kHjMY.js:1:5749
+101 ms  (anon) tokens-ms7kHjMY.js:1:7541
+99 ms  (anon) :346:46
+95 ms  elementFromPoint :0:0
+89 ms  r tokens-ms7kHjMY.js:1:6659
+87 ms  se nativeUi-WpMu8RFe.js:2:10333
+87 ms  (anon) :0:0
+81 ms  URL :0:0
+68 ms  Xt index-BSfLYLhA.js:2:21456
+66 ms  fetch :0:0
+64 ms  querySelector :0:0
+64 ms  append :0:0
+62 ms  measureText :0:0
+52 ms  replaceChildren :0:0
+50 ms  (anon) :322:48
+50 ms  A shellBar-CtOCpWDx.js:1:1250
