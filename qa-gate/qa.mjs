@@ -1537,7 +1537,22 @@ if ((ONLY.includes('lightmode') || ONLY.includes('lightmain')) && !over()) { pha
     await attach(rate); await run(HOOK); await sleep(1500);
     const h1 = await run('location.hash'); check(`lm-switch-to-${m}-same-place`, h1 === h0, `${m}: ${h0} -> ${h1}`);
   };
+  // Cold start timed in each mode (14 Dec: light's first screen looked slower): force-stop, launch, recorded strip.
+  const coldStart = async (m) => {
+    for (const k of [1, 2]) {
+      cur = `lm-${m}-cold-start-${k}`; shq(`adb shell am force-stop ${PKG}`); await sleep(3000);
+      const r = recStart(cur); await sleep(1600);
+      shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+      const t0 = Date.now(); await attach(rate); const att = Date.now() - t0; await run(HOOK);
+      await sleep(7000); unblock(); await recStop(r); shot(cur);
+      const first = await run(`(() => { try { const l = JSON.parse(localStorage.getItem('perfLog') || '[]').filter((e) => /first screen/i.test(e.name) && e.at >= performance.timeOrigin - 2000); return l.length ? l[l.length - 1].ms : 0; } catch { return 0; } })()`);
+      const disp = (/Displayed [^ ]*ayahstudio[^ ]*: \+(?:(\d+)s)?(\d+)ms/.exec(shq('adb logcat -d -v brief ActivityTaskManager:I *:S | grep Displayed | tail -1')) || []);
+      const dms = disp.length ? (Number(disp[1] || 0) * 1000 + Number(disp[2])) : 0;
+      log(`${cur}: first screen ${first || '-'} ms (app's own clock), first frame ${dms || '-'} ms (Android Displayed), CDP attach ${att} ms`);
+    }
+  };
   const sweep = async (m) => {
+    if (mainOnly) await coldStart(m);
     await start(rate, 6000); await run(HOOK);
     await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups(`lm-${m}-clear`);
     look(m, 'cold-start');
