@@ -1,0 +1,44 @@
+[0:21] origin https://localhost
+[0:46] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:49] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:31] pop-up flags set to shown (week gifts today, season teaser)
+[2:32] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:54] cold-start-1: first screen 4809 ms (app's own clock), first frame 2496 ms (Android Displayed), CDP attach 3146 ms
+[3:16] cold-start-2: first screen 6375 ms (app's own clock), first frame 3106 ms (Android Displayed), CDP attach 3823 ms
+[3:19] (reader bars hidden before the goals tab: page tap to show them)
+[3:50] cold cold-tab-goals: ui 5572 ms, show 4120 ms
+[4:42] cold cold-tab-learn: ui 23920 ms, show - ms
+[6:23] cold cold-tab-ranks: ui - ms, show 13228 ms
+[6:54] !! cold-tab-me: the me tap landed on #/ranks: tab bar probe
+[7:06] cold cold-tab-me: ui 16183 ms, show - ms
+[7:33] cold cold-tab-read: ui - ms, show 4720 ms
+[7:35] (reader bars hidden before the goals tab: page tap to show them)
+[7:47] cold warm-tab-goals: ui 1700 ms, show 187 ms
+[8:00] cold warm-tab-learn: ui 2523 ms, show 1 ms
+[8:15] cold warm-tab-ranks: ui 2317 ms, show 7 ms
+[8:29] cold warm-tab-me: ui 3027 ms, show 1 ms
+[8:46] cold warm-tab-read: ui - ms, show 1237 ms
+[8:49] (reader bars hidden before the ranks tab: page tap to show them)
+[9:01] ranks ranks-open: ui 1441 ms, show 107 ms
+[12:04] ?? ranks ranks-tab-friends: none of ["Friends"] on screen (ocr/ranks-tab-friends.txt)
+[15:09] ?? ranks ranks-tab-global: none of ["Global","World","All"] on screen (ocr/ranks-tab-global.txt)
+[18:13] ?? ranks ranks-tab-boards: none of ["Boards","Groups","Circles"] on screen (ocr/ranks-tab-boards.txt)
+[21:18] ?? ranks ranks-tab-league: none of ["League","Week","Weekly"] on screen (ocr/ranks-tab-league.txt)
+[24:25] ?? ranks ranks-own-row: none of ["Amina"] on screen (ocr/ranks-own-row.txt)
+[24:55] ranks ranks-own-back: ui - ms, show 1445 ms
+[24:59] (reader bars hidden before the me tab: page tap to show them)
+[25:21] me me-open: ui 3377 ms, show 1 ms
+[35:21] ?? me me-room: none of ["Room","room"] after scrolling
+[35:33] ?? me me-wardrobe: none of ["Wardrobe","wardrobe","Outfits"] after scrolling
+[35:40] lesson: 4 path tips still up after the taps; rig marks them seen
+[35:43] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[35:44] PASS console console-no-page-errors: 0 lines
+[35:44] native lines ([nbar], goals slow, card times): 21 (native-lines.txt)
+[35:44] FAIL budget start:first-screen: 6375 vs 3748
+[35:44] budget screen:cold-tab-goals: 4120 (no baseline yet: this run sets it)
+[35:44] FAIL budget screen:cold-tab-ranks: 13228 vs 80
+[35:44] PASS budget screen:warm-tab-goals: 187 vs 154
+[35:44] PASS budget screen:warm-tab-learn: 1 vs 80
+[35:44] PASS budget screen:warm-tab-ranks: 7 vs 80
+[35:44] PASS budget screen:warm-tab-me: 1 vs 80
+[35:45] done
