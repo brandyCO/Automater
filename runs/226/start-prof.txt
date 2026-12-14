@@ -1,0 +1,119 @@
+== start 1: DevTools up 3206 ms after launch, profile from 7544 ms for 10 s
+perfLog [{"name":"Open app → mushaf page","ms":2255,"at":1797250919647},{"name":"Start → first screen (phone)","ms":3937,"at":1797250924213},{"name":"Slow start → first screen","ms":3937,"at":1797250924215}]
+metrics {"Nodes":2758,"LayoutDuration":0.696,"RecalcStyleDuration":0.98,"ScriptDuration":1.88,"TaskDuration":13.642,"JSHeapUsedSize":11446076}
+requests 282, slow/failed/unfinished 16:
+  2008 ms  https://localhost/vendor/woff2/ttf-worker.js
+  1017 ms  https://localhost/assets/seasonCard-BrDkVxHC.js
+  1019 ms  https://localhost/assets/season-DnzdAI7r.js
+  1015 ms  https://localhost/assets/season-GCT0hGUQ.js
+  1015 ms  https://localhost/assets/speedBudget-BXhA1n0l.js
+  1017 ms  https://localhost/assets/claims-C9i9zbCU.js
+  1020 ms  https://localhost/assets/claims-CDW5I0W5.js
+  1021 ms  https://localhost/assets/goals-Di5Nz8VW.js
+  1021 ms  https://localhost/assets/adhkar-Bv7CztO5.js
+  1183 ms  https://localhost/assets/fireDays-CxI-T20A.js
+  1184 ms  https://localhost/data/mushaf.json?v=b08849407c48
+  UNFINISHED  https://localhost/assets/devotedTag-BzZm3jaa.js
+  UNFINISHED  https://localhost/assets/devotedTag-BjJRiWyn.js
+  UNFINISHED  https://localhost/assets/dialogs-Bcv8-4Y3.js
+  UNFINISHED  https://localhost/assets/overlay-VD-CqmFg.js
+  UNFINISHED  https://localhost/assets/devoted-BIeTlOSN.js
+top self time:
+3048 ms  (program) :0:0
+692 ms  toDataURL :0:0
+642 ms  appendChild :0:0
+430 ms  (idle) :0:0
+353 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+329 ms  getBoundingClientRect :0:0
+325 ms  (anon) tokens-ms7kHjMY.js:1:3584
+230 ms  (garbage collector) :0:0
+220 ms  getClientRects :0:0
+203 ms  re nativeUi-BfH-ifF8.js:2:10566
+171 ms  (anon) tokens-ms7kHjMY.js:1:5749
+160 ms  K nativeUi-BfH-ifF8.js:2:8778
+143 ms  (anon) :346:46
+135 ms  r tokens-ms7kHjMY.js:1:6659
+129 ms  querySelectorAll :0:0
+125 ms  (anon) tokens-ms7kHjMY.js:1:7541
+124 ms  append :0:0
+89 ms  (anon) mushaf-C_qXEec3.js:1:1441
+87 ms  querySelector :0:0
+86 ms  URL :0:0
+78 ms  measureText :0:0
+78 ms  resolve :0:0
+68 ms  replaceChildren :0:0
+68 ms  removeEventListener :0:0
+57 ms  (anon) :322:48
+55 ms  fetch :0:0
+51 ms  elementFromPoint :0:0
+48 ms  b nativeUi-BfH-ifF8.js:2:1562
+46 ms  A shellBar-BXDA8Eh8.js:1:1250
+44 ms  postToNative :844:32
+
+== start 2: DevTools up 2433 ms after launch, profile from 6722 ms for 10 s
+perfLog [{"name":"Open app → mushaf page","ms":2155,"at":1797250968888},{"name":"Start → first screen (phone)","ms":3910,"at":1797250974154},{"name":"Slow start → first screen","ms":3910,"at":1797250974154}]
+metrics {"Nodes":2599,"LayoutDuration":0.886,"RecalcStyleDuration":0.955,"ScriptDuration":1.771,"TaskDuration":13.157,"JSHeapUsedSize":14578000}
+requests 260, slow/failed/unfinished 32:
+  1018 ms  https://localhost/assets/shellBar-BXDA8Eh8.js
+  1016 ms  https://localhost/assets/readerBars-CrxOrTc7.js
+  1017 ms  https://localhost/assets/readerBars-pn_w0wM6.js
+  1841 ms  https://localhost/assets/adhkar-Bv7CztO5.js
+  1584 ms  https://localhost/assets/devotedBoot-BSzmPn8C.js
+  1559 ms  https://localhost/assets/offers-DMfyArkj.js
+  1554 ms  https://localhost/assets/pageMemory-CnZnbdu-.js
+  1539 ms  https://localhost/assets/shop-DwR3yJRP.js
+  1537 ms  https://localhost/assets/limited-DjDZ_0ws.js
+  2120 ms  https://localhost/assets/fireDays-CxI-T20A.js
+  2107 ms  https://localhost/assets/speedBudget-BXhA1n0l.js
+  1482 ms  https://localhost/vendor/woff2/ttf-worker.js
+  1286 ms  https://localhost/icon.svg
+  1280 ms  https://localhost/assets/dist-3ZEnw3b0.js
+  1280 ms  https://localhost/assets/tslib.es6-CHdXbnTP.js
+  1035 ms  https://localhost/assets/deco-ZZ4PpqTM.js
+  1150 ms  https://localhost/assets/frames-BzulIlTI.js
+  1053 ms  https://localhost/icon.svg
+  UNFINISHED  https://localhost/assets/screenNative-KqhXD8oW.js
+  UNFINISHED  https://localhost/assets/domPicture-CWocsQ-U.js
+  UNFINISHED  https://localhost/assets/lampPill-CXBNJQVf.js
+  UNFINISHED  https://localhost/assets/goals-D3Bk4EUg.js
+  UNFINISHED  https://localhost/assets/goals-BTaXYUxL.js
+  UNFINISHED  https://localhost/assets/goalActions-Ds8evVpN.js
+  UNFINISHED  https://localhost/assets/questParts-Bt1afJ-C.js
+  UNFINISHED  https://localhost/assets/friends-CSmgrc0b.js
+  UNFINISHED  https://localhost/assets/friends-B0SO0qQN.js
+  UNFINISHED  https://localhost/assets/powerUp-B15JtqWN.js
+  UNFINISHED  https://localhost/assets/powerUp-BVO2dqTU.css
+  UNFINISHED  https://localhost/assets/friends-DQxzIKx-.css
+  UNFINISHED  https://localhost/assets/news-BKIfMOD1.css
+  UNFINISHED  https://localhost/assets/friends-YoM8pQYQ.css
+top self time:
+2715 ms  (program) :0:0
+892 ms  toDataURL :0:0
+515 ms  appendChild :0:0
+421 ms  toBlob :0:0
+401 ms  getBoundingClientRect :0:0
+362 ms  (anon) index-B8Y-UBqv.js:2:22000
+305 ms  (idle) :0:0
+267 ms  getClientRects :0:0
+256 ms  (anon) tokens-ms7kHjMY.js:1:3584
+239 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+169 ms  Zt index-B8Y-UBqv.js:2:21422
+167 ms  on index-B8Y-UBqv.js:2:24076
+160 ms  K nativeUi-BfH-ifF8.js:2:8778
+153 ms  (anon) tokens-ms7kHjMY.js:1:5749
+153 ms  (garbage collector) :0:0
+127 ms  r tokens-ms7kHjMY.js:1:6659
+125 ms  re nativeUi-BfH-ifF8.js:2:10566
+123 ms  (anon) tokens-ms7kHjMY.js:1:7541
+118 ms  (anon) :346:46
+116 ms  setTransform :0:0
+96 ms  querySelectorAll :0:0
+88 ms  append :0:0
+85 ms  elementFromPoint :0:0
+79 ms  (anon) mushaf-C_qXEec3.js:1:1441
+77 ms  measureText :0:0
+68 ms  URL :0:0
+57 ms  replaceChildren :0:0
+57 ms  fetch :0:0
+55 ms  Qt index-B8Y-UBqv.js:2:22295
+53 ms  (anon) :322:48
