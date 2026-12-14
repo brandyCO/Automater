@@ -182,6 +182,8 @@ const tab = (t) => {
 let probes = 0;
 // Which nav.tabbar the shell bar can follow (frame thread 14 Dec: the bar went missing on Goals in light, run 232).
 const BARS = `JSON.stringify({ hash: location.hash, body: String(document.body && document.body.className), bars: [...document.querySelectorAll('nav.tabbar')].map((b) => { const sc = b.closest('.screen'); return { cls: String(b.className), screen: sc ? String(sc.className) : null, rects: b.getClientRects().length }; }) })`;
+// The phone bar's own view of itself (frame thread 14 Dec: drawn in the wrong place?).
+const BARCHECK = `(async () => { let bc = null; try { bc = await window.Capacitor.Plugins.Stage.barCheck({}); } catch (e) { bc = 'error ' + String(e && e.message || e); } return JSON.stringify({ barCheck: bc, innerHeight, dpr: devicePixelRatio }); })()`;
 // Light start (frame thread 14 Dec): is the page's colour scheme forced (style sheets rewritten with (min|max)-width: 0px rules)?
 const SCHEME = `(() => { let forced = null; try { forced = [...document.styleSheets].some((s) => { try { return [...s.cssRules].some((r) => r.media && /(min|max)-width: 0px/.test(r.media.mediaText)); } catch { return false; } }); } catch { /* */ } return JSON.stringify({ forced, mqDark: matchMedia('(prefers-color-scheme: dark)').matches, mqLight: matchMedia('(prefers-color-scheme: light)').matches, html: String(document.documentElement.className).slice(0, 120), body: String((document.body && document.body.className) || '').slice(0, 160), sheets: document.styleSheets.length, hash: location.hash, ready: document.readyState }); })()`;
 async function schemeProbe(label) {
@@ -192,7 +194,7 @@ async function barProbe(name) {
   if (probes >= 6) return; probes++;
   const top = shq('adb shell dumpsys activity top | head -c 300000');
   const pg = await run(`(() => { const d = document, nav = d.querySelector('nav.tabbar'); const pts = [42, 111, 180, 249, 318].map((x) => { const e = d.elementFromPoint(x, 702); return e ? e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\\s+/).slice(0, 3).join('.') : '') : null; }); return JSON.stringify({ hash: location.hash, html: d.documentElement.className, dialogs: [...d.querySelectorAll('dialog[open]')].map((x) => String(x.id || x.className || 'dialog').slice(0, 60)), nav: nav ? nav.className : null, at702: pts, w: innerWidth, h: innerHeight, cel: d.querySelectorAll('.cel').length, body: d.body ? String(d.body.className) : null, bars: [...d.querySelectorAll('nav.tabbar')].map((b) => { const sc = b.closest('.screen'); return { cls: String(b.className), screen: sc ? String(sc.className) : null, rects: b.getClientRects().length }; }) }); })()`);
-  const nb = shq('adb logcat -d -v time | grep -F "[nbar]" | tail -8');
+  const nb = shq('adb logcat -d -v time | grep -F "[nbar]" | tail -8') + `\nBARCHECK ${await run(BARCHECK)}`;
   shot(`probe-${name}`);
   fs.appendFileSync(`${OUT}/bar-probe.txt`, `===== ${name} [at ${Math.round((Date.now() - T_START) / 1000)} s]\nPAGE ${pg}\nNBAR (last 8)\n${nb}\nACTIVITY TOP\n${top}\n\n`);
   steps.push({ name: `${name}-landed`, phase, kind: 'check', ok: false, note: `tab tap landed elsewhere; page ${String(pg).slice(0, 200)} (bar-probe.txt, shots/probe-${name}.jpg)` }); save();
@@ -1583,7 +1585,7 @@ if ((ONLY.includes('lightmode') || ONLY.includes('lightmain')) && !over()) { pha
     await start(rate, 6000); await run(HOOK);
     await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups(`lm-${m}-clear`);
     look(m, 'cold-start');
-    for (const t of ['goals', 'learn', 'ranks', 'me', 'read']) { await step(`lm-${m}-cold-${t}`, 'tap', tab(t), { wait: 2500 }); look(m, `cold-${t}`); if (mainOnly) log(`bars lm-${m}-cold-${t}: ${await run(BARS)}`); }
+    for (const t of ['goals', 'learn', 'ranks', 'me', 'read']) { await step(`lm-${m}-cold-${t}`, 'tap', tab(t), { wait: 2500 }); look(m, `cold-${t}`); if (mainOnly) log(`bars lm-${m}-cold-${t}: ${await run(BARS)} ${await run(BARCHECK)}`); }
     for (const t of ['goals', 'learn', 'ranks', 'me', 'read']) { await step(`lm-${m}-warm-${t}`, 'tap', tab(t), { wait: 1500 }); if (mainOnly) look(m, `warm-${t}`); }
     if (mainOnly) return;
     for (const [k, h] of [['news', '#/news'], ['mail', '#/notifications'], ['settings', '#/me/settings'], ['streak', '#/me/streak'], ['wardrobe', '#/me/wardrobe'], ['room', '#/me/room'], ['devoted', '#/me/devoted'], ['hadith', '#/hadith'], ['courses', '#/learn/courses'], ['lesson', '#/learn/c/arbain/a1/1'], ['reader', '#/s/2']]) {
