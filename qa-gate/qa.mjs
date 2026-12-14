@@ -1765,6 +1765,42 @@ if (ONLY.includes('goalsprof') && !over()) {
   fs.writeFileSync(`${OUT}/goals-prof.txt`, sum.join('\n'));
   await send('Profiler.disable');
 }
+// Start-up profile (named only; 14 Dec: cold start looked 2x slower on 5e51c72b): launch, attach as soon as DevTools is
+// up, then a 1 ms CPU profile + every network request for 10 s, twice. Writes start-N.cpuprofile, start-prof.txt (top
+// self time, metrics, requests slower than 1 s or failed); [kit]/[nbar] lines stay in native-lines.txt.
+if (ONLY.includes('startprof') && !over()) { phase = 'startprof';
+  const sum = [];
+  for (const i of [1, 2]) {
+    shq(`adb shell am force-stop ${PKG}`); await sleep(4000);
+    const t0 = Date.now(); shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+    await attach(rate); const ta = Date.now() - t0;
+    const reqs = new Map(), prev = ws.onmessage;
+    ws.onmessage = (m) => { try { const d = JSON.parse(m.data); const p = d.params ?? {};
+      if (d.method === 'Network.requestWillBeSent') reqs.set(p.requestId, { url: p.request.url, t: p.timestamp });
+      else if (d.method === 'Network.loadingFinished' && reqs.has(p.requestId)) reqs.get(p.requestId).ms = Math.round((p.timestamp - reqs.get(p.requestId).t) * 1000);
+      else if (d.method === 'Network.loadingFailed' && reqs.has(p.requestId)) Object.assign(reqs.get(p.requestId), { ms: Math.round((p.timestamp - reqs.get(p.requestId).t) * 1000), failed: p.errorText }); } catch { /* */ } prev(m); };
+    await send('Network.enable'); await send('Performance.enable'); await send('Profiler.enable'); await send('Profiler.setSamplingInterval', { interval: 1000 }); await send('Profiler.start');
+    const tp = Date.now() - t0; await sleep(10000);
+    const pr = (await send('Profiler.stop')).result?.profile;
+    const m = (await send('Performance.getMetrics')).result?.metrics ?? []; const met = {}; for (const x of m) if (/TaskDuration|ScriptDuration|LayoutDuration|RecalcStyleDuration|JSHeapUsedSize|Nodes/.test(x.name)) met[x.name] = Math.round(x.value * 1000) / 1000;
+    const first = await run(`(JSON.parse(localStorage.getItem('perfLog') || '[]').slice(-3))`);
+    let top = [];
+    if (pr) {
+      fs.writeFileSync(`${OUT}/start-${i}.cpuprofile`, JSON.stringify(pr));
+      const dt = pr.samples?.length ? (pr.endTime - pr.startTime) / pr.samples.length / 1000 : 1, agg = new Map();
+      for (const n of pr.nodes) { const c = n.callFrame, k = `${c.functionName || '(anon)'} ${String(c.url).split('/').pop()}:${c.lineNumber + 1}:${c.columnNumber + 1}`; agg.set(k, (agg.get(k) ?? 0) + (n.hitCount ?? 0) * dt); }
+      top = [...agg].sort((a, b) => b[1] - a[1]).slice(0, 30).map(([k, v]) => `${Math.round(v)} ms  ${k}`);
+    }
+    const all = [...reqs.values()], slow = all.filter((r) => r.failed || r.ms == null || r.ms > 1000);
+    ws.onmessage = prev; await send('Network.disable');
+    sum.push(`== start ${i}: DevTools up ${ta} ms after launch, profile from ${tp} ms for 10 s\nperfLog ${JSON.stringify(first)}\nmetrics ${JSON.stringify(met)}\nrequests ${all.length}, slow/failed/unfinished ${slow.length}:\n${slow.map((r) => `  ${r.failed ? 'FAILED ' + r.failed : r.ms == null ? 'UNFINISHED' : r.ms + ' ms'}  ${r.url.slice(0, 160)}`).join('\n')}\ntop self time:\n${top.join('\n')}\n`);
+    log(`startprof ${i}: DevTools ${ta} ms, ${all.length} requests (${slow.length} slow/failed), ScriptDuration ${met.ScriptDuration} s; top: ${top.slice(0, 3).join(' | ')}`);
+    await step(`sp-${i}-goals`, 'tap', tab('goals'), { wait: 3000 });
+    await step(`sp-${i}-ranks`, 'tap', tab('ranks'), { wait: 3000 });
+  }
+  fs.writeFileSync(`${OUT}/start-prof.txt`, sum.join('\n'));
+  await send('Profiler.disable');
+}
 // 10b. The phone's text size at 130% (12 Dec batch: kit text follows it): Goals, Learn, a lesson, Me, the Read bars.
 phase = 'fontscale';
 if (ONLY.includes(phase) && !over()) {
