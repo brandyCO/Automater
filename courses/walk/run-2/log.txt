@@ -1,0 +1,65 @@
+[76s] scrcpy failed, screenrecord instead: Could not create renderer: Couldn't find matching render driver
+ERROR: Recording failed to out/raw-1-path.mkv
+WARN: Killing the server...
+scrcpy 3.3.4 <https://github.com/Genymobile/scrcpy>
+INFO: Using ANDROID_SERIAL: emulator-5554
+INFO: ADB device found:
+INFO:     --> (tcpip)  emulator-5554                   device  sdk_gphone64_x86_64
+INFO: Recording started to matroska file: out/raw-1-path.mkv
+
+[101s] clip 1-path: video,17.067089
+[103s] scrcpy failed, screenrecord instead: derer: Couldn't find matching render driver
+ERROR: Recording failed to out/raw-2-hadith1-lesson.mkv
+WARN: Killing the server...
+scrcpy 3.3.4 <https://github.com/Genymobile/scrcpy>
+INFO: Using ANDROID_SERIAL: emulator-5554
+INFO: ADB device found:
+INFO:     --> (tcpip)  emulator-5554                   device  sdk_gphone64_x86_64
+INFO: Recording started to matroska file: out/raw-2-hadith1-lesson.mkv
+
+[186s] #/learn/c/arbain/h1/0: 29 steps
+[186s] back at #/learn
+[198s] clip 2-hadith1-lesson: video,88.526967
+[200s] scrcpy failed, screenrecord instead:  renderer: Couldn't find matching render driver
+ERROR: Recording failed to out/raw-3-hadith2-chat.mkv
+WARN: Killing the server...
+scrcpy 3.3.4 <https://github.com/Genymobile/scrcpy>
+INFO: Using ANDROID_SERIAL: emulator-5554
+INFO: ADB device found:
+INFO:     --> (tcpip)  emulator-5554                   device  sdk_gphone64_x86_64
+INFO: Recording started to matroska file: out/raw-3-hadith2-chat.mkv
+
+[278s] #/learn/c/arbain/h2/0: 26 steps
+[278s] back at #/learn
+[290s] clip 3-hadith2-chat: video,83.395161
+[292s] scrcpy failed, screenrecord instead: derer: Couldn't find matching render driver
+ERROR: Recording failed to out/raw-4-hadith3-lesson.mkv
+WARN: Killing the server...
+scrcpy 3.3.4 <https://github.com/Genymobile/scrcpy>
+INFO: Using ANDROID_SERIAL: emulator-5554
+INFO: ADB device found:
+INFO:     --> (tcpip)  emulator-5554                   device  sdk_gphone64_x86_64
+INFO: Recording started to matroska file: out/raw-4-hadith3-lesson.mkv
+
+[366s] #/learn/c/arbain/h3/0: 25 steps
+[366s] back at #/learn
+[377s] clip 4-hadith3-lesson: video,78.849000
+[380s] scrcpy failed, screenrecord instead: Recording failed to out/raw-5-boss-card-win.mkv
+[server] WARN: Could not get initial audio timestamp
+WARN: Killing the server...
+scrcpy 3.3.4 <https://github.com/Genymobile/scrcpy>
+INFO: Using ANDROID_SERIAL: emulator-5554
+INFO: ADB device found:
+INFO:     --> (tcpip)  emulator-5554                   device  sdk_gphone64_x86_64
+INFO: Recording started to matroska file: out/raw-5-boss-card-win.mkv
+
+[479s] #/learn/c/arbain/h1/28: 64 steps
+[512s] back at #/learn
+[525s] clip 5-boss-card-win: video,136.051166
+[545s] #/learn/c/arbain/h3/1: 20 steps
+[546s] speed 6x: {"frames":356,"p50":17,"p95":183,"worst":433,"longTasks":3,"longest":495}
+[546s] back at #/learn
+[570s] #/learn/c/arbain/h3/1: 20 steps
+[571s] speed 12x: {"frames":971,"p50":17,"p95":150,"worst":417,"longTasks":14,"longest":153}
+[571s] back at #/learn
+[576s] done
