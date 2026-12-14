@@ -1518,7 +1518,9 @@ if (ONLY.includes(phase)) {
 // main tab cold + warm, sub-screens, sheets and moments: first in dark, then in light, same order. Per screen: OCR words
 // (fewer in light = hard-to-read text) and brightness (still dark in light = a screen that ignores the mode); both switches
 // recorded (strips sheets/lm-switch-*.jpg); moments carry fps. Pairs side by side in shots/lm-pairs-N.jpg, table lightmode.txt.
-if (ONLY.includes('lightmode') && !over()) { phase = 'lightmode';
+if ((ONLY.includes('lightmode') || ONLY.includes('lightmain')) && !over()) { phase = ONLY.includes('lightmode') ? 'lightmode' : 'lightmain';
+  // lightmain (Marwan 14 Dec: "start by a batch of a couple of screens, start with main"): the 5 main tabs only, cold + warm.
+  const mainOnly = phase === 'lightmain';
   const words = {}, order = [];
   const look = (m, k) => { const n = ocr(`lm-${m}-${k}`).length; if (!words[k]) { words[k] = { k }; order.push(k); } words[k][m] = n; };
   const appearance = async (m) => {
@@ -1532,7 +1534,8 @@ if (ONLY.includes('lightmode') && !over()) { phase = 'lightmode';
     await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups(`lm-${m}-clear`);
     look(m, 'cold-start');
     for (const t of ['goals', 'learn', 'ranks', 'me', 'read']) { await step(`lm-${m}-cold-${t}`, 'tap', tab(t), { wait: 2500 }); look(m, `cold-${t}`); }
-    for (const t of ['goals', 'learn', 'ranks', 'me']) { await step(`lm-${m}-warm-${t}`, 'tap', tab(t), { wait: 1500 }); }
+    for (const t of ['goals', 'learn', 'ranks', 'me', 'read']) { await step(`lm-${m}-warm-${t}`, 'tap', tab(t), { wait: 1500 }); if (mainOnly) look(m, `warm-${t}`); }
+    if (mainOnly) return;
     for (const [k, h] of [['news', '#/news'], ['mail', '#/notifications'], ['settings', '#/me/settings'], ['streak', '#/me/streak'], ['wardrobe', '#/me/wardrobe'], ['room', '#/me/room'], ['devoted', '#/me/devoted'], ['hadith', '#/hadith'], ['courses', '#/learn/courses'], ['lesson', '#/learn/c/arbain/a1/1'], ['reader', '#/s/2']]) {
       if (over()) break;
       await step(`lm-${m}-${k}`, 'route', route(h), { wait: 3000 }); look(m, k);
@@ -1624,7 +1627,7 @@ if (ONLY.includes('devoted') && !over()) { phase = 'devoted';
 
 // R8 (13 Dec, run 165, Sentry AYAH-STUDIO-18, fixed #424): the voice-support probe (Speech.available, asked once per
 // launch when a lesson opens) must never close the app. Android 13 now skips the probe; QA_API=34 walks the real probe.
-if ((ONLY.includes('recog') || ONLY.includes('regress')) && !over()) { phase = 'recog';
+if ((ONLY.includes('recog') || ONLY.includes('regress')) && !over()) { phase = ONLY.includes('recog') ? 'recog' : 'regress'; // step/check run only for a named phase (run 189 skipped R8)
   const fatals = () => shq(`adb logcat -d -s AndroidRuntime:E | grep -E "FATAL EXCEPTION|checkRecognitionSupport"`).split('\n').filter(Boolean);
   for (const i of [1, 2]) {
     const f0 = fatals().length;
