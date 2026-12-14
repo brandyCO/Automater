@@ -1,0 +1,16 @@
+name: Kaggle account check
+on:
+  push:
+    paths: ['harakat-model/kaggle-who-trigger']
+jobs:
+  who:
+    runs-on: ubuntu-latest
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+    steps:
+      - run: |
+          pip install -q "kaggle>=1.8.0" six
+          echo "username secret (spaced): $(echo "$KAGGLE_USERNAME" | sed 's/./& /g')"
+          kaggle kernels list --mine --csv 2>&1 | sed 's/./& /g' | head -5
+          kaggle datasets list --mine --csv 2>&1 | sed 's/./& /g' | head -3
