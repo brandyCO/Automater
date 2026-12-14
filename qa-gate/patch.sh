@@ -10,6 +10,9 @@ sed -i "1i import './qaFake';" "$APP/src/main.ts"
 
 # The running lesson, so the gate can answer right on purpose (window.__qaRun: cards, at; a choice card's opts/right).
 [ -f "$APP/src/ui/courseRun.ts" ] && sed -i 's/^\(  constructor(readonly p: Prep, private readonly changed.*{\)$/\1 (window as any).__qaRun = this;/' "$APP/src/ui/courseRun.ts"
+# Recite mode (mushaf thread 14 Dec): the emulator has no Arabic recogniser, so with reciteTest = 1 the test copy counts
+# the phone as able to listen (the words come from __reciteSay).
+[ -f "$APP/src/ui/follow.ts" ] && sed -i "s/^export function followSupported(): Promise<boolean> {$/&\n  try { if (localStorage.getItem('reciteTest') === '1') return Promise.resolve(true); } catch { \/* blocked *\/ }/" "$APP/src/ui/follow.ts"
 cat >> "$APP/src/appCheck.ts" <<'TS'
 
 // —— QA gate hooks (qa-gate/patch.sh) ——

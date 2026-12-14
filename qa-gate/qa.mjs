@@ -134,7 +134,7 @@ async function step(name, kind, act, o = {}) {
   const r = recStart(name);
   await sleep(1600);
   // Moments: frames the app drew while it played (dumpsys gfxinfo), for the fps budget (12 Dec).
-  const gfx = (/moment|chest|harvest|medal|streak|^pu-|powerup/i.test(name) && !/close|continue|clear|open|goals|back|reopen|before/i.test(name)) || (phase === 'lesson' && /green-button|-check$/.test(name));
+  const gfx = o.gfx || (/moment|chest|harvest|medal|streak|^pu-|powerup/i.test(name) && !/close|continue|clear|open|goals|back|reopen|before/i.test(name)) || (phase === 'lesson' && /green-button|-check$/.test(name));
   if (gfx) shq(`adb shell dumpsys gfxinfo ${PKG} reset`);
   const tg = Date.now();
   // A tab's own preparation (the page tap that brings the bars up, and its wait) happens before the clock starts.
@@ -157,14 +157,14 @@ async function step(name, kind, act, o = {}) {
   if (gfx) {
     const g = shq(`adb shell dumpsys gfxinfo ${PKG}`), num = (re) => Number((re.exec(g) || [])[1] ?? NaN);
     const fr = num(/Total frames rendered: (\d+)/), sec = (Date.now() - tg) / 1000;
-    if (fr > 0) fx = { frames: fr, fps: Math.round((fr / sec) * 10) / 10, jankPct: num(/Janky frames: \d+ \(([\d.]+)%\)/), p50: num(/50th percentile: (\d+)ms/), p90: num(/90th percentile: (\d+)ms/) };
+    if (fr > 0) fx = { frames: fr, fps: Math.round((fr / sec) * 10) / 10, jankPct: num(/Janky frames: \d+ \(([\d.]+)%\)/), p50: num(/50th percentile: (\d+)ms/), p90: num(/90th percentile: (\d+)ms/), p99: num(/99th percentile: (\d+)ms/), over50: [...(/HISTOGRAM:([^\n]*)/.exec(g) || ['', ''])[1].matchAll(/(\d+)ms=(\d+)/g)].reduce((t, h) => t + (+h[1] >= 50 ? +h[2] : 0), 0) };
   }
   await recStop(r);
   if (o.shot !== false) shot(name);
   const ok = await checkAlive(name);
   steps.push({ name, phase, kind, rate, ...info, uiMs: ui, showMs: show, alive: ok, ...fx });
   save();
-  log(`${phase} ${name}: ui ${ui || '-'} ms, show ${show || '-'} ms${fx.fps ? `, ${fx.fps} fps (${fx.frames} frames, jank ${fx.jankPct}%)` : ''}${ok ? '' : ' CRASH'}`);
+  log(`${phase} ${name}: ui ${ui || '-'} ms, show ${show || '-'} ms${fx.fps ? `, ${fx.fps} fps (${fx.frames} frames, jank ${fx.jankPct}%, p90 ${fx.p90} p99 ${fx.p99} ms, ${fx.over50} over 50 ms)` : ''}${ok ? '' : ' CRASH'}`);
 }
 const tab = (t) => {
   const f = async () => tap(...TAB[t])();
@@ -1844,6 +1844,96 @@ if (ONLY.includes(phase) && !over()) {
   log(`native lines ([nbar], goals slow, card times): ${nb.split('\n').filter(Boolean).length} (native-lines.txt)`); }
 // 10a. Goals' second open with a CPU profile (native thread 12 Dec: fresh build arrives 40-66 s late; what eats the page thread?).
 phase = 'goalsprof';
+// recite (named, mushaf thread 14 Dec): Recite mode phase 1. The emulator hears no voice: localStorage reciteTest = 1 gives
+// __reciteSay(n, skip, wrong) (patch.sh lets the test copy pass the "can listen in Arabic" check then). Dark, then light,
+// at QA_RATE: the words fly in, a skip -> dot + card after the ayah, on to the next page, Hide the text, X -> finish page,
+// then 2:282 with 4 skips -> "Let's go slower", Android back ends it. Every feed: recording + frame stats (gfxinfo).
+if (ONLY.includes('recite') && !over()) { phase = 'recite';
+  const HERE = new URL('.', import.meta.url).pathname;
+  shq(`adb shell pm grant ${PKG} android.permission.RECORD_AUDIO`);
+  await run(`(() => { localStorage.setItem('reciteTest', '1'); localStorage.removeItem('followBroken'); localStorage.setItem('reciteHide', '0'); return 1; })()`);
+  await sleep(9000); await start(rate, 6000);
+  const uiAt = (re) => {
+    const x = shq('adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml');
+    for (const mm of x.matchAll(/<node [^>]*>/g)) {
+      const nd = mm[0], t = (/ text="([^"]*)"/.exec(nd) || [])[1] || '', d = (/content-desc="([^"]*)"/.exec(nd) || [])[1] || '';
+      const b = /bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(nd);
+      if ((re.test(t) || re.test(d)) && b && +b[3] > +b[1]) return [(+b[1] + +b[3]) >> 1, (+b[2] + +b[4]) >> 1];
+    }
+    return null;
+  };
+  const reciting = async () => !!(await run(`document.body.classList.contains('reciting')`));
+  const bars = async (label) => { const v = await run(BARCHECK); log(`rc ${label}: reciting ${await reciting()}, hash ${await run('location.hash')}, tab bar ${v}`); try { return JSON.parse(v).barCheck; } catch { return null; } };
+  const feed = (name, expr, o = {}) => step(name, 'hook', () => { void run(expr); return { feed: expr }; }, { gfx: true, uiWait: 800, wait: 2500, ...o });
+  const tapIf = async (name, wants, o = {}) => {
+    const w = ocr(name);
+    for (const want of [].concat(wants)) { const at = find(w, want, o); if (at) { await step(name, 'tap', tap(...at), { wait: 2500 }); return want; } }
+    log(`(${name}: none of ${JSON.stringify(wants)} on screen)`); return null;
+  };
+  const barBtn = (which) => {
+    if (which !== 'mic') { const u = uiAt(which === 'stop' ? /^Stop reciting$/ : /^(Hide|Show) the text$/); if (u) return u; }
+    const v = shq(`python3 ${HERE}rcbar.py ${shot('_rcbar')}`).trim().split(' ').map(Number);
+    if (v.length !== 4) return null;
+    const y = (v[2] + v[3]) >> 1; // round buttons: X 40 dp at the left, eye 40 dp and mic 46 dp at the right (reciteBars.ts)
+    return { stop: [v[0] + 90, y], hide: [v[1] - 252, y], mic: [v[1] - 99, y] }[which];
+  };
+  const openRecite = async (name) => {
+    if (!barsUp()) { shq('adb shell input tap 540 1250'); await sleep(2500); }
+    let at = uiAt(/^Recite$/), how = 'label';
+    if (!at) { const w = ocr(`${name}-find`); at = find(w, 'Recite'); how = 'ocr'; if (!at) { const l = find(w, 'Listen'); if (l) { at = [1080 - l[0], l[1]]; how = 'mirror of Listen'; } } }
+    if (!at) { log(`?? ${name}: no Recite button found`); steps.push({ name, phase, kind: 'missing', want: 'Recite' }); save(); return false; }
+    await step(name, 'tap', tap(...at), { wait: 3000 });
+    const on = await reciting(); check(`${name}-on`, on, `body.reciting ${on} after the Recite tap at ${at} (${how})`);
+    return on;
+  };
+  for (const m of ['dark', 'light']) {
+    if (over()) break;
+    const p = `rc-${m}`;
+    void run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: '${m}', hash: location.hash })`); await sleep(6000); await attach(rate); await run(HOOK); await sleep(2000);
+    await step(`${p}-page2`, 'route', route('#/s/2/1'), { wait: 5000 });
+    if (!(await openRecite(`${p}-open`))) continue;
+    const b0 = await bars(`${p}-open`);
+    check(`${p}-tabbar-away`, !b0 || b0.away || b0.vis !== 0 || !b0.drawn, `tab bar while reciting: ${JSON.stringify(b0)}`);
+    await feed(`${p}-say12`, '__reciteSay(12)');
+    await feed(`${p}-say12b`, '__reciteSay(12)');
+    await feed(`${p}-skip6`, '__reciteSay(12, 5)');
+    await feed(`${p}-say20`, '__reciteSay(20)', { wait: 4000 }); // the ayah with the skip ends: its dot, then the card
+    if (await tapIf(`${p}-card-more`, ['More'])) shot(`${p}-card-more-open`);
+    await tapIf(`${p}-card-good`, ['Good']);
+    await tapIf(`${p}-card-next`, ['Next', 'Close']);
+    for (let i = 1; i <= 3; i++) await feed(`${p}-onward-${i}`, '__reciteSay(25)', { wait: 3500 }); // on to the next page (its words added)
+    await tapIf(`${p}-card2`, ['Next', 'Close']);
+    await bars(`${p}-onward`);
+    const hb = barBtn('hide');
+    if (hb) {
+      await step(`${p}-hide`, 'tap', tap(...hb), { wait: 2500 });
+      await feed(`${p}-hide-say8`, '__reciteSay(8)', { wait: 3000 });
+      await step(`${p}-show`, 'tap', tap(...(barBtn('hide') || hb)), { wait: 2500 });
+    } else log(`?? ${p}: no Recite bar found for Hide the text`);
+    const sb = barBtn('stop');
+    if (sb) {
+      await step(`${p}-stop`, 'tap', tap(...sb), { wait: 3500, gfx: true });
+      await tapIf(`${p}-finish-continue`, ['Continue']);
+      await sleep(2000); shot(`${p}-after-finish`); await bars(`${p}-after-finish`);
+      check(`${p}-finish-ends`, !(await reciting()), 'Recite off after the finish page');
+    } else log(`?? ${p}: no Recite bar found for X`);
+    // 2:282: four words left out in one ayah -> "Let's go slower"; then the Android back ends the mode
+    await step(`${p}-page48`, 'route', route('#/s/2/282'), { wait: 5000 });
+    if (await openRecite(`${p}-open2`)) {
+      await feed(`${p}-p48-say6`, '__reciteSay(6)');
+      for (let i = 1; i <= 4; i++) await feed(`${p}-p48-skip-${i}`, '__reciteSay(2, 0)', { wait: 1500 });
+      await feed(`${p}-p48-end`, '__reciteSay(140)', { wait: 4500 });
+      const w = ocr(`${p}-slower`); check(`${p}-slower-card`, !!find(w, 'slower'), find(w, 'slower') ? '"Let\'s go slower" up' : 'no "slower" on screen');
+      await tapIf(`${p}-slower-next`, ['Next', 'Close']);
+      await step(`${p}-android-back`, 'key', key(4), { wait: 3000 });
+      const on = await reciting(), h = await run('location.hash');
+      check(`${p}-back-ends`, !on && /^#\/s\//.test(h ?? ''), `after Android back: reciting ${on}, ${h}`);
+      await sleep(1500); shot(`${p}-after-back`); await bars(`${p}-after-back`);
+    }
+  }
+  void run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: 'dark', hash: location.hash })`); await sleep(6000); await attach(rate); await run(HOOK);
+}
+
 if (ONLY.includes('goalsprof') && !over()) {
   const metr = async () => { const m = (await send('Performance.getMetrics')).result?.metrics ?? []; const o = {}; for (const x of m) if (/TaskDuration|ScriptDuration|LayoutDuration|RecalcStyleDuration|JSHeapUsedSize|Nodes|LayoutCount/.test(x.name)) o[x.name] = Math.round(x.value * 1000) / 1000; return o; };
   await send('Performance.enable'); await send('Profiler.enable'); await send('Profiler.setSamplingInterval', { interval: 1000 });
