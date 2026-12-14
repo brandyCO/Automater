@@ -1,0 +1,120 @@
+[
+ {
+  "name": "db-me-before",
+  "phase": "devbadge",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1283,
+  "showMs": 243,
+  "alive": true,
+  "a": {
+   "frames": 295,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 467,
+   "settleMs": 4533
+  }
+ },
+ {
+  "name": "db-member",
+  "phase": "devbadge",
+  "kind": "hook",
+  "rate": 6,
+  "member": true,
+  "uiMs": 3382,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1504,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "db-me-top",
+  "phase": "devbadge",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 652,
+   "note": "nothing changed on screen",
+   "reactMs": 300,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "db-goals",
+  "phase": "devbadge",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1461,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 311,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 233,
+   "blank": "3 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "db-settings",
+  "phase": "devbadge",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/settings",
+  "uiMs": 1226,
+  "showMs": 722,
+  "alive": true,
+  "a": {
+   "frames": 121,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 600,
+   "blank": "10 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "db-page",
+  "phase": "devbadge",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/devoted",
+  "uiMs": 1817,
+  "showMs": 1198,
+  "alive": true,
+  "a": {
+   "frames": 285,
+   "reactMs": 0,
+   "switchMs": 1367,
+   "settleMs": 2133,
+   "blank": "7 frames, first at +1133 ms"
+  }
+ },
+ {
+  "name": "db-state-kept",
+  "phase": "devbadge",
+  "kind": "check",
+  "ok": false,
+  "note": "member state after the screens: {\"on\":false,\"plan\":null,\"until\":0,\"trial\":false,\"renews\":false,\"member\":false,\"via\":null,\"at\":1797248783089}"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
