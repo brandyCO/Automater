@@ -244,7 +244,7 @@ async function lessonRun(p) {
     if (p === 'fin' && !/Great!|Well done|Excellent!|Good guess|solution/i.test(all)) { const kd = await run(`(() => { const r = window.__qaRun, c = r && r.card; return c ? c.k : ''; })()`); if (kd && !/^(choice|read)$/.test(kd)) { log(`fin ${k}: ${kd} card moved on by the rig`); await run('window.__qaRun.continueRead()'); await sleep(2500); continue; } }
     // Marwan 7 Dec: progress bar, character and question stay put; a long hadith scrolls on its own, the options on their own.
     // The lesson's intro (goal, the character's lines) and any coachmark: their Continue (OCR misses white on green).
-    if (/Goal|questions in this|This is your path|This card shows/i.test(all) && !find(words, 'Check', { ymin: 1500 })) {
+    if (/Goal|questions in this|This is your path|This card shows|NEW EXERCISE|new kind of exercise/i.test(all) && !find(words, 'Check', { ymin: 1500 })) {
       if (/This is your path|This card shows/i.test(all)) { shot(`${p}-${k}-coachmark`); const cb = greenBtn(`${p}-${k}-coach-btn`, 900, 2150); check(`${p}-${k}-coachmark-button-clear`, !!cb, cb ? 'the coachmark button is fully visible' : 'the coachmark button is not visible as a whole (under the player bar?)'); }
       const gb = find(words, 'CONTINUE') || find(words, 'Continue') || greenBtn(`${p}-${k}-btn`, 900);
       if (gb) { await step(`${p}-${k}-intro-continue`, 'tap', tap(...gb), { wait: 2000 }); continue; }
