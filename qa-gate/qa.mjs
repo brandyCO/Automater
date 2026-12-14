@@ -1268,7 +1268,7 @@ if (!ONLY.length || ONLY.includes(phase)) {
   await start(rate, 3000);
   await run(`localStorage.setItem('uiLang', 'ar')`); await sleep(9000);
   await start(rate, 20000);
-  for (const [n, h] of [['goals', '#/goals'], ['learn', '#/learn'], ['ranks', '#/ranks'], ['me', '#/me'], ['news', '#/news'], ['notifications', '#/notifications'], ['read', '#/s/2'], ['room', '#/me/room'], ['wardrobe', '#/me/wardrobe']]) await step(`ar-${n}`, 'route', route(h));
+  for (const [n, h] of [['goals', '#/goals'], ['learn', '#/learn'], ['ranks', '#/ranks'], ['me', '#/me'], ['news', '#/news'], ['notifications', '#/notifications'], ['read', '#/s/2'], ['room', '#/me/room'], ['wardrobe', '#/me/wardrobe'], ['streak', '#/me/streak'], ['stats', '#/me/stats'], ['level', '#/me/level'], ['badges', '#/me/badges'], ['path', '#/learn']]) await step(`ar-${n}`, 'route', route(h));
   await step('ar-shop', 'hook', hook('sheet:shop'));
   await step('ar-note', 'hook', hook('qa:toast'));
   await run(`localStorage.setItem('uiLang', 'en')`); await sleep(9000);
@@ -1593,7 +1593,9 @@ if (ONLY.includes('duelq') && !over()) { phase = 'duelq';
 
 // Devoted paid plan (PR 423, 14 Dec; named only). The server side is not live yet: missing answers are fine, but no
 // raw key, undefined/NaN or broken screen. Walks the join steps with Continue (never buys), Back, and Me -> settings row.
-if (ONLY.includes('devoted') && !over()) { phase = 'devoted';
+if ((ONLY.includes('devoted') || ONLY.includes('devlite')) && !over()) { phase = ONLY.includes('devoted') ? 'devoted' : 'devlite';
+  // devlite (14 Dec, build-dec14): the same walk with lite mode on.
+  if (phase === 'devlite') { await run(`localStorage.setItem('liteMode', 'on')`); await sleep(9000); }
   await start(rate, 6000);
   await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups('dv-clear');
   // Cold first opens from the top bar's Devoted chip (6675d832: each step makes only its own pictures), twice; then warm.
@@ -1638,6 +1640,19 @@ if (ONLY.includes('devoted') && !over()) { phase = 'devoted';
     if (/me\/devoted/.test((await run('location.hash')) ?? '')) await step('dv-settings-back-2', 'key', key('KEYCODE_BACK'), { wait: 2500 });
     check('dv-back-to-settings', /me\/settings/.test((await run('location.hash')) ?? ''), `settings -> Devoted -> back -> ${await run('location.hash')}`);
   } else check('dv-settings-row', false, 'no "Devoted" row in settings after scrolling');
+  if (phase === 'devlite') { await run(`localStorage.setItem('liteMode', 'off')`); await sleep(9000); }
+  // The member's jewel badge (build-dec14: kit anims sheen + fling): the phone's own Devoted state set as a member, then
+  // Me (profile) and Goals recorded; the state is taken away again after. Server calls fail until the migrations are live.
+  if (phase === 'devoted' && !over()) {
+    const now = Date.now();
+    await run(`localStorage.setItem('devoted', JSON.stringify({ on: true, plan: 'devoted', until: ${now} + 30 * 864e5, trial: false, renews: true, member: false, via: 'play', at: ${now}, months: 3 }))`); await sleep(9000);
+    await start(rate, 6000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups('dv-badge-clear');
+    await step('dv-badge-me', 'tap', tab('me'), { wait: 5000 }); shot('dv-badge-me-later');
+    await step('dv-badge-goals', 'tap', tab('goals'), { wait: 4000 });
+    await step('dv-badge-ranks', 'tap', tab('ranks'), { wait: 4000 });
+    await step('dv-badge-page', 'route', route('#/me/devoted'), { wait: 4000 });
+    await run(`localStorage.removeItem('devoted')`); await sleep(9000);
+  }
 }
 
 // R8 (13 Dec, run 165, Sentry AYAH-STUDIO-18, fixed #424): the voice-support probe (Speech.available, asked once per
