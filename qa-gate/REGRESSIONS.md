@@ -130,9 +130,10 @@ All of it runs on Android 13 at 6x slower CPU, and some phases at 12x and in lit
 | 69 | "Can't load widget" | 29 Oct | ⛔ home-screen widgets aren't driven |
 | 70 | Notifications not opening their own screen; hadith in the adhan notification | 26 Nov, 30 Nov | ⛔ real push notifications |
 | 71 | Error on older phones' WebView (Chromium before 105): `dialog:modal` "is not a valid selector" from the shell bar (Sentry AYAH-STUDIO-F, 22 events) | 8 Dec (#417) | ✅ console-no-page-errors (any uncaught page error or bad selector in the whole run fails it). ⛔ the emulator's WebView is newer, so the old one can't throw here; the app's own CI check (check-selectors) refuses a bare :modal |
+| 72 | App closed by itself on Android 13 when a lesson asked whether the phone can listen to recitation (`SpeechRecognizer.checkRecognitionSupport` NullPointerException, Sentry AYAH-STUDIO-18; found by the gate in run 165) | 13-14 Dec (#422, #424) | ✅ rc-1/rc-2-no-recogniser-crash (phase recog, also inside regress): fresh start, open a lesson, the app must still be up 12 s later with no crash line. Android 13 skips the probe now; a QA_API=34 run checks the real probe. The app's own CI check (check-native-guards) guards it too |
 
 ## Summary
-- **Checked by itself:** 48 of the 71 (38 already, 10 added 8 Dec).
+- **Checked by itself:** 49 of the 72 (38 already, 10 added 8 Dec, 1 added 14 Dec).
 - **Reviewed by picture each run:** 11.
 - **The rig can't test at all:** 12.
 - **Can't be tested here:**

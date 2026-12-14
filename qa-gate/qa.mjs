@@ -1514,6 +1514,21 @@ if (ONLY.includes(phase)) {
   check('rg-quests-time-left', !!q, q ? 'quest rows show the hours left' : 'no "HOURS" on Goals');
 }
 
+// R8 (13 Dec, run 165, Sentry AYAH-STUDIO-18, fixed #424): the voice-support probe (Speech.available, asked once per
+// launch when a lesson opens) must never close the app. Android 13 now skips the probe; QA_API=34 walks the real probe.
+if ((ONLY.includes('recog') || ONLY.includes('regress')) && !over()) { phase = 'recog';
+  const fatals = () => shq(`adb logcat -d -s AndroidRuntime:E | grep -E "FATAL EXCEPTION|checkRecognitionSupport"`).split('\n').filter(Boolean);
+  for (const i of [1, 2]) {
+    const f0 = fatals().length;
+    await start(rate, 6000);
+    await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups(`rc-${i}-clear`);
+    await step(`rc-${i}-lesson`, 'route', route('#/learn/c/arbain/a1/1'), { wait: 12000 });
+    const h = alive() ? await run('location.hash') : 'APP CLOSED';
+    const fx = fatals().slice(f0).join(' ');
+    check(`rc-${i}-no-recogniser-crash`, alive() && !fx, `fresh start -> lesson -> 12 s later ${h}${fx ? `; ${fx.replace(/\s+/g, ' ').slice(0, 200)}` : ''}`);
+  }
+}
+
 // 9d. Power-ups with characters (moments thread 8 Dec, Marwan's phone: a white niqab + white abaya friend looked like a
 // blob, loose hands, flames up to the knees). Shots when they stand in the flame and 1.5 s later; review by eye.
 phase = 'powerups';
