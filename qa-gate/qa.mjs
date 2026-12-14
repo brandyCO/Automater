@@ -1538,7 +1538,10 @@ if (ONLY.includes('devoted') && !over()) { phase = 'devoted';
   const hb = alive() ? await run('location.hash') : 'LEFT THE APP';
   check('dv-back-to-me', /^#\/me/.test(hb ?? '') && !/devoted/.test(hb ?? ''), `Me -> Devoted -> back -> ${hb}`);
   await step('dv-settings', 'route', route('#/me/settings'), { wait: 3500 });
-  const row = await scrollFind('dv-settings-row', ['Devoted', 'DEVOTED'], { swipes: 6 });
+  let row = await scrollFind('dv-settings-row', ['Devoted', 'DEVOTED'], { swipes: 2 });
+  // 14 Dec (runs 183, 191): the row sits at the top of Settings -> Reading, not on Settings itself.
+  if (!row) { log('devoted: no Devoted row on Settings itself; trying Settings -> Reading'); await step('dv-settings-top', 'route', route('#/me/settings'), { wait: 2500 });
+    const rd = find(ocr('dv-settings-reading-find'), 'Reading', { ymin: 300 }); if (rd) { await step('dv-settings-reading', 'tap', tap(...rd), { wait: 3000 }); row = await scrollFind('dv-settings-reading-row', ['Devoted', 'DEVOTED'], { swipes: 2 }); } }
   if (row) {
     await step('dv-settings-tap', 'tap', tap(...row), { wait: 3500 });
     check('dv-settings-opens', /me\/devoted/.test((await run('location.hash')) ?? ''), `settings Devoted row -> ${await run('location.hash')}`);
