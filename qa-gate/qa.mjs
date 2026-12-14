@@ -1514,6 +1514,53 @@ if (ONLY.includes(phase)) {
   check('rg-quests-time-left', !!q, q ? 'quest rows show the hours left' : 'no "HOURS" on Goals');
 }
 
+// Light mode sweep (named only; Marwan 14 Dec: dark AND light both as main modes, working perfectly and lightly). Every
+// main tab cold + warm, sub-screens, sheets and moments: first in dark, then in light, same order. Per screen: OCR words
+// (fewer in light = hard-to-read text) and brightness (still dark in light = a screen that ignores the mode); both switches
+// recorded (strips sheets/lm-switch-*.jpg); moments carry fps. Pairs side by side in shots/lm-pairs-N.jpg, table lightmode.txt.
+if (ONLY.includes('lightmode') && !over()) { phase = 'lightmode';
+  const words = {}, order = [];
+  const look = (m, k) => { const n = ocr(`lm-${m}-${k}`).length; if (!words[k]) { words[k] = { k }; order.push(k); } words[k][m] = n; };
+  const appearance = async (m) => {
+    const h0 = await run('location.hash');
+    await step(`lm-switch-to-${m}`, 'hook', () => { void run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: '${m}', hash: location.hash })`); return { mode: m }; }, { wait: 6000, uiWait: 500 });
+    await attach(rate); await run(HOOK); await sleep(1500);
+    const h1 = await run('location.hash'); check(`lm-switch-to-${m}-same-place`, h1 === h0, `${m}: ${h0} -> ${h1}`);
+  };
+  const sweep = async (m) => {
+    await start(rate, 6000); await run(HOOK);
+    await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups(`lm-${m}-clear`);
+    look(m, 'cold-start');
+    for (const t of ['goals', 'learn', 'ranks', 'me', 'read']) { await step(`lm-${m}-cold-${t}`, 'tap', tab(t), { wait: 2500 }); look(m, `cold-${t}`); }
+    for (const t of ['goals', 'learn', 'ranks', 'me']) { await step(`lm-${m}-warm-${t}`, 'tap', tab(t), { wait: 1500 }); }
+    for (const [k, h] of [['news', '#/news'], ['mail', '#/notifications'], ['settings', '#/me/settings'], ['streak', '#/me/streak'], ['wardrobe', '#/me/wardrobe'], ['room', '#/me/room'], ['devoted', '#/me/devoted'], ['hadith', '#/hadith'], ['courses', '#/learn/courses'], ['lesson', '#/learn/c/arbain/a1/1'], ['reader', '#/s/2']]) {
+      if (over()) break;
+      await step(`lm-${m}-${k}`, 'route', route(h), { wait: 3000 }); look(m, k);
+    }
+    for (const [k, hk] of [['duel', 'sheet:duel'], ['shop', 'sheet:shop'], ['week-gifts', 'sheet:week-gifts'], ['tasbih', 'sheet:tasbih'], ['create', 'sheet:create'], ['feedback', 'sheet:feedback'], ['lamps', 'sheet:lamp-wall']]) {
+      if (over()) break;
+      await step(`lm-${m}-goals-${k}`, 'route', route('#/goals'), { wait: 2000, shot: false });
+      await step(`lm-${m}-sheet-${k}`, 'hook', hook(hk), { wait: 2500 }); look(m, `sheet-${k}`);
+      shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1500);
+    }
+    for (const [k, hk] of [['streak', 'moment:streak'], ['medal', 'moment:medal'], ['star', 'moment:star'], ['unlock', 'moment:unlock-shop'], ['welcome-back', 'qa:welcome-back'], ['toast', 'qa:toast']]) {
+      if (over()) break;
+      await step(`lm-${m}-moment-${k}`, 'hook', hook(hk), { wait: 2500 }); look(m, `moment-${k}`);
+      await noteContinue(`lm-${m}-moment-${k}-close`);
+    }
+    await step(`lm-${m}-end-goals`, 'route', route('#/goals'), { wait: 2500, shot: false });
+  };
+  await start(rate, 6000); await run(HOOK); await appearance('dark');
+  await sweep('dark');
+  await appearance('light');
+  await sweep('light');
+  await appearance('dark');
+  fs.writeFileSync(`${OUT}/lm-names.json`, JSON.stringify(order.map((k) => words[k])));
+  log(`lightmode: ${shq(`python3 ${new URL('.', import.meta.url).pathname}lmpairs.py ${OUT} ${OUT}/lm-names.json`)} screens compared (lightmode.txt, shots/lm-pairs-*.jpg)`);
+  const bad = fs.existsSync(`${OUT}/lightmode.txt`) ? fs.readFileSync(`${OUT}/lightmode.txt`, 'utf8').split('\n').filter((l) => /STILL DARK|fewer readable/.test(l)) : ['no table'];
+  check('lm-light-readable', !bad.length, bad.length ? bad.map((l) => l.replace(/\s+/g, ' ')).join(' | ').slice(0, 900) : 'every screen is light and as readable as in dark');
+}
+
 // Duel quests from Goals and from Read (named only, 14 Dec run 186: "Pass 3 Learn lessons" landed on Read; overlay close
 // raced history.back at 6x). Each quest is tapped from a fresh duel page over each origin; lessons must reach Learn, pages Read.
 if (ONLY.includes('duelq') && !over()) { phase = 'duelq';
