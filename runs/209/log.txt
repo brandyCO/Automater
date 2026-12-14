@@ -1,0 +1,42 @@
+[0:19] origin https://localhost
+[0:42] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:37] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:05] pop-up flags set to shown (week gifts today, season teaser)
+[2:05] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[3:13] lesson: 4 path tips still up after the taps; rig marks them seen
+[3:18] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[3:38] (reader bars hidden before the goals tab: page tap to show them)
+[3:49] moments goals-before-moments: ui 1483 ms, show 240 ms
+[4:03] moments duel-sheet: ui 3353 ms, show 683 ms
+[5:44] moments duel-quest-pages: ui 13130 ms, show 1406 ms
+[5:44] PASS moments duel-quest-pages-goes: "pages" (pages): undefined -> #/s/1/1 [Mushaf.arm NativeUi.update NativeUi.move Stage.parts Stage.parts Stage.parts]
+[5:53] moments duel-reopen: ui 682 ms, show 266 ms
+[6:04] moments duel-quest-listen: ui 1554 ms, show - ms
+[6:04] PASS moments duel-quest-listen-goes: "Listen" (listen): #/s/1/1 -> #/s/1/1 [Stage.barState Mushaf.off NativeUi.gone Mushaf.arm NativeUi.show Mushaf.paper]
+[6:12] moments duel-reopen: ui 557 ms, show 388 ms
+[6:23] moments duel-quest-lessons: ui 2456 ms, show 1215 ms
+[6:25] PASS moments duel-quest-lessons-goes: "lessons" (lessons): #/s/1/1 -> #/learn [Stage.show Stage.move Mushaf.off NativeUi.update Mushaf.paper Stage.parts]
+[6:35] moments duel-reopen: ui 1920 ms, show 133 ms
+[6:48] moments duel-close: ui 3141 ms, show - ms
+[7:18] moments streak-moment: ui - ms, show 3079 ms, 3.7 fps (89 frames, jank 98.88%)
+[8:20] moments gift-calendar: ui - ms, show 297 ms
+[8:56] moments gift-calendar-close: ui - ms, show - ms
+[9:43] moments harvest-moment: ui - ms, show 2393 ms, 2.2 fps (91 frames, jank 100%)
+[10:11] ?? moments harvest-continue: none of ["Continue","CONTINUE","Collect","COLLECT","Claim","CLAIM"] on screen (ocr/harvest-continue.txt)
+[11:02] moments medal-moment: ui - ms, show 2221 ms, 1.9 fps (80 frames, jank 100%)
+[12:14] moments streak-moment-2: ui - ms, show 716 ms, 1.6 fps (83 frames, jank 100%)
+[13:17] moments streak-close-2: ui - ms, show - ms
+[13:50] (reader bars hidden before the goals tab: page tap to show them)
+[14:02] moments goals-before-chests: ui 1756 ms, show 405 ms
+[14:37] moments chest-1-show: ui 20176 ms, show 1879 ms, 3.3 fps (95 frames, jank 98.95%)
+[15:34] moments chest-1-taps: ui - ms, show - ms, 2.8 fps (102 frames, jank 98.04%)
+[16:03] ?? moments chest-1-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT","Alhamdulillah"] on screen (ocr/chest-1-continue.txt)
+[16:03] FAIL moments chest-1-ends-in-6s: no Continue/Alhamdulillah 6 s after the taps
+[16:37] moments chest-2-show: ui 2701 ms, show 729 ms, 2.4 fps (27 frames, jank 96.3%)
+[17:36] moments chest-2-taps: ui 22179 ms, show - ms, 2.8 fps (83 frames, jank 98.8%)
+[18:03] moments chest-2-continue: ui 2057 ms, show - ms
+[18:03] PASS moments chest-2-ends-in-6s: the closing button was up 6 s after the taps
+[18:04] PASS console console-no-page-errors: 0 lines
+[18:04] native lines ([nbar], goals slow, card times): 47 (native-lines.txt)
+[18:04] PASS budget fps:moments: 2.8 vs 4
+[18:05] done
