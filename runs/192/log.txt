@@ -1,0 +1,77 @@
+[0:09] origin https://localhost
+[0:33] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:54] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,816,"tab-btn read on"],[111.19791793823242,816,"tab-btn goals"],[180.0000114440918,816,"tab-btn learn"],[248.8020896911621,816,"tab-btn ranks"],[317.6041679382324,816,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:15] pop-up flags set to shown (week gifts today, season teaser)
+[2:15] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:18] (reader bars hidden before the goals tab: page tap to show them)
+[2:32] back back-goals: ui 1369 ms, show 649 ms
+[3:19] back back-sheet-open: ui 29784 ms, show - ms
+[5:46] back back-sheet-close: ui 16086 ms, show - ms
+[5:49] PASS back back-sheet: Goals -> duel sheet -> back -> #/goals
+[16:38] ?? back back-tasbih-open: none of ["Count","COUNT"] after scrolling
+[17:02] back back-pushed-from: ui 14127 ms, show - ms
+[17:12] back back-pushed-open: ui 2113 ms, show 1184 ms
+[17:23] back back-pushed-back: ui 2299 ms, show 186 ms
+[17:23] PASS back back-pushed: Me -> streak screen -> back -> #/goals
+[17:34] back back-from-ranks-open: ui 1135 ms, show 36 ms
+[17:47] back back-from-ranks: ui - ms, show 261 ms
+[17:47] PASS back back-from-ranks-home: ranks + back -> #/s/1/1 (expected the home tab)
+[17:49] (reader bars hidden before the me tab: page tap to show them)
+[17:59] back back-from-me-open: ui 859 ms, show 85 ms
+[18:12] back back-from-me: ui - ms, show 495 ms
+[18:12] PASS back back-from-me-home: me + back -> #/s/1/1 (expected the home tab)
+[18:15] (reader bars hidden before the learn tab: page tap to show them)
+[18:25] back back-from-learn-open: ui 689 ms, show 120 ms
+[18:38] back back-from-learn: ui - ms, show 79 ms
+[18:38] PASS back back-from-learn-home: learn + back -> #/s/1/1 (expected the home tab)
+[18:40] (reader bars hidden before the goals tab: page tap to show them)
+[18:49] back back-from-goals-open: ui 750 ms, show 127 ms
+[19:02] back back-from-goals: ui - ms, show 386 ms
+[19:02] PASS back back-from-goals-home: goals + back -> #/s/1/1 (expected the home tab)
+[19:04] (reader bars hidden before the goals tab: page tap to show them)
+[19:13] back back-switch-goals: ui 764 ms, show 128 ms
+[19:23] back back-switch-ranks: ui 1452 ms, show 1 ms
+[19:33] back back-switch-me: ui 1714 ms, show 46 ms
+[19:42] back back-switch-learn: ui 1201 ms, show 1 ms
+[19:52] back back-switch-ranks: ui 1664 ms, show 53 ms
+[20:05] back back-after-switches: ui - ms, show 142 ms
+[20:05] PASS back back-no-walk-through-tabs: 5 tab switches + back -> #/s/1/1
+[20:15] PASS back back-home-first-stays: home + 1 back -> focus mCurrentFocus=Window{64b2652 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity} (one back must never leave)
+[20:15] FAIL back back-home-says-again: "Press back again to exit" after the first back
+[20:15] PASS back back-home-second-leaves: home + back + back -> focus mCurrentFocus=Window{7de788d u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+[21:02] lesson: 4 path tips still up after the taps; rig marks them seen
+[21:15] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[22:07] rival rv-player: ui - ms, show 3058 ms
+[22:57] rival rv-clear0-toast-0: ui - ms, show - ms
+[23:29] rival rv-goals: ui 1065 ms, show 216 ms
+[27:22] PASS rival rv-goals-has-bars: Goals itself shows its tab bar (4235 lit px; the check's own sanity) and the player bar
+[36:00] rival rv-open: ui 1742 ms, show 357 ms
+[37:34] PASS rival rv-page-no-bars: rival page: no player bar, no tab bar
+[37:58] rival rv-back: ui 1002 ms, show 195 ms
+[37:59] PASS rival rv-back-to-goals: rival page + Back -> #/goals
+[38:12] rival fp-news: ui 1531 ms, show 814 ms
+[38:17] PASS rival fp-news-no-bars: no player bar, no tab bar
+[38:24] rival fp-news-back: ui 553 ms, show 200 ms
+[38:34] rival fp-notifications: ui 2380 ms, show 1963 ms
+[38:41] FAIL rival fp-notifications-no-bars: no player bar, TAB BAR over the page (13096 lit px)
+[38:49] rival fp-notifications-back: ui 582 ms, show 229 ms
+[38:58] rival fp-room: ui 1240 ms, show 552 ms
+[39:00] PASS rival fp-room-no-bars: no player bar, no tab bar
+[39:07] rival fp-room-back: ui 230 ms, show 163 ms
+[39:16] rival fp-wardrobe: ui 1198 ms, show 993 ms
+[39:21] PASS rival fp-wardrobe-no-bars: no player bar, no tab bar
+[39:29] rival fp-wardrobe-back: ui 680 ms, show 106 ms
+[39:39] rival fp-hadith: ui 1556 ms, show 879 ms
+[39:45] PASS rival fp-hadith-no-bars: no player bar, no tab bar
+[39:52] rival fp-hadith-back: ui 389 ms, show 120 ms
+[40:02] rival fp-myhadiths: ui 1359 ms, show 421 ms
+[40:02] PASS rival fp-myhadiths-no-bars: no player bar, no tab bar
+[40:03] PASS rival fp-shop-no-bars: no player bar, no tab bar
+[40:03] PASS rival fp-duel-hook-no-bars: no player bar, no tab bar
+[40:07] PASS rival rd-up-rival-clean: rival over Read (bars up): no reader bar, no player bar, no tab bar
+[40:07] PASS rival rd-up-shop-clean: shop over Read (bars up): no reader bar, no player bar, no tab bar
+[40:11] PASS rival rd-hidden-rival-clean: rival over Read (bars hidden): no reader bar, no player bar, no tab bar
+[40:11] PASS rival rd-hidden-shop-clean: shop over Read (bars hidden): no reader bar, no player bar, no tab bar
+[40:12] PASS console console-no-page-errors: 0 lines
+[40:12] native lines ([nbar], goals slow, card times): 26 (native-lines.txt)
+[40:12] done
