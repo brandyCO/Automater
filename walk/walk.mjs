@@ -63,7 +63,7 @@ let rec = null, recName = '';
 async function recStart(name) {
   recName = name;
   const f = `${OUT}/raw-${name}.mkv`;
-  const p = spawn('scrcpy', ['--no-window', '--no-playback', '--no-control', '--audio-source=output', '--audio-codec=aac', '--max-size=1080', '--video-bit-rate=8M', '--max-fps=60', `--record=${f}`], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, SDL_VIDEODRIVER: 'dummy', SDL_AUDIODRIVER: 'dummy' } });
+  const p = spawn('scrcpy', ['--no-window', '--no-playback', '--no-control', (process.env.ASRC ? '--audio-source=' + process.env.ASRC : '--audio-source=playback'), '--audio-codec=aac', '--max-size=1080', '--video-bit-rate=8M', '--max-fps=60', `--record=${f}`], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, SDL_VIDEODRIVER: 'dummy', SDL_AUDIODRIVER: 'dummy' } });
   let err = ''; p.stdout.on('data', (d) => { err += d; }); p.stderr.on('data', (d) => { err += d; });
   // the computer's side of the emulator's sound as well (used when scrcpy brings no sound)
   const snd = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'pulse', '-i', 'nul.monitor', '-ac', '2', '-ar', '48000', `${OUT}/raw-${name}.wav`], { stdio: 'ignore' });
@@ -153,7 +153,7 @@ shot('setup');
 // The page's sound wants a real touch first (a browser rule): one tap on the empty sky above the path, then a sound test
 shq('adb shell input tap 540 300'); await sleep(1500);
 await recStart('0-soundtest');
-const st = await run(`(async () => { const a = new AudioContext(); const o = a.createOscillator(); const g = a.createGain(); g.gain.value = 0.2; o.frequency.value = 440; o.connect(g).connect(a.destination); o.start(); await new Promise((r) => setTimeout(r, 2000)); o.stop(); return a.state + ' ' + (navigator.userActivation ? navigator.userActivation.hasBeenActive : '?'); })()`);
+const st = await run(`(async () => { try { const a = new AudioContext(); const o = a.createOscillator(); const g = a.createGain(); g.gain.value = 0.2; o.frequency.value = 440; o.connect(g).connect(a.destination); o.start(); await new Promise((r) => setTimeout(r, 2000)); o.stop(); return a.state + ' ' + (navigator.userActivation ? navigator.userActivation.hasBeenActive : '?'); } catch (e) { return 'err ' + e; } })()`);
 log(`sound test: ${st}`);
 await sleep(1000);
 await recStop();
