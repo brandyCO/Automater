@@ -1605,6 +1605,18 @@ if (ONLY.includes(phase)) {
   }
 }
 
+// Devoted's win-back gift (Devoted thread 14 Dec): the real motion, recorded: the gift floating, the lid thrown off,
+// the character's hop, the price card rising.
+phase = 'winback';
+if (ONLY.includes(phase)) {
+  await start(rate, 8000);
+  for (let i = 0; i < 2 && !over(); i++) {
+    await step(`winback-goals-${i}`, 'route', route('#/goals'), { wait: 2500 }); await clearPopups(`winback-clear-${i}`);
+    await step(`winback-${i}`, 'hook', hook('qa:winback'), { wait: 3500, during: async () => { shot(`winback-closed-${i}`); await run(`globalThis.__check && globalThis.__check.run('qa:winback-open')`); await sleep(400); shot(`winback-lid-${i}`); await sleep(1500); shot(`winback-card-${i}`); await sleep(3000); } });
+    shq('adb shell input keyevent KEYCODE_BACK'); await sleep(2000);
+  }
+}
+
 // Chests at the very end: opening one crashed the emulator's graphics process in runs 19 and 22.
 phase = 'moments';
 if ((!ONLY.length || ONLY.includes('moments')) && process.env.QA_CHESTS !== '0') { await start(rate, 3000); await run(`globalThis.__check && globalThis.__check.run('figure')`); await sleep(9000); /* the player's own character (Marwan's bug: stuck top-left) */ await start(rate, 8000); await step('goals-before-chests', 'tap', tab('goals')); await chest('chest-1'); await chest('chest-2'); }
