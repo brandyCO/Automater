@@ -1,0 +1,277 @@
+[
+ {
+  "name": "ar-goals",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 32352,
+  "showMs": 264,
+  "alive": true,
+  "a": {
+   "frames": 1183,
+   "reactMs": 0,
+   "switchMs": 1500,
+   "settleMs": 1500
+  }
+ },
+ {
+  "name": "ar-learn",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 13837,
+  "showMs": 465,
+  "alive": true,
+  "a": {
+   "frames": 630,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ar-ranks",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/ranks",
+  "uiMs": 1321,
+  "showMs": 371,
+  "alive": true,
+  "a": {
+   "frames": 331,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ar-me",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me",
+  "uiMs": 958,
+  "showMs": 113,
+  "alive": true,
+  "a": {
+   "frames": 201,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 633
+  }
+ },
+ {
+  "name": "ar-news",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1607,
+  "showMs": 1063,
+  "alive": true,
+  "a": {
+   "frames": 252,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1733,
+   "blank": "16 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "ar-notifications",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/notifications",
+  "uiMs": 2281,
+  "showMs": 1977,
+  "alive": true,
+  "a": {
+   "frames": 165,
+   "reactMs": 0,
+   "switchMs": 567,
+   "settleMs": 2400,
+   "blank": "30 frames, first at +767 ms"
+  }
+ },
+ {
+  "name": "ar-read",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/2",
+  "uiMs": 0,
+  "showMs": 666,
+  "alive": true,
+  "a": {
+   "frames": 163,
+   "reactMs": 0,
+   "switchMs": 100,
+   "settleMs": 2333
+  }
+ },
+ {
+  "name": "ar-room",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 419,
+  "showMs": 147,
+  "alive": true,
+  "a": {
+   "frames": 77,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0,
+   "blank": "16 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "ar-wardrobe",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/wardrobe",
+  "uiMs": 547,
+  "showMs": 136,
+  "alive": true,
+  "a": {
+   "frames": 90,
+   "reactMs": 0,
+   "switchMs": 600,
+   "settleMs": 1067,
+   "blank": "11 frames, first at +233 ms"
+  }
+ },
+ {
+  "name": "ar-streak",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/streak",
+  "uiMs": 722,
+  "showMs": 315,
+  "alive": true,
+  "frames": 25,
+  "fps": 6,
+  "jankPct": 100,
+  "p50": 250,
+  "p90": 500,
+  "a": {
+   "frames": 185,
+   "reactMs": 0,
+   "switchMs": 667,
+   "settleMs": 1400,
+   "dark": "dark flash at +667 ms"
+  }
+ },
+ {
+  "name": "ar-stats",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/stats",
+  "uiMs": 1473,
+  "showMs": 701,
+  "alive": true,
+  "a": {
+   "frames": 167,
+   "reactMs": 0,
+   "switchMs": 167,
+   "settleMs": 1233,
+   "blank": "8 frames, first at +167 ms"
+  }
+ },
+ {
+  "name": "ar-level",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/level",
+  "uiMs": 1118,
+  "showMs": 826,
+  "alive": true,
+  "a": {
+   "frames": 114,
+   "reactMs": 0,
+   "switchMs": 1400,
+   "settleMs": 1667
+  }
+ },
+ {
+  "name": "ar-badges",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/badges",
+  "uiMs": 568,
+  "showMs": 263,
+  "alive": true,
+  "a": {
+   "frames": 95,
+   "reactMs": 0,
+   "switchMs": 800,
+   "settleMs": 1067
+  }
+ },
+ {
+  "name": "ar-path",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 487,
+  "showMs": 98,
+  "alive": true,
+  "a": {
+   "frames": 141,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ar-shop",
+  "phase": "arabic",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 6072,
+  "showMs": 1060,
+  "alive": true,
+  "a": {
+   "frames": 345,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 100
+  }
+ },
+ {
+  "name": "ar-note",
+  "phase": "arabic",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:toast",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1763,
+   "reactMs": 0,
+   "switchMs": 4800,
+   "settleMs": 5367
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
