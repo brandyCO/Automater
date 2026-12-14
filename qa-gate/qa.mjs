@@ -479,7 +479,7 @@ const FLAGS = { onboarded: '1', guideSeen: '1', tourSeen: '1', seasonTeaser: '1'
 const logcat = spawn('sh', ['-c', `adb logcat -c; adb logcat -v time NativeUiCheck:W AndroidRuntime:E DEBUG:F *:S > ${OUT}/logcat.txt`]);
 // The native thread's bar/Goals lines, kept as they come (the phone's log ring wraps in a long run).
 // Own process group, no pipes to us: killing only sh left adb+grep holding node open, so every run sat to the 75-min timeout (runs 142-146).
-const natLines = spawn('sh', ['-c', `sleep 2; adb logcat -v time | grep --line-buffered -E "\\[nbar\\]|\\[kit\\] goals slow|\\[goals\\] card|native screen slow" > ${OUT}/native-lines.txt`], { detached: true, stdio: 'ignore' });
+const natLines = spawn('sh', ['-c', `sleep 2; adb logcat -v time | grep --line-buffered -E "\\[nbar\\]|\\[kit\\] goals slow|\\[goals\\] card|native screen slow|\\[mnat\\]" > ${OUT}/native-lines.txt`], { detached: true, stdio: 'ignore' });
 natLines.unref();
 
 phase = 'setup';
@@ -1585,7 +1585,10 @@ if ((ONLY.includes('lightmode') || ONLY.includes('lightmain')) && !over()) { pha
     await start(rate, 6000); await run(HOOK);
     await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups(`lm-${m}-clear`);
     look(m, 'cold-start');
-    for (const t of ['goals', 'learn', 'ranks', 'me', 'read']) { await step(`lm-${m}-cold-${t}`, 'tap', tab(t), { wait: 2500 }); look(m, `cold-${t}`); if (mainOnly) log(`bars lm-${m}-cold-${t}: ${await run(BARS)} ${await run(BARCHECK)}`); }
+    for (const t of ['goals', 'learn', 'ranks', 'me', 'read']) {
+      // Read: shots about 1 s and 3 s after the tap (frame thread 14 Dec: plain paper, then the grain).
+      const rd = mainOnly && t === 'read' ? { uiWait: 300, wait: 400, during: async () => { shot(`lm-${m}-cold-read-1s`); await sleep(1700); shot(`lm-${m}-cold-read-3s`); } } : {};
+      await step(`lm-${m}-cold-${t}`, 'tap', tab(t), { wait: 2500, ...rd }); look(m, `cold-${t}`); if (mainOnly) log(`bars lm-${m}-cold-${t}: ${await run(BARS)} ${await run(BARCHECK)}`); }
     for (const t of ['goals', 'learn', 'ranks', 'me', 'read']) { await step(`lm-${m}-warm-${t}`, 'tap', tab(t), { wait: 1500 }); if (mainOnly) look(m, `warm-${t}`); }
     if (mainOnly) {
       // Read in each mode (frame thread 14 Dec, plain web paper under the phone's pages): the page after the quiet moment
