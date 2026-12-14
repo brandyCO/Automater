@@ -1,0 +1,36 @@
+[0:07] origin https://localhost
+[0:30] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:46] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,816,"tab-btn read on"],[111.19791793823242,816,"tab-btn goals"],[180.0000114440918,816,"tab-btn learn"],[248.8020896911621,816,"tab-btn ranks"],[317.6041679382324,816,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:08] pop-up flags set to shown (week gifts today, season teaser)
+[2:08] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:11] (reader bars hidden before the goals tab: page tap to show them)
+[2:35] goals goals-open: ui 3554 ms, show 2964 ms
+[3:57] goals goals-top-read: ui 14193 ms, show - ms
+[10:41] goals goals-read: ui - ms, show 1057 ms
+[10:41] goals-read: screen changed after 1008 ms
+[10:43] PASS goals goals-read-goes: read: #/goals -> #/s/1/1 [NativeUi.art NativeUi.art NativeUi.art NativeUi.art Stage.barCheck NativeUi.update NativeUi.art NativeUi.art NativeUi.update NativeUi.art NativeUi.art NativeUi.]
+[10:50] goals goals-read-back: ui 511 ms, show 153 ms
+[10:50] goals-read: Back 1 -> #/goals
+[10:51] PASS goals goals-read-back-to-goals: read + back -> #/goals
+[11:12] goals goals-top-go: ui - ms, show - ms
+[18:51] ?? goals goals-go: none of ["New ayat Go"] after scrolling
+[22:16] lesson: 4 path tips still up after the taps; rig marks them seen
+[23:01] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[23:25] (reader bars hidden before the me tab: page tap to show them)
+[23:35] devoted dv-me: ui 670 ms, show 104 ms
+[24:16] devoted dv-open: ui 31510 ms, show 31150 ms
+[24:17] PASS devoted dv-opens: #/me/devoted -> #/me/devoted
+[24:49] devoted dv-step-1-continue: ui 2447 ms, show - ms
+[24:59] devoted dv-step-2-continue: ui 1209 ms, show - ms
+[25:34] devoted dv-step-3-continue: ui 2038 ms, show - ms
+[25:43] devoted dv-step-4-continue: ui 1485 ms, show - ms
+[25:52] devoted dv-step-5-continue: ui 1085 ms, show - ms
+[25:53] devoted: plans reached at step 6
+[25:56] PASS devoted dv-no-raw-text: no raw keys, undefined or NaN on any step
+[26:04] devoted dv-back: ui 969 ms, show 183 ms
+[26:05] PASS devoted dv-back-to-me: Me -> Devoted -> back -> #/me
+[26:14] devoted dv-settings: ui 1640 ms, show 994 ms
+[26:49] FAIL devoted dv-settings-row: no "Devoted" row in settings after scrolling
+[26:49] PASS console console-no-page-errors: 0 lines
+[26:49] native lines ([nbar], goals slow, card times): 13 (native-lines.txt)
+[26:49] done

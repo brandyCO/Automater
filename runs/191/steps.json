@@ -1,0 +1,296 @@
+[
+ {
+  "name": "goals-open",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 3554,
+  "showMs": 2964,
+  "alive": true,
+  "a": {
+   "frames": 680,
+   "finger": true,
+   "reactMs": 400,
+   "switchMs": 2667,
+   "settleMs": 4300,
+   "blank": "76 frames, first at +4300 ms"
+  }
+ },
+ {
+  "name": "goals-top-read",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 14193,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 636,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1800
+  }
+ },
+ {
+  "name": "goals-read",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2057,
+  "uiMs": 0,
+  "showMs": 1057,
+  "alive": true,
+  "a": {
+   "frames": 205,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1433
+  }
+ },
+ {
+  "name": "goals-read-goes",
+  "phase": "goals",
+  "kind": "check",
+  "ok": true,
+  "note": "read: #/goals -> #/s/1/1 [NativeUi.art NativeUi.art NativeUi.art NativeUi.art Stage.barCheck NativeUi.update NativeUi.art NativeUi.art NativeUi.update NativeUi.art NativeUi.art NativeUi.]"
+ },
+ {
+  "name": "goals-read-back",
+  "phase": "goals",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 511,
+  "showMs": 153,
+  "alive": true,
+  "a": {
+   "frames": 138,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 767
+  }
+ },
+ {
+  "name": "goals-read-back-to-goals",
+  "phase": "goals",
+  "kind": "check",
+  "ok": true,
+  "note": "read + back -> #/goals"
+ },
+ {
+  "name": "goals-top-go",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 529,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dv-me",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 670,
+  "showMs": 104,
+  "alive": true,
+  "a": {
+   "frames": 268,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1933,
+   "settleMs": 3033
+  }
+ },
+ {
+  "name": "dv-open",
+  "phase": "devoted",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/devoted",
+  "uiMs": 31510,
+  "showMs": 31150,
+  "alive": true,
+  "a": {
+   "frames": 1149,
+   "reactMs": 0,
+   "switchMs": 18767,
+   "settleMs": 0,
+   "blank": "15 frames, first at +18767 ms",
+   "dark": "dark flash at +18767 ms"
+  }
+ },
+ {
+  "name": "dv-opens",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": true,
+  "note": "#/me/devoted -> #/me/devoted"
+ },
+ {
+  "name": "dv-step-1-continue",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 2204,
+  "uiMs": 2447,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 191,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 1100,
+   "settleMs": 1100
+  }
+ },
+ {
+  "name": "dv-step-2-continue",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 2204,
+  "uiMs": 1209,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 156,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 500
+  }
+ },
+ {
+  "name": "dv-step-3-continue",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 2204,
+  "uiMs": 2038,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 142,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 2733,
+   "settleMs": 3133
+  }
+ },
+ {
+  "name": "dv-step-4-continue",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 2204,
+  "uiMs": 1485,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 105,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 233
+  }
+ },
+ {
+  "name": "dv-step-5-continue",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2210,
+  "uiMs": 1085,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 102,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 400
+  }
+ },
+ {
+  "name": "dv-no-raw-text",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": true,
+  "note": "no raw keys, undefined or NaN on any step"
+ },
+ {
+  "name": "dv-back",
+  "phase": "devoted",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 969,
+  "showMs": 183,
+  "alive": true,
+  "a": {
+   "frames": 175,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dv-back-to-me",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": true,
+  "note": "Me -> Devoted -> back -> #/me"
+ },
+ {
+  "name": "dv-settings",
+  "phase": "devoted",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/settings",
+  "uiMs": 1640,
+  "showMs": 994,
+  "alive": true,
+  "a": {
+   "frames": 128,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 633,
+   "blank": "6 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "dv-settings-row",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": false,
+  "note": "no \"Devoted\" row in settings after scrolling"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
