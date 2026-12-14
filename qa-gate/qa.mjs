@@ -499,7 +499,8 @@ const flagState = `[localStorage.getItem('onboarded'), localStorage.getItem('qaF
 // the named phase 'exactdeny' tests the no.
 const SDK = Number(shq('adb shell getprop ro.build.version.sdk').trim()) || 0;
 const exactAlarms = (mode) => { if (SDK >= 31) shq(`adb shell appops set ${PKG} SCHEDULE_EXACT_ALARM ${mode}`); };
-exactAlarms('allow');
+// exactdeny: off from the first launch, as on a new Android 14+ install (the native thread's fix check).
+exactAlarms(ONLY.includes('exactdeny') ? 'deny' : 'allow');
 log(`android sdk ${SDK}, WebView ${shq('adb shell dumpsys package com.google.android.webview | grep -m1 versionName').trim()}, exact alarms ${shq(`adb shell appops get ${PKG} SCHEDULE_EXACT_ALARM`).trim() || '-'}`);
 await start(1);
 log(`origin ${await ready()}`);
@@ -515,6 +516,7 @@ for (let k = 0; k < 3; k++) {
 await sleep(40000); // the first start after install: everything made once
 await run(`location.hash = '#/goals'`); await sleep(5000);
 shot('setup-first-screen');
+if (ONLY.includes('exactdeny')) log(`setup with exact alarms off: focus ${shq('adb shell dumpsys window | grep mCurrentFocus').trim()}`);
 const geo = await run(`(() => { const p = document.createElement('div'); p.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top)'; document.body.append(p); const t = parseFloat(getComputedStyle(p).paddingTop) || 0; p.remove();
   const bars = [...document.querySelectorAll('nav.tabbar')].filter((n) => !n.closest('.screen-kept, .screen-warm') && n.getClientRects().length);
   const b = bars[0]; const tabs = b ? [...b.querySelectorAll('.tab-btn')].map((e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, e.className]; }) : [];
@@ -565,6 +567,14 @@ if (ONLY.includes('exactdeny') && !over()) { phase = 'exactdeny';
     cur = `ex-start-${k}`; await start(rate, 20000); await look(cur);
     for (const t of ['goals', 'learn', 'me']) { cur = `ex-${k}-${t}`; tap(...TAB[t])(); await sleep(6000); await look(cur); }
   }
+  // the reminders must still be set, as inexact alarms (exact: window=0 or an exactAllowReason other than none)
+  const al = shq('adb shell dumpsys alarm', 60000).split('\n'); const mine = [];
+  al.forEach((l, i) => { if (/Alarm\{[^}]*ayahstudio/.test(l)) mine.push(al.slice(i, i + 8).join('\n')); });
+  const exact = mine.filter((b) => /window=0\b|exactAllowReason=(?!none)\w/.test(b)).length;
+  fs.writeFileSync(`${OUT}/alarms.txt`, `${mine.length} app alarms, ${exact} exact\n\n${mine.join('\n--\n')}\n`);
+  log(`app alarms with exact alarms off: ${mine.length}, exact ${exact}`);
+  check('exact-reminders-scheduled', mine.length > 0, `${mine.length} app alarms set (alarms.txt)`);
+  check('exact-reminders-inexact', exact === 0, `${exact} of ${mine.length} exact`);
   check('exact-no-settings-page', left === 0, `${left} time(s) another screen came over the app with exact alarms off`);
   exactAlarms('allow'); await start(rate, 6000);
 }
