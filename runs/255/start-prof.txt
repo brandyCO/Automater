@@ -1,0 +1,142 @@
+mode: dark
+== start 1: DevTools up 1832 ms after launch, profile from 5071 ms for 10 s
+scheme at attach {"forced":false,"mqDark":true,"mqLight":false,"html":"","body":"","sheets":3,"hash":"#/s/1/1","ready":"interactive"}
+perfLog [{"name":"Open app → mushaf page","ms":1662,"at":1797273181407},{"name":"Start → first screen (phone)","ms":2931,"at":1797273184753},{"name":"Slow start → first screen","ms":2931,"at":1797273184754}]
+metrics {"Nodes":1895,"LayoutDuration":0.634,"RecalcStyleDuration":0.716,"ScriptDuration":1.901,"TaskDuration":11.345,"JSHeapUsedSize":12369768}
+requests 333, slow/failed/unfinished 8:
+  1519 ms  https://localhost/assets/tslib.es6-CHdXbnTP.js
+  1260 ms  https://localhost/assets/seasonCard-BxejlKOf.js
+  1464 ms  https://localhost/assets/seasonCard-BdMji9I4.js
+  1467 ms  https://localhost/assets/season-DnzdAI7r.js
+  1468 ms  https://localhost/assets/season-BraoGTmv.js
+  1274 ms  https://localhost/data/mushaf.json?v=8005052fc159
+  1038 ms  https://localhost/fonts/BalooBhaijaan2-Arabic-500.woff2
+  UNFINISHED  https://localhost/assets/quiet-CkCrT5vd.js
+top self time:
+3383 ms  (program) :0:0
+511 ms  appendChild :0:0
+475 ms  (idle) :0:0
+346 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+259 ms  setTransform :0:0
+237 ms  pe nativeUi-Bzdw71S8.js:2:12148
+217 ms  getBoundingClientRect :0:0
+201 ms  B shellBar-B9H5L61o.js:1:3322
+193 ms  querySelectorAll :0:0
+189 ms  (garbage collector) :0:0
+188 ms  getClientRects :0:0
+178 ms  (anon) index-CqGmbfWo.js:2:22034
+147 ms  (anon) tokens-ms7kHjMY.js:1:3584
+116 ms  (anon) :346:46
+116 ms  se nativeUi-Bzdw71S8.js:2:10333
+101 ms  (anon) mushaf-BvucIDUj.js:1:1441
+99 ms  (anon) tokens-ms7kHjMY.js:1:5749
+88 ms  fetch :0:0
+88 ms  Xt index-CqGmbfWo.js:2:21456
+88 ms  append :0:0
+86 ms  querySelector :0:0
+86 ms  elementFromPoint :0:0
+85 ms  URL :0:0
+79 ms  on index-CqGmbfWo.js:2:24113
+74 ms  (anon) tokens-ms7kHjMY.js:1:7541
+70 ms  toDataURL :0:0
+70 ms  measureText :0:0
+66 ms  (anon) :0:0
+52 ms  T shellBar-B9H5L61o.js:1:345
+52 ms  A shellBar-B9H5L61o.js:1:1250
+
+== first Goals tap after start 1: profile 13908 ms
+top self time:
+5652 ms  (idle) :0:0
+2764 ms  (program) :0:0
+603 ms  B shellBar-B9H5L61o.js:1:3322
+589 ms  pe nativeUi-Bzdw71S8.js:2:12148
+539 ms  querySelectorAll :0:0
+380 ms  elementFromPoint :0:0
+199 ms  A shellBar-B9H5L61o.js:1:1250
+174 ms  querySelector :0:0
+170 ms  getClientRects :0:0
+163 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+153 ms  append :0:0
+138 ms  appendChild :0:0
+106 ms  T shellBar-B9H5L61o.js:1:345
+106 ms  F shellBar-B9H5L61o.js:1:1450
+106 ms  remove :0:0
+106 ms  setTimeout :0:0
+106 ms  (garbage collector) :0:0
+99 ms  (anon) :346:46
+92 ms  D shellBar-B9H5L61o.js:1:823
+71 ms  URL :0:0
+67 ms  getBoundingClientRect :0:0
+60 ms  dx prod-DQlNTPZT.js:495:614
+60 ms  (anon) :322:48
+53 ms  (anon) :0:0
+53 ms  te base-tk7LlFjQ.js:2:14157
+
+== start 2: DevTools up 1860 ms after launch, profile from 5341 ms for 10 s
+scheme at attach {"forced":false,"mqDark":true,"mqLight":false,"html":"","body":"","sheets":3,"hash":"","ready":"interactive"}
+perfLog [{"name":"Open app → mushaf page","ms":1647,"at":1797273227953},{"name":"Start → first screen (phone)","ms":3101,"at":1797273231017},{"name":"Slow start → first screen","ms":3101,"at":1797273231023}]
+metrics {"Nodes":2130,"LayoutDuration":0.8,"RecalcStyleDuration":0.882,"ScriptDuration":2.053,"TaskDuration":11.703,"JSHeapUsedSize":17219120}
+requests 331, slow/failed/unfinished 4:
+  1228 ms  https://localhost/assets/seasonCard-BxejlKOf.js
+  1228 ms  https://localhost/assets/seasonCard-BdMji9I4.js
+  1228 ms  https://localhost/assets/season-DnzdAI7r.js
+  1227 ms  https://localhost/assets/season-BraoGTmv.js
+top self time:
+3257 ms  (program) :0:0
+514 ms  (idle) :0:0
+439 ms  appendChild :0:0
+327 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+283 ms  getBoundingClientRect :0:0
+243 ms  B shellBar-B9H5L61o.js:1:3322
+227 ms  pe nativeUi-Bzdw71S8.js:2:12148
+220 ms  querySelectorAll :0:0
+206 ms  (garbage collector) :0:0
+171 ms  (anon) tokens-ms7kHjMY.js:1:3584
+154 ms  se nativeUi-Bzdw71S8.js:2:10333
+143 ms  getClientRects :0:0
+136 ms  (anon) index-CqGmbfWo.js:2:22034
+136 ms  toDataURL :0:0
+119 ms  (anon) :346:46
+108 ms  setTransform :0:0
+108 ms  querySelector :0:0
+93 ms  on index-CqGmbfWo.js:2:24113
+91 ms  Xt index-CqGmbfWo.js:2:21456
+91 ms  URL :0:0
+86 ms  append :0:0
+84 ms  (anon) tokens-ms7kHjMY.js:1:5749
+80 ms  (anon) tokens-ms7kHjMY.js:1:7541
+75 ms  resolve :0:0
+75 ms  removeEventListener :0:0
+65 ms  A shellBar-B9H5L61o.js:1:1250
+63 ms  fetch :0:0
+61 ms  elementFromPoint :0:0
+51 ms  (anon) preload-helper-BaNbYf_w.js:1:1303
+47 ms  measureText :0:0
+
+== first Goals tap after start 2: profile 13299 ms
+top self time:
+5174 ms  (idle) :0:0
+2992 ms  (program) :0:0
+602 ms  querySelectorAll :0:0
+581 ms  pe nativeUi-Bzdw71S8.js:2:12148
+575 ms  B shellBar-B9H5L61o.js:1:3322
+337 ms  elementFromPoint :0:0
+180 ms  A shellBar-B9H5L61o.js:1:1250
+177 ms  append :0:0
+163 ms  querySelector :0:0
+153 ms  getClientRects :0:0
+136 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+116 ms  appendChild :0:0
+102 ms  T shellBar-B9H5L61o.js:1:345
+92 ms  remove :0:0
+85 ms  D shellBar-B9H5L61o.js:1:823
+75 ms  dx prod-DQlNTPZT.js:495:614
+75 ms  (anon) :346:46
+71 ms  setTimeout :0:0
+68 ms  add :0:0
+61 ms  F shellBar-B9H5L61o.js:1:1450
+54 ms  i dialogNative-BnPe7595.js:1:227
+51 ms  (anon) prod-DQlNTPZT.js:495:13908
+48 ms  getComputedStyle :0:0
+48 ms  getBoundingClientRect :0:0
+48 ms  URL :0:0
