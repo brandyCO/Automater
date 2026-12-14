@@ -1514,6 +1514,40 @@ if (ONLY.includes(phase)) {
   check('rg-quests-time-left', !!q, q ? 'quest rows show the hours left' : 'no "HOURS" on Goals');
 }
 
+// Devoted paid plan (PR 423, 14 Dec; named only). The server side is not live yet: missing answers are fine, but no
+// raw key, undefined/NaN or broken screen. Walks the join steps with Continue (never buys), Back, and Me -> settings row.
+if (ONLY.includes('devoted') && !over()) { phase = 'devoted';
+  await start(rate, 6000);
+  await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups('dv-clear');
+  await step('dv-me', 'tap', tab('me'), { wait: 2500 });
+  await step('dv-open', 'route', route('#/me/devoted'), { wait: 4000 });
+  check('dv-opens', /me\/devoted/.test((await run('location.hash')) ?? ''), `#/me/devoted -> ${await run('location.hash')}`);
+  const bad = [];
+  for (let k = 1; k <= 7; k++) {
+    const w = ocr(`dv-step-${k}`), all = w.map((z) => z.t).join(' ');
+    if (/\bdv\.|undefined|NaN|\[object|null\b/.test(all)) bad.push(`step ${k}: ${(all.match(/\S*(dv\.|undefined|NaN|\[object|null)\S*/) || [''])[0]}`);
+    if (/Start \d+ days|Restore purchases|Sign in/i.test(all) || !/me\/devoted/.test((await run('location.hash')) ?? '')) { log(`devoted: plans reached at step ${k}`); break; }
+    const c = find(w, 'Continue', { ymin: 1500 }) || greenBtn(`dv-step-${k}-btn`, 1700, 2300, 'accent');
+    if (!c) { log(`devoted: no Continue at step ${k}`); break; }
+    await step(`dv-step-${k}-continue`, 'tap', tap(...c), { wait: 2000 });
+  }
+  shot('dv-plans'); swipe(540, 1800, 540, 900, 500); await sleep(1500); shot('dv-plans-scrolled');
+  check('dv-no-raw-text', !bad.length, bad.length ? bad.join('; ') : 'no raw keys, undefined or NaN on any step');
+  await step('dv-back', 'key', key('KEYCODE_BACK'), { wait: 2500 });
+  if (/me\/devoted/.test((await run('location.hash')) ?? '')) await step('dv-back-2', 'key', key('KEYCODE_BACK'), { wait: 2500 });
+  const hb = alive() ? await run('location.hash') : 'LEFT THE APP';
+  check('dv-back-to-me', /^#\/me/.test(hb ?? '') && !/devoted/.test(hb ?? ''), `Me -> Devoted -> back -> ${hb}`);
+  await step('dv-settings', 'route', route('#/me/settings'), { wait: 3500 });
+  const row = await scrollFind('dv-settings-row', ['Devoted', 'DEVOTED'], { swipes: 6 });
+  if (row) {
+    await step('dv-settings-tap', 'tap', tap(...row), { wait: 3500 });
+    check('dv-settings-opens', /me\/devoted/.test((await run('location.hash')) ?? ''), `settings Devoted row -> ${await run('location.hash')}`);
+    await step('dv-settings-back', 'key', key('KEYCODE_BACK'), { wait: 2500 });
+    if (/me\/devoted/.test((await run('location.hash')) ?? '')) await step('dv-settings-back-2', 'key', key('KEYCODE_BACK'), { wait: 2500 });
+    check('dv-back-to-settings', /me\/settings/.test((await run('location.hash')) ?? ''), `settings -> Devoted -> back -> ${await run('location.hash')}`);
+  } else check('dv-settings-row', false, 'no "Devoted" row in settings after scrolling');
+}
+
 // R8 (13 Dec, run 165, Sentry AYAH-STUDIO-18, fixed #424): the voice-support probe (Speech.available, asked once per
 // launch when a lesson opens) must never close the app. Android 13 now skips the probe; QA_API=34 walks the real probe.
 if ((ONLY.includes('recog') || ONLY.includes('regress')) && !over()) { phase = 'recog';
