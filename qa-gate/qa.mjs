@@ -1268,7 +1268,7 @@ if (!ONLY.length || ONLY.includes(phase)) {
   await start(rate, 3000);
   await run(`localStorage.setItem('uiLang', 'ar')`); await sleep(9000);
   await start(rate, 20000);
-  for (const [n, h] of [['goals', '#/goals'], ['learn', '#/learn'], ['ranks', '#/ranks'], ['me', '#/me'], ['news', '#/news'], ['notifications', '#/notifications'], ['read', '#/s/2'], ['room', '#/me/room'], ['wardrobe', '#/me/wardrobe']]) await step(`ar-${n}`, 'route', route(h));
+  for (const [n, h] of [['goals', '#/goals'], ['learn', '#/learn'], ['ranks', '#/ranks'], ['me', '#/me'], ['news', '#/news'], ['notifications', '#/notifications'], ['read', '#/s/2'], ['room', '#/me/room'], ['wardrobe', '#/me/wardrobe'], ['streak', '#/me/streak'], ['stats', '#/me/stats'], ['level', '#/me/level'], ['badges', '#/me/badges'], ['path', '#/learn']]) await step(`ar-${n}`, 'route', route(h));
   await step('ar-shop', 'hook', hook('sheet:shop'));
   await step('ar-note', 'hook', hook('qa:toast'));
   await run(`localStorage.setItem('uiLang', 'en')`); await sleep(9000);
