@@ -1,0 +1,46 @@
+[0:10] origin https://localhost
+[0:35] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:08] geometry {"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:40] pop-up flags set to shown (week gifts today, season teaser)
+[2:41] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[3:08] lesson player-start: ui - ms, show 15 ms
+[4:18] lesson path-open-playing: ui 23937 ms, show 390 ms
+[7:36] lesson lesson-coach-0-continue: ui 2091 ms, show - ms
+[8:15] lesson lesson-coach-1-continue: ui 2537 ms, show - ms
+[9:08] lesson lesson-coach-2-continue: ui 1920 ms, show - ms
+[9:48] lesson lesson-coach-3-continue: ui 3061 ms, show - ms
+[10:55] lesson lesson-open: ui - ms, show 1228 ms
+[10:55] PASS lesson lesson-start-bubble-opens: START bubble tap at 540,743.5 -> #/learn/c/arbain/a1/0
+[11:07] lesson lesson-1-intro-continue: ui - ms, show - ms
+[11:09] lesson 2: nothing to tap
+[11:20] lesson lesson-2-any-green: ui - ms, show - ms
+[11:31] lesson lesson-3-option: ui - ms, show - ms
+[11:45] lesson lesson-4-green-button: ui - ms, show - ms, 1.7 fps (11 frames, jank 100%)
+[11:58] lesson lesson-5-option: ui - ms, show - ms
+[12:12] lesson lesson-6-green-button: ui - ms, show - ms, 2.1 fps (14 frames, jank 100%)
+[12:26] lesson lesson-7-report: ui - ms, show - ms
+[12:28] PASS lesson lesson-7-report-opens: the report sheet opened
+[12:37] lesson lesson-7-report-reason: ui - ms, show - ms
+[12:54] lesson lesson-7-report-send: ui - ms, show - ms
+[12:54] PASS lesson lesson-7-report-sent: Send reached send_report
+[13:06] lesson lesson-8-option: ui - ms, show - ms
+[13:20] lesson lesson-9-sheet-continue: ui - ms, show - ms
+[13:22] lesson 10: right answer "Hafs"
+[13:31] lesson lesson-10-option: ui - ms, show - ms
+[13:43] lesson lesson-11-green-button: ui - ms, show - ms, 2 fps (13 frames, jank 100%)
+[13:45] FAIL lesson lesson-answers-stay: options above the "Excellent!" sheet moved 11 px
+[13:55] lesson lesson-12-sheet-continue: ui - ms, show - ms
+[14:08] lesson lesson-13-option: ui - ms, show - ms
+[14:23] lesson lesson-14-green-button: ui - ms, show - ms, 1.4 fps (9 frames, jank 100%)
+[14:28] lesson 15: right answer "migration"
+[14:36] lesson lesson-15-option: ui - ms, show - ms
+[15:00] lesson lesson-16-green-button: ui - ms, show - ms, 5.1 fps (82 frames, jank 100%)
+[15:00] FAIL lesson lesson-back-asks: Back mid-lesson: no quit sheet (left at once?)
+[15:00] lesson 1: nothing to tap
+[15:02] lesson 2: nothing to tap
+[15:03] lesson 3: nothing to tap
+[15:03] FAIL lesson long-back-asks: Back mid-lesson: no quit sheet (left at once?)
+[15:03] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[15:04] PASS console console-no-page-errors: 0 lines
+[15:04] native lines ([nbar], goals slow, card times): 8 (native-lines.txt)
+[15:05] done
