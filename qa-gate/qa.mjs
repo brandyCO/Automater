@@ -1587,7 +1587,17 @@ if ((ONLY.includes('lightmode') || ONLY.includes('lightmain')) && !over()) { pha
     look(m, 'cold-start');
     for (const t of ['goals', 'learn', 'ranks', 'me', 'read']) { await step(`lm-${m}-cold-${t}`, 'tap', tab(t), { wait: 2500 }); look(m, `cold-${t}`); if (mainOnly) log(`bars lm-${m}-cold-${t}: ${await run(BARS)} ${await run(BARCHECK)}`); }
     for (const t of ['goals', 'learn', 'ranks', 'me', 'read']) { await step(`lm-${m}-warm-${t}`, 'tap', tab(t), { wait: 1500 }); if (mainOnly) look(m, `warm-${t}`); }
-    if (mainOnly) return;
+    if (mainOnly) {
+      // Read in each mode (frame thread 14 Dec, plain web paper under the phone's pages): the page after the quiet moment
+      // (grain, edge shading), then a slow swipe each way, recorded, for the page gap.
+      if (/^#\/s\//.test(await run('location.hash') ?? '')) {
+        await sleep(8000); look(m, 'read-quiet'); shot(`lm-${m}-read-quiet`);
+        await step(`lm-${m}-read-swipe`, 'swipe', () => { swipe(250, 1250, 900, 1250, 1200); return {}; }, { wait: 2500 });
+        await step(`lm-${m}-read-swipe-back`, 'swipe', () => { swipe(900, 1250, 250, 1250, 1200); return {}; }, { wait: 2500 });
+        await sleep(8000); shot(`lm-${m}-read-quiet-2`);
+      } else log(`lm-${m}: not on Read after the warm tabs (${await run('location.hash')}), no swipe`);
+      return;
+    }
     for (const [k, h] of [['news', '#/news'], ['mail', '#/notifications'], ['settings', '#/me/settings'], ['streak', '#/me/streak'], ['wardrobe', '#/me/wardrobe'], ['room', '#/me/room'], ['devoted', '#/me/devoted'], ['hadith', '#/hadith'], ['courses', '#/learn/courses'], ['lesson', '#/learn/c/arbain/a1/1'], ['reader', '#/s/2']]) {
       if (over()) break;
       await step(`lm-${m}-${k}`, 'route', route(h), { wait: 3000 }); look(m, k);
