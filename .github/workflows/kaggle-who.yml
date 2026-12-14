@@ -14,3 +14,6 @@ jobs:
           echo "username secret (spaced): $(echo "$KAGGLE_USERNAME" | sed 's/./& /g')"
           kaggle kernels list --mine --csv 2>&1 | sed 's/./& /g' | head -5
           kaggle datasets list --mine --csv 2>&1 | sed 's/./& /g' | head -3
+          kaggle kernels status brandlifting/monaya-harakat-ft3 2>&1 | tail -1
+          mkdir -p o && kaggle kernels output brandlifting/monaya-harakat-ft3 -p o 2>&1 | tail -2
+          ls o; cat o/*.log 2>/dev/null | grep -oE '"data":"[^"]*' | cut -c9- | grep -vE 'Warning|re.sub' | head -40
