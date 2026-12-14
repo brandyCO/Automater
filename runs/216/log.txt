@@ -1,0 +1,41 @@
+[0:11] origin https://localhost
+[0:41] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:34] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:11] pop-up flags set to shown (week gifts today, season teaser)
+[2:13] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 12x
+[17:51] lesson: 4 path tips still up after the taps; rig marks them seen
+[19:39] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[20:21] (reader bars hidden before the me tab: page tap to show them)
+[21:19] devoted dv-cold-1-me: ui - ms, show 15183 ms
+[24:10] FAIL devoted dv-cold-1-chip: no Devoted chip in the top bar on Me
+[24:55] (reader bars hidden before the me tab: page tap to show them)
+[25:30] devoted dv-cold-2-me: ui 5980 ms, show 4524 ms
+[26:48] devoted dv-cold-2-open: ui 3964 ms, show 2444 ms
+[26:58] FAIL devoted dv-cold-2-opens-fast: fresh start -> Me -> Devoted chip: screen changed after 3964 ms (show 2444 ms) -> #/me/devoted
+[27:14] devoted dv-cold-2-back: ui 4926 ms, show 681 ms
+[27:48] devoted dv-me: ui - ms, show - ms
+[28:02] devoted dv-open: ui 2295 ms, show 664 ms
+[28:02] PASS devoted dv-warm-opens-fast: warm open: screen changed after 2295 ms
+[28:03] PASS devoted dv-opens: #/me/devoted -> #/me/devoted
+[28:57] devoted dv-step-1-continue: ui 5384 ms, show - ms
+[29:13] devoted dv-step-2-continue: ui 1564 ms, show - ms
+[31:08] devoted dv-step-3-continue: ui 2904 ms, show - ms
+[31:19] devoted dv-step-4-continue: ui 2275 ms, show - ms
+[31:33] devoted dv-step-5-continue: ui 1735 ms, show - ms
+[31:35] devoted: plans reached at step 6
+[31:38] PASS devoted dv-no-raw-text: no raw keys, undefined or NaN on any step
+[31:48] devoted dv-back: ui 1148 ms, show 485 ms
+[31:49] PASS devoted dv-back-to-me: Me -> Devoted -> back -> #/me
+[31:59] devoted dv-settings: ui 1983 ms, show 1194 ms
+[32:37] devoted dv-settings-tap: ui 2364 ms, show 1528 ms
+[32:38] PASS devoted dv-settings-opens: settings Devoted row -> #/me/devoted
+[32:50] devoted dv-settings-back: ui 3790 ms, show 929 ms
+[32:50] PASS devoted dv-back-to-settings: settings -> Devoted -> back -> #/me/settings
+[33:40] (reader bars hidden before the me tab: page tap to show them)
+[34:04] devoted dv-badge-me: ui 7618 ms, show 5936 ms
+[34:21] devoted dv-badge-goals: ui 2392 ms, show 76 ms
+[34:37] devoted dv-badge-ranks: ui 2340 ms, show 533 ms
+[34:52] devoted dv-badge-page: ui 2502 ms, show 2440 ms
+[35:22] PASS console console-no-page-errors: 0 lines
+[35:22] native lines ([nbar], goals slow, card times): 85 (native-lines.txt)
+[35:23] done

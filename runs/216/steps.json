@@ -1,0 +1,406 @@
+[
+ {
+  "name": "dv-cold-1-me",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 12,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 15183,
+  "alive": true,
+  "a": {
+   "frames": 2335,
+   "finger": true,
+   "reactMs": 733,
+   "switchMs": 1967,
+   "settleMs": 5633,
+   "blank": "1797 frames, first at +5633 ms"
+  }
+ },
+ {
+  "name": "dv-cold-1-chip",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": false,
+  "note": "no Devoted chip in the top bar on Me"
+ },
+ {
+  "name": "dv-cold-2-me",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 12,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 5980,
+  "showMs": 4524,
+  "alive": true,
+  "a": {
+   "frames": 1039,
+   "finger": true,
+   "reactMs": 400,
+   "switchMs": 1600,
+   "settleMs": 1600,
+   "blank": "95 frames, first at +8067 ms"
+  }
+ },
+ {
+  "name": "dv-cold-2-open",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 12,
+  "x": 644,
+  "y": 211,
+  "uiMs": 3964,
+  "showMs": 2444,
+  "alive": true,
+  "a": {
+   "frames": 321,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2533,
+   "blank": "43 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "dv-cold-2-opens-fast",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": false,
+  "note": "fresh start -> Me -> Devoted chip: screen changed after 3964 ms (show 2444 ms) -> #/me/devoted"
+ },
+ {
+  "name": "dv-cold-2-back",
+  "phase": "devoted",
+  "kind": "key",
+  "rate": 12,
+  "key": "KEYCODE_BACK",
+  "uiMs": 4926,
+  "showMs": 681,
+  "alive": true,
+  "a": {
+   "frames": 302,
+   "reactMs": 0,
+   "switchMs": 3533,
+   "settleMs": 3533
+  }
+ },
+ {
+  "name": "dv-me",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 12,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 902,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dv-open",
+  "phase": "devoted",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/me/devoted",
+  "uiMs": 2295,
+  "showMs": 664,
+  "alive": true,
+  "a": {
+   "frames": 256,
+   "reactMs": 0,
+   "switchMs": 2300,
+   "settleMs": 3600,
+   "blank": "13 frames, first at +2300 ms"
+  }
+ },
+ {
+  "name": "dv-warm-opens-fast",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": true,
+  "note": "warm open: screen changed after 2295 ms"
+ },
+ {
+  "name": "dv-opens",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": true,
+  "note": "#/me/devoted -> #/me/devoted"
+ },
+ {
+  "name": "dv-step-1-continue",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 12,
+  "x": 541,
+  "y": 2204,
+  "uiMs": 5384,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 271,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 733,
+   "settleMs": 1033
+  }
+ },
+ {
+  "name": "dv-step-2-continue",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 12,
+  "x": 541,
+  "y": 2204,
+  "uiMs": 1564,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 173,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 567
+  }
+ },
+ {
+  "name": "dv-step-3-continue",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 12,
+  "x": 541,
+  "y": 2204,
+  "uiMs": 2904,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 173,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 3933,
+   "settleMs": 4033
+  }
+ },
+ {
+  "name": "dv-step-4-continue",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 12,
+  "x": 541,
+  "y": 2204,
+  "uiMs": 2275,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 185,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 800
+  }
+ },
+ {
+  "name": "dv-step-5-continue",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 12,
+  "x": 540,
+  "y": 2210,
+  "uiMs": 1735,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 136,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 633
+  }
+ },
+ {
+  "name": "dv-no-raw-text",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": true,
+  "note": "no raw keys, undefined or NaN on any step"
+ },
+ {
+  "name": "dv-back",
+  "phase": "devoted",
+  "kind": "key",
+  "rate": 12,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1148,
+  "showMs": 485,
+  "alive": true,
+  "a": {
+   "frames": 178,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dv-back-to-me",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": true,
+  "note": "Me -> Devoted -> back -> #/me"
+ },
+ {
+  "name": "dv-settings",
+  "phase": "devoted",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/me/settings",
+  "uiMs": 1983,
+  "showMs": 1194,
+  "alive": true,
+  "a": {
+   "frames": 159,
+   "reactMs": 0,
+   "switchMs": 2367,
+   "settleMs": 3400,
+   "blank": "10 frames, first at +2367 ms"
+  }
+ },
+ {
+  "name": "dv-settings-tap",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 12,
+  "x": 289,
+  "y": 448,
+  "uiMs": 2364,
+  "showMs": 1528,
+  "alive": true,
+  "a": {
+   "frames": 252,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 633
+  }
+ },
+ {
+  "name": "dv-settings-opens",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": true,
+  "note": "settings Devoted row -> #/me/devoted"
+ },
+ {
+  "name": "dv-settings-back",
+  "phase": "devoted",
+  "kind": "key",
+  "rate": 12,
+  "key": "KEYCODE_BACK",
+  "uiMs": 3790,
+  "showMs": 929,
+  "alive": true,
+  "a": {
+   "frames": 192,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 933,
+   "blank": "12 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "dv-back-to-settings",
+  "phase": "devoted",
+  "kind": "check",
+  "ok": true,
+  "note": "settings -> Devoted -> back -> #/me/settings"
+ },
+ {
+  "name": "dv-badge-me",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 12,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 7618,
+  "showMs": 5936,
+  "alive": true,
+  "a": {
+   "frames": 704,
+   "finger": true,
+   "reactMs": 800,
+   "switchMs": 9333,
+   "settleMs": 3667,
+   "blank": "170 frames, first at +3667 ms"
+  }
+ },
+ {
+  "name": "dv-badge-goals",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 12,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2392,
+  "showMs": 76,
+  "alive": true,
+  "a": {
+   "frames": 297,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2233
+  }
+ },
+ {
+  "name": "dv-badge-ranks",
+  "phase": "devoted",
+  "kind": "tap",
+  "rate": 12,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2340,
+  "showMs": 533,
+  "alive": true,
+  "a": {
+   "frames": 358,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1567,
+   "blank": "20 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "dv-badge-page",
+  "phase": "devoted",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/me/devoted",
+  "uiMs": 2502,
+  "showMs": 2440,
+  "alive": true,
+  "a": {
+   "frames": 280,
+   "reactMs": 0,
+   "switchMs": 5067,
+   "settleMs": 5533,
+   "blank": "21 frames, first at +4367 ms"
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
