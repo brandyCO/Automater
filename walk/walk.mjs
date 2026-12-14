@@ -150,6 +150,14 @@ await run(`localStorage.setItem('weekGiftPopped', new Date().toDateString())`);
 await run(`location.hash = '#/learn'`); await sleep(6000);
 shot('setup');
 
+// The page's sound wants a real touch first (a browser rule): one tap on the empty sky above the path, then a sound test
+shq('adb shell input tap 540 300'); await sleep(1500);
+await recStart('0-soundtest');
+const st = await run(`(async () => { const a = new AudioContext(); const o = a.createOscillator(); const g = a.createGain(); g.gain.value = 0.2; o.frequency.value = 440; o.connect(g).connect(a.destination); o.start(); await new Promise((r) => setTimeout(r, 2000)); o.stop(); return a.state + ' ' + (navigator.userActivation ? navigator.userActivation.hasBeenActive : '?'); })()`);
+log(`sound test: ${st}`);
+await sleep(1000);
+await recStop();
+
 // 1. The path
 cur = 'path';
 await recStart('1-path');
