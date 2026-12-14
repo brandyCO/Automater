@@ -1,0 +1,75 @@
+[
+ {
+  "name": "winback-goals-0",
+  "phase": "winback",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 1488,
+  "showMs": 402,
+  "alive": true,
+  "a": {
+   "frames": 206,
+   "reactMs": 0,
+   "switchMs": 800,
+   "settleMs": 1267,
+   "blank": "24 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "winback-0",
+  "phase": "winback",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:winback",
+  "uiMs": 36284,
+  "showMs": 262,
+  "alive": true,
+  "a": {
+   "frames": 1685,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "winback-goals-1",
+  "phase": "winback",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 9939,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 479,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "winback-1",
+  "phase": "winback",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:winback",
+  "uiMs": 708,
+  "showMs": 147,
+  "alive": true,
+  "a": {
+   "frames": 619,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1800
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
