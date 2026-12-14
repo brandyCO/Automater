@@ -1,0 +1,30 @@
+[
+ {
+  "name": "exact-reminders-scheduled",
+  "phase": "exactdeny",
+  "kind": "check",
+  "ok": true,
+  "note": "1 app alarms set (alarms.txt)"
+ },
+ {
+  "name": "exact-reminders-inexact",
+  "phase": "exactdeny",
+  "kind": "check",
+  "ok": true,
+  "note": "0 of 1 exact"
+ },
+ {
+  "name": "exact-no-settings-page",
+  "phase": "exactdeny",
+  "kind": "check",
+  "ok": true,
+  "note": "0 time(s) another screen came over the app with exact alarms off"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
