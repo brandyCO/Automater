@@ -1,0 +1,32 @@
+name: Harakat run 2 small CPU test (Kaggle)
+on:
+  push:
+    branches: [claude/project-thread-6abf09]
+    paths: [harakat-model/kaggle2/smoke-trigger]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q "kaggle>=1.8.0" six
+          mkdir /tmp/s && cp harakat-model/kaggle2/kaggle_train2.py harakat-model/kaggle2/kernel-metadata.json /tmp/s/ && cd /tmp/s
+          sed -i 's/^SMOKE = False/SMOKE = True/' kaggle_train2.py && grep -n '^SMOKE' kaggle_train2.py
+          python3 - <<'PY'
+          import json, os
+          m = json.load(open('kernel-metadata.json')); u = os.environ['KAGGLE_USERNAME']
+          m.update(id=f'{u}/monaya-harakat-smoke', title='monaya-harakat-smoke', enable_gpu=False, machine_shape=None)
+          m['dataset_sources'] = [d.replace('KAGGLE_USER', u) for d in m['dataset_sources']]
+          m = {k: v for k, v in m.items() if v is not None}; json.dump(m, open('kernel-metadata.json', 'w'))
+          PY
+          kaggle kernels push -p . 2>&1 | tee push.txt; if grep -qi error push.txt; then exit 1; fi
+          K="$KAGGLE_USERNAME/monaya-harakat-smoke"
+          for i in $(seq 1 100); do sleep 60; s=$(kaggle kernels status "$K" 2>&1 | tail -1); echo "$(date -u +%H:%M) $s"
+            case "$s" in *COMPLETE*|*ERROR*|*CANCEL*|*complete*|*error*) break;; esac; done
+          mkdir -p out; kaggle kernels output "$K" -p out >/dev/null 2>&1 || true
+          cat out/*.log 2>/dev/null | python3 -c "import json,sys;[print(e['data'],end='') for e in json.load(sys.stdin) if 'Warning' not in e['data']]" | tail -80
+          case "$s" in *COMPLETE*|*complete*) ls out;; *) exit 1;; esac

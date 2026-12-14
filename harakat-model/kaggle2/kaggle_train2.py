@@ -11,6 +11,7 @@
 # by what matters: planted mistakes caught vs correct ayat wrongly flagged (with the confident-or-listen-again rule).
 import os, sys, json, random, subprocess, time, glob, io
 W = '/kaggle/working'; os.chdir(W)
+SMOKE = False  # True = small CPU test of the whole pipeline (a few clips, a few steps)
 def sh(c): subprocess.run(c, shell=True, check=True)
 if subprocess.run('which ffmpeg', shell=True).returncode: sh('apt-get -qq update && apt-get -qq install -y ffmpeg > /dev/null')
 print('internet:', subprocess.run('curl -s -o /dev/null -w %{http_code} -m 20 https://github.com', shell=True, capture_output=True, text=True).stdout, '| gpu:', subprocess.run('nvidia-smi -L', shell=True, capture_output=True, text=True).stdout.strip(), flush=True)
@@ -22,6 +23,7 @@ sh('curl -sfL --retry 6 --retry-all-errors --retry-delay 10 -o quran_text.txt ht
 D = 'https://huggingface.co/datasets/sobolev210/quran-recitation-errors/resolve/main'
 sh(f'mkdir -p crowd && curl -sfL --retry 6 --retry-all-errors --retry-delay 10 -o crowd/metadata.jsonl {D}/metadata.jsonl')
 sh("python3 -c \"import json;[print(m['file_name']) for m in map(json.loads,open('crowd/metadata.jsonl')) if m['riwayah']=='Hafs']\" > files.txt")
+if SMOKE: sh('head -40 files.txt > f2 && mv f2 files.txt')
 sh(f"cat files.txt | xargs -P 8 -I{{}} sh -c 'mkdir -p \"crowd/$(dirname {{}})\" && curl -sfL -o \"crowd/{{}}\" \"{D}/{{}}\" || true'")
 sys.path.insert(0, 'hk'); sys.path.insert(0, W)
 import numpy as np, torch, difflib, pyarrow.parquet as pq
@@ -30,13 +32,15 @@ import harakat as H
 from acc import text, MARKS, variants, word_margin, spans
 from collections import Counter
 
-dev_ = 'cuda'
+dev_ = 'cuda' if torch.cuda.is_available() else 'cpu'
+GPU = dev_ == 'cuda'
+def amp(): return torch.autocast('cuda', dtype=torch.float16) if GPU else torch.autocast('cpu', enabled=False)
 MID = 'rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final'
 V, BL, SEP = H.V, H.BLANK, H.SEP
 split = json.load(open('split.json'))
 TEST_WHO, TEST_KEYS = set(split['test_who']), set(split['test_keys'])
 rnd = random.Random(5)
-TLOG_MAX, TLOG_DEV = 6000, 200
+TLOG_MAX, TLOG_DEV = (20, 6) if SMOKE else (6000, 200)
 
 def dec_file(path):
     raw = subprocess.run(['ffmpeg', '-v', 'quiet', '-i', path, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout
@@ -51,7 +55,7 @@ def norm(w): return ((w - w.mean()) / (w.std() + 1e-7)).astype(np.float32)
 @torch.no_grad()
 def logp(w):
     model.eval()
-    with torch.autocast('cuda', dtype=torch.float16):
+    with amp():
         lg = model(torch.from_numpy(norm(w))[None].to(dev_)).logits[0]
     return lg.float().log_softmax(-1).cpu().numpy()
 def ids(s): return [V[c] if c != ' ' else SEP for c in s if c == ' ' or c in V]
@@ -64,7 +68,7 @@ keys = [k for k, t in text.items() if 3 <= len(t.split()) <= 22 and k[1] > 1 and
 os.makedirs('cache', exist_ok=True)
 pro = []
 for r in PRO:
-    for k in rnd.sample(keys, 120 if r != 'Maher_AlMuaiqly_64kbps' else 40):
+    for k in rnd.sample(keys, (3 if SMOKE else 120) if r != 'Maher_AlMuaiqly_64kbps' else (3 if SMOKE else 40)):
         pro.append((r, k, f'cache/{r}_{k[0]:03d}{k[1]:03d}.mp3', f'https://everyayah.com/data/{r}/{k[0]:03d}{k[1]:03d}.mp3'))
 with open('urls.txt', 'w') as u:
     for r, k, f, url in pro: u.write(f'{url} {f}\n')
@@ -145,6 +149,7 @@ for c in clips:
             if st in fr and en + 1 in fr:
                 train.append({'g': c['g'], 'kind': 'skip', 'w': cut(w, fr[st][0] * 320, fr[en + 1][0] * 320), 's': ' '.join(words[:wi] + words[wi + 1:]), 'y': ids(' '.join(words[:wi] + words[wi + 1:]))})
 dev = [c for c in clips if c['role'] == 'dev']
+if SMOKE: train = train[:12]
 print('train', len(train), Counter((t['g'], t['kind']) for t in train), '| dev', Counter(c['g'] for c in dev), flush=True)
 
 # ---------- held-out check: caught vs wrongly flagged (confident-or-listen-again rule) ----------
@@ -154,7 +159,7 @@ def gate_check(lp, words):
         for ch in w: toks.append(V[ch]); owner.append(wi)
         if wi < len(words) - 1: toks.append(SEP); owner.append(-1)
     ext, path = H.align(lp, toks)
-    if path is None: return None, {}
+    if path is None: return None, ({}, {})
     sc = np.array([lp[t, ext[s]] if s >= 0 else np.nan for t, s in enumerate(path)])
     inside = sc[~np.isnan(sc)]
     cq = float(inside.mean()) if len(inside) else -99
@@ -172,7 +177,7 @@ def decide(m, cq, wq, T=8, C=-1.0, Wq=-3.0):
 def held_out():
     res = {}
     for g in ['pro', 'everyday', 'tlog']:
-        cs = [c for c in dev if c['g'] == g][:80]
+        cs = [c for c in dev if c['g'] == g][:(3 if SMOKE else 80)]
         ff = ag = 0; caught = n_pl = 0
         for ci, c in enumerate(cs):
             words = c['s'].split(); lp = logp(c['w'])
@@ -197,10 +202,10 @@ model.config.mask_time_prob = 0.05; model.config.layerdrop = 0.05
 head = list(model.lm_head.parameters()); hid = {id(p) for p in head}
 body = [p for p in model.parameters() if p.requires_grad and id(p) not in hid]
 opt = torch.optim.AdamW([{'params': body, 'lr': 1e-5}, {'params': head, 'lr': 5e-5}], weight_decay=0.01)
-EPOCHS, ACC = 3, 8
+EPOCHS, ACC = (1, 2) if SMOKE else (3, 8)
 steps = EPOCHS * len(train) // ACC; warm = max(1, steps // 10)
 sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / warm) * max(0.05, 1 - s / steps))
-scaler = torch.cuda.amp.GradScaler()
+scaler = torch.amp.GradScaler('cuda', enabled=GPU)
 ctc = torch.nn.CTCLoss(blank=BL, zero_infinity=True)
 ctcn = torch.nn.CTCLoss(blank=BL, zero_infinity=True, reduction='none')
 LAMBDA, MARGIN, NALT = 0.3, 10.0, 3
@@ -217,7 +222,7 @@ def planted_alts(s):
 for ep in range(EPOCHS):
     model.train(); rnd.shuffle(train); t1 = time.time(); tot = 0
     for n, it in enumerate(train):
-        with torch.autocast('cuda', dtype=torch.float16):
+        with amp():
             lg = model(torch.from_numpy(norm(it['w']))[None].to(dev_)).logits[0]
         lp = lg.float().log_softmax(-1); y = torch.tensor(it['y'], device=dev_)
         l = ctc(lp[:, None], y[None], torch.tensor([lp.shape[0]]), torch.tensor([len(y)]))
@@ -232,6 +237,7 @@ for ep in range(EPOCHS):
         if (n + 1) % ACC == 0:
             scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             scaler.step(opt); scaler.update(); opt.zero_grad(); sched.step()
+            if ((n + 1) // ACC) % 500 == 0: model.save_pretrained(f'{W}/ft_last')  # safety copy every 500 steps
         if (n + 1) % 2000 == 0: print(f'  {n+1}/{len(train)} loss {tot/(n+1):.4f} ({time.time()-t1:.0f}s)', flush=True)
     r = held_out(); show(f'epoch {ep+1} (train loss {tot/len(train):.4f}, {time.time()-t1:.0f}s):', r)
     if r[0] > best: best = r[0]; model.save_pretrained(f'{W}/ft'); print('  saved as best', flush=True)
