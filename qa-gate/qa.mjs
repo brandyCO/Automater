@@ -527,6 +527,8 @@ log(`state before cold: ${await run(flagState)}, CPU ${rate}x`);
 for (const k of [1, 2]) {
   if (ONLY.length && !ONLY.includes(phase)) break;
   cur = `cold-start-${k}`;
+  // rankweek: last week's league result waits again (the first Ranks open must show the kept league, the moment over it).
+  if (ONLY.includes('rankweek')) { log(`rankWeekSeen before cold start ${k}: ${await run(`localStorage.getItem('rankWeekSeen')`)} -> cleared`); await run(`localStorage.removeItem('rankWeekSeen')`); await sleep(9000); }
   shq(`adb shell am force-stop ${PKG}`); await sleep(3000);
   const r = recStart(cur); await sleep(1600);
   shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
@@ -540,7 +542,23 @@ for (const k of [1, 2]) {
   steps.push({ name: cur, phase, kind: 'launch', rate, attachMs: att, firstScreenMs: first || 0, displayedMs }); save();
 }
 const ORDER = ['goals', 'learn', 'ranks', 'me', 'read'];
-for (const t of ORDER) await step(`cold-tab-${t}`, 'tap', tab(t));
+for (const t of ORDER) {
+  const rw = t === 'ranks' && ONLY.includes('rankweek') && ONLY.includes('cold') && !over();
+  let p0 = null;
+  if (rw) { log(`rankWeekSeen before the first Ranks tap: ${await run(`localStorage.getItem('rankWeekSeen')`)}`); p0 = await run('performance.now()'); }
+  await step(`cold-tab-${t}`, 'tap', tab(t));
+  if (rw && p0 != null) {
+    // What the screen did after the tap: the league (NativeUi.show) must come first, "You moved up" (Moment.play) 1-5 s after it.
+    for (const s of [2, 4, 7]) { await sleep(s === 2 ? 0 : (s === 4 ? 2000 : 3000)); shot(`rw-ranks-${s}s`); }
+    const calls = JSON.parse(await run(`JSON.stringify((window.__calls || []).filter((c) => c[2] >= ${p0} && /^(NativeUi|Moment)$/.test(c[0])).map((c) => [c[0] + '.' + c[1], Math.round(c[2] - ${p0})]).slice(0, 30))`) || '[]');
+    log(`rankweek calls after the Ranks tap: ${JSON.stringify(calls)}`);
+    const sh = calls.find((c) => c[0] === 'NativeUi.show'), mo = calls.find((c) => c[0] === 'Moment.play');
+    log(`rankWeekSeen after: ${await run(`localStorage.getItem('rankWeekSeen')`)}`);
+    check('rw-league-first', !!sh && (!mo || sh[1] < mo[1]), `league shown ${sh ? sh[1] + ' ms' : 'never'}, moment ${mo ? mo[1] + ' ms' : 'not played'}`);
+    check('rw-moment-played', !!mo, mo ? `"moved up" moment at ${mo[1]} ms (${sh ? mo[1] - sh[1] : '?'} ms after the league)` : 'no Moment.play within 10 s of the tap');
+    await run(`globalThis.__check && globalThis.__check.run('qa:stop')`); await sleep(1500);
+  }
+}
 for (const t of ORDER) await step(`warm-tab-${t}`, 'tap', tab(t));
 
 // 2. Goals: the three sides, today's hifz +N, the rival card, a quest.
