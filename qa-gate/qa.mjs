@@ -224,6 +224,14 @@ function find(words, want, o = {}) {
   return [h.x + h.w / 2, h.y + h.h / 2];
 }
 // Close app-open popups that are up (Ramadan teaser "Later", gift calendar X) so a phase starts from a clear screen.
+// The first Arba'in lesson's page: its id changed with the 14 Dec lessons (a1/1 -> h1/0; a1/1 now goes back to #/learn).
+let LESSON = null;
+async function lessonHash() {
+  if (LESSON) return LESSON;
+  for (const h of ['#/learn/c/arbain/h1/0', '#/learn/c/arbain/a1/1']) { await run(`location.hash = '${h}'`); await sleep(4000); if (((await run('location.hash')) ?? '') === h) { LESSON = h; break; } }
+  log(`first lesson page: ${LESSON ?? '(none found, a1/1)'}`);
+  return LESSON ?? '#/learn/c/arbain/a1/1';
+}
 async function lessonRun(p) {
   let misses = 0;
   // 'fin' (c7856fef): answer right all the way to the end, to see the last card move into the reward; no Report, no leaving.
@@ -748,7 +756,7 @@ for (let i = 0; i < 5; i++) if (!(await pathCoach(`lesson-coach-${i}`))) break;
   if (!opened) opened = !!(await tapText('lesson-open-card', ['LESSON', 'Lesson']));
   if (opened) await lessonRun('lesson'); }
 // A long hadith (Arba'in unit a1, hadith 2, Jibril; courses thread 7 Dec): the hadith scrolls on its own, options stay.
-if (!ONLY.length || ONLY.includes(phase)) { await step('long-open', 'route', route('#/learn/c/arbain/a1/1'), { wait: 5000 }); await clearPopups('long-clear'); await lessonRun('long'); }
+if (!ONLY.length || ONLY.includes(phase)) { await step('long-open', 'route', route(await lessonHash()), { wait: 5000 }); await clearPopups('long-clear'); await lessonRun('long'); }
 // Lesson open right after a fresh app start, before the path has rested (native thread 12 Dec, 4c9768d9), named only.
 if (ONLY.includes('coldlesson') && !over()) { phase = 'coldlesson';
   for (const i of [1, 2]) {
@@ -765,7 +773,7 @@ if (ONLY.includes('coldlesson') && !over()) { phase = 'coldlesson';
   }
   phase = 'lesson'; }
 // A whole lesson to its end (named only): the last card's move into the reward (native thread 12 Dec, c7856fef).
-if (ONLY.includes('finish') && !over()) { phase = 'finish'; await step('fin-open', 'route', route('#/learn/c/arbain/a1/1'), { wait: 5000 }); await clearPopups('fin-clear'); await lessonRun('fin'); phase = 'lesson'; }
+if (ONLY.includes('finish') && !over()) { phase = 'finish'; await step('fin-open', 'route', route(await lessonHash()), { wait: 5000 }); await clearPopups('fin-clear'); await lessonRun('fin'); phase = 'lesson'; }
 
 // 8. Notes (the one pop-up that replaced toasts): call to first frame, a long one, Continue.
 phase = 'notes';
@@ -1412,7 +1420,7 @@ if (ONLY.includes(phase)) {
     await step(`${n}-back`, 'key', key('KEYCODE_BACK'), { wait: 2000 });
   }
   await step('in-toast', 'hook', hook('qa:toast'), { wait: 600 });
-  await step('in-lesson', 'route', route('#/learn/c/arbain/a1/1'), { wait: 4000 });
+  await step('in-lesson', 'route', route(await lessonHash()), { wait: 4000 });
   await step('in-lesson-quit', 'key', key('KEYCODE_BACK'), { wait: 2000 });
   const lw = ocr('in-lesson-quit-sheet'); const endB = find(lw, 'END', { ymin: 1000 }) || find(lw, 'End', { ymin: 1000 });
   if (endB) await step('in-lesson-end', 'tap', tap(...endB), { wait: 2500 }); else await step('in-lesson-end-route', 'route', route('#/goals'));
@@ -1655,6 +1663,25 @@ if ((ONLY.includes('devoted') || ONLY.includes('devlite')) && !over()) { phase =
   }
 }
 
+// Devoted member's jewel badge (named only; native thread 14 Dec): the member state written WHILE the app runs (the test
+// copy keeps 'devoted' on the phone, patch.sh), then 'devoted-changed'. Recorded: the top bar badge's sheen on Me, the
+// own profile beside the name, the Goals hero crest, Settings saying Devoted is on. Ranks' row badge needs the server.
+if (ONLY.includes('devbadge') && !over()) { phase = 'devbadge';
+  await start(rate, 6000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups('db-clear');
+  await step('db-me-before', 'tap', tab('me'), { wait: 2500 });
+  await step('db-member', 'hook', () => { void run(`localStorage.setItem('devoted', JSON.stringify({ on: true, plan: 'year', until: Date.now() + 30 * 864e5, trial: false, renews: true, member: false, via: 'play', at: Date.now(), months: 3 })); dispatchEvent(new Event('devoted-changed'))`); return { member: true }; }, { wait: 6000 });
+  const st = await run(`localStorage.getItem('devoted')`); log(`devbadge: devoted state ${String(st).slice(0, 160)}`);
+  shot('db-me-1'); await sleep(1200); shot('db-me-2'); await sleep(1200); shot('db-me-3');
+  await step('db-me-top', 'route', route('#/me'), { wait: 5000 });
+  swipe(540, 700, 540, 1800, 400); await sleep(1500); shot('db-me-profile');
+  await step('db-goals', 'tap', tab('goals'), { wait: 5000 });
+  await step('db-settings', 'route', route('#/me/settings'), { wait: 4000 });
+  await step('db-page', 'route', route('#/me/devoted'), { wait: 4000 });
+  const st2 = await run(`localStorage.getItem('devoted')`);
+  check('db-state-kept', /"on":true/.test(st2 ?? ''), `member state after the screens: ${String(st2).slice(0, 120)}`);
+  await run(`localStorage.removeItem('devoted'); dispatchEvent(new Event('devoted-changed'))`); await sleep(9000);
+}
+
 // R8 (13 Dec, run 165, Sentry AYAH-STUDIO-18, fixed #424): the voice-support probe (Speech.available, asked once per
 // launch when a lesson opens) must never close the app. Android 13 now skips the probe; QA_API=34 walks the real probe.
 if ((ONLY.includes('recog') || ONLY.includes('regress')) && !over()) { phase = ONLY.includes('recog') ? 'recog' : 'regress'; // step/check run only for a named phase (run 189 skipped R8)
@@ -1663,7 +1690,7 @@ if ((ONLY.includes('recog') || ONLY.includes('regress')) && !over()) { phase = O
     const f0 = fatals().length;
     await start(rate, 6000);
     await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups(`rc-${i}-clear`);
-    await step(`rc-${i}-lesson`, 'route', route('#/learn/c/arbain/a1/1'), { wait: 12000 });
+    await step(`rc-${i}-lesson`, 'route', route(await lessonHash()), { wait: 12000 });
     const h = alive() ? await run('location.hash') : 'APP CLOSED';
     const fx = fatals().slice(f0).join(' ');
     check(`rc-${i}-no-recogniser-crash`, alive() && !fx, `fresh start -> lesson -> 12 s later ${h}${fx ? `; ${fx.replace(/\s+/g, ' ').slice(0, 200)}` : ''}`);
@@ -1751,7 +1778,7 @@ if (ONLY.includes(phase) && !over()) {
     check(`fs13-${t}-no-cut-text`, !c.length, c.length ? `cut with dots: ${c.slice(0, 6).join(' | ')}` : 'no word ends in dots');
     if (t !== 'read') { swipe(540, 1900, 540, 900); await sleep(1500); const w2 = ocr(`fs13-${t}-2`, shot(`fs13-${t}-scrolled`)), c2 = cut(w2); check(`fs13-${t}-no-cut-text-2`, !c2.length, c2.length ? `scrolled: ${c2.slice(0, 6).join(' | ')}` : 'scrolled: no word ends in dots'); }
   }
-  await step('fs13-lesson-open', 'route', route('#/learn/c/arbain/a1/1'), { wait: 5000 }); await clearPopups('fs13-lesson-clear');
+  await step('fs13-lesson-open', 'route', route(await lessonHash()), { wait: 5000 }); await clearPopups('fs13-lesson-clear');
   { const w = ocr('fs13-lesson', shot('fs13-lesson')), c = cut(w); check('fs13-lesson-no-cut-text', !c.length, c.length ? `cut with dots: ${c.slice(0, 6).join(' | ')}` : 'no word ends in dots'); }
   shq('adb shell settings put system font_scale 1.0');
 }

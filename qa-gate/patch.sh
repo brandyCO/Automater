@@ -5,6 +5,9 @@ set -euo pipefail
 APP=$1; HERE=$(cd "$(dirname "$0")" && pwd)
 cp "$HERE/qaFake.ts" "$APP/src/qaFake.ts"
 sed -i "1i import './qaFake';" "$APP/src/main.ts"
+# 'devoted' kept on the phone only (native thread 14 Dec): the account's synced copy would replace a test member state.
+[ -f "$APP/src/cloud/kv.ts" ] && sed -i "s/^const DEVICE = new Set(\[/const DEVICE = new Set(['devoted', /" "$APP/src/cloud/kv.ts"  # twice in a Set is harmless
+
 # The running lesson, so the gate can answer right on purpose (window.__qaRun: cards, at; a choice card's opts/right).
 [ -f "$APP/src/ui/courseRun.ts" ] && sed -i 's/^\(  constructor(readonly p: Prep, private readonly changed.*{\)$/\1 (window as any).__qaRun = this;/' "$APP/src/ui/courseRun.ts"
 cat >> "$APP/src/appCheck.ts" <<'TS'
