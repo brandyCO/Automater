@@ -1,0 +1,26 @@
+[
+ {
+  "name": "fin-open",
+  "phase": "finish",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/c/arbain/a1/1",
+  "uiMs": 29960,
+  "showMs": 2628,
+  "alive": true,
+  "a": {
+   "frames": 1550,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3967,
+   "blank": "119 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
