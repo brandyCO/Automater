@@ -7,7 +7,7 @@ def dec(x,M,C,W):
     return 'ok'
 def stats(rows,M,C,W):
     out={}
-    for g in ('pro','everyday'):
+    for g in ('pro','everyday','tlog'):
         R=[x for x in rows if x['g']==g]
         pl=[x for x in R if x['kind'].startswith('planted')]
         ca=sum(dec(x,M,C,W)=='flag' for x in pl)/max(1,len(pl))
@@ -23,6 +23,6 @@ def stats(rows,M,C,W):
     return out
 def score(s): return sum(v['caught']-3*v['wrong_ayat']-0.5*v['again_ayat'] for v in s.values())
 for f in sys.argv[2:]:
-    d=json.load(open(f)); tr=[x for x in d if x['who'] not in TW]; te=[x for x in d if x['who'] in TW]
+    d=json.load(open(f)); tr=[x for x in d if x['who'] not in TW and x['g']!='tlog']; te=[x for x in d if x['who'] in TW or x['g']=='tlog']
     best=max(itertools.product([4,5,6,7,8,9,10,12],[-0.5,-1,-1.5,-2,-3,-99],[-1,-2,-3,-4,-99]),key=lambda p:score(stats(tr,*p)))
     print(f,'rule',best); print(' test',stats(te,*best)); print(' at (8,-1,-3)',stats(te,8,-1,-3))
