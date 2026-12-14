@@ -1,0 +1,69 @@
+[0:08] origin https://localhost
+[0:29] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:25] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:45] pop-up flags set to shown (week gifts today, season teaser)
+[1:45] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:22] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:30] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:50] lightmain lm-switch-to-dark: ui - ms, show - ms
+[2:52] PASS lightmain lm-switch-to-dark-same-place: dark: #/s/1/1 -> #/s/1/1
+[3:02] scheme lm-dark-cold-start-1 at attach (+3597 ms): {"forced":false,"mqDark":true,"mqLight":false,"html":"","body":"mushaf-mode","sheets":7,"hash":"#/s/1/1","ready":"complete"} (answered in 1713 ms)
+[3:11] scheme lm-dark-cold-start-1 after the shot (+14147 ms): {"forced":false,"mqDark":true,"mqLight":false,"html":"nbar","body":"mushaf-mode","sheets":29,"hash":"#/s/1/1","ready":"complete"} (answered in 162 ms)
+[3:12] lm-dark-cold-start-1: first screen 3045 ms (app's own clock), first frame 1850 ms (Android Displayed), CDP attach 2321 ms
+[3:20] scheme lm-dark-cold-start-2 at attach (+2973 ms): {"forced":false,"mqDark":true,"mqLight":false,"html":"","body":"","sheets":3,"hash":"#/s/1/1","ready":"interactive"} (answered in 528 ms)
+[3:29] scheme lm-dark-cold-start-2 after the shot (+12269 ms): {"forced":false,"mqDark":true,"mqLight":false,"html":"nbar","body":"mushaf-mode","sheets":28,"hash":"#/s/1/1","ready":"complete"} (answered in 42 ms)
+[3:29] lm-dark-cold-start-2: first screen 4275 ms (app's own clock), first frame 1620 ms (Android Displayed), CDP attach 2215 ms
+[3:53] (reader bars hidden before the goals tab: page tap to show them)
+[4:04] lightmain lm-dark-cold-goals: ui 1234 ms, show 148 ms
+[4:51] bars lm-dark-cold-goals: {"hash":"#/goals","body":"","bars":[{"cls":"tabbar","screen":"screen screen-me screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-ranks screen-kept","rects":1},{"cls":"tabbar nb-hide","screen":"screen screen-goals","rects":1},{"cls":"tabbar","screen":"screen screen-learn screen-kept","rects":1}]} {"barCheck":{"attached":true,"made":true,"vis":0,"z":1.5,"alpha":1,"drawn":true,"away":false,"w":1080,"h":2200,"top":2004,"bh":198,"slide":0,"draws":19,"drawAgo":53005,"pics":"bg 1080x198 ink | off 5/5 | on 5/5 of 5","hits":"0,1,2,3,4","over":[]},"innerHeight":734,"dpr":3}
+[5:04] lightmain lm-dark-cold-learn: ui 2548 ms, show 22 ms
+[5:31] bars lm-dark-cold-learn: {"hash":"#/learn","body":"","bars":[{"cls":"tabbar","screen":"screen screen-me screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-ranks screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-goals screen-kept","rects":1},{"cls":"tabbar nb-hide","screen":"screen screen-learn","rects":1}]} {"barCheck":{"attached":true,"made":true,"vis":0,"z":1.5,"alpha":1,"drawn":true,"away":false,"w":1080,"h":2200,"top":2004,"bh":198,"slide":0,"draws":26,"drawAgo":34828,"pics":"bg 1080x198 ink | off 5/5 | on 5/5 of 5","hits":"0,1,2,3,4","over":[]},"innerHeight":734,"dpr":3}
+[5:46] lightmain lm-dark-cold-ranks: ui 1600 ms, show 1 ms
+[5:56] bars lm-dark-cold-ranks: {"hash":"#/ranks","body":"","bars":[{"cls":"tabbar","screen":"screen screen-me screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-ranks","rects":1},{"cls":"tabbar","screen":"screen screen-goals screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-learn screen-kept","rects":1}]} {"barCheck":{"attached":true,"made":true,"vis":8,"z":1.5,"alpha":1,"drawn":false,"away":false,"w":1080,"h":2200,"top":2004,"bh":198,"slide":0,"draws":33,"drawAgo":20011,"pics":"bg 1080x198 ink | off 5/5 | on 5/5 of 5","hits":"-1,-1,-1,-1,-1","over":["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]},"innerHeight":734,"dpr":3}
+[6:06] !! lm-dark-cold-me: the me tap landed on #/ranks: tab bar probe
+[6:17] lightmain lm-dark-cold-me: ui 3924 ms, show - ms
+[7:04] bars lm-dark-cold-me: {"hash":"#/ranks","body":"","bars":[{"cls":"tabbar","screen":"screen screen-me screen-kept","rects":1},{"cls":"tabbar nb-hide","screen":"screen screen-ranks","rects":1},{"cls":"tabbar","screen":"screen screen-goals screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-learn screen-kept","rects":1}]} {"barCheck":{"attached":true,"made":true,"vis":0,"z":1.5,"alpha":1,"drawn":true,"away":false,"w":1080,"h":2200,"top":2004,"bh":198,"slide":0,"draws":35,"drawAgo":61436,"pics":"bg 1080x198 ink | off 5/5 | on 5/5 of 5","hits":"0,1,2,3,4","over":[]},"innerHeight":734,"dpr":3}
+[7:14] lightmain lm-dark-cold-read: ui - ms, show 744 ms
+[7:16] bars lm-dark-cold-read: {"hash":"#/s/1/1","body":"mushaf-mode","bars":[{"cls":"tabbar","screen":"screen screen-me screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-ranks screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-goals screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-learn screen-kept","rects":1},{"cls":"tabbar auto nb-hide","screen":"screen screen-s screen-mushaf","rects":1}]} {"barCheck":{"attached":true,"made":true,"vis":0,"z":1.5,"alpha":1,"drawn":true,"away":true,"w":1080,"h":2200,"top":2004,"bh":198,"slide":1,"draws":41,"drawAgo":6496,"pics":"bg 1080x198 ink | off 5/5 | on 5/5 of 5","hits":"-1,-1,-1,-1,-1","over":[]},"innerHeight":734,"dpr":3}
+[7:18] (reader bars hidden before the goals tab: page tap to show them)
+[7:28] lightmain lm-dark-warm-goals: ui 1013 ms, show 202 ms
+[8:16] lightmain lm-dark-warm-learn: ui 1476 ms, show 112 ms
+[8:41] lightmain lm-dark-warm-ranks: ui 1510 ms, show 1 ms
+[9:48] lightmain lm-dark-warm-me: ui 1257 ms, show 1 ms
+[10:37] lightmain lm-dark-warm-read: ui - ms, show 1 ms
+[11:07] lightmain lm-dark-read-swipe: ui - ms, show - ms
+[11:18] lightmain lm-dark-read-swipe-back: ui - ms, show - ms
+[11:38] lightmain lm-switch-to-light: ui - ms, show - ms
+[11:39] PASS lightmain lm-switch-to-light-same-place: light: #/s/1/1 -> #/s/1/1
+[11:47] scheme lm-light-cold-start-1 at attach (+2427 ms): {"forced":false,"mqDark":false,"mqLight":true,"html":"","body":"","sheets":3,"hash":"#/s/1/1","ready":"interactive"} (answered in 448 ms)
+[11:56] scheme lm-light-cold-start-1 after the shot (+11588 ms): {"forced":false,"mqDark":false,"mqLight":true,"html":"nbar","body":"mushaf-mode","sheets":20,"hash":"#/s/1/1","ready":"complete"} (answered in 29 ms)
+[11:56] lm-light-cold-start-1: first screen 4051 ms (app's own clock), first frame 1884 ms (Android Displayed), CDP attach 2202 ms
+[12:04] scheme lm-light-cold-start-2 at attach (+2783 ms): {"forced":false,"mqDark":false,"mqLight":true,"html":"","body":"","sheets":3,"hash":"","ready":"interactive"} (answered in 470 ms)
+[12:14] scheme lm-light-cold-start-2 after the shot (+12626 ms): {"forced":false,"mqDark":false,"mqLight":true,"html":"","body":"mushaf-mode","sheets":12,"hash":"#/s/1/1","ready":"complete"} (answered in 141 ms)
+[12:14] lm-light-cold-start-2: first screen 8185 ms (app's own clock), first frame 1738 ms (Android Displayed), CDP attach 2609 ms
+[12:37] (reader bars hidden before the goals tab: page tap to show them)
+[12:52] lightmain lm-light-cold-goals: ui 2110 ms, show 223 ms
+[13:32] bars lm-light-cold-goals: {"hash":"#/goals","body":"","bars":[{"cls":"tabbar","screen":"screen screen-me screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-ranks screen-kept","rects":1},{"cls":"tabbar nb-hide","screen":"screen screen-goals","rects":1},{"cls":"tabbar","screen":"screen screen-learn screen-kept","rects":1}]} {"barCheck":{"attached":true,"made":true,"vis":0,"z":1.5,"alpha":1,"drawn":true,"away":false,"w":1080,"h":2200,"top":2004,"bh":198,"slide":0,"draws":18,"drawAgo":47062,"pics":"bg 1080x198 ink | off 5/5 | on 5/5 of 5","hits":"0,1,2,3,4","over":[]},"innerHeight":734,"dpr":3}
+[13:44] lightmain lm-light-cold-learn: ui 1259 ms, show 33 ms
+[13:56] bars lm-light-cold-learn: {"hash":"#/learn","body":"","bars":[{"cls":"tabbar","screen":"screen screen-me screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-ranks screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-goals screen-kept","rects":1},{"cls":"tabbar nb-hide","screen":"screen screen-learn","rects":1}]} {"barCheck":{"attached":true,"made":true,"vis":0,"z":1.5,"alpha":1,"drawn":true,"away":false,"w":1080,"h":2200,"top":2004,"bh":198,"slide":0,"draws":25,"drawAgo":18347,"pics":"bg 1080x198 ink | off 5/5 | on 5/5 of 5","hits":"0,1,2,3,4","over":[]},"innerHeight":734,"dpr":3}
+[14:07] lightmain lm-light-cold-ranks: ui 1484 ms, show 1 ms
+[14:59] bars lm-light-cold-ranks: {"hash":"#/ranks","body":"","bars":[{"cls":"tabbar","screen":"screen screen-me screen-kept","rects":1},{"cls":"tabbar nb-hide","screen":"screen screen-ranks","rects":1},{"cls":"tabbar","screen":"screen screen-goals screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-learn screen-kept","rects":1}]} {"barCheck":{"attached":true,"made":true,"vis":0,"z":1.5,"alpha":1,"drawn":true,"away":false,"w":1080,"h":2200,"top":2004,"bh":198,"slide":0,"draws":34,"drawAgo":58540,"pics":"bg 1080x198 ink | off 5/5 | on 5/5 of 5","hits":"0,1,2,3,4","over":[]},"innerHeight":734,"dpr":3}
+[15:10] lightmain lm-light-cold-me: ui 1560 ms, show 1 ms
+[15:42] bars lm-light-cold-me: {"hash":"#/me","body":"","bars":[{"cls":"tabbar nb-hide","screen":"screen screen-me","rects":1},{"cls":"tabbar","screen":"screen screen-ranks screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-goals screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-learn screen-kept","rects":1}]} {"barCheck":{"attached":true,"made":true,"vis":0,"z":1.5,"alpha":1,"drawn":true,"away":false,"w":1080,"h":2200,"top":2004,"bh":198,"slide":0,"draws":41,"drawAgo":38690,"pics":"bg 1080x198 ink | off 5/5 | on 5/5 of 5","hits":"0,1,2,3,4","over":[]},"innerHeight":734,"dpr":3}
+[15:52] lightmain lm-light-cold-read: ui - ms, show 1 ms
+[16:01] bars lm-light-cold-read: {"hash":"#/s/1/1","body":"mushaf-mode","bars":[{"cls":"tabbar","screen":"screen screen-me screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-ranks screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-goals screen-kept","rects":1},{"cls":"tabbar","screen":"screen screen-learn screen-kept","rects":1},{"cls":"tabbar auto nb-hide","screen":"screen screen-s screen-mushaf","rects":1}]} {"barCheck":{"attached":true,"made":true,"vis":0,"z":1.5,"alpha":1,"drawn":true,"away":true,"w":1080,"h":2200,"top":2004,"bh":198,"slide":1,"draws":48,"drawAgo":14540,"pics":"bg 1080x198 ink | off 5/5 | on 5/5 of 5","hits":"-1,-1,-1,-1,-1","over":[]},"innerHeight":734,"dpr":3}
+[16:05] (reader bars hidden before the goals tab: page tap to show them)
+[16:14] lightmain lm-light-warm-goals: ui 861 ms, show 104 ms
+[17:05] lightmain lm-light-warm-learn: ui 857 ms, show 1 ms
+[17:34] lightmain lm-light-warm-ranks: ui 1189 ms, show 1 ms
+[18:45] lightmain lm-light-warm-me: ui 2054 ms, show 16 ms
+[19:16] lightmain lm-light-warm-read: ui - ms, show 387 ms
+[19:50] lightmain lm-light-read-swipe: ui - ms, show - ms
+[20:03] lightmain lm-light-read-swipe-back: ui - ms, show - ms
+[20:23] lightmain lm-switch-to-dark: ui - ms, show - ms
+[20:24] PASS lightmain lm-switch-to-dark-same-place: dark: #/s/1/1 -> #/s/1/1
+[20:28] lightmode: 12 screens compared (lightmode.txt, shots/lm-pairs-*.jpg)
+[20:28] PASS lightmain lm-light-readable: every screen is light and as readable as in dark
+[20:28] PASS console console-no-page-errors: 0 lines
+[20:28] native lines ([nbar], goals slow, card times): 21 (native-lines.txt)
+[20:28] done
