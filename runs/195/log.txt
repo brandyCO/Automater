@@ -1,0 +1,100 @@
+[0:10] origin https://localhost
+[0:35] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:07] geometry {"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:42] pop-up flags set to shown (week gifts today, season teaser)
+[2:42] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[3:35] lesson: 4 path tips still up after the taps; rig marks them seen
+[3:52] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[4:48] rival rv-player: ui - ms, show 3625 ms
+[5:19] rival rv-clear0-toast-0: ui - ms, show - ms
+[5:35] rival rv-goals: ui 831 ms, show 164 ms
+[7:42] PASS rival rv-goals-has-bars: Goals itself shows its tab bar (4235 lit px; the check's own sanity) and the player bar
+[12:45] rival rv-open: ui 3586 ms, show 867 ms
+[13:47] PASS rival rv-page-no-bars: rival page: no player bar, no tab bar
+[14:19] rival rv-back: ui - ms, show 45 ms
+[14:19] FAIL rival rv-back-to-goals: rival page + Back -> #/s/1/1
+[14:30] rival fp-news: ui 1225 ms, show 324 ms
+[14:33] PASS rival fp-news-no-bars: no player bar, no tab bar
+[14:44] rival fp-news-back: ui - ms, show 969 ms
+[14:53] rival fp-notifications: ui 1636 ms, show 1294 ms
+[14:58] PASS rival fp-notifications-no-bars: no player bar, no tab bar
+[15:08] rival fp-notifications-back: ui - ms, show 352 ms
+[15:16] rival fp-room: ui 1260 ms, show 457 ms
+[15:18] PASS rival fp-room-no-bars: no player bar, no tab bar
+[15:29] rival fp-room-back: ui - ms, show 732 ms
+[15:36] rival fp-wardrobe: ui 768 ms, show 168 ms
+[15:40] PASS rival fp-wardrobe-no-bars: no player bar, no tab bar
+[15:51] rival fp-wardrobe-back: ui - ms, show 1123 ms
+[16:00] rival fp-hadith: ui 1408 ms, show 550 ms
+[16:03] PASS rival fp-hadith-no-bars: no player bar, no tab bar
+[16:15] rival fp-hadith-back: ui - ms, show 1200 ms
+[16:23] rival fp-myhadiths: ui 551 ms, show 250 ms
+[16:25] PASS rival fp-myhadiths-no-bars: no player bar, no tab bar
+[16:37] rival fp-myhadiths-back: ui - ms, show 1099 ms
+[16:49] rival fp-shop: ui 3696 ms, show 1963 ms
+[17:09] FAIL rival fp-shop-no-bars: no player bar, TAB BAR over the page (7948 lit px)
+[17:19] rival fp-shop-back: ui - ms, show - ms
+[17:31] rival fp-duel-hook: ui 1658 ms, show 407 ms
+[18:28] PASS rival fp-duel-hook-no-bars: no player bar, no tab bar
+[18:37] rival fp-duel-hook-back: ui 2773 ms, show - ms
+[18:49] rival rd-up-read: ui - ms, show 744 ms
+[19:00] rival rd-up-rival: ui 1617 ms, show 410 ms
+[19:30] PASS rival rd-up-rival-clean: rival over Read (bars up): no reader bar, no player bar, no tab bar
+[19:40] rival rd-up-rival-back: ui 2172 ms, show - ms
+[19:49] rival rd-up-shop: ui 1161 ms, show 414 ms
+[19:51] FAIL rival rd-up-shop-clean: shop over Read (bars up): no reader bar, no player bar, TAB BAR
+[20:02] rival rd-up-shop-back: ui - ms, show - ms
+[20:13] rival rd-hidden-read: ui - ms, show 551 ms
+[20:25] rival rd-hidden-rival: ui 1103 ms, show 262 ms
+[21:13] PASS rival rd-hidden-rival-clean: rival over Read (bars hidden): no reader bar, no player bar, no tab bar
+[21:26] rival rd-hidden-rival-back: ui - ms, show - ms
+[21:34] rival rd-hidden-shop: ui 1018 ms, show 326 ms
+[21:37] FAIL rival rd-hidden-shop-clean: shop over Read (bars hidden): no reader bar, no player bar, TAB BAR
+[21:47] rival rd-hidden-shop-back: ui - ms, show - ms
+[22:14] duelq dq-goals-0-origin: ui 1690 ms, show 417 ms
+[22:31] duelq dq-goals-0-duel: ui 2707 ms, show 918 ms
+[23:45] duelq dq-goals-pages: ui 3040 ms, show 1980 ms
+[23:46] PASS duelq dq-goals-pages-goes: #/goals -> duel -> "pages" (pages) -> #/s/1/1 [Mushaf.paper Mushaf.fonts Mushaf.draw Mushaf.draw Mushaf.arm Mushaf.draw]
+[23:54] duelq dq-goals-1-origin: ui 538 ms, show 67 ms
+[24:05] duelq dq-goals-1-duel: ui 1022 ms, show 183 ms
+[25:13] duelq dq-goals-listen: ui 4032 ms, show 1428 ms
+[25:13] PASS duelq dq-goals-listen-goes: #/goals -> duel -> "Listen" (listen) -> #/s/1/1 [NativeUi.show Stage.barState NativeUi.hide Mushaf.arm NativeUi.update NativeUi.move]
+[25:22] duelq dq-goals-2-origin: ui 660 ms, show 119 ms
+[25:32] duelq dq-goals-2-duel: ui 1687 ms, show 131 ms
+[26:26] duelq dq-goals-lessons: ui 4773 ms, show 1113 ms
+[26:28] PASS duelq dq-goals-lessons-goes: #/goals -> duel -> "lessons" (lessons) -> #/learn [Stage.move Stage.parts Stage.parts Stage.track Stage.act Stage.parts]
+[26:39] duelq dq-goals-3-origin: ui 1354 ms, show 251 ms
+[26:52] duelq dq-goals-3-duel: ui 1954 ms, show 362 ms
+[27:53] duelq from goals: pages, listen, lessons
+[28:08] duelq dq-read-0-origin: ui - ms, show 420 ms
+[28:17] duelq dq-read-0-duel: ui 650 ms, show 347 ms
+[29:32] duelq dq-read-pages: ui 2193 ms, show - ms
+[29:32] PASS duelq dq-read-pages-goes: #/s/1/1 -> duel -> "pages" (pages) -> #/s/1/1 [Mushaf.arm NativeUi.update NativeUi.move Mushaf.paper Mushaf.paper Mushaf.draw]
+[29:42] duelq dq-read-1-origin: ui - ms, show - ms
+[29:51] duelq dq-read-1-duel: ui 570 ms, show 392 ms
+[31:42] duelq dq-read-listen: ui - ms, show 3122 ms
+[31:43] PASS duelq dq-read-listen-goes: #/s/1/1 -> duel -> "Listen" (listen) -> #/s/1/1 [PlaybackService.show NativeUi.update Mushaf.arm Mushaf.arm Mushaf.arm Mushaf.arm]
+[31:53] duelq dq-read-2-origin: ui - ms, show - ms
+[32:01] duelq dq-read-2-duel: ui 1260 ms, show 530 ms
+[32:05] duelq from read: pages, listen
+[32:23] (reader bars hidden before the me tab: page tap to show them)
+[32:35] devoted dv-me: ui 1528 ms, show 1101 ms
+[33:37] devoted dv-open: ui 13236 ms, show - ms
+[33:41] PASS devoted dv-opens: #/me/devoted -> #/me/devoted
+[34:33] devoted dv-step-1-continue: ui 3466 ms, show - ms
+[34:45] devoted dv-step-2-continue: ui 1489 ms, show - ms
+[36:13] devoted dv-step-3-continue: ui 2890 ms, show - ms
+[36:22] devoted dv-step-4-continue: ui 1326 ms, show - ms
+[36:32] devoted dv-step-5-continue: ui 1366 ms, show - ms
+[36:34] devoted: plans reached at step 6
+[36:36] PASS devoted dv-no-raw-text: no raw keys, undefined or NaN on any step
+[36:46] devoted dv-back: ui 846 ms, show 202 ms
+[36:46] PASS devoted dv-back-to-me: Me -> Devoted -> back -> #/me
+[36:56] devoted dv-settings: ui 1784 ms, show 818 ms
+[37:11] devoted dv-settings-tap: ui 1689 ms, show 1084 ms
+[37:12] PASS devoted dv-settings-opens: settings Devoted row -> #/me/devoted
+[37:21] devoted dv-settings-back: ui 1794 ms, show 1 ms
+[37:21] PASS devoted dv-back-to-settings: settings -> Devoted -> back -> #/me/settings
+[37:21] PASS console console-no-page-errors: 0 lines
+[37:21] native lines ([nbar], goals slow, card times): 31 (native-lines.txt)
+[37:21] done
