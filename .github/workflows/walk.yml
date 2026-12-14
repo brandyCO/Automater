@@ -44,9 +44,11 @@ jobs:
       - name: Tools (video, sound, scrcpy)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg pulseaudio libsdl2-2.0-0 >/dev/null
-          pulseaudio -D --exit-idle-time=-1 --system=false || true
-          pactl load-module module-null-sink sink_name=nul || true
-          pactl set-default-sink nul || true
+          pulseaudio -D --exit-idle-time=-1 --load="module-native-protocol-unix socket=/tmp/pulse.sock auth-anonymous=1" || true
+          echo "PULSE_SERVER=unix:/tmp/pulse.sock" >> "$GITHUB_ENV"
+          PULSE_SERVER=unix:/tmp/pulse.sock pactl load-module module-null-sink sink_name=nul || true
+          PULSE_SERVER=unix:/tmp/pulse.sock pactl set-default-sink nul || true
+          PULSE_SERVER=unix:/tmp/pulse.sock pactl info | head -5 || true
           V=v3.3.4
           (curl -fsSL -o /tmp/scrcpy.tgz https://github.com/Genymobile/scrcpy/releases/download/$V/scrcpy-linux-x86_64-$V.tar.gz \
             && mkdir -p /tmp/scrcpy && tar -xzf /tmp/scrcpy.tgz -C /tmp/scrcpy --strip-components=1 \
@@ -78,7 +80,7 @@ jobs:
           ram-size: 4096M
           heap-size: 512M
           cores: 4
-          emulator-options: -no-window -gpu swangle_indirect -no-snapshot -no-boot-anim
+          emulator-options: -no-window -gpu swangle_indirect -no-snapshot -no-boot-anim -audio pa
           script: bash w/walk/run.sh app.apk out
       - name: Publish the clips
         if: always()

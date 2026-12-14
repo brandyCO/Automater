@@ -63,14 +63,16 @@ let rec = null, recName = '';
 async function recStart(name) {
   recName = name;
   const f = `${OUT}/raw-${name}.mkv`;
-  const p = spawn('scrcpy', ['--no-playback', '--no-control', '--audio-source=output', '--audio-codec=aac', '--max-size=1080', '--video-bit-rate=8M', '--max-fps=60', `--record=${f}`], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, SDL_VIDEODRIVER: 'dummy', SDL_AUDIODRIVER: 'dummy' } });
+  const p = spawn('scrcpy', ['--no-window', '--no-playback', '--no-control', '--audio-source=output', '--audio-codec=aac', '--max-size=1080', '--video-bit-rate=8M', '--max-fps=60', `--record=${f}`], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, SDL_VIDEODRIVER: 'dummy', SDL_AUDIODRIVER: 'dummy' } });
   let err = ''; p.stdout.on('data', (d) => { err += d; }); p.stderr.on('data', (d) => { err += d; });
-  rec = { p, f, kind: 'scrcpy', err: () => err };
+  // the computer's side of the emulator's sound as well (used when scrcpy brings no sound)
+  const snd = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'pulse', '-i', 'nul.monitor', '-ac', '2', '-ar', '48000', `${OUT}/raw-${name}.wav`], { stdio: 'ignore' });
+  rec = { p, f, kind: 'scrcpy', err: () => err, snd };
   await sleep(2500);
   if (p.exitCode !== null) {
     log(`scrcpy failed, screenrecord instead: ${err.slice(-400)}`);
     const sr = spawn('adb', ['shell', 'screenrecord', '--bit-rate', '8000000', '--time-limit', '180', `/sdcard/w-${name}.mp4`]);
-    rec = { p: sr, f: `${OUT}/raw-${name}.mp4`, kind: 'sr', err: () => '' };
+    rec = { p: sr, f: `${OUT}/raw-${name}.mp4`, kind: 'sr', err: () => '', snd: rec.snd };
     await sleep(1000);
   }
 }
@@ -80,8 +82,12 @@ async function recStop() {
   await sleep(1200);
   if (r.kind === 'scrcpy') { r.p.kill('SIGINT'); for (let i = 0; i < 40 && r.p.exitCode === null; i++) await sleep(250); if (r.p.exitCode === null) r.p.kill('SIGKILL'); fs.writeFileSync(`${OUT}/scrcpy-${recName}.txt`, r.err()); }
   else { shq(`adb shell pkill -INT screenrecord`); await sleep(2500); shq(`adb pull /sdcard/w-${recName}.mp4 ${r.f}`); }
+  r.snd?.kill('SIGINT'); await sleep(1500);
+  const hasA = /audio/.test(shq(`ffprobe -v error -show_entries stream=codec_type -of csv=p=0 ${r.f}`));
+  const wav = `${OUT}/raw-${recName}.wav`, useWav = !hasA && fs.existsSync(wav) && fs.statSync(wav).size > 100000;
+  log(`${recName}: sound from ${hasA ? 'scrcpy' : useWav ? 'the emulator host' : 'nowhere'}; wav level ${useWav ? shq(`ffmpeg -i ${wav} -af volumedetect -f null - 2>&1 | grep max_volume`) : '-'}`);
   // a phone-friendly copy: H.264 + AAC, 720 wide, fast start
-  shq(`ffmpeg -y -loglevel error -i ${r.f} -vf scale=720:-2 -c:v libx264 -preset veryfast -crf 25 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart ${OUT}/clips/${recName}.mp4`, 600000);
+  shq(`ffmpeg -y -loglevel error -i ${r.f} ${useWav ? `-i ${wav} -map 0:v -map 1:a -shortest` : ''} -vf scale=720:-2 -c:v libx264 -preset veryfast -crf 25 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart ${OUT}/clips/${recName}.mp4`, 600000);
   const info = shq(`ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 ${OUT}/clips/${recName}.mp4`);
   log(`clip ${recName}: ${info.replace(/\n/g, ' | ')}`);
 }
@@ -127,7 +133,7 @@ async function afterMoments(ms = 45000) {
 
 // —— setup ——
 const FLAGS = { onboarded: '1', guideSeen: '1', tourSeen: '1', seasonTeaser: '1', seasonTeaserYear: '9999', mushafAsked: '1', mushafHint: '1', welcomed: '1', welcomeSeen: '1', obDone: '1',
-  whyHere: '[]', comebackSeen: '9999-12-31', appCheck: '1', qaFake: '1', liteMode: 'off', courseNow: 'arbain', courseTips: '99', uiLang: 'en', rewardSounds: 'on' };
+  whyHere: '[]', comebackSeen: '9999-12-31', coursePlaceAsked: '["arbain"]', appCheck: '1', qaFake: '1', liteMode: 'off', courseNow: 'arbain', courseTips: '99', uiLang: 'en', rewardSounds: 'on' };
 for (const s of ['system show_touches 1', 'global hide_error_dialogs 1']) shq(`adb shell settings put ${s}`);
 shq('adb shell svc power stayon true');
 shq('adb shell media volume --stream 3 --set 12');
