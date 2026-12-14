@@ -494,6 +494,13 @@ async function ready(ms = 40000) {
 }
 const setFlags = `(() => { for (const [k, v] of Object.entries(${JSON.stringify({ ...FLAGS, uiLang: 'en' })})) localStorage.setItem(k, v); localStorage.removeItem('obProgress'); return 1; })()`;
 const flagState = `[localStorage.getItem('onboarded'), localStorage.getItem('qaFake'), localStorage.getItem('appCheck'), Object.keys(localStorage).filter((k) => k.startsWith('sb-')).join(','), localStorage.getItem('theme')].join('|')`;
+// API 34+ (run 260): a new install has no exact alarms, and the app's reminder scheduling then opens Android's
+// "Alarms & reminders" page by itself, over every screen. Allowed up front, as on a phone where the user said yes;
+// the named phase 'exactdeny' tests the no.
+const SDK = Number(shq('adb shell getprop ro.build.version.sdk').trim()) || 0;
+const exactAlarms = (mode) => { if (SDK >= 31) shq(`adb shell appops set ${PKG} SCHEDULE_EXACT_ALARM ${mode}`); };
+exactAlarms('allow');
+log(`android sdk ${SDK}, WebView ${shq('adb shell dumpsys package com.google.android.webview | grep -m1 versionName').trim()}, exact alarms ${shq(`adb shell appops get ${PKG} SCHEDULE_EXACT_ALARM`).trim() || '-'}`);
 await start(1);
 log(`origin ${await ready()}`);
 for (let k = 0; k < 3; k++) {
@@ -523,6 +530,14 @@ const TAB = {};
 if (process.env.QA_WEB_TABS === '1' && geo?.tabs?.length === 5 && off[1] + geo.tabs[0][1] * dpr > 1800 && off[1] + geo.tabs[0][1] * dpr < 2380) geo.tabs.forEach((t, i) => { TAB[ids[i]] = [off[0] + t[0] * dpr, off[1] + t[1] * dpr]; });
 else if (process.env.QA_WEB_TABS === '1' && geo?.tabs?.length === 5) geo.tabs.forEach((t, i) => { TAB[ids[i]] = [t[0] * dpr, 2400 - (geo.h - t[1]) * dpr]; });
 else ids.forEach((k, i) => { TAB[k] = [1080 * (i + 0.5) / 5, 2400 - 150]; });
+// The tab bar's place from its own layout (barCheck: band top + height in the page's view, px): a newer Android or
+// another screen moves it. Used only when it is more than 40 px off the fixed place (API 33: 2241 vs 2250).
+const bc = await run(`window.Capacitor.Plugins.Stage.barCheck({}).catch(() => null)`);
+if (bc && bc.drawn && !bc.away && bc.top > 0 && bc.bh > 0) {
+  const y = Math.round(off[1] + bc.top + bc.bh * 0.55);
+  log(`tab bar from layout: top ${bc.top} bh ${bc.bh} (WebView at ${off[1]}) -> y ${y}${Math.abs(y - TAB.goals[1]) > 40 ? ', used' : ', fixed place kept'}`);
+  if (Math.abs(y - TAB.goals[1]) > 40) ids.forEach((k) => { TAB[k][1] = y; });
+} else log(`tab bar from layout: not drawn at setup ${JSON.stringify(bc)}: fixed place kept`);
 const BACK = [off[0] + 36 * dpr, off[1] + (Math.max(10, geo?.safeTop || 0) + 20) * dpr];
 log(`geometry ${JSON.stringify({ geo, off, TAB, BACK })}`);
 fs.writeFileSync(`${OUT}/geometry.json`, JSON.stringify({ geo, off, TAB, BACK }, null, 1));
@@ -533,6 +548,26 @@ rate = RATE; await send('Emulation.setCPUThrottlingRate', { rate });
 // The shared QA account brings back cleared pop-up flags from other runs: mark today's gifts and this year's teaser as
 // shown, unless this run tests them (runs 128/138 lost taps to the Ramadan teaser).
 if (!ONLY.some((p) => ['popups', 'fresh', 'welcome'].includes(p))) { await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(9000); await start(rate, 6000); log('pop-up flags set to shown (week gifts today, season teaser)'); }
+// exactdeny (named, API 34+): exact alarms off, the default for a new install there. The app must stay in front:
+// no "Alarms & reminders" page opened by itself at a start or on a tab (run 260: it opened at every start).
+if (ONLY.includes('exactdeny') && !over()) { phase = 'exactdeny';
+  const focus = () => shq('adb shell dumpsys window | grep mCurrentFocus').trim();
+  exactAlarms('deny'); await sleep(3000);
+  log(`exact alarms: ${shq(`adb shell appops get ${PKG} SCHEDULE_EXACT_ALARM`).trim()}`);
+  let left = 0;
+  const look = async (name) => {
+    const f = focus(); shot(name);
+    if (/ayahstudio/.test(f)) { log(`${name}: in the app`); return; }
+    left++; log(`!! ${name}: the app left for ${f}`);
+    shq('adb shell input keyevent 4'); await sleep(4000); log(`${name} after Back: ${focus()}`); shot(`${name}-back`);
+  };
+  for (const k of [1, 2, 3]) {
+    cur = `ex-start-${k}`; await start(rate, 20000); await look(cur);
+    for (const t of ['goals', 'learn', 'me']) { cur = `ex-${k}-${t}`; tap(...TAB[t])(); await sleep(6000); await look(cur); }
+  }
+  check('exact-no-settings-page', left === 0, `${left} time(s) another screen came over the app with exact alarms off`);
+  exactAlarms('allow'); await start(rate, 6000);
+}
 phase = 'cold';
 log(`state before cold: ${await run(flagState)}, CPU ${rate}x`);
 for (const k of [1, 2]) {
@@ -547,7 +582,7 @@ for (const k of [1, 2]) {
   await run(HOOK);
   await sleep(9000); unblock(); await recStop(r); shot(cur);
   const first = await run(`(() => { try { const l = JSON.parse(localStorage.getItem('perfLog') || '[]').filter((e) => /first screen/i.test(e.name) && e.at >= performance.timeOrigin - 2000); return l.length ? l[l.length - 1].ms : 0; } catch { return 0; } })()`);
-  const disp = (/Displayed [^ ]*ayahstudio[^ ]*: \+(?:(\d+)s)?(\d+)ms/.exec(shq('adb logcat -d -v brief ActivityTaskManager:I *:S | grep Displayed | tail -1')) || []);
+  const disp = (/Displayed [^ ]*ayahstudio[^:]*: \+(?:(\d+)s)?(\d+)ms/.exec(shq('adb logcat -d -v brief ActivityTaskManager:I *:S | grep Displayed | tail -1')) || []);
   const displayedMs = disp.length ? (Number(disp[1] || 0) * 1000 + Number(disp[2])) : 0;
   log(`${cur}: first screen ${first || '-'} ms (app's own clock), first frame ${displayedMs || '-'} ms (Android Displayed), CDP attach ${att} ms`);
   steps.push({ name: cur, phase, kind: 'launch', rate, attachMs: att, firstScreenMs: first || 0, displayedMs }); save();
@@ -1576,7 +1611,7 @@ if ((ONLY.includes('lightmode') || ONLY.includes('lightmain')) && !over()) { pha
       await schemeProbe(`${cur} at attach (+${Date.now() - t0} ms)`);
       await sleep(7000); unblock(); await recStop(r); shot(cur); await schemeProbe(`${cur} after the shot (+${Date.now() - t0} ms)`);
       const first = await run(`(() => { try { const l = JSON.parse(localStorage.getItem('perfLog') || '[]').filter((e) => /first screen/i.test(e.name) && e.at >= performance.timeOrigin - 2000); return l.length ? l[l.length - 1].ms : 0; } catch { return 0; } })()`);
-      const disp = (/Displayed [^ ]*ayahstudio[^ ]*: \+(?:(\d+)s)?(\d+)ms/.exec(shq('adb logcat -d -v brief ActivityTaskManager:I *:S | grep Displayed | tail -1')) || []);
+      const disp = (/Displayed [^ ]*ayahstudio[^:]*: \+(?:(\d+)s)?(\d+)ms/.exec(shq('adb logcat -d -v brief ActivityTaskManager:I *:S | grep Displayed | tail -1')) || []);
       const dms = disp.length ? (Number(disp[1] || 0) * 1000 + Number(disp[2])) : 0;
       log(`${cur}: first screen ${first || '-'} ms (app's own clock), first frame ${dms || '-'} ms (Android Displayed), CDP attach ${att} ms`);
     }
@@ -1777,7 +1812,7 @@ if ((!ONLY.length || ONLY.includes('moments')) && process.env.QA_CHESTS !== '0')
 // no notification ask on launch (a05a8e33); no white or blank frame while it opens (#282, 15 Nov).
 phase = 'fresh';
 if (ONLY.includes(phase) && !over()) {
-  shq(`adb shell am force-stop ${PKG}`); shq(`adb shell pm clear ${PKG}`); await sleep(2000);
+  shq(`adb shell am force-stop ${PKG}`); shq(`adb shell pm clear ${PKG}`); exactAlarms('allow'); await sleep(2000);
   cur = 'fresh-launch'; const r = recStart(cur); await sleep(1600);
   shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
   await sleep(3000); const f3 = shq('adb shell dumpsys window | grep mCurrentFocus');
