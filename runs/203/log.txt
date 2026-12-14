@@ -1,0 +1,42 @@
+[0:10] origin https://localhost
+[0:37] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:31] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:04] pop-up flags set to shown (week gifts today, season teaser)
+[2:04] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:50] lesson: 4 path tips still up after the taps; rig marks them seen
+[3:00] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[3:22] lightmain lm-switch-to-dark: ui - ms, show - ms
+[3:23] PASS lightmain lm-switch-to-dark-same-place: dark: #/s/1/1 -> #/s/1/1
+[3:55] (reader bars hidden before the goals tab: page tap to show them)
+[4:06] lightmain lm-dark-cold-goals: ui 972 ms, show 191 ms
+[5:05] lightmain lm-dark-cold-learn: ui 2923 ms, show 1 ms
+[5:37] lightmain lm-dark-cold-ranks: ui 1399 ms, show 1 ms
+[7:10] lightmain lm-dark-cold-me: ui 1555 ms, show 44 ms
+[9:04] lightmain lm-dark-cold-read: ui 1214 ms, show 437 ms
+[9:11] (reader bars hidden before the goals tab: page tap to show them)
+[9:20] lightmain lm-dark-warm-goals: ui 907 ms, show 122 ms
+[10:11] lightmain lm-dark-warm-learn: ui 1530 ms, show 1 ms
+[10:47] lightmain lm-dark-warm-ranks: ui 1347 ms, show 1 ms
+[11:52] lightmain lm-dark-warm-me: ui 1460 ms, show 1 ms
+[12:54] lightmain lm-dark-warm-read: ui - ms, show 448 ms
+[13:33] lightmain lm-switch-to-light: ui - ms, show - ms
+[14:44] PASS lightmain lm-switch-to-light-same-place: light: #/s/1/1 -> #/s/1/1
+[17:41] !! lm-light-cold-goals: the goals tap landed on #/s/1/1: tab bar probe
+[17:49] lightmain lm-light-cold-goals: ui - ms, show 2875 ms
+[18:23] lightmain lm-light-cold-learn: ui 1046 ms, show 206 ms
+[19:11] lightmain lm-light-cold-ranks: ui 1651 ms, show 73 ms
+[20:19] lightmain lm-light-cold-me: ui 1693 ms, show 1 ms
+[21:32] lightmain lm-light-cold-read: ui - ms, show 452 ms
+[21:48] (reader bars hidden before the goals tab: page tap to show them)
+[22:03] lightmain lm-light-warm-goals: ui 1301 ms, show 162 ms
+[23:01] lightmain lm-light-warm-learn: ui 1741 ms, show 145 ms
+[23:51] lightmain lm-light-warm-ranks: ui 1741 ms, show 1 ms
+[24:55] lightmain lm-light-warm-me: ui 2077 ms, show 1 ms
+[26:03] lightmain lm-light-warm-read: ui - ms, show 600 ms
+[26:25] lightmain lm-switch-to-dark: ui - ms, show - ms
+[26:27] PASS lightmain lm-switch-to-dark-same-place: dark: #/s/1/1 -> #/s/1/1
+[26:33] lightmode: 11 screens compared (lightmode.txt, shots/lm-pairs-*.jpg)
+[26:33] FAIL lightmain lm-light-readable: cold-start dark 21.4 / 34 words light 91.5 / 3 words fewer readable words in light (3 vs 34) | cold-goals dark 74.9 / 119 words light 210.4 / 45 words fewer readable words in light (45 vs 119) | cold-me dark 64.6 / 93 words light 83.6 / 78 words STILL DARK in light (mean 83.6) | cold-read dark 24.0 / 49 words light 221.0 / 28 words fewer readable words in light (28 vs 49) | warm-me dark 64.9 / 92 words light 83.6 / 77 words STILL DARK in light (mean 83.6) | warm-read dark 24.0 / 49 words light 221.0 / 27 words fewer readable words in light (27 vs 49)
+[26:33] PASS console console-no-page-errors: 0 lines
+[26:33] native lines ([nbar], goals slow, card times): 24 (native-lines.txt)
+[26:33] done
