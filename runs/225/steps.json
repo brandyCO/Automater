@@ -1,0 +1,82 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "sp-1-goals",
+  "phase": "startprof",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1882,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 363,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 3167
+  }
+ },
+ {
+  "name": "sp-1-ranks",
+  "phase": "startprof",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1482,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 853,
+   "finger": true,
+   "reactMs": 267,
+   "switchMs": 267,
+   "settleMs": 2000,
+   "blank": "46 frames, first at +267 ms"
+  }
+ },
+ {
+  "name": "sp-2-goals",
+  "phase": "startprof",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1004,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 336,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2400,
+   "settleMs": 2500
+  }
+ },
+ {
+  "name": "sp-2-ranks",
+  "phase": "startprof",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1820,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 709,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ }
+]

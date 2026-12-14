@@ -1,0 +1,87 @@
+== start 1: DevTools up 2132 ms after launch, profile from 3624 ms for 10 s
+perfLog [{"name":"Open app → mushaf page","ms":1699,"at":1797248793131},{"name":"Start → first screen (phone)","ms":2893,"at":1797248802533},{"name":"Slow start → first screen","ms":2893,"at":1797248802540}]
+metrics {"Nodes":1652,"LayoutDuration":0.497,"RecalcStyleDuration":0.361,"ScriptDuration":1.225,"TaskDuration":9.872,"JSHeapUsedSize":8911548}
+requests 182, slow/failed/unfinished 3:
+  1698 ms  https://localhost/assets/prayerAlerts-B8jOorZ7.js
+  1699 ms  https://localhost/assets/prayerAlerts-B52kJpPK.js
+  1698 ms  https://localhost/assets/notifyChannels-BwRJRVJk.js
+top self time:
+2401 ms  (program) :0:0
+1766 ms  toDataURL :0:0
+1163 ms  (idle) :0:0
+862 ms  toBlob :0:0
+486 ms  setTransform :0:0
+270 ms  K nativeUi-B9Q6PQT7.js:2:8778
+266 ms  (anon) index-D8T7uf2l.js:2:22000
+243 ms  (garbage collector) :0:0
+239 ms  appendChild :0:0
+223 ms  r tokens-ms7kHjMY.js:1:6659
+153 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+149 ms  Zt index-D8T7uf2l.js:2:21422
+141 ms  elementFromPoint :0:0
+133 ms  on index-D8T7uf2l.js:2:24076
+110 ms  getClientRects :0:0
+86 ms  (anon) mushaf-BvucIDUj.js:1:1441
+78 ms  (anon) :322:48
+78 ms  removeEventListener :0:0
+78 ms  getBoundingClientRect :0:0
+63 ms  (anon) :346:46
+39 ms  s mushaf-BvucIDUj.js:1:1725
+39 ms  postToNative :844:32
+39 ms  re nativeUi-B9Q6PQT7.js:2:10566
+35 ms  measureText :0:0
+35 ms  querySelector :0:0
+31 ms  D mushafNative-DxqCj6Gs.js:2:7143
+27 ms  (anon) qcfTtf-Bsp78cI5.js:1:439
+27 ms  setAttribute :0:0
+27 ms  append :0:0
+23 ms  T mushafNative-DxqCj6Gs.js:2:6590
+
+== start 2: DevTools up 1585 ms after launch, profile from 3885 ms for 10 s
+perfLog [{"name":"Open app → mushaf page","ms":1675,"at":1797248859333},{"name":"Start → first screen (phone)","ms":2702,"at":1797248869279},{"name":"Slow start → first screen","ms":2702,"at":1797248869279}]
+metrics {"Nodes":1571,"LayoutDuration":0.439,"RecalcStyleDuration":0.559,"ScriptDuration":0.842,"TaskDuration":11.041,"JSHeapUsedSize":10403148}
+requests 196, slow/failed/unfinished 13:
+  2245 ms  https://localhost/assets/readStats-CHpHlKuB.js
+  2235 ms  https://localhost/assets/garden-IqfoIq1W.js
+  2331 ms  https://localhost/assets/learnLamps-DTKuxSk0.js
+  2331 ms  https://localhost/assets/flame-kdB-cfSb.js
+  2331 ms  https://localhost/assets/offscreen-DxnLd1r4.js
+  2303 ms  https://localhost/assets/flatFireCore-Cu46bSZh.js
+  2293 ms  https://localhost/assets/lightChip-C9CbBA85.js
+  2281 ms  https://localhost/assets/lanternArt-DiiiRrt1.js
+  2265 ms  https://localhost/assets/learnLamps-BT3EUF6_.js
+  2263 ms  https://localhost/assets/learn-DZt-XWRu.js
+  1762 ms  https://localhost/data/en-sahih.json?v=8005052fc159
+  UNFINISHED  https://o4512439928553472.ingest.de.sentry.io/api/4512439952932944/envelope/?sentry_version=7&sentry_key=0c7a568f8a96fd268c7029a23457701f&sentry_client=sentry.j
+  UNFINISHED  https://o4512439928553472.ingest.de.sentry.io/api/4512439952932944/envelope/?sentry_version=7&sentry_key=0c7a568f8a96fd268c7029a23457701f&sentry_client=sentry.j
+top self time:
+2650 ms  (program) :0:0
+1645 ms  toDataURL :0:0
+1201 ms  toBlob :0:0
+710 ms  setTransform :0:0
+419 ms  (idle) :0:0
+391 ms  appendChild :0:0
+277 ms  (garbage collector) :0:0
+249 ms  (anon) index-D8T7uf2l.js:2:22000
+234 ms  K nativeUi-B9Q6PQT7.js:2:8778
+167 ms  Zt index-D8T7uf2l.js:2:21422
+131 ms  getBoundingClientRect :0:0
+124 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+121 ms  getClientRects :0:0
+99 ms  (anon) :346:46
+96 ms  on index-D8T7uf2l.js:2:24076
+78 ms  elementFromPoint :0:0
+64 ms  (anon) mushaf-BvucIDUj.js:1:1441
+64 ms  re nativeUi-B9Q6PQT7.js:2:10566
+60 ms  removeEventListener :0:0
+57 ms  r tokens-ms7kHjMY.js:1:6659
+43 ms  querySelector :0:0
+36 ms  D mushafNative-DxqCj6Gs.js:2:7143
+36 ms  querySelectorAll :0:0
+36 ms  (anon) tokens-ms7kHjMY.js:1:3584
+32 ms  postToNative :844:32
+28 ms  fetch :0:0
+28 ms  (anon) :322:48
+28 ms  drawImage :0:0
+28 ms  Gb prod-DQlNTPZT.js:494:27264
+28 ms  Dp prod-DQlNTPZT.js:18:7179
