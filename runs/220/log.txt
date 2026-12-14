@@ -1,0 +1,69 @@
+[0:10] origin https://localhost
+[0:35] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:07] geometry {"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:40] pop-up flags set to shown (week gifts today, season teaser)
+[2:41] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[3:01] cold-start-1: first screen 4526 ms (app's own clock), first frame 1915 ms (Android Displayed), CDP attach 3327 ms
+[3:22] cold-start-2: first screen 4810 ms (app's own clock), first frame 2160 ms (Android Displayed), CDP attach 3015 ms
+[3:24] (reader bars hidden before the goals tab: page tap to show them)
+[3:56] cold cold-tab-goals: ui 8866 ms, show 6316 ms
+[4:25] cold cold-tab-learn: ui 8623 ms, show 1740 ms
+[5:21] cold cold-tab-ranks: ui 11013 ms, show 9188 ms
+[5:55] cold cold-tab-me: ui 5635 ms, show 2440 ms
+[6:16] cold cold-tab-read: ui - ms, show 3729 ms
+[6:19] (reader bars hidden before the goals tab: page tap to show them)
+[6:30] cold warm-tab-goals: ui 1031 ms, show 125 ms
+[6:43] cold warm-tab-learn: ui 1678 ms, show 1 ms
+[6:57] cold warm-tab-ranks: ui 2108 ms, show 40 ms
+[7:09] cold warm-tab-me: ui 1262 ms, show 1 ms
+[7:22] cold warm-tab-read: ui - ms, show 23 ms
+[7:24] (reader bars hidden before the goals tab: page tap to show them)
+[7:36] back back-goals: ui 986 ms, show 197 ms
+[7:49] back back-sheet-open: ui 3148 ms, show 1212 ms
+[9:05] back back-sheet-close: ui 3067 ms, show - ms
+[9:05] PASS back back-sheet: Goals -> duel sheet -> back -> #/goals
+[13:44] ?? back back-tasbih-open: none of ["Count","COUNT"] after scrolling
+[14:10] back back-pushed-from: ui 14885 ms, show - ms
+[14:20] back back-pushed-open: ui 1869 ms, show 1158 ms
+[14:31] back back-pushed-back: ui 1828 ms, show 250 ms
+[14:32] PASS back back-pushed: Me -> streak screen -> back -> #/goals
+[14:45] back back-from-ranks-open: ui 1345 ms, show 54 ms
+[14:58] back back-from-ranks: ui - ms, show 211 ms
+[14:58] PASS back back-from-ranks-home: ranks + back -> #/s/1/1 (expected the home tab)
+[15:01] (reader bars hidden before the me tab: page tap to show them)
+[15:13] back back-from-me-open: ui 1128 ms, show 179 ms
+[15:27] back back-from-me: ui - ms, show 679 ms
+[15:27] PASS back back-from-me-home: me + back -> #/s/1/1 (expected the home tab)
+[15:29] (reader bars hidden before the learn tab: page tap to show them)
+[15:39] back back-from-learn-open: ui 1130 ms, show 181 ms
+[15:52] back back-from-learn: ui - ms, show 78 ms
+[15:53] PASS back back-from-learn-home: learn + back -> #/s/1/1 (expected the home tab)
+[15:55] (reader bars hidden before the goals tab: page tap to show them)
+[16:06] back back-from-goals-open: ui 954 ms, show 125 ms
+[16:19] back back-from-goals: ui - ms, show 505 ms
+[16:19] PASS back back-from-goals-home: goals + back -> #/s/1/1 (expected the home tab)
+[16:22] (reader bars hidden before the goals tab: page tap to show them)
+[16:31] back back-switch-goals: ui 1186 ms, show 134 ms
+[16:44] back back-switch-ranks: ui 2132 ms, show 104 ms
+[16:55] back back-switch-me: ui 1835 ms, show 1 ms
+[17:06] back back-switch-learn: ui 1693 ms, show 1 ms
+[17:17] back back-switch-ranks: ui 1384 ms, show 1 ms
+[17:31] back back-after-switches: ui - ms, show 1 ms
+[17:31] PASS back back-no-walk-through-tabs: 5 tab switches + back -> #/s/1/1
+[17:42] PASS back back-home-first-stays: home + 1 back -> focus mCurrentFocus=Window{3b4ee0e u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity} (one back must never leave)
+[17:42] FAIL back back-home-says-again: "Press back again to exit" after the first back
+[17:42] PASS back back-home-second-leaves: home + back + back -> focus mCurrentFocus=Window{c55d957 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+[18:21] lesson: 4 path tips still up after the taps; rig marks them seen
+[18:28] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[18:29] PASS console console-no-page-errors: 0 lines
+[18:29] native lines ([nbar], goals slow, card times): 18 (native-lines.txt)
+[18:29] FAIL budget start:first-screen: 4810 vs 3748
+[18:29] budget screen:cold-tab-goals: 6316 (no baseline yet: this run sets it)
+[18:29] FAIL budget screen:cold-tab-learn: 1740 vs 80
+[18:29] FAIL budget screen:cold-tab-ranks: 9188 vs 80
+[18:29] FAIL budget screen:cold-tab-me: 2440 vs 80
+[18:29] PASS budget screen:warm-tab-goals: 125 vs 154
+[18:29] PASS budget screen:warm-tab-learn: 1 vs 80
+[18:29] PASS budget screen:warm-tab-ranks: 40 vs 80
+[18:29] PASS budget screen:warm-tab-me: 1 vs 80
+[18:29] done
