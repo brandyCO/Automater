@@ -761,6 +761,35 @@ if (ONLY.includes('pathup') && !over()) {
   shot('pu-goals-focus-lit'); await sleep(4000); shot('pu-goals-focus-after');
 }
 
+// Al-Fatiha pilot (courses thread 14 Dec): Understand the Quran u1 built from its lesson sheet. Each lesson is walked
+// card by card through the running lesson (__courseRun), one recording per lesson, a picture of every new card.
+if (ONLY.includes('fatiha') && !over()) { phase = 'fatiha';
+  const WALK = fs.readFileSync(new URL('./fatwalk.js', import.meta.url), 'utf8');
+  await run(`localStorage.setItem('courseNow', 'understand'); dispatchEvent(new Event('course-changed')); 0`); await sleep(9000);
+  for (const w of (process.env.QA_FAT || '0,8,16,20,24,28').split(',')) { if (over()) break;
+    await run(`location.hash = '#/learn/c/understand/u1/${w}'`);
+    let ok = false; for (let j = 0; j < 15 && !ok; j++) { await sleep(1000); ok = !!(await run('!!globalThis.__courseRun && location.hash.includes("/u1/")')); }
+    if (!ok) { log(`fatiha ${w}: the lesson did not open -> ${await run('location.hash')}`); shot(`fat-${w}-noopen`); continue; }
+    await sleep(2500); await run(`${WALK}; 0`);
+    const rec = { p: spawn('adb', ['shell', 'screenrecord', '--size', '576x1280', '--bit-rate', '4000000', '--time-limit', '175', `/sdcard/qa-fat-${w}.mp4`]), file: `/sdcard/qa-fat-${w}.mp4`, name: `fat-${w}` };
+    await sleep(1200);
+    let last = -1, n = 0, t0 = Date.now(), errs = 0;
+    for (let i = 0; i < 160 && Date.now() - t0 < 170000; i++) {
+      const st = JSON.parse((await run(`JSON.stringify((() => { const r = globalThis.__courseRun; return r ? { at: r.at, sheet: !!r.sheet, f: r.card && (r.card.fmt || r.card.k), end: !!r.end } : null; })())`)) || 'null');
+      if (!st) { if (++errs > 3) break; await sleep(1000); continue; }
+      if (st.at !== last && !st.sheet) { last = st.at; n++; shot(`fat-${w}-${String(st.at).padStart(2, '0')}-${st.f}`); }
+      const did = await run(`window.__walk(${i % 9 === 4})`);
+      if (/^end/.test(did || '')) { await sleep(3500); shot(`fat-${w}-end`); break; }
+      if (!did || did === 'none' || did === 'norun' || did === 'out') break;
+      await sleep(/^check|^next/.test(did) ? 2200 : 1300);
+    }
+    await recStop(rec);
+    const okAlive = await checkAlive(`fat-${w}`);
+    steps.push({ name: `fat-${w}`, phase, kind: 'walk', rate, cards: n, ms: Date.now() - t0, alive: okAlive }); save();
+    log(`fatiha ${w}: ${n} cards in ${Math.round((Date.now() - t0) / 1000)} s at ${rate}x${okAlive ? '' : ' CRASH'}`);
+    await run(`location.hash = '#/goals'`); await sleep(3000);
+  }
+}
 phase = 'lesson';
 await step('player-start', 'hook', hook('qa:play'), { wait: 6000 });
 await clearPopups('lesson-clear0');
