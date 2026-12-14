@@ -1,0 +1,37 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "rc-dark-page2",
+  "phase": "recite",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/s/2/1",
+  "uiMs": 0,
+  "showMs": 1139,
+  "alive": true
+ },
+ {
+  "name": "rc-dark-open",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 887,
+  "y": 597,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true
+ },
+ {
+  "name": "rc-dark-open-on",
+  "phase": "recite",
+  "kind": "check",
+  "ok": false,
+  "note": "body.reciting false after the Recite tap at 887,597 (fixed place)"
+ }
+]
