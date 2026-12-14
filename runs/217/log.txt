@@ -1,0 +1,34 @@
+[0:08] origin https://localhost
+[0:30] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:23] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:43] pop-up flags set to shown (week gifts today, season teaser)
+[1:44] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:10] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:16] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:49] (reader bars hidden before the me tab: page tap to show them)
+[2:59] devlite dv-cold-1-me: ui 932 ms, show 80 ms
+[3:48] FAIL devlite dv-cold-1-chip: no Devoted chip in the top bar on Me
+[4:07] (reader bars hidden before the me tab: page tap to show them)
+[4:17] devlite dv-cold-2-me: ui 904 ms, show 105 ms
+[5:00] FAIL devlite dv-cold-2-chip: no Devoted chip in the top bar on Me
+[5:28] devlite dv-me: ui 1126 ms, show - ms
+[5:41] devlite dv-open: ui 3313 ms, show 1023 ms
+[5:41] FAIL devlite dv-warm-opens-fast: warm open: screen changed after 3313 ms
+[5:42] PASS devlite dv-opens: #/me/devoted -> #/me/devoted
+[6:07] devlite dv-step-1-continue: ui 1995 ms, show - ms
+[6:17] devlite dv-step-2-continue: ui 2085 ms, show - ms
+[7:01] devlite dv-step-3-continue: ui 1883 ms, show - ms
+[7:10] devlite dv-step-4-continue: ui 1336 ms, show - ms
+[7:19] devlite dv-step-5-continue: ui 1297 ms, show - ms
+[7:20] devoted: plans reached at step 6
+[7:22] PASS devlite dv-no-raw-text: no raw keys, undefined or NaN on any step
+[7:30] devlite dv-back: ui 632 ms, show 175 ms
+[7:31] PASS devlite dv-back-to-me: Me -> Devoted -> back -> #/me
+[7:41] devlite dv-settings: ui 1617 ms, show 1054 ms
+[7:54] devlite dv-settings-tap: ui 1562 ms, show 963 ms
+[7:55] PASS devlite dv-settings-opens: settings Devoted row -> #/me/devoted
+[8:03] devlite dv-settings-back: ui 1924 ms, show 587 ms
+[8:04] PASS devlite dv-back-to-settings: settings -> Devoted -> back -> #/me/settings
+[8:13] PASS console console-no-page-errors: 0 lines
+[8:13] native lines ([nbar], goals slow, card times): 2 (native-lines.txt)
+[8:13] done
