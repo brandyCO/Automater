@@ -1,0 +1,47 @@
+[0:09] origin https://localhost
+[0:34] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:26] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:53] pop-up flags set to shown (week gifts today, season teaser)
+[1:53] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:17] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:23] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:44] lightmain lm-switch-to-dark: ui - ms, show - ms
+[2:46] PASS lightmain lm-switch-to-dark-same-place: dark: #/s/1/1 -> #/s/1/1
+[3:03] lm-dark-cold-start-1: first screen 3989 ms (app's own clock), first frame 1993 ms (Android Displayed), CDP attach 2427 ms
+[3:20] lm-dark-cold-start-2: first screen 3756 ms (app's own clock), first frame 2093 ms (Android Displayed), CDP attach 2541 ms
+[3:42] (reader bars hidden before the goals tab: page tap to show them)
+[3:52] lightmain lm-dark-cold-goals: ui 713 ms, show 126 ms
+[4:33] lightmain lm-dark-cold-learn: ui 1323 ms, show 1 ms
+[5:09] lightmain lm-dark-cold-ranks: ui 1667 ms, show 47 ms
+[5:32] !! lm-dark-cold-me: the me tap landed on #/ranks: tab bar probe
+[5:41] lightmain lm-dark-cold-me: ui 8277 ms, show - ms
+[7:04] lightmain lm-dark-cold-read: ui - ms, show 921 ms
+[7:14] (reader bars hidden before the goals tab: page tap to show them)
+[7:23] lightmain lm-dark-warm-goals: ui 1202 ms, show 160 ms
+[8:09] lightmain lm-dark-warm-learn: ui 1410 ms, show 1 ms
+[8:47] lightmain lm-dark-warm-ranks: ui 1819 ms, show 1 ms
+[9:47] lightmain lm-dark-warm-me: ui 1600 ms, show 1 ms
+[10:55] lightmain lm-dark-warm-read: ui 1544 ms, show 711 ms
+[11:30] lightmain lm-switch-to-light: ui - ms, show - ms
+[11:33] PASS lightmain lm-switch-to-light-same-place: light: #/s/1/1 -> #/s/1/1
+[12:14] lm-light-cold-start-1: first screen - ms (app's own clock), first frame 1911 ms (Android Displayed), CDP attach 2049 ms
+[12:59] lm-light-cold-start-2: first screen - ms (app's own clock), first frame 1911 ms (Android Displayed), CDP attach 6416 ms
+[15:00] (reader bars hidden before the goals tab: page tap to show them)
+[15:42] lightmain lm-light-cold-goals: ui 11012 ms, show 36 ms
+[16:57] lightmain lm-light-cold-learn: ui 5124 ms, show 1100 ms
+[17:41] lightmain lm-light-cold-ranks: ui 3890 ms, show 2163 ms
+[19:08] lightmain lm-light-cold-me: ui 1466 ms, show 34 ms
+[20:33] lightmain lm-light-cold-read: ui - ms, show 974 ms
+[20:43] (reader bars hidden before the goals tab: page tap to show them)
+[20:53] lightmain lm-light-warm-goals: ui 1114 ms, show 108 ms
+[22:13] lightmain lm-light-warm-learn: ui 1129 ms, show 1 ms
+[22:41] lightmain lm-light-warm-ranks: ui 2216 ms, show 164 ms
+[23:29] lightmain lm-light-warm-me: ui 1626 ms, show 1 ms
+[24:48] lightmain lm-light-warm-read: ui - ms, show 1 ms
+[25:06] lightmain lm-switch-to-dark: ui - ms, show - ms
+[25:07] PASS lightmain lm-switch-to-dark-same-place: dark: #/s/1/1 -> #/s/1/1
+[25:10] lightmode: 11 screens compared (lightmode.txt, shots/lm-pairs-*.jpg)
+[25:10] FAIL lightmain lm-light-readable: cold-start dark 21.4 / 36 words light 91.6 / 3 words fewer readable words in light (3 vs 36) | cold-read dark 24.0 / 52 words light 221.0 / 28 words fewer readable words in light (28 vs 52)
+[25:10] PASS console console-no-page-errors: 0 lines
+[25:10] native lines ([nbar], goals slow, card times): 19 (native-lines.txt)
+[25:11] done
