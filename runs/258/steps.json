@@ -1,0 +1,105 @@
+[
+ {
+  "name": "fat-0",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 6,
+  "cards": 20,
+  "ms": 113846,
+  "alive": true,
+  "a": {
+   "frames": 3318,
+   "reactMs": 0,
+   "switchMs": 6567,
+   "settleMs": 4700,
+   "blank": "21 frames, first at +108167 ms"
+  }
+ },
+ {
+  "name": "fat-8",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 6,
+  "cards": 17,
+  "ms": 97577,
+  "alive": true,
+  "a": {
+   "frames": 2829,
+   "reactMs": 0,
+   "switchMs": 4867,
+   "settleMs": 5000,
+   "blank": "80 frames, first at +13300 ms"
+  }
+ },
+ {
+  "name": "fat-16",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 6,
+  "cards": 15,
+  "ms": 149445,
+  "alive": true,
+  "a": {
+   "frames": 4560,
+   "reactMs": 0,
+   "switchMs": 8567,
+   "settleMs": 133,
+   "blank": "191 frames, first at +144033 ms"
+  }
+ },
+ {
+  "name": "fat-20",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 6,
+  "cards": 16,
+  "ms": 119455,
+  "alive": true,
+  "a": {
+   "frames": 3495,
+   "reactMs": 0,
+   "switchMs": 3333,
+   "settleMs": 5133,
+   "blank": "27 frames, first at +113967 ms"
+  }
+ },
+ {
+  "name": "fat-24",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 6,
+  "cards": 14,
+  "ms": 142370,
+  "alive": true,
+  "a": {
+   "frames": 4179,
+   "reactMs": 0,
+   "switchMs": 32767,
+   "settleMs": 5600,
+   "blank": "22 frames, first at +136967 ms"
+  }
+ },
+ {
+  "name": "fat-28",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 6,
+  "cards": 11,
+  "ms": 55900,
+  "alive": true,
+  "a": {
+   "frames": 1576,
+   "reactMs": 0,
+   "switchMs": 12033,
+   "settleMs": 4833,
+   "blank": "14 frames, first at +50433 ms"
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
