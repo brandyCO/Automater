@@ -1,0 +1,26 @@
+[0:02] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:08] origin https://localhost
+[0:30] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:21] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:21] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:42] pop-up flags set to shown (week gifts today, season teaser)
+[1:42] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:07] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:14] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:14] PASS console console-no-page-errors: 0 lines
+[2:14] native lines ([nbar], goals slow, card times): 5 (native-lines.txt)
+[2:55] recite rc-dark-page2: ui - ms, show 797 ms
+[3:20] recite rc-dark-open: ui - ms, show - ms
+[3:20] FAIL recite rc-dark-open-on: body.reciting false after the Recite tap at 887,597 (fixed place)
+[3:41] recite rc-light-page2: ui - ms, show - ms
+[4:25] recite rc-light-open: ui - ms, show 5731 ms
+[4:25] PASS recite rc-light-open-on: body.reciting true after the Recite tap at 887,597 (ocr)
+[4:25] rc rc-light-open: reciting true, hash #/s/2/1, tab bar {"barCheck":{"attached":true,"made":true,"vis":0,"z":1.5,"alpha":1,"drawn":true,"away":true,"w":1080,"h":2200,"top":2004,"bh":198,"slide":1,"draws":24,"drawAgo":29089,"pics":"bg 1080x198 ink | off 5/5 | on 5/5 of 5","hits":"-1,-1,-1,-1,-1","over":["ClearRoot@z21.0:1974-2160"]},"innerHeight":734,"dpr":3}
+[4:25] PASS recite rc-light-tabbar-away: tab bar while reciting: {"attached":true,"made":true,"vis":0,"z":1.5,"alpha":1,"drawn":true,"away":true,"w":1080,"h":2200,"top":2004,"bh":198,"slide":1,"draws":24,"drawAgo":29089,"pics":"bg 1080x198 ink | off 5/5 | on 5/5 of 5","hits":"-1,-1,-1,-1,-1","over":["ClearRoot@z21.0:1974-2160"]}
+[4:34] recite rc-light-say12: ui - ms, show - ms, 2.5 fps (13 frames, jank 100%, p90 450 p99 500 ms, 13 over 50 ms)
+[4:42] recite rc-light-say12b: ui - ms, show - ms, 2.8 fps (14 frames, jank 92.86%, p90 400 p99 450 ms, 14 over 50 ms)
+[4:51] recite rc-light-skip6: ui - ms, show - ms, 2.8 fps (14 frames, jank 92.86%, p90 400 p99 450 ms, 14 over 50 ms)
+[5:03] recite rc-light-say20: ui - ms, show - ms, 2 fps (17 frames, jank 100%, p90 800 p99 1050 ms, 17 over 50 ms)
+[5:10] (rc-light-card-more: none of ["More"] on screen)
+[5:20] (rc-light-card-good: none of ["Good"] on screen)
+[5:26] (rc-light-card-next: none of ["Next","Close"] on screen)

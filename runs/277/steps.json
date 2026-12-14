@@ -1,0 +1,140 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "rc-dark-page2",
+  "phase": "recite",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/2/1",
+  "uiMs": 0,
+  "showMs": 797,
+  "alive": true
+ },
+ {
+  "name": "rc-dark-open",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 887,
+  "y": 597,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true
+ },
+ {
+  "name": "rc-dark-open-on",
+  "phase": "recite",
+  "kind": "check",
+  "ok": false,
+  "note": "body.reciting false after the Recite tap at 887,597 (fixed place)"
+ },
+ {
+  "name": "rc-light-page2",
+  "phase": "recite",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/2/1",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true
+ },
+ {
+  "name": "rc-light-open",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 887,
+  "y": 597,
+  "uiMs": 0,
+  "showMs": 5731,
+  "alive": true
+ },
+ {
+  "name": "rc-light-open-on",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "body.reciting true after the Recite tap at 887,597 (ocr)"
+ },
+ {
+  "name": "rc-light-tabbar-away",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "tab bar while reciting: {\"attached\":true,\"made\":true,\"vis\":0,\"z\":1.5,\"alpha\":1,\"drawn\":true,\"away\":true,\"w\":1080,\"h\":2200,\"top\":2004,\"bh\":198,\"slide\":1,\"draws\":24,\"drawAgo\":29089,\"pics\":\"bg 1080x198 ink | off 5/5 | on 5/5 of 5\",\"hits\":\"-1,-1,-1,-1,-1\",\"over\":[\"ClearRoot@z21.0:1974-2160\"]}"
+ },
+ {
+  "name": "rc-light-say12",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 6,
+  "feed": "__reciteSay(12)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 13,
+  "fps": 2.5,
+  "jankPct": 100,
+  "p50": 400,
+  "p90": 450,
+  "p99": 500,
+  "over50": 13
+ },
+ {
+  "name": "rc-light-say12b",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 6,
+  "feed": "__reciteSay(12)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 14,
+  "fps": 2.8,
+  "jankPct": 92.86,
+  "p50": 350,
+  "p90": 400,
+  "p99": 450,
+  "over50": 14
+ },
+ {
+  "name": "rc-light-skip6",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 6,
+  "feed": "__reciteSay(12, 5)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 14,
+  "fps": 2.8,
+  "jankPct": 92.86,
+  "p50": 350,
+  "p90": 400,
+  "p99": 450,
+  "over50": 14
+ },
+ {
+  "name": "rc-light-say20",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 6,
+  "feed": "__reciteSay(20)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 17,
+  "fps": 2,
+  "jankPct": 100,
+  "p50": 450,
+  "p90": 800,
+  "p99": 1050,
+  "over50": 17
+ }
+]
