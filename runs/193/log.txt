@@ -1,0 +1,49 @@
+[0:09] origin https://localhost
+[0:33] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:56] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,816,"tab-btn read on"],[111.19791793823242,816,"tab-btn goals"],[180.0000114440918,816,"tab-btn learn"],[248.8020896911621,816,"tab-btn ranks"],[317.6041679382324,816,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:18] pop-up flags set to shown (week gifts today, season teaser)
+[2:18] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:22] (reader bars hidden before the learn tab: page tap to show them)
+[2:42] path path-open: ui 953 ms, show 71 ms
+[3:47] path path-coach-continue: ui 13530 ms, show - ms
+[5:25] path path-scroll: ui 38292 ms, show 1 ms
+[6:20] path path-course-guidebook: ui 2320 ms, show 1204 ms
+[6:25] PASS path path-course-guidebook-opens: book button -> guidebook sheet
+[6:33] path path-course-guidebook-close: ui 785 ms, show 192 ms
+[6:41] path path-course-picker: ui 1505 ms, show 834 ms
+[6:52] path path-course-picker-topics-tap: ui 1577 ms, show 973 ms
+[6:52] PASS path path-course-picker-topics-opens: Topics row -> #/learn/c/arbain/topics
+[7:00] path path-course-picker-back: ui 513 ms, show 120 ms
+[7:19] ?? path path-course-jump: none of ["Jump","JUMP"] on screen (ocr/path-course-jump.txt)
+[7:31] path path-course-jump-back: ui - ms, show 131 ms
+[7:32] ?? path path-jump-leave: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/path-jump-leave.txt)
+[7:42] path path-memorise: ui 837 ms, show 21 ms
+[8:30] path path-memorise-guidebook: ui 8479 ms, show 520 ms
+[9:09] PASS path path-memorise-guidebook-opens: book button -> guidebook sheet
+[9:32] path path-memorise-guidebook-close: ui - ms, show - ms
+[9:40] path path-memorise-picker: ui 1284 ms, show 618 ms
+[9:43] PASS path path-memorise-picker-no-topics: no Topics row on Memorise
+[9:50] path path-memorise-picker-back: ui 398 ms, show 95 ms
+[10:20] path path-memorise-start: ui 2321 ms, show - ms
+[10:44] PASS path path-memorise-start-bubble-opens: START bubble at 540,1061.5: #/learn -> #/learn; the Start lesson card / step opened
+[11:06] path path-memorise-scroll: ui - ms, show - ms
+[11:10] ?? path path-memorise-jump: none of ["Jump","JUMP"] on screen (ocr/path-memorise-jump.txt)
+[11:20] path path-memorise-jump-back: ui - ms, show - ms
+[11:23] ?? path path-memorise-jump-leave: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/path-memorise-jump-leave.txt)
+[11:25] (reader bars hidden before the learn tab: page tap to show them)
+[11:43] pathup pu-path: ui 491 ms, show 136 ms, 2.2 fps (34 frames, jank 97.06%)
+[12:10] PASS pathup pu-no-friend-face-errors: no friend or face errors in the log (faces need a database update that is not live)
+[12:29] !! pu-goals: the goals tap landed on #/learn: tab bar probe
+[12:37] pathup pu-goals: ui - ms, show - ms
+[12:38] pathup: course-path-return fired; cpChestsDue = null; courseRounds keys []
+[13:07] pathup pu-return-to-path: ui - ms, show - ms, 5 fps (119 frames, jank 98.32%)
+[13:08] pathup: after the path, cpChestsDue = null
+[13:30] pathup pu-goals-back: ui - ms, show - ms
+[13:49] !! pu-goals-focus: the goals tap landed on #/learn: tab bar probe
+[13:56] pathup pu-goals-focus: ui - ms, show - ms
+[17:54] lesson: 3 path tips still up after the taps; rig marks them seen
+[18:43] lesson: coin tap at 540,920.5 -> #/learn
+[18:43] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[18:44] PASS console console-no-page-errors: 0 lines
+[18:44] native lines ([nbar], goals slow, card times): 19 (native-lines.txt)
+[18:44] done
