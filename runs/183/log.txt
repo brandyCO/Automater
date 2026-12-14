@@ -1,0 +1,53 @@
+[0:06] origin https://localhost
+[0:26] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:16] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:35] pop-up flags set to shown (week gifts today, season teaser)
+[1:35] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[1:38] (reader bars hidden before the ranks tab: page tap to show them)
+[1:51] ranks ranks-open: ui 2924 ms, show 2754 ms
+[2:37] ranks ranks-tab-friends: ui 4757 ms, show - ms
+[3:22] ranks ranks-tab-global: ui 1986 ms, show - ms
+[3:36] ranks ranks-tab-boards: ui 1195 ms, show - ms
+[3:49] ranks ranks-tab-league: ui 1170 ms, show - ms
+[4:21] ?? ranks ranks-own-row: none of ["Amina"] on screen (ocr/ranks-own-row.txt)
+[4:33] ranks ranks-own-back: ui - ms, show 500 ms
+[4:35] (reader bars hidden before the me tab: page tap to show them)
+[4:45] me me-open: ui 506 ms, show 35 ms
+[7:36] ?? me me-room: none of ["Room","room"] after scrolling
+[7:44] me me-room-route: ui 1110 ms, show 393 ms
+[7:51] me me-room-back: ui 248 ms, show 161 ms
+[8:11] me me-open-w: ui - ms, show - ms
+[9:03] me me-wardrobe: ui 1648 ms, show 834 ms
+[9:11] me me-wardrobe-back: ui 623 ms, show 151 ms
+[9:30] shop me-open-2: ui - ms, show - ms
+[9:54] ?? shop shop-open: none of ["Shop","shop"] on screen (ocr/shop-open.txt)
+[10:07] shop shop-open-hook: ui 5984 ms, show 1134 ms
+[11:05] shop shop-scroll: ui - ms, show - ms
+[11:54] shop shop-back-button: ui - ms, show - ms
+[12:04] shop shop-open-again: ui 1218 ms, show 271 ms
+[12:27] shop shop-back-key: ui - ms, show - ms
+[12:35] news news-open: ui 1508 ms, show 722 ms
+[12:43] news notifications-open: ui 1916 ms, show 1797 ms
+[12:50] news notifications-back: ui 509 ms, show 239 ms
+[13:04] news notifications-cold: ui 1438 ms, show 317 ms
+[13:11] news news-cold: ui 843 ms, show 207 ms
+[13:22] lesson: 4 path tips still up after the taps; rig marks them seen
+[13:26] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[13:53] (reader bars hidden before the me tab: page tap to show them)
+[14:02] devoted dv-me: ui 678 ms, show 93 ms
+[14:13] devoted dv-open: ui 1157 ms, show 861 ms
+[14:13] PASS devoted dv-opens: #/me/devoted -> #/me/devoted
+[14:48] devoted dv-step-1-continue: ui 2106 ms, show - ms
+[14:57] devoted dv-step-2-continue: ui 960 ms, show - ms
+[15:21] devoted dv-step-3-continue: ui 1162 ms, show - ms
+[15:29] devoted dv-step-4-continue: ui 1005 ms, show - ms
+[15:39] devoted dv-step-5-continue: ui 826 ms, show - ms
+[15:41] devoted: plans reached at step 6
+[15:43] PASS devoted dv-no-raw-text: no raw keys, undefined or NaN on any step
+[15:51] devoted dv-back: ui 668 ms, show 212 ms
+[15:52] PASS devoted dv-back-to-me: Me -> Devoted -> back -> #/me
+[16:01] devoted dv-settings: ui 1568 ms, show 1166 ms
+[16:42] FAIL devoted dv-settings-row: no "Devoted" row in settings after scrolling
+[16:42] PASS console console-no-page-errors: 0 lines
+[16:42] native lines ([nbar], goals slow, card times): 0 (native-lines.txt)
+[16:42] done
