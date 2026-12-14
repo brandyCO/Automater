@@ -180,10 +180,18 @@ const tab = (t) => {
 };
 // The native thread's probe when the bar is missing (12 Dec): activity top + the page's own state at the bar's place.
 let probes = 0;
+// Which nav.tabbar the shell bar can follow (frame thread 14 Dec: the bar went missing on Goals in light, run 232).
+const BARS = `JSON.stringify({ hash: location.hash, body: String(document.body && document.body.className), bars: [...document.querySelectorAll('nav.tabbar')].map((b) => { const sc = b.closest('.screen'); return { cls: String(b.className), screen: sc ? String(sc.className) : null, rects: b.getClientRects().length }; }) })`;
+// Light start (frame thread 14 Dec): is the page's colour scheme forced (style sheets rewritten with (min|max)-width: 0px rules)?
+const SCHEME = `(() => { let forced = null; try { forced = [...document.styleSheets].some((s) => { try { return [...s.cssRules].some((r) => r.media && /(min|max)-width: 0px/.test(r.media.mediaText)); } catch { return false; } }); } catch { /* */ } return JSON.stringify({ forced, mqDark: matchMedia('(prefers-color-scheme: dark)').matches, mqLight: matchMedia('(prefers-color-scheme: light)').matches, html: String(document.documentElement.className).slice(0, 120), body: String((document.body && document.body.className) || '').slice(0, 160), sheets: document.styleSheets.length, hash: location.hash, ready: document.readyState }); })()`;
+async function schemeProbe(label) {
+  const t = Date.now(); const v = await run(SCHEME); const line = `${label}: ${v ?? 'no answer in 20 s'} (answered in ${Date.now() - t} ms)`;
+  log(`scheme ${line}`); fs.appendFileSync(`${OUT}/scheme.txt`, line + '\n'); return v;
+}
 async function barProbe(name) {
   if (probes >= 6) return; probes++;
   const top = shq('adb shell dumpsys activity top | head -c 300000');
-  const pg = await run(`(() => { const d = document, nav = d.querySelector('nav.tabbar'); const pts = [42, 111, 180, 249, 318].map((x) => { const e = d.elementFromPoint(x, 702); return e ? e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\\s+/).slice(0, 3).join('.') : '') : null; }); return JSON.stringify({ hash: location.hash, html: d.documentElement.className, dialogs: [...d.querySelectorAll('dialog[open]')].map((x) => String(x.id || x.className || 'dialog').slice(0, 60)), nav: nav ? nav.className : null, at702: pts, w: innerWidth, h: innerHeight, cel: d.querySelectorAll('.cel').length }); })()`);
+  const pg = await run(`(() => { const d = document, nav = d.querySelector('nav.tabbar'); const pts = [42, 111, 180, 249, 318].map((x) => { const e = d.elementFromPoint(x, 702); return e ? e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\\s+/).slice(0, 3).join('.') : '') : null; }); return JSON.stringify({ hash: location.hash, html: d.documentElement.className, dialogs: [...d.querySelectorAll('dialog[open]')].map((x) => String(x.id || x.className || 'dialog').slice(0, 60)), nav: nav ? nav.className : null, at702: pts, w: innerWidth, h: innerHeight, cel: d.querySelectorAll('.cel').length, body: d.body ? String(d.body.className) : null, bars: [...d.querySelectorAll('nav.tabbar')].map((b) => { const sc = b.closest('.screen'); return { cls: String(b.className), screen: sc ? String(sc.className) : null, rects: b.getClientRects().length }; }) }); })()`);
   const nb = shq('adb logcat -d -v time | grep -F "[nbar]" | tail -8');
   shot(`probe-${name}`);
   fs.appendFileSync(`${OUT}/bar-probe.txt`, `===== ${name} [at ${Math.round((Date.now() - T_START) / 1000)} s]\nPAGE ${pg}\nNBAR (last 8)\n${nb}\nACTIVITY TOP\n${top}\n\n`);
@@ -1562,7 +1570,8 @@ if ((ONLY.includes('lightmode') || ONLY.includes('lightmain')) && !over()) { pha
       const r = recStart(cur); await sleep(1600);
       shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
       const t0 = Date.now(); await attach(rate); const att = Date.now() - t0; await run(HOOK);
-      await sleep(7000); unblock(); await recStop(r); shot(cur);
+      await schemeProbe(`${cur} at attach (+${Date.now() - t0} ms)`);
+      await sleep(7000); unblock(); await recStop(r); shot(cur); await schemeProbe(`${cur} after the shot (+${Date.now() - t0} ms)`);
       const first = await run(`(() => { try { const l = JSON.parse(localStorage.getItem('perfLog') || '[]').filter((e) => /first screen/i.test(e.name) && e.at >= performance.timeOrigin - 2000); return l.length ? l[l.length - 1].ms : 0; } catch { return 0; } })()`);
       const disp = (/Displayed [^ ]*ayahstudio[^ ]*: \+(?:(\d+)s)?(\d+)ms/.exec(shq('adb logcat -d -v brief ActivityTaskManager:I *:S | grep Displayed | tail -1')) || []);
       const dms = disp.length ? (Number(disp[1] || 0) * 1000 + Number(disp[2])) : 0;
@@ -1574,7 +1583,7 @@ if ((ONLY.includes('lightmode') || ONLY.includes('lightmain')) && !over()) { pha
     await start(rate, 6000); await run(HOOK);
     await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups(`lm-${m}-clear`);
     look(m, 'cold-start');
-    for (const t of ['goals', 'learn', 'ranks', 'me', 'read']) { await step(`lm-${m}-cold-${t}`, 'tap', tab(t), { wait: 2500 }); look(m, `cold-${t}`); }
+    for (const t of ['goals', 'learn', 'ranks', 'me', 'read']) { await step(`lm-${m}-cold-${t}`, 'tap', tab(t), { wait: 2500 }); look(m, `cold-${t}`); if (mainOnly) log(`bars lm-${m}-cold-${t}: ${await run(BARS)}`); }
     for (const t of ['goals', 'learn', 'ranks', 'me', 'read']) { await step(`lm-${m}-warm-${t}`, 'tap', tab(t), { wait: 1500 }); if (mainOnly) look(m, `warm-${t}`); }
     if (mainOnly) return;
     for (const [k, h] of [['news', '#/news'], ['mail', '#/notifications'], ['settings', '#/me/settings'], ['streak', '#/me/streak'], ['wardrobe', '#/me/wardrobe'], ['room', '#/me/room'], ['devoted', '#/me/devoted'], ['hadith', '#/hadith'], ['courses', '#/learn/courses'], ['lesson', '#/learn/c/arbain/a1/1'], ['reader', '#/s/2']]) {
@@ -1803,10 +1812,14 @@ if (ONLY.includes('goalsprof') && !over()) {
 // self time, metrics, requests slower than 1 s or failed); [kit]/[nbar] lines stay in native-lines.txt.
 if (ONLY.includes('startprof') && !over()) { phase = 'startprof';
   const sum = [];
+  const mode = async (m) => { void run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: '${m}', hash: location.hash })`); await sleep(6000); await attach(rate); await run(HOOK); await sleep(9000); log(`startprof: app set to ${m}`); };
+  if (ONLY.includes('startlight')) await mode('light');
+  sum.push(`mode: ${ONLY.includes('startlight') ? 'light' : 'dark'}`);
   for (const i of [1, 2]) {
     shq(`adb shell am force-stop ${PKG}`); await sleep(4000);
     const t0 = Date.now(); shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
     await attach(rate); const ta = Date.now() - t0;
+    const sch = await schemeProbe(`startprof ${i} at attach (+${Date.now() - t0} ms)`);
     const reqs = new Map(), prev = ws.onmessage;
     ws.onmessage = (m) => { try { const d = JSON.parse(m.data); const p = d.params ?? {};
       if (d.method === 'Network.requestWillBeSent') reqs.set(p.requestId, { url: p.request.url, t: p.timestamp });
@@ -1826,13 +1839,14 @@ if (ONLY.includes('startprof') && !over()) { phase = 'startprof';
     }
     const all = [...reqs.values()], slow = all.filter((r) => r.failed || r.ms == null || r.ms > 1000);
     ws.onmessage = prev; await send('Network.disable');
-    sum.push(`== start ${i}: DevTools up ${ta} ms after launch, profile from ${tp} ms for 10 s\nperfLog ${JSON.stringify(first)}\nmetrics ${JSON.stringify(met)}\nrequests ${all.length}, slow/failed/unfinished ${slow.length}:\n${slow.map((r) => `  ${r.failed ? 'FAILED ' + r.failed : r.ms == null ? 'UNFINISHED' : r.ms + ' ms'}  ${r.url.slice(0, 160)}`).join('\n')}\ntop self time:\n${top.join('\n')}\n`);
+    sum.push(`== start ${i}: DevTools up ${ta} ms after launch, profile from ${tp} ms for 10 s\nscheme at attach ${sch}\nperfLog ${JSON.stringify(first)}\nmetrics ${JSON.stringify(met)}\nrequests ${all.length}, slow/failed/unfinished ${slow.length}:\n${slow.map((r) => `  ${r.failed ? 'FAILED ' + r.failed : r.ms == null ? 'UNFINISHED' : r.ms + ' ms'}  ${r.url.slice(0, 160)}`).join('\n')}\ntop self time:\n${top.join('\n')}\n`);
     log(`startprof ${i}: DevTools ${ta} ms, ${all.length} requests (${slow.length} slow/failed), ScriptDuration ${met.ScriptDuration} s; top: ${top.slice(0, 3).join(' | ')}`);
     await step(`sp-${i}-goals`, 'tap', tab('goals'), { wait: 3000 });
     await step(`sp-${i}-ranks`, 'tap', tab('ranks'), { wait: 3000 });
   }
   fs.writeFileSync(`${OUT}/start-prof.txt`, sum.join('\n'));
   await send('Profiler.disable');
+  if (ONLY.includes('startlight')) await mode('dark');
 }
 // 10b. The phone's text size at 130% (12 Dec batch: kit text follows it): Goals, Learn, a lesson, Me, the Read bars.
 phase = 'fontscale';
