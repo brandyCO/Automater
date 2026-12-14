@@ -1816,7 +1816,8 @@ if (ONLY.includes('startprof') && !over()) { phase = 'startprof';
   const sum = [];
   const mode = async (m) => { void run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: '${m}', hash: location.hash })`); await sleep(6000); await attach(rate); await run(HOOK); await sleep(9000); log(`startprof: app set to ${m}`); };
   if (ONLY.includes('startlight')) await mode('light');
-  sum.push(`mode: ${ONLY.includes('startlight') ? 'light' : 'dark'}`);
+  if (ONLY.includes('startlite')) { await run(`localStorage.setItem('liteMode', 'on')`); await sleep(9000); log('startprof: lite mode on'); }
+  sum.push(`mode: ${ONLY.includes('startlight') ? 'light' : 'dark'}${ONLY.includes('startlite') ? ' + lite' : ''}`);
   for (const i of [1, 2]) {
     shq(`adb shell am force-stop ${PKG}`); await sleep(4000);
     const t0 = Date.now(); shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
@@ -1848,6 +1849,7 @@ if (ONLY.includes('startprof') && !over()) { phase = 'startprof';
   }
   fs.writeFileSync(`${OUT}/start-prof.txt`, sum.join('\n'));
   await send('Profiler.disable');
+  if (ONLY.includes('startlite')) { await run(`localStorage.setItem('liteMode', 'off')`); await sleep(9000); }
   if (ONLY.includes('startlight')) await mode('dark');
 }
 // 10b. The phone's text size at 130% (12 Dec batch: kit text follows it): Goals, Learn, a lesson, Me, the Read bars.
