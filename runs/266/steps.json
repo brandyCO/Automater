@@ -1,0 +1,284 @@
+[
+ {
+  "name": "exact-no-settings-page",
+  "phase": "exactdeny",
+  "kind": "check",
+  "ok": false,
+  "note": "3 time(s) another screen came over the app with exact alarms off"
+ },
+ {
+  "name": "cold-start-1",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 6,
+  "attachMs": 2526,
+  "firstScreenMs": 3986,
+  "displayedMs": 2121,
+  "a": {
+   "frames": 414,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5833,
+   "blank": "152 frames, first at +167 ms"
+  }
+ },
+ {
+  "name": "cold-start-2",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 6,
+  "attachMs": 2681,
+  "firstScreenMs": 4250,
+  "displayedMs": 2310,
+  "a": {
+   "frames": 454,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5767,
+   "blank": "169 frames, first at +133 ms"
+  }
+ },
+ {
+  "name": "cold-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 715,
+  "showMs": 85,
+  "alive": true,
+  "a": {
+   "frames": 272,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2033,
+   "settleMs": 2600
+  }
+ },
+ {
+  "name": "cold-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1107,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 240,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cold-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2231,
+  "showMs": 175,
+  "alive": true,
+  "a": {
+   "frames": 256,
+   "finger": true,
+   "reactMs": 367,
+   "switchMs": 367,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "cold-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1477,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 227,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1033
+  }
+ },
+ {
+  "name": "cold-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 112,
+  "alive": true,
+  "a": {
+   "frames": 166,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 600
+  }
+ },
+ {
+  "name": "warm-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 681,
+  "showMs": 89,
+  "alive": true,
+  "a": {
+   "frames": 268,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2133,
+   "settleMs": 2133
+  }
+ },
+ {
+  "name": "warm-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1691,
+  "showMs": 56,
+  "alive": true,
+  "a": {
+   "frames": 239,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1026,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 217,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1528,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 209,
+   "finger": true,
+   "reactMs": 133,
+   "switchMs": 133,
+   "settleMs": 133
+  }
+ },
+ {
+  "name": "warm-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 145,
+  "alive": true,
+  "a": {
+   "frames": 154,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 467
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "budget-start-first-screen",
+  "phase": "budget",
+  "kind": "check",
+  "ok": false,
+  "note": "4250 ms vs baseline 3748 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-cold-tab-learn",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "1 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-cold-tab-ranks",
+  "phase": "budget",
+  "kind": "check",
+  "ok": false,
+  "note": "175 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-cold-tab-me",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "1 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-warm-tab-goals",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "89 ms vs baseline 154 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-warm-tab-learn",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "56 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-warm-tab-ranks",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "1 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-warm-tab-me",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "1 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ }
+]

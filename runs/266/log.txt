@@ -1,0 +1,52 @@
+[0:01] android sdk 35, WebView versionName=124.0.6367.219, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:08] origin https://localhost
+[0:30] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:22] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:22] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:42] pop-up flags set to shown (week gifts today, season teaser)
+[1:45] exact alarms: SCHEDULE_EXACT_ALARM: deny
+[2:09] !! ex-start-1: the app left for mCurrentFocus=Window{b94b480 u0 com.android.settings/com.android.settings.spa.SpaActivity}
+[2:13] ex-start-1 after Back: mCurrentFocus=Window{dd38e66 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}
+[2:20] ex-1-goals: in the app
+[2:27] ex-1-learn: in the app
+[2:36] ex-1-me: in the app
+[3:00] !! ex-start-2: the app left for mCurrentFocus=Window{d3346a9 u0 com.android.settings/com.android.settings.spa.SpaActivity}
+[3:04] ex-start-2 after Back: mCurrentFocus=Window{cc8c846 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}
+[3:11] ex-2-goals: in the app
+[3:18] ex-2-learn: in the app
+[3:26] ex-2-me: in the app
+[3:51] !! ex-start-3: the app left for mCurrentFocus=Window{d17ef57 u0 com.android.settings/com.android.settings.spa.SpaActivity}
+[3:55] ex-start-3 after Back: mCurrentFocus=Window{b7fc51c u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}
+[4:02] ex-3-goals: in the app
+[4:09] ex-3-learn: in the app
+[4:17] ex-3-me: in the app
+[4:17] FAIL exactdeny exact-no-settings-page: 3 time(s) another screen came over the app with exact alarms off
+[4:28] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[4:47] cold-start-1: first screen 3986 ms (app's own clock), first frame 2121 ms (Android Displayed), CDP attach 2526 ms
+[5:06] cold-start-2: first screen 4250 ms (app's own clock), first frame 2310 ms (Android Displayed), CDP attach 2681 ms
+[5:08] (reader bars hidden before the goals tab: page tap to show them)
+[5:18] cold cold-tab-goals: ui 715 ms, show 85 ms
+[5:29] cold cold-tab-learn: ui 1107 ms, show 1 ms
+[5:41] cold cold-tab-ranks: ui 2231 ms, show 175 ms
+[5:53] cold cold-tab-me: ui 1477 ms, show 1 ms
+[6:05] cold cold-tab-read: ui - ms, show 112 ms
+[6:07] (reader bars hidden before the goals tab: page tap to show them)
+[6:17] cold warm-tab-goals: ui 681 ms, show 89 ms
+[6:28] cold warm-tab-learn: ui 1691 ms, show 56 ms
+[6:39] cold warm-tab-ranks: ui 1026 ms, show 1 ms
+[6:50] cold warm-tab-me: ui 1528 ms, show 1 ms
+[7:02] cold warm-tab-read: ui - ms, show 145 ms
+[7:33] lesson: 4 path tips still up after the taps; rig marks them seen
+[7:38] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[7:39] PASS console console-no-page-errors: 0 lines
+[7:39] native lines ([nbar], goals slow, card times): 8 (native-lines.txt)
+[7:39] FAIL budget start:first-screen: 4250 vs 3748
+[7:39] budget screen:cold-tab-goals: 85 (no baseline yet: this run sets it)
+[7:39] PASS budget screen:cold-tab-learn: 1 vs 80
+[7:39] FAIL budget screen:cold-tab-ranks: 175 vs 80
+[7:39] PASS budget screen:cold-tab-me: 1 vs 80
+[7:39] PASS budget screen:warm-tab-goals: 89 vs 154
+[7:39] PASS budget screen:warm-tab-learn: 56 vs 80
+[7:39] PASS budget screen:warm-tab-ranks: 1 vs 80
+[7:39] PASS budget screen:warm-tab-me: 1 vs 80
+[7:39] done
