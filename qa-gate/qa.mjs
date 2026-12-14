@@ -1874,13 +1874,19 @@ if (ONLY.includes('recite') && !over()) { phase = 'recite';
     if (which !== 'mic') { const u = uiAt(which === 'stop' ? /^Stop reciting$/ : /^(Hide|Show) the text$/); if (u) return u; }
     const v = shq(`python3 ${HERE}rcbar.py ${shot('_rcbar')}`).trim().split(' ').map(Number);
     if (v.length !== 4) return null;
-    const y = (v[2] + v[3]) >> 1; // round buttons: X 40 dp at the left, eye 40 dp and mic 46 dp at the right (reciteBars.ts)
+    const y = (v[2] + v[3] - 12) >> 1; // round buttons (the bar's 4 dp edge left out): X 40 dp at the left, eye 40 dp and mic 46 dp at the right (reciteBars.ts)
     return { stop: [v[0] + 90, y], hide: [v[1] - 252, y], mic: [v[1] - 99, y] }[which];
   };
   const openRecite = async (name) => {
-    if (!barsUp()) { shq('adb shell input tap 540 1250'); await sleep(2500); }
-    let at = uiAt(/^Recite$/), how = 'label';
-    if (!at) { const w = ocr(`${name}-find`); at = find(w, 'Recite'); how = 'ocr'; if (!at) { const l = find(w, 'Listen'); if (l) { at = [1080 - l[0], l[1]]; how = 'mirror of Listen'; } } }
+    let at = null, how = '';
+    for (let k = 0; k < 2 && !at; k++) {
+      // the reader's title bar (Listen, Memorise, Recite) comes down with a page tap; dense pages fool barsUp()
+      if (k || !barsUp()) { shq('adb shell input tap 540 1250'); await sleep(2500); }
+      const w = ocr(`${name}-find${k ? '-2' : ''}`); at = find(w, 'Recite', { ymax: 1200 }); how = 'ocr';
+      if (!at) { const l = find(w, 'Listen', { ymax: 1200 }) || find(w, 'Memorise', { ymax: 1200 }); if (l) { at = [887, l[1]]; how = 'row of Listen/Memorise'; } }
+    }
+    // white on violet / green on white can both escape tesseract: the tile's place on the 360 dp reader (run 271: 887,597)
+    if (!at) { at = [887, 597]; how = 'fixed place'; }
     if (!at) { log(`?? ${name}: no Recite button found`); steps.push({ name, phase, kind: 'missing', want: 'Recite' }); save(); return false; }
     await step(name, 'tap', tap(...at), { wait: 3000 });
     const on = await reciting(); check(`${name}-on`, on, `body.reciting ${on} after the Recite tap at ${at} (${how})`);
@@ -1904,6 +1910,11 @@ if (ONLY.includes('recite') && !over()) { phase = 'recite';
     for (let i = 1; i <= 3; i++) await feed(`${p}-onward-${i}`, '__reciteSay(25)', { wait: 3500 }); // on to the next page (its words added)
     await tapIf(`${p}-card2`, ['Next', 'Close']);
     await bars(`${p}-onward`);
+    // a page tap while reciting (mushaf thread: tab and player bars stay away; run 271: it dropped the title bar and the tab bar came back under the Recite bar)
+    await step(`${p}-page-tap`, 'tap', tap(540, 1250), { wait: 2500 });
+    const b1 = await bars(`${p}-page-tap`);
+    check(`${p}-page-tap-tabbar-away`, !b1 || b1.away || b1.vis !== 0 || !b1.drawn, `after a page tap while reciting: ${JSON.stringify(b1).slice(0, 160)}`);
+    if (await reciting()) { shq('adb shell input tap 540 1250'); await sleep(2500); shot(`${p}-page-tap-2`); }
     const hb = barBtn('hide');
     if (hb) {
       await step(`${p}-hide`, 'tap', tap(...hb), { wait: 2500 });
