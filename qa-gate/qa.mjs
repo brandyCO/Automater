@@ -1902,7 +1902,7 @@ if (ONLY.includes('recite') && !over()) { phase = 'recite';
     check(`${p}-tabbar-away`, !b0 || b0.away || b0.vis !== 0 || !b0.drawn, `tab bar while reciting: ${JSON.stringify(b0)}`);
     await feed(`${p}-say12`, '__reciteSay(12)');
     await feed(`${p}-say12b`, '__reciteSay(12)');
-    await feed(`${p}-skip6`, '__reciteSay(12, 5)');
+    await feed(`${p}-skip3`, '__reciteSay(12, 5, -1, 3)'); // 3 words left out (one left out is "unclear" by design)
     await feed(`${p}-say20`, '__reciteSay(20)', { wait: 4000 }); // the ayah with the skip ends: its dot, then the card
     if (await tapIf(`${p}-card-more`, ['More'])) shot(`${p}-card-more-open`);
     await tapIf(`${p}-card-good`, ['Good']);
@@ -1932,7 +1932,7 @@ if (ONLY.includes('recite') && !over()) { phase = 'recite';
     await step(`${p}-page48`, 'route', route('#/s/2/282'), { wait: 5000 });
     if (await openRecite(`${p}-open2`)) {
       await feed(`${p}-p48-say6`, '__reciteSay(6)');
-      for (let i = 1; i <= 4; i++) await feed(`${p}-p48-skip-${i}`, '__reciteSay(2, 0)', { wait: 1500 });
+      for (let i = 1; i <= 4; i++) await feed(`${p}-p48-wrong-${i}`, '__reciteSay(4, -1, 1)', { wait: 1500 }); // 4 wrong words in one ayah
       await feed(`${p}-p48-end`, '__reciteSay(140)', { wait: 4500 });
       const w = ocr(`${p}-slower`); check(`${p}-slower-card`, !!find(w, 'slower'), find(w, 'slower') ? '"Let\'s go slower" up' : 'no "slower" on screen');
       await tapIf(`${p}-slower-next`, ['Next', 'Close']);
