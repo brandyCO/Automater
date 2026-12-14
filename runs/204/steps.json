@@ -1,0 +1,50 @@
+[
+ {
+  "name": "dq-goals-0-origin",
+  "phase": "duelq",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 5695,
+  "showMs": 2070,
+  "alive": true
+ },
+ {
+  "name": "dq-goals-0-duel",
+  "phase": "duelq",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 5716,
+  "showMs": 5091,
+  "alive": true
+ },
+ {
+  "name": "dq-goals-pages",
+  "phase": "duelq",
+  "kind": "tap",
+  "rate": 6,
+  "x": 509,
+  "y": 1529,
+  "uiMs": 0,
+  "showMs": 17471,
+  "alive": true
+ },
+ {
+  "name": "dq-goals-pages-goes",
+  "phase": "duelq",
+  "kind": "check",
+  "ok": true,
+  "note": "#/goals -> duel -> \"pages\" (pages) -> #/s/1/1 [Mushaf.arm Mushaf.fonts Mushaf.draw Mushaf.arm Mushaf.draw Mushaf.draw]"
+ },
+ {
+  "name": "dq-goals-1-origin",
+  "phase": "duelq",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 1061,
+  "showMs": 116,
+  "alive": true
+ }
+]
