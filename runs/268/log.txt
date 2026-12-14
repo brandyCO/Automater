@@ -1,0 +1,30 @@
+[0:01] android sdk 35, WebView versionName=124.0.6367.219, exact alarms SCHEDULE_EXACT_ALARM: deny
+[0:10] origin https://localhost
+[0:35] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:22] setup with exact alarms off: focus mCurrentFocus=Window{5a5fc59 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}
+[1:29] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:29] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:51] pop-up flags set to shown (week gifts today, season teaser)
+[1:54] exact alarms: SCHEDULE_EXACT_ALARM: deny
+[2:19] ex-start-1: in the app
+[2:26] ex-1-goals: in the app
+[2:34] ex-1-learn: in the app
+[2:43] ex-1-me: in the app
+[3:09] ex-start-2: in the app
+[3:15] ex-2-goals: in the app
+[3:23] ex-2-learn: in the app
+[3:32] ex-2-me: in the app
+[3:58] ex-start-3: in the app
+[4:04] ex-3-goals: in the app
+[4:12] ex-3-learn: in the app
+[4:21] ex-3-me: in the app
+[4:21] app alarms with exact alarms off: 1, exact 0
+[4:21] PASS exactdeny exact-reminders-scheduled: 1 app alarms set (alarms.txt)
+[4:21] PASS exactdeny exact-reminders-inexact: 0 of 1 exact
+[4:21] PASS exactdeny exact-no-settings-page: 0 time(s) another screen came over the app with exact alarms off
+[4:33] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[5:02] lesson: 4 path tips still up after the taps; rig marks them seen
+[5:06] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[5:07] PASS console console-no-page-errors: 0 lines
+[5:07] native lines ([nbar], goals slow, card times): 4 (native-lines.txt)
+[5:07] done

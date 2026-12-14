@@ -1,0 +1,10 @@
+1 app alarms, 0 exact
+
+    RTC_WAKEUP #44: Alarm{35a954c type 0 origWhen 1797606000000 whenElapsed 318966881 com.brandyco.ayahstudio}
+      tag=*walarm*:com.brandyco.ayahstudio/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=RTC_WAKEUP origWhen=2026-12-18 15:00:00.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+3d16h30m24s584ms app_standby=-28s32ms device_idle=-- battery_saver=-28s32ms
+      whenElapsed=+3d16h30m24s584ms maxWhenElapsed=+3d17h30m24s584ms
+      operation=PendingIntent{bd6e995: PendingIntentRecord{3eb0aaa com.brandyco.ayahstudio broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    RTC #45: Alarm{1cf869b type 1 origWhen 1797764400000 whenElapsed 477366881 com.google.android.apps.wellbeing}
