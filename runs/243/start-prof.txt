@@ -1,0 +1,76 @@
+mode: dark
+== start 1: DevTools up 1833 ms after launch, profile from 5614 ms for 10 s
+scheme at attach {"forced":false,"mqDark":true,"mqLight":false,"html":"","body":"","sheets":3,"hash":"","ready":"interactive"}
+perfLog [{"name":"Open app → mushaf page","ms":1660,"at":1797264730437},{"name":"Start → first screen (phone)","ms":2485,"at":1797264732442},{"name":"Slow start → first screen","ms":2485,"at":1797264732442}]
+metrics {"Nodes":2117,"LayoutDuration":0.578,"RecalcStyleDuration":0.613,"ScriptDuration":1.791,"TaskDuration":10.471,"JSHeapUsedSize":15454680}
+requests 348, slow/failed/unfinished 0:
+
+top self time:
+3359 ms  (program) :0:0
+1876 ms  (idle) :0:0
+472 ms  appendChild :0:0
+259 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+229 ms  pe nativeUi-BF5aH3qm.js:2:12148
+225 ms  querySelectorAll :0:0
+166 ms  getBoundingClientRect :0:0
+141 ms  (garbage collector) :0:0
+139 ms  getClientRects :0:0
+125 ms  toDataURL :0:0
+108 ms  URL :0:0
+103 ms  se nativeUi-BF5aH3qm.js:2:10333
+102 ms  querySelector :0:0
+100 ms  append :0:0
+93 ms  (anon) tokens-ms7kHjMY.js:1:3584
+80 ms  elementFromPoint :0:0
+78 ms  setTransform :0:0
+78 ms  toBlob :0:0
+74 ms  (anon) :346:46
+74 ms  A shellBar-mnyQMIwu.js:1:1250
+68 ms  removeEventListener :0:0
+61 ms  (anon) index-DOPUodIB.js:2:22034
+59 ms  T shellBar-mnyQMIwu.js:1:345
+58 ms  setTimeout :0:0
+52 ms  measureText :0:0
+49 ms  (anon) tokens-ms7kHjMY.js:1:5749
+44 ms  resolve :0:0
+44 ms  (anon) :322:48
+42 ms  on index-DOPUodIB.js:2:24113
+42 ms  remove :0:0
+
+== start 2: DevTools up 1830 ms after launch, profile from 5534 ms for 10 s
+scheme at attach {"forced":false,"mqDark":true,"mqLight":false,"html":"","body":"","sheets":3,"hash":"","ready":"interactive"}
+perfLog [{"name":"Open app → mushaf page","ms":1390,"at":1797264775360},{"name":"Start → first screen (phone)","ms":2488,"at":1797264778854},{"name":"Slow start → first screen","ms":2488,"at":1797264778860}]
+metrics {"Nodes":2089,"LayoutDuration":0.618,"RecalcStyleDuration":0.753,"ScriptDuration":1.796,"TaskDuration":10.735,"JSHeapUsedSize":14389320}
+requests 347, slow/failed/unfinished 0:
+
+top self time:
+3150 ms  (program) :0:0
+1994 ms  (idle) :0:0
+394 ms  appendChild :0:0
+261 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+247 ms  pe nativeUi-BF5aH3qm.js:2:12148
+191 ms  getBoundingClientRect :0:0
+175 ms  querySelectorAll :0:0
+173 ms  (garbage collector) :0:0
+142 ms  (anon) tokens-ms7kHjMY.js:1:3584
+136 ms  getClientRects :0:0
+114 ms  setTransform :0:0
+107 ms  (anon) index-DOPUodIB.js:2:22034
+101 ms  append :0:0
+94 ms  URL :0:0
+86 ms  se nativeUi-BF5aH3qm.js:2:10333
+82 ms  querySelector :0:0
+79 ms  (anon) :346:46
+79 ms  elementFromPoint :0:0
+79 ms  toDataURL :0:0
+75 ms  toBlob :0:0
+72 ms  r tokens-ms7kHjMY.js:1:6659
+70 ms  (anon) tokens-ms7kHjMY.js:1:5749
+65 ms  measureText :0:0
+65 ms  A shellBar-mnyQMIwu.js:1:1250
+63 ms  Xt index-DOPUodIB.js:2:21456
+58 ms  (anon) tokens-ms7kHjMY.js:1:7541
+58 ms  on index-DOPUodIB.js:2:24113
+54 ms  setTimeout :0:0
+52 ms  fetch :0:0
+47 ms  T shellBar-mnyQMIwu.js:1:345
