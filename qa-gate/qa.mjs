@@ -1854,7 +1854,20 @@ if (ONLY.includes('startprof') && !over()) { phase = 'startprof';
     ws.onmessage = prev; await send('Network.disable');
     sum.push(`== start ${i}: DevTools up ${ta} ms after launch, profile from ${tp} ms for 10 s\nscheme at attach ${sch}\nperfLog ${JSON.stringify(first)}\nmetrics ${JSON.stringify(met)}\nrequests ${all.length}, slow/failed/unfinished ${slow.length}:\n${slow.map((r) => `  ${r.failed ? 'FAILED ' + r.failed : r.ms == null ? 'UNFINISHED' : r.ms + ' ms'}  ${r.url.slice(0, 160)}`).join('\n')}\ntop self time:\n${top.join('\n')}\n`);
     log(`startprof ${i}: DevTools ${ta} ms, ${all.length} requests (${slow.length} slow/failed), ScriptDuration ${met.ScriptDuration} s; top: ${top.slice(0, 3).join(' | ')}`);
-    await step(`sp-${i}-goals`, 'tap', tab('goals'), { wait: 3000 });
+    if (ONLY.includes('tapprof')) {
+      // CPU profile around the first Goals tap after the start (frame thread 14 Dec: slow first taps in light).
+      await send('Profiler.setSamplingInterval', { interval: 1000 }); await send('Profiler.start');
+      await step(`sp-${i}-goals`, 'tap', tab('goals'), { wait: 3000 });
+      const tpr = (await send('Profiler.stop')).result?.profile;
+      if (tpr) {
+        fs.writeFileSync(`${OUT}/tap-${i}.cpuprofile`, JSON.stringify(tpr));
+        const dt = tpr.samples?.length ? (tpr.endTime - tpr.startTime) / tpr.samples.length / 1000 : 1, agg = new Map();
+        for (const n of tpr.nodes) { const c = n.callFrame, k = `${c.functionName || '(anon)'} ${String(c.url).split('/').pop()}:${c.lineNumber + 1}:${c.columnNumber + 1}`; agg.set(k, (agg.get(k) ?? 0) + (n.hitCount ?? 0) * dt); }
+        const ttop = [...agg].sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, v]) => `${Math.round(v)} ms  ${k}`);
+        sum.push(`== first Goals tap after start ${i}: profile ${Math.round((tpr.endTime - tpr.startTime) / 1000)} ms\ntop self time:\n${ttop.join('\n')}\n`);
+        log(`tapprof ${i}: ${ttop.slice(0, 3).join(' | ')}`);
+      } else log(`tapprof ${i}: no profile came back`);
+    } else await step(`sp-${i}-goals`, 'tap', tab('goals'), { wait: 3000 });
     await step(`sp-${i}-ranks`, 'tap', tab('ranks'), { wait: 3000 });
   }
   fs.writeFileSync(`${OUT}/start-prof.txt`, sum.join('\n'));
