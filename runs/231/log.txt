@@ -1,0 +1,40 @@
+[0:11] origin https://localhost
+[0:35] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:31] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:08] pop-up flags set to shown (week gifts today, season teaser)
+[2:09] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:10] rankWeekSeen before cold start 1: null -> cleared
+[2:40] cold-start-1: first screen 3808 ms (app's own clock), first frame 2339 ms (Android Displayed), CDP attach 2908 ms
+[2:40] rankWeekSeen before cold start 2: null -> cleared
+[3:09] cold-start-2: first screen 4269 ms (app's own clock), first frame 2019 ms (Android Displayed), CDP attach 2092 ms
+[3:12] (reader bars hidden before the goals tab: page tap to show them)
+[3:24] cold cold-tab-goals: ui 2175 ms, show 1240 ms
+[3:45] cold cold-tab-learn: ui 1801 ms, show 1 ms
+[3:49] rankWeekSeen before the first Ranks tap: null
+[4:03] cold cold-tab-ranks: ui 1966 ms, show 103 ms
+[4:34] rankweek calls after the Ranks tap: []
+[4:41] rankWeekSeen after: null
+[4:41] FAIL cold rw-league-first: league shown never, moment not played
+[4:41] FAIL cold rw-moment-played: no Moment.play within 10 s of the tap
+[5:19] cold cold-tab-me: ui 4867 ms, show 292 ms
+[5:56] cold cold-tab-read: ui - ms, show 2077 ms
+[5:59] (reader bars hidden before the goals tab: page tap to show them)
+[6:10] cold warm-tab-goals: ui 879 ms, show 167 ms
+[6:22] cold warm-tab-learn: ui 2045 ms, show 1 ms
+[6:35] cold warm-tab-ranks: ui 1642 ms, show 1 ms
+[6:46] cold warm-tab-me: ui 1281 ms, show 1 ms
+[6:59] cold warm-tab-read: ui - ms, show 1 ms
+[7:27] lesson: 4 path tips still up after the taps; rig marks them seen
+[7:33] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[7:33] PASS console console-no-page-errors: 0 lines
+[7:33] native lines ([nbar], goals slow, card times): 11 (native-lines.txt)
+[7:33] FAIL budget start:first-screen: 4269 vs 3748
+[7:33] budget screen:cold-tab-goals: 1240 (no baseline yet: this run sets it)
+[7:33] PASS budget screen:cold-tab-learn: 1 vs 80
+[7:33] PASS budget screen:cold-tab-ranks: 103 vs 80
+[7:33] FAIL budget screen:cold-tab-me: 292 vs 80
+[7:33] PASS budget screen:warm-tab-goals: 167 vs 154
+[7:33] PASS budget screen:warm-tab-learn: 1 vs 80
+[7:33] PASS budget screen:warm-tab-ranks: 1 vs 80
+[7:33] PASS budget screen:warm-tab-me: 1 vs 80
+[7:33] done
