@@ -1575,7 +1575,10 @@ if (ONLY.includes('duelq') && !over()) { phase = 'duelq';
     for (let n = 0; n < 6 && !over(); n++) {
       await step(`dq-${o}-${n}-origin`, 'route', route(oh), { wait: 3000 });
       await step(`dq-${o}-${n}-duel`, 'hook', hook('sheet:duel'), { wait: 3000 });
-      const w = ocr(`dq-${o}-${n}`).find((z) => { const k = /page/i.test(z.t) ? 'pages' : /listen/i.test(z.t) ? 'listen' : /lesson/i.test(z.t) ? 'lessons' : /adhkar/i.test(z.t) ? 'adhkar' : /dhikr|tasbih/i.test(z.t) ? 'dhikr' : ''; z.k = k; return k && !done.has(k) && z.y > 350 && z.y < 2150; });
+      const pick = (ws) => ws.find((z) => { const k = /page/i.test(z.t) ? 'pages' : /listen/i.test(z.t) ? 'listen' : /lesson/i.test(z.t) ? 'lessons' : /adhkar/i.test(z.t) ? 'adhkar' : /dhikr|tasbih/i.test(z.t) ? 'dhikr' : ''; z.k = k; return k && !done.has(k) && z.y > 350 && z.y < 2150; });
+      let w = pick(ocr(`dq-${o}-${n}`));
+      // The last quests sit below the fold (run 195 read only 2 of 5 over Read): scroll the duel page once.
+      if (!w) { swipe(540, 1900, 540, 1000, 600); await sleep(1500); w = pick(ocr(`dq-${o}-${n}-scrolled`)); }
       if (!w) break;
       done.add(w.k);
       await step(`dq-${o}-${w.k}`, 'tap', tap(w.x + w.w / 2, w.y + w.h / 2), { wait: 5000 });
@@ -1593,8 +1596,20 @@ if (ONLY.includes('duelq') && !over()) { phase = 'duelq';
 if (ONLY.includes('devoted') && !over()) { phase = 'devoted';
   await start(rate, 6000);
   await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups('dv-clear');
+  // Cold first opens from the top bar's Devoted chip (6675d832: each step makes only its own pictures), twice; then warm.
+  for (const i of [1, 2]) {
+    if (i > 1) { await start(rate, 6000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups(`dv-cold-${i}-clear`); }
+    await step(`dv-cold-${i}-me`, 'tap', tab('me'), { wait: 2500 });
+    const chip = find(ocr(`dv-cold-${i}-chip`), 'Devoted', { ymax: 420 });
+    if (!chip) { check(`dv-cold-${i}-chip`, false, 'no Devoted chip in the top bar on Me'); continue; }
+    await step(`dv-cold-${i}-open`, 'tap', tap(...chip), { wait: 1500, uiWait: 20000 });
+    const st = steps[steps.length - 1], hh = await run('location.hash');
+    check(`dv-cold-${i}-opens-fast`, /me\/devoted/.test(hh ?? '') && st.uiMs > 0 && st.uiMs < 2500, `fresh start -> Me -> Devoted chip: screen changed after ${st.uiMs || 'never'} ms (show ${st.showMs || '-'} ms) -> ${hh}`);
+    await step(`dv-cold-${i}-back`, 'key', key('KEYCODE_BACK'), { wait: 2000 });
+  }
   await step('dv-me', 'tap', tab('me'), { wait: 2500 });
-  await step('dv-open', 'route', route('#/me/devoted'), { wait: 4000 });
+  await step('dv-open', 'route', route('#/me/devoted'), { wait: 4000, uiWait: 20000 });
+  { const st = steps[steps.length - 1]; check('dv-warm-opens-fast', st.uiMs > 0 && st.uiMs < 2500, `warm open: screen changed after ${st.uiMs || 'never'} ms`); }
   check('dv-opens', /me\/devoted/.test((await run('location.hash')) ?? ''), `#/me/devoted -> ${await run('location.hash')}`);
   const bad = [];
   for (let k = 1; k <= 7; k++) {
