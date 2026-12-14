@@ -1,0 +1,153 @@
+mode: light
+== start 1: DevTools up 2414 ms after launch, profile from 21689 ms for 10 s
+scheme at attach {"forced":false,"mqDark":false,"mqLight":true,"html":"","body":"mushaf-mode","sheets":7,"hash":"#/s/1/1","ready":"interactive"}
+perfLog [{"name":"Start → first screen (phone)","ms":2634,"at":1797262173655},{"name":"Slow start → first screen","ms":2634,"at":1797262173665},{"name":"Open app → mushaf page","ms":1410,"at":1797262260331}]
+metrics {"Nodes":1997,"LayoutDuration":0.348,"RecalcStyleDuration":0.43,"ScriptDuration":2.377,"TaskDuration":48.343,"JSHeapUsedSize":10515956}
+requests 250, slow/failed/unfinished 19:
+  8732 ms  https://localhost/data/mushaf/p3.json?v=8005052fc159
+  8779 ms  https://localhost/fonts/Nunito-latin.woff2
+  8730 ms  https://localhost/assets/readStats-QHqE_fkf.js
+  8712 ms  https://localhost/assets/garden-IqfoIq1W.js
+  8662 ms  https://localhost/assets/learnLamps-DTKuxSk0.js
+  8657 ms  https://localhost/assets/flame-kdB-cfSb.js
+  8651 ms  https://localhost/assets/offscreen-DxnLd1r4.js
+  8651 ms  https://localhost/assets/flatFireCore-Cu46bSZh.js
+  8645 ms  https://localhost/assets/lightChip-DxdBb7Z4.js
+  8639 ms  https://localhost/assets/lanternArt-DiiiRrt1.js
+  8638 ms  https://localhost/assets/learnLamps-Bl1xYYhL.js
+  8631 ms  https://localhost/assets/learn-DZt-XWRu.js
+  8189 ms  https://localhost/assets/readStats-TilJUYFN.css
+  FAILED net::ERR_SOCKET_NOT_CONNECTED  https://o4512439928553472.ingest.de.sentry.io/api/4512439952932944/envelope/?sentry_version=7&sentry_key=0c7a568f8a96fd268c7029a23457701f&sentry_client=sentry.j
+  FAILED net::ERR_SOCKET_NOT_CONNECTED  https://o4512439928553472.ingest.de.sentry.io/api/4512439952932944/envelope/?sentry_version=7&sentry_key=0c7a568f8a96fd268c7029a23457701f&sentry_client=sentry.j
+  UNFINISHED  https://localhost/data/daily.json?v=8005052fc159
+  UNFINISHED  https://localhost/assets/ranks-C2iC9pAN.js
+  UNFINISHED  https://localhost/fonts/BalooBhaijaan2-Arabic-500.woff2
+  UNFINISHED  https://localhost/assets/quiet-CkCrT5vd.js
+top self time:
+
+
+== start 2: DevTools up 2063 ms after launch, profile from 17593 ms for 10 s
+scheme at attach {"forced":false,"mqDark":false,"mqLight":true,"html":"","body":"","sheets":3,"hash":"","ready":"interactive"}
+perfLog [{"name":"Open app → mushaf page","ms":2496,"at":1797262448690},{"name":"Start → first screen (phone)","ms":3542,"at":1797262479109},{"name":"Slow start → first screen","ms":3542,"at":1797262479109}]
+metrics {"Nodes":2030,"LayoutDuration":0.408,"RecalcStyleDuration":0.381,"ScriptDuration":2.368,"TaskDuration":26.545,"JSHeapUsedSize":12956144}
+requests 302, slow/failed/unfinished 89:
+  1160 ms  https://localhost/assets/treeScreen-CMDNP0wk.js
+  1165 ms  https://localhost/assets/nativeUi-CZIyqtJk.js
+  1169 ms  https://localhost/assets/late-CYQl97x5.js
+  1171 ms  https://localhost/assets/stage-ZYHleQcL.js
+  1171 ms  https://localhost/assets/rolldown-runtime-Dd_uD5pT.js
+  1169 ms  https://localhost/assets/qcfTtf-BSC6HYOp.js
+  1182 ms  https://localhost/assets/mushafNative-Uc8OyoIK.js
+  1200 ms  https://localhost/assets/tokens-ms7kHjMY.js
+  1169 ms  https://localhost/assets/kitTop-Dp0MG_02.js
+  1216 ms  https://localhost/assets/kit-CecB1S7l.js
+  1219 ms  https://localhost/assets/base-B2QLs1W6.js
+  1219 ms  https://localhost/assets/persona-Cw7tON-6.js
+  1228 ms  https://localhost/assets/devoted-Wlf4r3q4.js
+  1228 ms  https://localhost/assets/stageActor-6cWhueRa.js
+  1270 ms  https://localhost/assets/figure-7MeUQR-R.js
+  1305 ms  https://localhost/assets/juice-D13onl68.js
+  1313 ms  https://localhost/assets/rig-4_vpG7yH.js
+  1313 ms  https://localhost/assets/feelings-CEmwzTYY.js
+  1319 ms  https://localhost/assets/folkPlay-chDJ7DrC.js
+  1325 ms  https://localhost/assets/actor-Bxq-CiTP.js
+  1354 ms  https://localhost/assets/rankDay-DS6zIm7O.js
+  1361 ms  https://localhost/assets/nightCalm-ai1hKLOZ.js
+  1361 ms  https://localhost/assets/sfx-DeZIN3I4.js
+  1361 ms  https://localhost/assets/stageHost-DENGWO1g.js
+  1216 ms  https://localhost/assets/shakeReport-D49Kqb6d.js
+  1352 ms  https://localhost/assets/shakeReport-DHd3z_ap.js
+  1352 ms  https://localhost/assets/front-B2Fpwm8C.js
+  1353 ms  https://localhost/assets/appCheck-DY0zMA0T.js
+  1351 ms  https://localhost/assets/nativeUi-B-ZgjCxc.js
+  1351 ms  https://localhost/assets/appLinks-DoM-Ezb6.js
+  1351 ms  https://localhost/assets/backButton-D4WxXy-A.js
+  1351 ms  https://localhost/assets/backButton-CYyVOjbo.js
+  1350 ms  https://localhost/assets/notifTap-DJha-sO4.js
+  1387 ms  https://localhost/assets/notifTap-DqHjvGX6.js
+  1299 ms  https://localhost/fonts/bismillah.svg
+  1767 ms  https://localhost/assets/shellBar-D4x-dC0z.js
+  1764 ms  https://localhost/assets/readerBars-ngjSBNI-.js
+  1765 ms  https://localhost/assets/readerBars-CJ9UglhI.js
+  1139 ms  https://localhost/assets/mushafNative-ejSpB26G.js
+  1016 ms  https://localhost/assets/mushafOffline-oGW_27JT.js
+  2234 ms  https://localhost/assets/myAyah-8BQsy1nM.js
+  2185 ms  https://localhost/assets/daily-P4WaAQd_.js
+  2227 ms  https://localhost/assets/daily-CUPNfg7m.js
+  2236 ms  https://localhost/assets/ayahCards-CZ9ELH00.js
+  2215 ms  https://localhost/assets/ranks-C2iC9pAN.js
+  2157 ms  https://localhost/assets/shop-DEFcxNg0.js
+  1225 ms  https://localhost/assets/reciterDownload--vPME6n6.js
+  1235 ms  https://localhost/assets/reciterDownload-niP6Mm59.js
+  1239 ms  https://localhost/assets/keptAudio-BW762SkX.js
+  1250 ms  https://localhost/assets/reciters-uTTHMfL0.js
+  1255 ms  https://localhost/assets/qdc-Bl381cQn.js
+  1261 ms  https://localhost/assets/mp3quran-D57Ya_rU.js
+  1507 ms  https://localhost/icon.svg
+  1440 ms  https://localhost/fonts/BalooBhaijaan2-Arabic-500.woff2
+  1125 ms  https://localhost/assets/mainTop-D-Icdq7R.js
+  1125 ms  https://localhost/assets/mainTop-4EwuuZim.js
+  1132 ms  https://localhost/assets/base-wveOnr6c.js
+  1055 ms  https://localhost/assets/friends-Rhk4lNV3.js
+  1056 ms  https://localhost/assets/friends-2tgg4mN9.js
+  1056 ms  https://localhost/assets/devotedCrest-w0c1wBnc.js
+  1056 ms  https://localhost/assets/powerUp-DpIJ0hP4.js
+  1056 ms  https://localhost/assets/flag-DJnebjdE.js
+  1060 ms  https://localhost/assets/ranks-C2LOtUeH.js
+  1078 ms  https://localhost/assets/rankMoment-NHjOsjvT.js
+  1080 ms  https://localhost/assets/sparks-tL4WRnwD.js
+  1082 ms  https://localhost/assets/figureBuilder-BMjnMGL0.js
+  1033 ms  https://localhost/assets/levelLook-DF6bFT0D.js
+  1074 ms  https://localhost/assets/screenNative-C2RgxSNr.js
+  1061 ms  https://localhost/assets/domPicture-CWocsQ-U.js
+  1065 ms  https://localhost/assets/svgPicture-Dk_mdRHx.js
+  1051 ms  https://localhost/assets/lampPill-ewQK1oQ0.js
+  1019 ms  https://localhost/assets/learnPath-C91AqNud.js
+  1021 ms  https://localhost/assets/livingPics-C6FHu0-h.js
+  1011 ms  https://localhost/assets/livingSurahs-BEILhqMH.js
+  1006 ms  https://localhost/assets/surahTheme-BvIXaAyS.js
+  1006 ms  https://localhost/assets/learnPath-Bo44Bxxx.js
+  1001 ms  https://localhost/assets/weakWords-CskvDQD1.js
+  1005 ms  https://localhost/assets/coursePath-DIOl3gyj.js
+  1007 ms  https://localhost/assets/courseSpaced-c6Ti278u.js
+  1007 ms  https://localhost/assets/courses-C1uRqSIf.js
+  1013 ms  https://localhost/assets/course-Smg0Ixsp.js
+  1028 ms  https://localhost/assets/courseCards-DEeGcW62.js
+  1031 ms  https://localhost/assets/hadithCards-BLF4wiDJ.js
+  UNFINISHED  https://localhost/assets/goals-BCDqpX8D.js
+  UNFINISHED  https://localhost/assets/goals-DFPyBF9e.js
+  UNFINISHED  https://localhost/assets/goalActions-B3nP97G8.js
+  UNFINISHED  https://localhost/assets/questParts-BdwcvZyu.js
+  UNFINISHED  https://o4512439928553472.ingest.de.sentry.io/api/4512439952932944/envelope/?sentry_version=7&sentry_key=0c7a568f8a96fd268c7029a23457701f&sentry_client=sentry.j
+  UNFINISHED  https://o4512439928553472.ingest.de.sentry.io/api/4512439952932944/envelope/?sentry_version=7&sentry_key=0c7a568f8a96fd268c7029a23457701f&sentry_client=sentry.j
+top self time:
+13709 ms  scale :0:0
+1010 ms  toDataURL :0:0
+554 ms  (program) :0:0
+490 ms  setTransform :0:0
+387 ms  appendChild :0:0
+225 ms  toBlob :0:0
+201 ms  getBoundingClientRect :0:0
+127 ms  r tokens-ms7kHjMY.js:1:6659
+118 ms  se nativeUi-CZIyqtJk.js:2:10333
+93 ms  drawImage :0:0
+59 ms  (anon) :346:46
+49 ms  (idle) :0:0
+34 ms  (garbage collector) :0:0
+34 ms  postToNative :844:32
+29 ms  (anon) preload-helper-BaNbYf_w.js:1:505
+29 ms  e tokens-ms7kHjMY.js:1:11
+29 ms  Dp prod-DQlNTPZT.js:18:7179
+25 ms  elementFromPoint :0:0
+25 ms  (anon) shellBar-D4x-dC0z.js:1:1653
+20 ms  removeEventListener :0:0
+15 ms  v mushafNative-Uc8OyoIK.js:2:2816
+15 ms  getContext :0:0
+15 ms  A mushafNative-Uc8OyoIK.js:2:7330
+15 ms  URL :0:0
+15 ms  B shellBar-D4x-dC0z.js:1:3289
+15 ms  R shellBar-D4x-dC0z.js:1:1813
+15 ms  b shellBar-D4x-dC0z.js:1:2291
+10 ms  fill :0:0
+10 ms  D mushafNative-Uc8OyoIK.js:2:6631
+10 ms  createElement :0:0
