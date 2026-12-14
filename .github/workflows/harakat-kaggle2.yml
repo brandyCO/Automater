@@ -36,7 +36,7 @@ jobs:
         run: |
           U="$KAGGLE_USERNAME"; cd harakat-model/kaggle2 && sed -i "s/KAGGLE_USER/$U/g" kernel-metadata.json
           kaggle kernels push -p . 2>&1 | tee push.txt; if grep -qi error push.txt; then exit 1; fi
-          K="$U/monaya-harakat-ft2"
+          K="$U/monaya-harakat-ft3"
           for i in $(seq 1 66); do
             sleep 300; s=$(kaggle kernels status "$K" 2>&1 | tail -1); echo "$(date -u +%H:%M) $s"
             case "$s" in *complete*|*COMPLETE*) break;; *error*|*ERROR*|*cancel*|*CANCEL*) mkdir -p out; kaggle kernels output "$K" -p out || true; tail -60 out/*.log 2>/dev/null; exit 1;; esac

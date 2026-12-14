@@ -13,6 +13,7 @@ import os, sys, json, random, subprocess, time, glob, io
 W = '/kaggle/working'; os.chdir(W)
 def sh(c): subprocess.run(c, shell=True, check=True)
 if subprocess.run('which ffmpeg', shell=True).returncode: sh('apt-get -qq update && apt-get -qq install -y ffmpeg > /dev/null')
+print('internet:', subprocess.run('curl -s -o /dev/null -w %{http_code} -m 20 https://github.com', shell=True, capture_output=True, text=True).stdout, '| gpu:', subprocess.run('nvidia-smi -L', shell=True, capture_output=True, text=True).stdout.strip(), flush=True)
 R = 'https://raw.githubusercontent.com/brandyCO/ayah-studio/main/server/harakat'
 A = 'https://raw.githubusercontent.com/brandyCO/automater/claude/project-thread-6abf09/harakat-model'
 sh(f'mkdir -p hk && for f in harakat.py follow.py vocab.json thresholds.json; do curl -sfL --retry 6 --retry-all-errors --retry-delay 10 -o hk/$f {R}/$f; done')
