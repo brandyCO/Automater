@@ -1,0 +1,137 @@
+[
+ {
+  "name": "fat-0",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 12,
+  "cards": 20,
+  "ms": 166081,
+  "alive": true,
+  "a": {
+   "frames": 4878,
+   "reactMs": 0,
+   "switchMs": 13667,
+   "settleMs": 4667,
+   "blank": "13 frames, first at +156000 ms"
+  }
+ },
+ {
+  "name": "fat-4",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 12,
+  "cards": 16,
+  "ms": 112546,
+  "alive": true,
+  "a": {
+   "frames": 3314,
+   "reactMs": 0,
+   "switchMs": 5867,
+   "settleMs": 5967,
+   "blank": "51 frames, first at +106667 ms"
+  }
+ },
+ {
+  "name": "fat-8",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 12,
+  "cards": 17,
+  "ms": 109006,
+  "alive": true,
+  "a": {
+   "frames": 3170,
+   "reactMs": 0,
+   "switchMs": 6000,
+   "settleMs": 5833,
+   "blank": "90 frames, first at +15267 ms"
+  }
+ },
+ {
+  "name": "fat-12",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 12,
+  "cards": 16,
+  "ms": 112292,
+  "alive": true,
+  "a": {
+   "frames": 3260,
+   "reactMs": 0,
+   "switchMs": 6100,
+   "settleMs": 5767,
+   "blank": "13 frames, first at +106000 ms"
+  }
+ },
+ {
+  "name": "fat-16",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 12,
+  "cards": 15,
+  "ms": 167287,
+  "alive": true,
+  "a": {
+   "frames": 4917,
+   "reactMs": 0,
+   "switchMs": 12633,
+   "settleMs": 100,
+   "blank": "20 frames, first at +161300 ms"
+  }
+ },
+ {
+  "name": "fat-20",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 12,
+  "cards": 17,
+  "ms": 155944,
+  "alive": true,
+  "a": {
+   "frames": 4583,
+   "reactMs": 0,
+   "switchMs": 4000,
+   "settleMs": 5967,
+   "blank": "20 frames, first at +150100 ms"
+  }
+ },
+ {
+  "name": "fat-24",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 12,
+  "cards": 12,
+  "ms": 151082,
+  "alive": true,
+  "a": {
+   "frames": 4445,
+   "reactMs": 0,
+   "switchMs": 18400,
+   "settleMs": 4267,
+   "blank": "25 frames, first at +145367 ms"
+  }
+ },
+ {
+  "name": "fat-28",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 12,
+  "cards": 10,
+  "ms": 54794,
+  "alive": true,
+  "a": {
+   "frames": 1555,
+   "reactMs": 0,
+   "switchMs": 12500,
+   "settleMs": 5700,
+   "blank": "25 frames, first at +49067 ms"
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
