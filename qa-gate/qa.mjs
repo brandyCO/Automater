@@ -314,6 +314,21 @@ async function lessonRun(p) {
     const gbtn = !chk && picked ? greenBtn(`${p}-${k}-btn`, 1500) : null;
     if (gbtn) { picked = false; await step(`${p}-${k}-green-button`, 'tap', tap(...gbtn), { wait: 2000 }); continue; }
     if (chk && picked) { picked = false; await step(`${p}-${k}-check`, 'tap', tap(...chk), { wait: 2000 }); continue; }
+    // The Report sheet ("What went wrong?") opened by a stray tap (run 307 toggled "Something else" for 38 min): close it.
+    if (/What went wrong/i.test(all)) {
+      const cl = find(words, 'CLOSE', { ymin: 1800 }) || find(words, 'Close', { ymin: 1800 }) || [540, 2234];
+      picked = false; await step(`${p}-${k}-report-close`, 'tap', tap(...cl), { wait: 1500 }); continue;
+    }
+    // Stuck on one card (the lesson's own index has not moved for 6 rounds) on a choice: pick the right one through the
+    // lesson, then Check by a real tap, so the lesson ends the normal way (no forced skip: run 305's finish was blank).
+    if (p === 'fin') {
+      const atNow = await run('window.__qaRun ? window.__qaRun.at : -1');
+      lessonRun.atSame = atNow === lessonRun.atWas ? (lessonRun.atSame || 0) + 1 : 0; lessonRun.atWas = atNow;
+      if (lessonRun.atSame >= 6 && !picked) {
+        const ch = await run(`(() => { const r = window.__qaRun; const c = r && r.cards[r.at]; if (!c || r.sheet || c.k !== 'choice') return null; r.choose(c.right); return String(c.right); })()`);
+        if (ch != null) { lessonRun.atSame = 0; picked = true; log(`lesson ${k}: stuck on card ${atNow}, right option ${ch} picked through the lesson`); await sleep(1500); continue; }
+      }
+    }
     // A picture choice (Al-Fatiha, 15 Dec: "Which picture shows it?") has no words to OCR: tap the right tile of the 2x2 grid.
     const pic = picked ? null : await run(`(() => { const r = window.__qaRun; const c = r && r.cards[r.at]; return c && c.k === 'choice' && c.opts.some((o) => o.pic) ? JSON.stringify([c.opts.length, c.right]) : null; })()`);
     if (pic) {
