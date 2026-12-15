@@ -1,0 +1,42 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:08] origin https://localhost
+[0:29] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:19] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:19] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:39] pop-up flags set to shown (week gifts today, season teaser)
+[1:39] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 12x
+[2:15] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:23] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:23] PASS console console-no-page-errors: 0 lines
+[2:23] native lines ([nbar], goals slow, card times): 8 (native-lines.txt)
+[3:05] recite rc-dark-page2: ui - ms, show 2193 ms
+[3:21] recite rc-dark-page48: ui - ms, show 3545 ms
+[4:02] recite rc-dark-open2: ui - ms, show 5003 ms
+[4:02] PASS recite rc-dark-open2-on: body.reciting true after the Recite tap at 887,597.5 (ocr)
+[4:10] recite rc-dark-p48-say6: ui - ms, show - ms, 2.4 fps (11 frames, jank 90.91%, p90 400 p99 450 ms, 11 over 50 ms)
+[4:17] recite rc-dark-p48-wrong-1: ui - ms, show - ms, 2.3 fps (7 frames, jank 100%, p90 300 p99 300 ms, 7 over 50 ms)
+[4:26] recite rc-dark-p48-wrong-2: ui - ms, show - ms, 8 fps (39 frames, jank 94.87%, p90 350 p99 400 ms, 39 over 50 ms)
+[4:35] recite rc-dark-p48-wrong-3: ui - ms, show - ms, 8.3 fps (41 frames, jank 97.56%, p90 300 p99 400 ms, 41 over 50 ms)
+[4:45] recite rc-dark-p48-wrong-4: ui - ms, show - ms, 7.4 fps (41 frames, jank 100%, p90 350 p99 550 ms, 41 over 50 ms)
+[5:00] recite rc-dark-p48-end: ui - ms, show 694 ms, 6.6 fps (65 frames, jank 98.46%, p90 450 p99 550 ms, 65 over 50 ms)
+[5:28] FAIL recite rc-dark-slower-card: no "slower" on screen
+[5:41] (rc-dark-slower-next: none of ["Next","Close"] on screen)
+[6:01] recite rc-dark-android-back: ui - ms, show - ms
+[6:02] FAIL recite rc-dark-back-ends: after Android back: reciting true, #/s/2/283
+[6:05] rc rc-dark-after-back: reciting true, hash #/s/2/283, tab bar {"barCheck":{"attached":true,"made":true,"vis":0,"z":1.5,"alpha":1,"drawn":true,"away":true,"w":1080,"h":2200,"top":2004,"bh":198,"slide":1,"draws":15,"drawAgo":143942,"pics":"bg 1080x198 ink | off 5/5 | on 5/5 of 5","hits":"-1,-1,-1,-1,-1","over":["ClearRoot@z21.0:1974-2160"]},"innerHeight":734,"dpr":3}
+[6:28] recite rc-light-page2: ui 4584 ms, show 1000 ms
+[6:45] recite rc-light-page48: ui - ms, show 2429 ms
+[7:58] recite rc-light-open2: ui - ms, show 1277 ms
+[7:58] PASS recite rc-light-open2-on: body.reciting true after the Recite tap at 887,597.5 (ocr)
+[8:07] recite rc-light-p48-say6: ui - ms, show - ms, 3.1 fps (16 frames, jank 100%, p90 450 p99 450 ms, 16 over 50 ms)
+[8:14] recite rc-light-p48-wrong-1: ui - ms, show - ms, 2.2 fps (7 frames, jank 100%, p90 300 p99 300 ms, 7 over 50 ms)
+[8:22] recite rc-light-p48-wrong-2: ui - ms, show - ms, 7.3 fps (36 frames, jank 100%, p90 350 p99 400 ms, 36 over 50 ms)
+[8:32] recite rc-light-p48-wrong-3: ui - ms, show - ms, 8.1 fps (42 frames, jank 100%, p90 300 p99 350 ms, 42 over 50 ms)
+[8:42] recite rc-light-p48-wrong-4: ui - ms, show - ms, 7.6 fps (41 frames, jank 97.56%, p90 350 p99 400 ms, 41 over 50 ms)
+[8:57] recite rc-light-p48-end: ui - ms, show 1 ms, 6.3 fps (63 frames, jank 100%, p90 450 p99 550 ms, 63 over 50 ms)
+[9:18] FAIL recite rc-light-slower-card: no "slower" on screen
+[9:46] recite rc-light-slower-next: ui - ms, show - ms
+[10:06] recite rc-light-android-back: ui - ms, show - ms
+[10:06] FAIL recite rc-light-back-ends: after Android back: reciting true, #/s/2/283
+[10:09] rc rc-light-after-back: reciting true, hash #/s/2/283, tab bar {"barCheck":{"attached":true,"made":true,"vis":0,"z":1.5,"alpha":1,"drawn":true,"away":true,"w":1080,"h":2200,"top":2004,"bh":198,"slide":1,"draws":26,"drawAgo":150392,"pics":"bg 1080x198 ink | off 5/5 | on 5/5 of 5","hits":"-1,-1,-1,-1,-1","over":["ClearRoot@z21.0:1974-2160"]},"innerHeight":734,"dpr":3}
+[10:17] done

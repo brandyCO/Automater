@@ -1,0 +1,483 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "rc-dark-page2",
+  "phase": "recite",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/s/2/1",
+  "uiMs": 0,
+  "showMs": 2193,
+  "alive": true,
+  "a": {
+   "frames": 358,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 4733
+  }
+ },
+ {
+  "name": "rc-dark-page48",
+  "phase": "recite",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/s/2/282",
+  "uiMs": 0,
+  "showMs": 3545,
+  "alive": true,
+  "a": {
+   "frames": 258,
+   "reactMs": 0,
+   "switchMs": 6500,
+   "settleMs": 1033,
+   "blank": "31 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "rc-dark-open2",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 887,
+  "y": 598,
+  "uiMs": 0,
+  "showMs": 5003,
+  "alive": true,
+  "a": {
+   "frames": 580,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 333,
+   "settleMs": 5433
+  }
+ },
+ {
+  "name": "rc-dark-open2-on",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "body.reciting true after the Recite tap at 887,597.5 (ocr)"
+ },
+ {
+  "name": "rc-dark-p48-say6",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(6)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 11,
+  "fps": 2.4,
+  "jankPct": 90.91,
+  "p50": 250,
+  "p90": 400,
+  "p99": 450,
+  "over50": 11,
+  "a": {
+   "frames": 99,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 167
+  }
+ },
+ {
+  "name": "rc-dark-p48-wrong-1",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(4, -1, 1)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 7,
+  "fps": 2.3,
+  "jankPct": 100,
+  "p50": 150,
+  "p90": 300,
+  "p99": 300,
+  "over50": 7,
+  "a": {
+   "frames": 76,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rc-dark-p48-wrong-2",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(4, -1, 1)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 39,
+  "fps": 8,
+  "jankPct": 94.87,
+  "p50": 200,
+  "p90": 350,
+  "p99": 400,
+  "over50": 39,
+  "a": {
+   "frames": 203,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 733
+  }
+ },
+ {
+  "name": "rc-dark-p48-wrong-3",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(4, -1, 1)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 41,
+  "fps": 8.3,
+  "jankPct": 97.56,
+  "p50": 200,
+  "p90": 300,
+  "p99": 400,
+  "over50": 41,
+  "a": {
+   "frames": 194,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 567
+  }
+ },
+ {
+  "name": "rc-dark-p48-wrong-4",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(4, -1, 1)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 41,
+  "fps": 7.4,
+  "jankPct": 100,
+  "p50": 250,
+  "p90": 350,
+  "p99": 550,
+  "over50": 41,
+  "a": {
+   "frames": 218,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 733
+  }
+ },
+ {
+  "name": "rc-dark-p48-end",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(140)",
+  "uiMs": 0,
+  "showMs": 694,
+  "alive": true,
+  "frames": 65,
+  "fps": 6.6,
+  "jankPct": 98.46,
+  "p50": 350,
+  "p90": 450,
+  "p99": 550,
+  "over50": 65,
+  "a": {
+   "frames": 343,
+   "reactMs": 0,
+   "switchMs": 1400,
+   "settleMs": 2567,
+   "blank": "10 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "rc-dark-slower-card",
+  "phase": "recite",
+  "kind": "check",
+  "ok": false,
+  "note": "no \"slower\" on screen"
+ },
+ {
+  "name": "rc-dark-android-back",
+  "phase": "recite",
+  "kind": "key",
+  "rate": 12,
+  "key": 4,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 538,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rc-dark-back-ends",
+  "phase": "recite",
+  "kind": "check",
+  "ok": false,
+  "note": "after Android back: reciting true, #/s/2/283"
+ },
+ {
+  "name": "rc-light-page2",
+  "phase": "recite",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/s/2/1",
+  "uiMs": 4584,
+  "showMs": 1000,
+  "alive": true,
+  "a": {
+   "frames": 233,
+   "reactMs": 0,
+   "switchMs": 367,
+   "settleMs": 4733,
+   "blank": "9 frames, first at +2400 ms"
+  }
+ },
+ {
+  "name": "rc-light-page48",
+  "phase": "recite",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/s/2/282",
+  "uiMs": 0,
+  "showMs": 2429,
+  "alive": true,
+  "a": {
+   "frames": 437,
+   "reactMs": 0,
+   "switchMs": 600,
+   "settleMs": 5200,
+   "blank": "9 frames, first at +300 ms"
+  }
+ },
+ {
+  "name": "rc-light-open2",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 887,
+  "y": 598,
+  "uiMs": 0,
+  "showMs": 1277,
+  "alive": true,
+  "a": {
+   "frames": 481,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 467,
+   "settleMs": 967
+  }
+ },
+ {
+  "name": "rc-light-open2-on",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "body.reciting true after the Recite tap at 887,597.5 (ocr)"
+ },
+ {
+  "name": "rc-light-p48-say6",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(6)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 16,
+  "fps": 3.1,
+  "jankPct": 100,
+  "p50": 250,
+  "p90": 450,
+  "p99": 450,
+  "over50": 16,
+  "a": {
+   "frames": 108,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 67
+  }
+ },
+ {
+  "name": "rc-light-p48-wrong-1",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(4, -1, 1)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 7,
+  "fps": 2.2,
+  "jankPct": 100,
+  "p50": 150,
+  "p90": 300,
+  "p99": 300,
+  "over50": 7,
+  "a": {
+   "frames": 78,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rc-light-p48-wrong-2",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(4, -1, 1)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 36,
+  "fps": 7.3,
+  "jankPct": 100,
+  "p50": 250,
+  "p90": 350,
+  "p99": 400,
+  "over50": 36,
+  "a": {
+   "frames": 200,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 833
+  }
+ },
+ {
+  "name": "rc-light-p48-wrong-3",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(4, -1, 1)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 42,
+  "fps": 8.1,
+  "jankPct": 100,
+  "p50": 250,
+  "p90": 300,
+  "p99": 350,
+  "over50": 42,
+  "a": {
+   "frames": 206,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 467
+  }
+ },
+ {
+  "name": "rc-light-p48-wrong-4",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(4, -1, 1)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 41,
+  "fps": 7.6,
+  "jankPct": 97.56,
+  "p50": 250,
+  "p90": 350,
+  "p99": 400,
+  "over50": 41,
+  "a": {
+   "frames": 208,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 733
+  }
+ },
+ {
+  "name": "rc-light-p48-end",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(140)",
+  "uiMs": 0,
+  "showMs": 1,
+  "alive": true,
+  "frames": 63,
+  "fps": 6.3,
+  "jankPct": 100,
+  "p50": 300,
+  "p90": 450,
+  "p99": 550,
+  "over50": 63,
+  "a": {
+   "frames": 364,
+   "reactMs": 0,
+   "switchMs": 900,
+   "settleMs": 1767,
+   "blank": "16 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "rc-light-slower-card",
+  "phase": "recite",
+  "kind": "check",
+  "ok": false,
+  "note": "no \"slower\" on screen"
+ },
+ {
+  "name": "rc-light-slower-next",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 542,
+  "y": 1963,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 486,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 533,
+   "settleMs": 800
+  }
+ },
+ {
+  "name": "rc-light-android-back",
+  "phase": "recite",
+  "kind": "key",
+  "rate": 12,
+  "key": 4,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 510,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rc-light-back-ends",
+  "phase": "recite",
+  "kind": "check",
+  "ok": false,
+  "note": "after Android back: reciting true, #/s/2/283"
+ }
+]
