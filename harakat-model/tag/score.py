@@ -3,7 +3,7 @@
 import sys, json, subprocess
 import numpy as np
 sys.path.insert(0, '.')
-from acc import word_margin, H
+from acc import word_margin, H, V
 from crowd_util import skel
 def wav(f):
     raw = subprocess.run(['ffmpeg', '-v', 'quiet', '-i', f, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout
