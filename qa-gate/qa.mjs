@@ -1947,6 +1947,35 @@ import statistics; d=ImageChops.difference(a,b); print(round(sum(d.getdata())/(6
   fs.writeFileSync(`${OUT}/bgcpu.txt`, lines.join('\n') + '\n');
 }
 
+// Unit titles (named only; 15 Dec, next-update f787c46a): Understand units take their surah names ("Al-Fatiha") and the
+// path waits for meta.json before its first paint. 3 cold Learn opens in path mode on the Understand course (title, no
+// "Unit n" first: look at the ut-cold-learn sheets), Arabic once, then the course list and Topics still open.
+if (ONLY.includes('unittitle') && !over()) { phase = 'unittitle';
+  await start(rate, 3000);
+  const was = await run(`localStorage.getItem('courseNow')`);
+  await run(`localStorage.setItem('courseNow', 'understand')`); await sleep(9000);
+  for (let i = 1; i <= 3; i++) {
+    await start(rate, 12000);
+    await step(`ut-cold-learn-${i}`, 'tap', tab('learn'), { wait: 6000 });
+    const all = ocr(`ut-learn-${i}`).map((w) => w.t).join(' ');
+    const card = (all.match(/Level \d+\W+Unit \d+.{0,40}/) || [all.slice(0, 80)])[0];
+    check(`ut-card-title-${i}`, /Al-?Fa/i.test(all) && !/Unit \d+\s+Unit \d+/.test(all), `path card after a cold Learn open: "${card}"`);
+  }
+  await run(`localStorage.setItem('uiLang', 'ar')`); await sleep(9000);
+  await start(rate, 15000);
+  await step('ut-ar-learn', 'tap', tab('learn'), { wait: 6000 }); shot('ut-ar-learn');
+  await run(`localStorage.setItem('uiLang', 'en')`); await sleep(9000);
+  await run(`localStorage.setItem('courseNow', ${JSON.stringify(was || 'hadith')})`); await sleep(9000);
+  await start(rate, 12000);
+  await step('ut-learn-back', 'tap', tab('learn'), { wait: 5000 });
+  await step('ut-courses', 'route', route('#/learn/courses'), { wait: 3000 });
+  const cl = ocr('ut-courses').map((w) => w.t).join(' ');
+  check('ut-course-list', /Understand/i.test(cl) && /Hadith|Memorise/i.test(cl), `course list: ${cl.slice(0, 160)}`);
+  const t = find(ocr('ut-courses-2'), 'Topics', { ymax: 1200 });
+  if (t) { await step('ut-topics', 'tap', tap(...t), { wait: 3000 }); const h = await run('location.hash'); shot('ut-topics-open'); check('ut-topics-opens', /topics/.test(h ?? ''), `Topics row -> ${h}`); }
+  else check('ut-topics-opens', false, `no Topics row in the course list (course ${was})`);
+}
+
 if (ONLY.includes('recite') && !over()) { phase = 'recite';
   const HERE = new URL('.', import.meta.url).pathname;
   shq(`adb shell pm grant ${PKG} android.permission.RECORD_AUDIO`);
