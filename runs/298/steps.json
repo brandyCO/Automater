@@ -1,0 +1,134 @@
+[
+ {
+  "name": "fat-0",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 6,
+  "cards": 20,
+  "ms": 124566,
+  "alive": true,
+  "a": {
+   "frames": 3626,
+   "reactMs": 0,
+   "switchMs": 6500,
+   "settleMs": 4600,
+   "blank": "5 frames, first at +117967 ms"
+  }
+ },
+ {
+  "name": "fat-4",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 6,
+  "cards": 16,
+  "ms": 103675,
+  "alive": true,
+  "a": {
+   "frames": 3010,
+   "reactMs": 0,
+   "switchMs": 5167,
+   "settleMs": 5267,
+   "blank": "20 frames, first at +97900 ms"
+  }
+ },
+ {
+  "name": "fat-8",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 6,
+  "cards": 17,
+  "ms": 99547,
+  "alive": true,
+  "a": {
+   "frames": 2865,
+   "reactMs": 0,
+   "switchMs": 4967,
+   "settleMs": 5200,
+   "blank": "69 frames, first at +13500 ms"
+  }
+ },
+ {
+  "name": "fat-12",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 6,
+  "cards": 16,
+  "ms": 102699,
+  "alive": true,
+  "a": {
+   "frames": 2983,
+   "reactMs": 0,
+   "switchMs": 5067,
+   "settleMs": 5133,
+   "blank": "20 frames, first at +96833 ms"
+  }
+ },
+ {
+  "name": "fat-16",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 6,
+  "cards": 15,
+  "ms": 152155,
+  "alive": true,
+  "a": {
+   "frames": 4459,
+   "reactMs": 0,
+   "switchMs": 11100,
+   "settleMs": 100,
+   "blank": "19 frames, first at +146333 ms"
+  }
+ },
+ {
+  "name": "fat-20",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 6,
+  "cards": 13,
+  "ms": 90514,
+  "alive": true,
+  "a": {
+   "frames": 2653,
+   "reactMs": 0,
+   "switchMs": 6133,
+   "settleMs": 3567
+  }
+ },
+ {
+  "name": "fat-24",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 6,
+  "cards": 3,
+  "ms": 12305,
+  "alive": true,
+  "a": {
+   "frames": 385,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1633
+  }
+ },
+ {
+  "name": "fat-28",
+  "phase": "fatiha",
+  "kind": "walk",
+  "rate": 6,
+  "cards": 5,
+  "ms": 17093,
+  "alive": true,
+  "a": {
+   "frames": 552,
+   "reactMs": 0,
+   "switchMs": 10400,
+   "settleMs": 4933
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
