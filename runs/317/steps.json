@@ -1,0 +1,169 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "ut-cold-learn-1",
+  "phase": "unittitle",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2324,
+  "showMs": 162,
+  "alive": true,
+  "a": {
+   "frames": 450,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 167,
+   "settleMs": 2367
+  }
+ },
+ {
+  "name": "ut-card-title-1",
+  "phase": "unittitle",
+  "kind": "check",
+  "ok": false,
+  "note": "path card after a cold Learn open: \"9:00 @- @ 0 0 @ 5/5 START Level 1 - Beginner Meet it: each text with its meaning\""
+ },
+ {
+  "name": "ut-cold-learn-2",
+  "phase": "unittitle",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 897,
+  "showMs": 183,
+  "alive": true,
+  "a": {
+   "frames": 372,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1967,
+   "settleMs": 2400
+  }
+ },
+ {
+  "name": "ut-card-title-2",
+  "phase": "unittitle",
+  "kind": "check",
+  "ok": false,
+  "note": "path card after a cold Learn open: \"9:01 @- @ 0 0 @ 5/5 START = +10 6 (a)? VA0 @- @0 0 @ 5/5 START +10 GOAL 6 (4) @\""
+ },
+ {
+  "name": "ut-cold-learn-3",
+  "phase": "unittitle",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2313,
+  "showMs": 170,
+  "alive": true,
+  "a": {
+   "frames": 435,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 200,
+   "settleMs": 2333
+  }
+ },
+ {
+  "name": "ut-card-title-3",
+  "phase": "unittitle",
+  "kind": "check",
+  "ok": false,
+  "note": "path card after a cold Learn open: \"@- @ 0 0 @ 5/5 START +10 6 (4) \u00a9 @ @0 0 @ 5/5 @- START S +10 GOAL 6 (4) @\""
+ },
+ {
+  "name": "ut-ar-learn",
+  "phase": "unittitle",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1648,
+  "showMs": 211,
+  "alive": true,
+  "a": {
+   "frames": 449,
+   "finger": true,
+   "reactMs": 467,
+   "switchMs": 633,
+   "settleMs": 2367
+  }
+ },
+ {
+  "name": "ut-learn-back",
+  "phase": "unittitle",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 522,
+  "showMs": 78,
+  "alive": true,
+  "a": {
+   "frames": 411,
+   "finger": true,
+   "reactMs": 967,
+   "switchMs": 3133,
+   "settleMs": 3133
+  }
+ },
+ {
+  "name": "ut-courses",
+  "phase": "unittitle",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/courses",
+  "uiMs": 1195,
+  "showMs": 645,
+  "alive": true,
+  "a": {
+   "frames": 185,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ut-course-list",
+  "phase": "unittitle",
+  "kind": "check",
+  "ok": true,
+  "note": "course list: 9:04 < Choose a course Topics The Forty Hadith of An-Nawawi Se Memorise Hifz and tasmi\u2019 on the mushaf Understand the Quran The meanings of the ayat, word by wor"
+ },
+ {
+  "name": "ut-topics",
+  "phase": "unittitle",
+  "kind": "tap",
+  "rate": 6,
+  "x": 328,
+  "y": 412,
+  "uiMs": 1751,
+  "showMs": 1227,
+  "alive": true,
+  "a": {
+   "frames": 125,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 433,
+   "settleMs": 700,
+   "blank": "13 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "ut-topics-opens",
+  "phase": "unittitle",
+  "kind": "check",
+  "ok": true,
+  "note": "Topics row -> #/learn/c/arbain/topics"
+ }
+]
