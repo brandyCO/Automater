@@ -1,0 +1,62 @@
+name: Harakat tagging set (Tarteel clips checked by both models)
+# Builds clips + list.json for Marwan's tagging page from tlog shards never used in training or testing
+# (CC BY 4.0, (c) Tarteel) and pushes them to branch harakat-tag. Start: push a change to harakat-model/tag/trigger.
+permissions:
+  contents: write
+on:
+  push:
+    branches: [claude/project-thread-6abf09]
+    paths: [harakat-model/tag/trigger]
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/download-artifact@v4
+        with: { name: harakat-run2-model, path: /tmp/run2, run-id: 49372890980, github-token: '${{ github.token }}' }
+      - name: Models and data
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "transformers<5" onnx onnxruntime numpy pyarrow
+          cd harakat-model && mkdir -p hk && R=https://raw.githubusercontent.com/brandyCO/ayah-studio/main/server/harakat
+          for f in harakat.py follow.py vocab.json thresholds.json; do curl -sfL -o hk/$f $R/$f; done
+          G=https://github.com/brandyCO/automater/releases/download/harakat-model-v1
+          curl -sfL -o quran_text.txt $G/quran_text.txt && curl -sfL -o base.onnx $G/model.onnx
+          python - <<'PY'
+          import torch, glob, os
+          from transformers import Wav2Vec2ForCTC
+          d = os.path.dirname(sorted((p for p in glob.glob('/tmp/run2/**/config.json', recursive=True) if 'ft_last' not in p), key=len)[0])
+          m = Wav2Vec2ForCTC.from_pretrained(d).eval()
+          torch.onnx.export(m, (torch.randn(1, 64000),), 'new.onnx', input_names=['input_values'], output_names=['logits'],
+                            dynamic_axes={'input_values': {1: 'n'}, 'logits': {1: 't'}}, opset_version=17, dynamo=False)
+          PY
+          rm -rf /tmp/run2; mkdir -p tag_in
+          for i in 3 47 101; do f=$(printf 'clean-%05d-of-00411.parquet' $i)
+            curl -sfL -H "Authorization: Bearer $HF_TOKEN" -o /tmp/$f https://huggingface.co/datasets/tarteel-ai/tlog/resolve/main/data/$f; done
+          python - <<'PY'
+          import pyarrow.parquet as pq, glob, json, random, os
+          out = open('tag_in/list.jsonl', 'w')
+          for p in sorted(glob.glob('/tmp/clean-*.parquet')):
+              rows = pq.read_table(p, columns=['audio']).to_pylist(); random.Random(3).shuffle(rows); n = 0
+              for r in rows:
+                  name = os.path.basename(r['audio']['path'] or '')
+                  try: s, a = map(int, name.split('_')[:2])
+                  except Exception: continue
+                  f = 'tag_in/' + name; open(f, 'wb').write(r['audio']['bytes'])
+                  out.write(json.dumps({'f': f, 's': s, 'a': a}) + '\n'); n += 1
+                  if n >= 600: break
+          PY
+          rm -f /tmp/clean-*.parquet; wc -l tag_in/list.jsonl
+      - name: Check every clip with both models
+        run: cd harakat-model && python tag/prep.py base.onnx new.onnx tag_in/list.jsonl /tmp/tagout
+      - env: { TOKEN: '${{ github.token }}' }
+        run: |
+          cd /tmp/tagout && printf 'Clips: Tarteel tlog (CC BY 4.0, (c) Tarteel), checked by the Monaya harakat models.\n' > CREDITS.txt
+          git init -q && git checkout -q -b harakat-tag && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "tagging set $GITHUB_RUN_ID"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" harakat-tag
