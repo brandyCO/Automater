@@ -1,0 +1,34 @@
+[0:02] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:08] origin https://localhost
+[0:29] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:19] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:19] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:39] pop-up flags set to shown (week gifts today, season teaser)
+[1:39] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:07] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:12] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:12] PASS console console-no-page-errors: 0 lines
+[2:12] native lines ([nbar], goals slow, card times): 5 (native-lines.txt)
+[2:26] (reader bars hidden before the goals tab: page tap to show them)
+[2:38] bgcpu bg-goals: ui 522 ms, show 85 ms
+[3:36] bgcpu bg-chest-show: ui 9250 ms, show 1993 ms, 5.4 fps (95 frames, jank 96.84%, p90 650 p99 750 ms, 95 over 50 ms)
+[3:37] bgcpu pids app 7993 renderer 1018,8032, CLK_TCK 100
+[4:38] bgcpu foreground 1 min, chest waiting, DevTools attached, throttle 6x: app 44.62 %, renderer 48.31 %
+[5:39] bgcpu foreground 1 min, chest waiting, DevTools detached, no throttle: app 25.72 %, renderer 1.03 %
+[6:45] bgcpu bg-home: ui - ms, show - ms
+[16:45] bgcpu 1-6 min after Home: app 1.21 s CPU (0.40 %), renderer 1.35 s (0.45 %)
+[16:45] bgcpu 6-11 min after Home: app 1.14 s CPU (0.38 %), renderer 0.00 s (0.00 %)
+[16:45] bgcpu state: lastPssTime=-8m8s593ms pssProcState=15 pssStatType=0 nextPssTime=+1m51s403ms curProcState=15 mRepProcState=15 setProcState=15 lastStateTime=-11m2s293ms hasPendingCompaction=false isFreezeExempt=false isPendingFreeze=false isFrozen=false lastPssTime=-8m8s595ms pssProcState=15 pssStatType=0 nextPssTime=+1m51s399ms curProcState=15 mRepProcState=15 setProcState=15 lastStateTime=-11m2s297ms hasPendingC
+[16:45] bgcpu cpuinfo: 0.3% 7993/com.brandyco.ayahstudio: 0.3% user + 0% kernel / faults: 77427 minor 64 major 0.2% 8032/com.google.android.webview:sandboxed_process0:org.chromium.content.app.Sandbo: 0.1% user + 0% kernel / faults: 433 minor 2 major
+[16:46] PASS bgcpu bg-app-not-killed: the app process lived through 11 min in the background
+[16:46] PASS bgcpu bg-cpu-low: 6-11 min after Home: app + renderer 0.38 % (the old limit is 2 %)
+[16:57] bgcpu bg-return: ui - ms, show - ms
+[16:58] bgcpu visibility changes seen by the page: [["hidden",209423],["visible",873660]]
+[17:06] PASS bgcpu bg-chest-still-there: the chest moment is still up after the return
+[17:06] PASS bgcpu bg-chest-moving: mean pixel change over 350 ms in the chest area: 8.82
+[17:35] bgcpu bg-chest-taps: ui 15280 ms, show - ms, 4.5 fps (103 frames, jank 98.06%, p90 750 p99 800 ms, 103 over 50 ms)
+[18:00] bgcpu bg-chest-continue: ui 2611 ms, show - ms
+[18:00] PASS bgcpu bg-chest-opens: the chest opened and its closing button came up
+[18:37] bgcpu Goals countdown text before Home: ["25 m= (©) © @"]; after the return (11+ min later): ["25 m= (©) © @"]
+[18:38] bgcpu hash after: #/goals, clock 20:23
+[18:38] done
