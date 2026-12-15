@@ -766,7 +766,7 @@ if (ONLY.includes('pathup') && !over()) {
 if (ONLY.includes('fatiha') && !over()) { phase = 'fatiha';
   const WALK = fs.readFileSync(new URL('./fatwalk.js', import.meta.url), 'utf8');
   await run(`localStorage.setItem('courseNow', 'understand'); dispatchEvent(new Event('course-changed')); 0`); await sleep(9000);
-  for (const w of (process.env.QA_FAT || '0,8,16,20,24,28').split(',')) { if (over()) break;
+  for (const w of (process.env.QA_FAT || '0,4,8,12,16,20,24,28').split(',')) { if (over()) break;
     await run(`location.hash = '#/learn/c/understand/u1/${w}'`);
     let ok = false; for (let j = 0; j < 15 && !ok; j++) { await sleep(1000); ok = !!(await run('!!globalThis.__courseRun && location.hash.includes("/u1/")')); }
     if (!ok) { log(`fatiha ${w}: the lesson did not open -> ${await run('location.hash')}`); shot(`fat-${w}-noopen`); continue; }
@@ -775,9 +775,9 @@ if (ONLY.includes('fatiha') && !over()) { phase = 'fatiha';
     await sleep(1200);
     let last = -1, n = 0, t0 = Date.now(), errs = 0;
     for (let i = 0; i < 160 && Date.now() - t0 < 170000; i++) {
-      const st = JSON.parse((await run(`JSON.stringify((() => { const r = globalThis.__courseRun; return r ? { at: r.at, sheet: !!r.sheet, f: r.card && (r.card.fmt || r.card.k), end: !!r.end } : null; })())`)) || 'null');
+      const st = JSON.parse((await run(`JSON.stringify((() => { const r = globalThis.__courseRun; return r ? { at: r.at, sheet: !!r.sheet, f: r.card && (r.card.fmt || r.card.k), end: !!r.end, spot: !!(r.card && r.card.spot) } : null; })())`)) || 'null');
       if (!st) { if (++errs > 3) break; await sleep(1000); continue; }
-      if (st.at !== last && !st.sheet) { last = st.at; n++; shot(`fat-${w}-${String(st.at).padStart(2, '0')}-${st.f}`); }
+      if (st.at !== last && !st.sheet) { last = st.at; n++; if (st.spot) { await sleep(4000); log(`fatiha ${w}: spot card ${st.at} -> ${await run('String(globalThis.__spotPv)')}`); } shot(`fat-${w}-${String(st.at).padStart(2, '0')}-${st.f}`); }
       const did = await run(`window.__walk(${i % 9 === 4})`);
       if (/^end/.test(did || '')) { await sleep(3500); shot(`fat-${w}-end`); break; }
       if (!did || did === 'none' || did === 'norun' || did === 'out') break;
