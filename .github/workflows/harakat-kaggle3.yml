@@ -1,0 +1,106 @@
+name: Harakat fine-tune run 3 (Kaggle GPU, agreed tlog labels, everyday guarded)
+# Run 3: 30 tlog shards + the run 2 model (from run 2's artifact) as private Kaggle datasets.
+# 1. Uploads Tarteel tlog shards spread over the Quran (CC BY 4.0, (c) Tarteel) as a private Kaggle dataset.
+# 2. Runs harakat-model/kaggle2/kaggle_train2.py on a Kaggle GPU and downloads the best checkpoint.
+# 3. Final test on voices never trained on: test speakers / reciters in split.json and two other tlog shards,
+#    base model vs new model, both full precision; results to branch harakat-results.
+# Needs secrets KAGGLE_API_TOKEN, KAGGLE_USERNAME, HF_TOKEN. Start: push a change to harakat-model/kaggle2/trigger.
+permissions:
+  contents: write
+on:
+  push:
+    branches: [claude/project-thread-6abf09]
+    paths: [harakat-model/kaggle3/trigger]
+jobs:
+  run3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 720
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/download-artifact@v4
+        with: { name: harakat-run2-model, path: /tmp/run2, run-id: 49372890980, github-token: '${{ github.token }}' }
+      - name: Run 2 model to a private Kaggle dataset
+        run: |
+          pip install -q "kaggle>=1.8.0" six
+          U="$KAGGLE_USERNAME"; d=$(dirname $(find /tmp/run2 -name config.json -not -path '*ft_last*' | head -1))
+          mkdir -p /tmp/ft2/ft && cp $d/*.json $d/*.safetensors /tmp/ft2/ft/ 2>/dev/null || cp $d/* /tmp/ft2/ft/; rm -rf /tmp/run2; ls -la /tmp/ft2/ft
+          cd /tmp/ft2 && printf '{"title":"monaya-ft2","id":"%s/monaya-ft2","licenses":[{"name":"Apache 2.0"}],"isPrivate":true}\n' "$U" > dataset-metadata.json
+          kaggle datasets create -p . -r tar -q || kaggle datasets version -p . -r tar -m "update" -q
+          for i in $(seq 1 40); do s=$(kaggle datasets status "$U/monaya-ft2" 2>&1 | tail -1); echo "$s"; case "$s" in *ready*|*READY*) break;; esac; sleep 30; done
+      - name: tlog shards to a private Kaggle dataset
+        run: |
+          pip install -q "kaggle>=1.8.0" six
+          U="$KAGGLE_USERNAME"; mkdir -p /tmp/tl && cd /tmp/tl
+          for i in $(seq 0 14 406); do f=$(printf 'clean-%05d-of-00411.parquet' $i)
+            curl -sfL -H "Authorization: Bearer $HF_TOKEN" -o $f https://huggingface.co/datasets/tarteel-ai/tlog/resolve/main/data/$f; done
+          ls -la; df -h . | tail -1
+          printf '{"title":"monaya-tlog-30","id":"%s/monaya-tlog-30","licenses":[{"name":"CC-BY-4.0"}],"isPrivate":true}\n' "$U" > dataset-metadata.json
+          kaggle datasets create -p . -q || kaggle datasets version -p . -m "update" -q
+          for i in $(seq 1 30); do s=$(kaggle datasets status "$U/monaya-tlog-30" 2>&1 | tail -1); echo "$s"; case "$s" in *ready*|*READY*) break;; esac; sleep 30; done
+      - name: Train on Kaggle
+        run: |
+          U="$KAGGLE_USERNAME"; cd harakat-model/kaggle3 && sed -i "s/KAGGLE_USER/$U/g" kernel-metadata.json
+          kaggle kernels push -p . 2>&1 | tee push.txt; if grep -qi error push.txt; then exit 1; fi
+          K="$U/monaya-harakat-ft3"
+          for i in $(seq 1 66); do
+            sleep 300; s=$(kaggle kernels status "$K" 2>&1 | tail -1); echo "$(date -u +%H:%M) $s"
+            case "$s" in *complete*|*COMPLETE*) break;; *error*|*ERROR*|*cancel*|*CANCEL*) mkdir -p out; kaggle kernels output "$K" -p out || true; tail -60 out/*.log 2>/dev/null; exit 1;; esac
+          done
+          mkdir -p out && kaggle kernels output "$K" -p out
+          grep -hE "tlog|train |before|epoch|saved|best|caught" out/*.log | tail -30 || true
+      - name: Test sets
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "transformers<5" onnx onnxruntime numpy pyarrow
+          mkdir hk && R=https://raw.githubusercontent.com/brandyCO/ayah-studio/main/server/harakat
+          for f in harakat.py follow.py vocab.json thresholds.json; do curl -sfL -o hk/$f $R/$f; done
+          G=https://github.com/brandyCO/automater/releases/download/harakat-model-v1
+          curl -sfL -o quran_text.txt $G/quran_text.txt && curl -sfL -o base.onnx $G/model.onnx
+          D=https://huggingface.co/datasets/sobolev210/quran-recitation-errors/resolve/main
+          mkdir -p crowd && curl -sfL -o crowd/metadata.jsonl $D/metadata.jsonl
+          python3 -c "import json;[print(m['file_name']) for m in map(json.loads,open('crowd/metadata.jsonl')) if m['riwayah']=='Hafs']" > files.txt
+          cat files.txt | xargs -P 8 -I{} sh -c 'mkdir -p "crowd/$(dirname {})" && curl -sfL -o "crowd/{}" "'$D'/{}" || echo miss {}'
+          mkdir -p tlog_test
+          for i in 20 220; do f=$(printf 'clean-%05d-of-00411.parquet' $i)
+            curl -sfL -H "Authorization: Bearer $HF_TOKEN" -o /tmp/$f https://huggingface.co/datasets/tarteel-ai/tlog/resolve/main/data/$f; done
+          python3 - <<'PY'
+          import pyarrow.parquet as pq, glob, json, random, os
+          out = open('tlog_test/list.jsonl', 'w')
+          for p in sorted(glob.glob('/tmp/clean-*.parquet')):
+              rows = pq.read_table(p, columns=['audio']).to_pylist(); random.Random(1).shuffle(rows); n = 0
+              for r in rows:
+                  name = os.path.basename(r['audio']['path'] or '')
+                  try: s, a = map(int, name.split('_')[:2])
+                  except Exception: continue
+                  f = 'tlog_test/' + name; open(f, 'wb').write(r['audio']['bytes'])
+                  out.write(json.dumps({'f': 'harakat-model/' + f if False else f, 's': s, 'a': a}) + '\n'); n += 1
+                  if n >= 160: break
+          PY
+          wc -l tlog_test/list.jsonl
+          python - <<'PY'
+          import torch, glob, os
+          from transformers import Wav2Vec2ForCTC
+          d = os.path.dirname(glob.glob('harakat-model/kaggle3/out/ft/config.json', recursive=True)[0])
+          m = Wav2Vec2ForCTC.from_pretrained(d).eval()
+          torch.onnx.export(m, (torch.randn(1, 64000),), 'new.onnx', input_names=['input_values'], output_names=['logits'],
+                            dynamic_axes={'input_values': {1: 'n'}, 'logits': {1: 't'}}, opset_version=17, dynamo=False)
+          PY
+      - name: Final test, before vs after
+        run: |
+          cd harakat-model && cp -r ../hk ../quran_text.txt ../crowd ../tlog_test . && rm -f tlog_keep.json
+          python features.py ../new.onnx && mv features.json features_new3.json
+      - env: { TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir /tmp/r && cd /tmp/r && git init -q && git remote add o "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          git fetch -q o harakat-results && git checkout -q -b harakat-results FETCH_HEAD
+          cp $GITHUB_WORKSPACE/harakat-model/features_new3.json . && git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "run 3 $GITHUB_RUN_ID" && git push -q o harakat-results
+      - uses: actions/upload-artifact@v4
+        with: { name: harakat-run3-model, path: harakat-model/kaggle3/out/ft, retention-days: 30 }
