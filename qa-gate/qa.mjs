@@ -1954,8 +1954,12 @@ if (ONLY.includes('unittitle') && !over()) { phase = 'unittitle';
   await start(rate, 3000);
   const was = await run(`localStorage.getItem('courseNow')`);
   await run(`localStorage.setItem('courseNow', 'understand')`); await sleep(9000);
-  for (let i = 1; i <= 3; i++) {
+  // run 317/318: a cold start lands on Read with its bars hidden; on 6777e5d7 the first tab tap only shows the bars (stays
+  // on Read), on f787c46a it shows them and then opens Learn. Open 1 taps the tab straight away (that behaviour); opens
+  // 2-4 show the bars with a page tap first, so both heads time the same Learn tap.
+  for (let i = 1; i <= 4; i++) {
     await start(rate, 12000);
+    if (i > 1) { shq('adb shell input tap 540 1300'); await sleep(2500); log(`ut ${i}: after the page tap ${await run('location.hash')}`); }
     await step(`ut-cold-learn-${i}`, 'tap', tab('learn'), { wait: 6000 });
     const all = ocr(`ut-learn-${i}`).map((w) => w.t).join(' ');
     const card = (all.match(/Level \d+\W+Unit \d+.{0,40}/) || [all.slice(0, 80)])[0];
