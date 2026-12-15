@@ -244,7 +244,7 @@ async function lessonHash() {
   return LESSON ?? '#/learn/c/arbain/a1/1';
 }
 async function lessonRun(p) {
-  let misses = 0;
+  let misses = 0, lessonMissK = -9;
   // 'fin' (c7856fef): answer right all the way to the end, to see the last card move into the reward; no Report, no leaving.
   let layoutDone = false, fullDone = p === 'fin', reported = p === 'fin', rightPick = null, stayDone = false;
   for (let k = 1; k <= (p === 'long' ? 30 : p === 'fin' ? 75 : 16); k++) {
@@ -302,8 +302,10 @@ async function lessonRun(p) {
       check(`${p}-answers-stay`, mv === 0, `options above the "${(all.match(/Great!|Well done!?|Excellent!|Good guess!?/i) || ['?'])[0]}" sheet moved ${mv ?? '?'} px`);
     }
     // The answer sheet's own Continue (white on green or red: OCR misses it).
-    if ((good || /Correct solution|solution:/i.test(all)) && !find(words, 'Check', { ymin: 1500 }) && !find(words, 'CHECK', { ymin: 1500 })) {
-      const sb = find(words, 'CONTINUE', { ymin: 1900 }) || find(words, 'Continue', { ymin: 1900 }) || greenBtn(`${p}-${k}-sheet-btn`, 1900, 2330, 'accent');
+    // 15 Dec (run 304): the wrong-answer sheets "Free try, no lamp lost" (red / orange Continue) and "That's fine..." too.
+    const wrongSheet = /Free try|lamp lost|That's fine|Not quite/i.test(all);
+    if ((good || wrongSheet || /Correct solution|solution:/i.test(all)) && !find(words, 'Check', { ymin: 1500 }) && !find(words, 'CHECK', { ymin: 1500 })) {
+      const sb = find(words, 'CONTINUE', { ymin: 1900 }) || find(words, 'Continue', { ymin: 1900 }) || greenBtn(`${p}-${k}-sheet-btn`, 1900, 2330, 'accent') || (wrongSheet ? [540, 2198] : null);
       if (sb && (reported || !find(words, 'Report', { ymin: 1200 }))) { picked = false; rightPick = null; await step(`${p}-${k}-sheet-continue`, 'tap', tap(...sb), { wait: 2000 }); continue; }
     }
     const cont = find(words, 'Continue', { ymin: 1500 }) || find(words, 'CONTINUE', { ymin: 1500 }) || find(words, 'Got', { ymin: 1500 });
@@ -322,7 +324,7 @@ async function lessonRun(p) {
     }
     // an option: the last one on screen (often a wrong answer, so the Report button shows too)
     const opt = words.filter((w) => w.y > 900 && w.y < (chk ? chk[1] - 80 : 2000) && w.t.length > 1);
-    if (!opt.length) { log(`lesson ${k}: nothing to tap`); if ((misses = (misses || 0) + 1) > 2) break; const gb2 = greenBtn(`${p}-${k}-any`, 1500); if (gb2) await step(`${p}-${k}-any-green`, 'tap', tap(...gb2), { wait: 2000 }); else await sleep(2500); continue; }
+    if (!opt.length) { log(`lesson ${k}: nothing to tap`); misses = lessonMissK === k - 1 ? misses + 1 : 1; lessonMissK = k; if (misses > 2) break; /* 3 in a row, not 3 in the lesson (run 304 stopped at the review) */ const gb2 = greenBtn(`${p}-${k}-any`, 1500); if (gb2) await step(`${p}-${k}-any-green`, 'tap', tap(...gb2), { wait: 2000 }); else await sleep(2500); continue; }
     if (p === 'fin' && (lessonRun.same = (lessonRun.lastK === all.slice(0, 120) ? (lessonRun.same || 0) + 1 : 0)) >= 3) { lessonRun.same = 0; log(`fin ${k}: same card 3 times, moved on by the rig`); await run('window.__qaRun.continueRead()'); await sleep(2500); continue; }
     lessonRun.lastK = all.slice(0, 120);
     let o = opt.reduce((x, y) => (y.y > x.y ? y : x));
