@@ -1901,6 +1901,14 @@ if (ONLY.includes('bgcpu') && !over()) { phase = 'bgcpu';
   const lines = [];
   const note = (t) => { lines.push(t); log(`bgcpu ${t}`); };
   const st0 = pids(); note(`pids app ${st0.app.join(',')} renderer ${st0.rend.join(',')}, CLK_TCK ${hz}`);
+  const fg = async (label) => { const a0 = [ticks(st0.app), ticks(st0.rend), Date.now()]; await sleep(60000); const a1 = [ticks(st0.app), ticks(st0.rend), Date.now()];
+    note(`${label}: app ${(((a1[0] - a0[0]) / hz) / ((a1[2] - a0[2]) / 1000) * 100).toFixed(2)} %, renderer ${(((a1[1] - a0[1]) / hz) / ((a1[2] - a0[2]) / 1000) * 100).toFixed(2)} %`); };
+  // run 312/313: the renderer used ~98 % of a core in the background on both heads. Is it the rig (DevTools attached,
+  // CPU throttle) or the page? Foreground minute with DevTools + throttle, then one with neither, then Home without them.
+  await run(`(() => { window.__bgVis = []; document.addEventListener('visibilitychange', () => window.__bgVis.push([document.visibilityState, Math.round(performance.now())])); return 1; })()`);
+  await fg('foreground 1 min, chest waiting, DevTools attached, throttle ' + rate + 'x');
+  await send('Emulation.setCPUThrottlingRate', { rate: 1 }); try { ws.close(); } catch { /* gone */ } ws = null; shq('adb forward --remove tcp:9222');
+  await fg('foreground 1 min, chest waiting, DevTools detached, no throttle');
   await step('bg-home', 'key', key('KEYCODE_HOME'), { wait: 60000 });
   const t1 = [ticks(st0.app), ticks(st0.rend), Date.now()];
   await sleep(300000);
@@ -1919,6 +1927,7 @@ if (ONLY.includes('bgcpu') && !over()) { phase = 'bgcpu';
   // back to the app: the chest must still be there, moving, and open
   await step('bg-return', 'tap', () => { shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`); return { launcher: 1 }; }, { wait: 4000 });
   await attach(rate);
+  note(`visibility changes seen by the page: ${await run('JSON.stringify(window.__bgVis || null)')}`);
   const a = shot('bg-back-1'); await sleep(350); const b = shot('bg-back-2');
   const mv = Number(shq(`python3 -c "
 from PIL import Image, ImageChops
