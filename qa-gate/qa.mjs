@@ -1881,6 +1881,63 @@ phase = 'goalsprof';
 // __reciteSay(n, skip, wrong) (patch.sh lets the test copy pass the "can listen in Arabic" check then). Dark, then light,
 // at QA_RATE: the words fly in, a skip -> dot + card after the ayah, on to the next page, Hide the text, X -> finish page,
 // then 2:282 with two 3-word gaps -> "Let's go slower", Android back ends it. Every feed: recording + frame stats (gfxinfo).
+// Background CPU (named only; 15 Dec, Sentry AYAH-STUDIO-1T: Android closed the app in the background for excessive CPU,
+// 6.65 s in 5 min, ~18 min after leaving it). A chest moment left waiting for its tap on Goals, Home, then the app's own
+// process and the WebView renderer's CPU from /proc/<pid>/stat (utime+stime) over 1-6 min and 6-11 min. Then back: the
+// chest still there and moving, it opens, and Goals' countdown text after the return. bgcpu.txt has the numbers.
+if (ONLY.includes('bgcpu') && !over()) { phase = 'bgcpu';
+  await start(rate, 8000);
+  await step('bg-goals', 'tap', tab('goals'), { wait: 5000 });
+  const cdBefore = ocr('bg-goals-before').map((w) => w.t).join(' ').match(/\b\d+\s?[dhm]\b[^A-Za-z]*(\d+\s?[hms]\b)?/g) || [];
+  await step('bg-chest-show', 'hook', hook('moment:chest'), { wait: 7000 });
+  shot('bg-chest-waiting');
+  const hz = Number(shq('adb shell getconf CLK_TCK').trim()) || 100;
+  const pids = () => {
+    const app = shq(`adb shell pidof ${PKG}`).trim().split(/\s+/).filter(Boolean);
+    const rend = shq(`adb shell ps -A -o PID,NAME`).split('\n').filter((l) => /sandboxed_process|webview_zygote|privileged_process/.test(l)).map((l) => l.trim().split(/\s+/)[0]).filter(Boolean);
+    return { app, rend };
+  };
+  const ticks = (ps) => ps.reduce((n, pid) => { const st = shq(`adb shell cat /proc/${pid}/stat 2>/dev/null`).trim(); if (!st) return n; const f = st.slice(st.lastIndexOf(')') + 2).split(' '); return n + Number(f[11]) + Number(f[12]); }, 0);
+  const lines = [];
+  const note = (t) => { lines.push(t); log(`bgcpu ${t}`); };
+  const st0 = pids(); note(`pids app ${st0.app.join(',')} renderer ${st0.rend.join(',')}, CLK_TCK ${hz}`);
+  await step('bg-home', 'key', key('KEYCODE_HOME'), { wait: 60000 });
+  const t1 = [ticks(st0.app), ticks(st0.rend), Date.now()];
+  await sleep(300000);
+  const t2 = [ticks(st0.app), ticks(st0.rend), Date.now()];
+  await sleep(300000);
+  const t3 = [ticks(st0.app), ticks(st0.rend), Date.now()];
+  const pct = (a, b, i) => (((b[i] - a[i]) / hz) / ((b[2] - a[2]) / 1000) * 100).toFixed(2);
+  const sec = (a, b, i) => ((b[i] - a[i]) / hz).toFixed(2);
+  note(`1-6 min after Home: app ${sec(t1, t2, 0)} s CPU (${pct(t1, t2, 0)} %), renderer ${sec(t1, t2, 1)} s (${pct(t1, t2, 1)} %)`);
+  note(`6-11 min after Home: app ${sec(t2, t3, 0)} s CPU (${pct(t2, t3, 0)} %), renderer ${sec(t2, t3, 1)} s (${pct(t2, t3, 1)} %)`);
+  note(`state: ${shq(`adb shell dumpsys activity processes ${PKG} | grep -i -E 'frozen|procState=|curProcState' | head -6`).replace(/\s+/g, ' ').slice(0, 400)}`);
+  note(`cpuinfo: ${shq(`adb shell dumpsys cpuinfo | grep -E 'ayahstudio|sandboxed' | head -4`).replace(/\s+/g, ' ').slice(0, 300)}`);
+  const alive = pids().app.join(',') === st0.app.join(',');
+  check('bg-app-not-killed', alive, alive ? 'the app process lived through 11 min in the background' : `the app process changed: ${pids().app.join(',')}`);
+  check('bg-cpu-low', Number(pct(t2, t3, 0)) + Number(pct(t2, t3, 1)) < 2, `6-11 min after Home: app + renderer ${(Number(pct(t2, t3, 0)) + Number(pct(t2, t3, 1))).toFixed(2)} % (the old limit is 2 %)`);
+  // back to the app: the chest must still be there, moving, and open
+  await step('bg-return', 'tap', () => { shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`); return { launcher: 1 }; }, { wait: 4000 });
+  await attach(rate);
+  const a = shot('bg-back-1'); await sleep(350); const b = shot('bg-back-2');
+  const mv = Number(shq(`python3 -c "
+from PIL import Image, ImageChops
+a=Image.open('${a}').convert('L').crop((200,500,880,1500)); b=Image.open('${b}').convert('L').crop((200,500,880,1500))
+import statistics; d=ImageChops.difference(a,b); print(round(sum(d.getdata())/(680*1000),2))"`).trim());
+  const w = ocr('bg-back-hint'); const hint = find(w, 'chest') || find(w, 'Tap') || find(w, 'tapping');
+  check('bg-chest-still-there', !!hint, hint ? 'the chest moment is still up after the return' : 'no "Tap the chest" after the return');
+  check('bg-chest-moving', mv > 0.3, `mean pixel change over 350 ms in the chest area: ${mv}`);
+  const y = hint ? Math.max(450, Math.round(hint[1] - 540)) : 830;
+  await step('bg-chest-taps', 'tap', async () => { for (let i = 0; i < 6; i++) { shq(`adb shell input tap 540 ${y}`); await sleep(300); } return { x: 540, y }; }, { wait: 6000 });
+  const done = await tapText('bg-chest-continue', ['Continue', 'CONTINUE', 'Claim', 'CLAIM', 'Collect', 'COLLECT', 'Alhamdulillah']);
+  check('bg-chest-opens', !!done, done ? 'the chest opened and its closing button came up' : 'no closing button after the taps');
+  await sleep(2500); shot('bg-goals-after');
+  const cdAfter = ocr('bg-goals-after').map((w2) => w2.t).join(' ').match(/\b\d+\s?[dhm]\b[^A-Za-z]*(\d+\s?[hms]\b)?/g) || [];
+  note(`Goals countdown text before Home: ${JSON.stringify(cdBefore)}; after the return (11+ min later): ${JSON.stringify(cdAfter)}`);
+  note(`hash after: ${await run('location.hash')}, clock ${shq('adb shell date +%H:%M').trim()}`);
+  fs.writeFileSync(`${OUT}/bgcpu.txt`, lines.join('\n') + '\n');
+}
+
 if (ONLY.includes('recite') && !over()) { phase = 'recite';
   const HERE = new URL('.', import.meta.url).pathname;
   shq(`adb shell pm grant ${PKG} android.permission.RECORD_AUDIO`);
