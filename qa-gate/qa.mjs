@@ -339,7 +339,7 @@ async function lessonRun(p) {
     }
     // "Tap the word that means ..." on a mushaf page: Arabic words OCR can't place. Pick the right word through the running
     // lesson (choose), then Check by a real tap (run 306 stopped here; a forced skip in 305 left a blank finish screen).
-    const pg = picked ? null : await run(`(() => { const r = window.__qaRun; const c = r && r.cards[r.at]; return c && c.k === 'choice' && c.page && !r.sheet ? String(c.right) : null; })()`);
+    const pg = picked ? null : await run(`(() => { const r = window.__qaRun; const c = r && r.cards[r.at]; return c && c.k === 'choice' && (c.page || c.spot) && !r.sheet ? String(c.right) : null; })()`);
     if (pg != null) {
       picked = true; log(`lesson ${k}: word on the mushaf page picked through the lesson (choose ${pg}), Check by a real tap`);
       await run(`window.__qaRun.choose(${Number(pg)})`); await sleep(1500); shot(`${p}-${k}-page-pick`);
