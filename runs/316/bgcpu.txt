@@ -1,0 +1,10 @@
+pids app 8311 renderer 983,8353, CLK_TCK 100
+foreground 1 min, chest waiting, DevTools attached, throttle 6x: app 45.49 %, renderer 48.76 %
+foreground 1 min, chest waiting, DevTools detached, no throttle: app 26.52 %, renderer 1.01 %
+1-6 min after Home: app 2.92 s CPU (0.97 %), renderer 1.07 s (0.36 %)
+6-11 min after Home: app 2.91 s CPU (0.97 %), renderer 0.01 s (0.00 %)
+state: lastPssTime=-7m53s911ms pssProcState=15 pssStatType=0 nextPssTime=+2m6s83ms curProcState=15 mRepProcState=15 setProcState=15 lastStateTime=-11m2s499ms hasPendingCompaction=false isFreezeExempt=false isPendingFreeze=false isFrozen=false lastPssTime=-7m53s912ms pssProcState=15 pssStatType=0 nextPssTime=+2m6s80ms curProcState=15 mRepProcState=15 setProcState=15 lastStateTime=-11m2s502ms hasPendingCom
+cpuinfo: 0.8% 8311/com.brandyco.ayahstudio: 0.7% user + 0% kernel / faults: 83205 minor 62 major 0.1% 8353/com.google.android.webview:sandboxed_process0:org.chromium.content.app.Sandbo: 0.1% user + 0% kernel / faults: 760 minor 3 major
+visibility changes seen by the page: [["hidden",208769],["visible",872851]]
+Goals countdown text before Home: ["25 m= (©) © @"]; after the return (11+ min later): ["25 m= (©) © @"]
+hash after: #/goals, clock 20:04

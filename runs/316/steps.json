@@ -1,0 +1,163 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "bg-goals",
+  "phase": "bgcpu",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 960,
+  "showMs": 49,
+  "alive": true,
+  "a": {
+   "frames": 367,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 167,
+   "settleMs": 2100,
+   "blank": "7 frames, first at +1867 ms",
+   "dark": "dark flash at +1867 ms"
+  }
+ },
+ {
+  "name": "bg-chest-show",
+  "phase": "bgcpu",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:chest",
+  "uiMs": 5405,
+  "showMs": 2300,
+  "alive": true,
+  "frames": 74,
+  "fps": 5.2,
+  "jankPct": 100,
+  "p50": 350,
+  "p90": 650,
+  "p99": 850,
+  "over50": 74,
+  "a": {
+   "frames": 485,
+   "reactMs": 0,
+   "switchMs": 300,
+   "settleMs": 2033
+  }
+ },
+ {
+  "name": "bg-home",
+  "phase": "bgcpu",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_HOME",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 2060,
+   "reactMs": 0,
+   "switchMs": 2567,
+   "settleMs": 2700
+  }
+ },
+ {
+  "name": "bg-app-not-killed",
+  "phase": "bgcpu",
+  "kind": "check",
+  "ok": true,
+  "note": "the app process lived through 11 min in the background"
+ },
+ {
+  "name": "bg-cpu-low",
+  "phase": "bgcpu",
+  "kind": "check",
+  "ok": true,
+  "note": "6-11 min after Home: app + renderer 0.97 % (the old limit is 2 %)"
+ },
+ {
+  "name": "bg-return",
+  "phase": "bgcpu",
+  "kind": "tap",
+  "rate": 6,
+  "launcher": 1,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 274,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5200
+  }
+ },
+ {
+  "name": "bg-chest-still-there",
+  "phase": "bgcpu",
+  "kind": "check",
+  "ok": true,
+  "note": "the chest moment is still up after the return"
+ },
+ {
+  "name": "bg-chest-moving",
+  "phase": "bgcpu",
+  "kind": "check",
+  "ok": true,
+  "note": "mean pixel change over 350 ms in the chest area: 2.78"
+ },
+ {
+  "name": "bg-chest-taps",
+  "phase": "bgcpu",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 808,
+  "uiMs": 12484,
+  "showMs": 0,
+  "alive": true,
+  "frames": 95,
+  "fps": 4.7,
+  "jankPct": 98.95,
+  "p50": 500,
+  "p90": 700,
+  "p99": 850,
+  "over50": 95,
+  "a": {
+   "frames": 664,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5867
+  }
+ },
+ {
+  "name": "bg-chest-continue",
+  "phase": "bgcpu",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1905,
+  "uiMs": 4341,
+  "showMs": 0,
+  "alive": true,
+  "text": "Alhamdulillah",
+  "a": {
+   "frames": 272,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 67
+  }
+ },
+ {
+  "name": "bg-chest-opens",
+  "phase": "bgcpu",
+  "kind": "check",
+  "ok": true,
+  "note": "the chest opened and its closing button came up"
+ }
+]
