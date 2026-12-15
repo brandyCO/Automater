@@ -1879,9 +1879,11 @@ if (ONLY.includes('recite') && !over()) { phase = 'recite';
   };
   const openRecite = async (name) => {
     let at = null, how = '', on = false;
+    // the reader's teal title bar (Listen, Memorise, Recite) is down: rows 150-380 mostly teal (run 285: 0.95 down, 0.0 up)
+    const titleDown = () => Number(shq(`python3 -c "import numpy as n;from PIL import Image as I;a=n.asarray(I.open('${shot('_title')}').convert('RGB'),dtype=n.int16)[150:380];r,g,b=a[...,0],a[...,1],a[...,2];print(round(float(((g>r+40)&(g>b+5)).mean()),2))"`)) > 0.5;
     for (let k = 0; k < 2 && !on; k++) {
-      // the reader's title bar (Listen, Memorise, Recite) comes down with a page tap; dense pages fool barsUp()
-      if (k || !barsUp()) { shq('adb shell input tap 540 1250'); await sleep(2500); }
+      // a page tap brings the title bar down (a second one sends it away again): tap only while it is up
+      if (!titleDown()) { shq('adb shell input tap 540 1250'); await sleep(2500); for (let i = 0; i < 4 && !titleDown(); i++) await sleep(1000); }
       const w = ocr(`${name}-find${k ? '-2' : ''}`); at = find(w, 'Recite', { ymax: 1200 }); how = 'ocr';
       if (!at) { const l = find(w, 'Listen', { ymax: 1200 }) || find(w, 'Memorise', { ymax: 1200 }); if (l) { at = [887, l[1]]; how = 'row of Listen/Memorise'; } }
       // white on violet / green on white can both escape tesseract (dark, runs 279/280): the tile's place on the 360 dp reader
@@ -1897,7 +1899,7 @@ if (ONLY.includes('recite') && !over()) { phase = 'recite';
     const p = `rc-${m}`;
     void run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: '${m}', hash: location.hash })`); await sleep(6000); await attach(rate); await run(HOOK); await sleep(2000);
     await step(`${p}-page2`, 'route', route('#/s/2/1'), { wait: 5000 });
-    if (!(await openRecite(`${p}-open`))) continue;
+    if (!ONLY.includes('rc282') && await openRecite(`${p}-open`)) {
     const b0 = await bars(`${p}-open`);
     check(`${p}-tabbar-away`, !b0 || b0.away || b0.vis !== 0 || !b0.drawn, `tab bar while reciting: ${JSON.stringify(b0)}`);
     await feed(`${p}-say12`, '__reciteSay(12)');
@@ -1928,6 +1930,7 @@ if (ONLY.includes('recite') && !over()) { phase = 'recite';
       await sleep(2000); shot(`${p}-after-finish`); await bars(`${p}-after-finish`);
       check(`${p}-finish-ends`, !(await reciting()), 'Recite off after the finish page');
     } else log(`?? ${p}: no Recite bar found for X`);
+    }
     // 2:282: four words left out in one ayah -> "Let's go slower"; then the Android back ends the mode
     await step(`${p}-page48`, 'route', route('#/s/2/282'), { wait: 5000 });
     await clearPopups(`${p}-clear48`); // a day change mid-run brings the week's gift calendar (run 279 at 00:03)
