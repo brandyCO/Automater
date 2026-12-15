@@ -22,8 +22,17 @@ def lined(lp, words):
             wi = owner[(st - 1) // 2]
             if wi >= 0: sp[wi] = (sp.get(wi, (t, t))[0], t)
     for wi, (a, b) in sp.items(): wq[wi] = float(np.nanmean(sc[a:b + 1]))
+    FIRST.clear(); FIRST['owner'] = owner; FIRST['n'] = len(path)
+    for t, st in enumerate(path):
+        if st >= 0 and st % 2 == 1: FIRST.setdefault((st - 1) // 2, t)
     inside = sc[~np.isnan(sc)]
     return sp, wq, float(inside.mean()) if len(inside) else None
+FIRST = {}
+def starts(wi):
+    # frame where each letter of word wi starts, plus where the next token starts (word end)
+    own = FIRST.get('owner', []); idx = [j for j, o in enumerate(own) if o == wi]
+    if not idx: return None
+    return [FIRST.get(j) for j in idx] + [FIRST.get(idx[-1] + 1, FIRST['n'])]
 model, tagdir, out = sys.argv[1:4]
 M = H.Model(model, threads=4)
 rows = {r['i']: r for r in json.load(open(tagdir + '/list.json', encoding='utf-8'))}
@@ -35,11 +44,11 @@ for i, L in labels.items():
     lp = M.logp(wav(f'{tagdir}/clips/{i}.mp3'))
     sp, wq, cq = lined(lp, words)
     marked = {}
-    for w, t in L['marks']: marked.setdefault(w, []).extend(t)
+    for w, t, *_ in L['marks']: marked.setdefault(w, []).extend(t)
     for wi in range(len(words)):
         if wi in L['gone']: continue
         m, alt = word_margin(lp, sp, words, wi)
         items.append({'i': int(i), 'k': f"{r['s']}:{r['a']}", 'wi': wi, 'last': wi == len(words) - 1, 'hint': bool(r['sus']),
-                      'kind': ','.join(sorted(set(marked[wi]))) if wi in marked else 'ok', 'm': m, 'wq': wq.get(wi), 'cq': cq})
+                      'ml': [mk[2] for mk in L['marks'] if mk[0] == wi and len(mk) > 2], 'kind': ','.join(sorted(set(marked[wi]))) if wi in marked else 'ok', 'm': m, 'st': starts(wi), 'wq': wq.get(wi), 'cq': cq})
 json.dump(items, open(out, 'w'), ensure_ascii=False)
 print('items', len(items))
