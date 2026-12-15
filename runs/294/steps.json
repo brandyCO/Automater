@@ -1,0 +1,1123 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "rc-dark-page2",
+  "phase": "recite",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/s/2/1",
+  "uiMs": 0,
+  "showMs": 1152,
+  "alive": true,
+  "a": {
+   "frames": 223,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 2200
+  }
+ },
+ {
+  "name": "rc-dark-open",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 887,
+  "y": 597,
+  "uiMs": 0,
+  "showMs": 3634,
+  "alive": true,
+  "a": {
+   "frames": 543,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 3800,
+   "settleMs": 3800
+  }
+ },
+ {
+  "name": "rc-dark-open-on",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "body.reciting true after the Recite tap at 887,597 (fixed place)"
+ },
+ {
+  "name": "rc-dark-tabbar-away",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "tab bar while reciting: {\"attached\":true,\"made\":true,\"vis\":0,\"z\":1.5,\"alpha\":1,\"drawn\":true,\"away\":true,\"w\":1080,\"h\":2200,\"top\":2004,\"bh\":198,\"slide\":1,\"draws\":14,\"drawAgo\":23954,\"pics\":\"bg 1080x198 ink | off 5/5 | on 5/5 of 5\",\"hits\":\"-1,-1,-1,-1,-1\",\"over\":[\"ClearRoot@z21.0:1974-2160\"]}"
+ },
+ {
+  "name": "rc-dark-say12",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(12)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 5,
+  "fps": 1.2,
+  "jankPct": 100,
+  "p50": 200,
+  "p90": 350,
+  "p99": 350,
+  "over50": 5,
+  "a": {
+   "frames": 73,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 333
+  }
+ },
+ {
+  "name": "rc-dark-say12b",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(12)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 14,
+  "fps": 2.9,
+  "jankPct": 100,
+  "p50": 250,
+  "p90": 350,
+  "p99": 400,
+  "over50": 14,
+  "a": {
+   "frames": 109,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 967
+  }
+ },
+ {
+  "name": "rc-dark-skip3",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(12, 5, -1, 3)",
+  "uiMs": 0,
+  "showMs": 358,
+  "alive": true,
+  "frames": 43,
+  "fps": 5.9,
+  "jankPct": 97.67,
+  "p50": 300,
+  "p90": 500,
+  "p99": 550,
+  "over50": 43,
+  "a": {
+   "frames": 276,
+   "reactMs": 0,
+   "switchMs": 1100,
+   "settleMs": 2067
+  }
+ },
+ {
+  "name": "rc-dark-say20",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(20)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 55,
+  "fps": 5.9,
+  "jankPct": 98.18,
+  "p50": 350,
+  "p90": 500,
+  "p99": 600,
+  "over50": 55,
+  "a": {
+   "frames": 340,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1267
+  }
+ },
+ {
+  "name": "rc-dark-card-good",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 249,
+  "y": 1816,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 579,
+   "finger": true,
+   "reactMs": 1067,
+   "switchMs": null,
+   "settleMs": 2667
+  }
+ },
+ {
+  "name": "rc-dark-onward-1",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(25)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 49,
+  "fps": 6.3,
+  "jankPct": 97.96,
+  "p50": 350,
+  "p90": 500,
+  "p99": 500,
+  "over50": 49,
+  "a": {
+   "frames": 279,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1300
+  }
+ },
+ {
+  "name": "rc-dark-onward-2",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(25)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 55,
+  "fps": 6.3,
+  "jankPct": 100,
+  "p50": 350,
+  "p90": 450,
+  "p99": 600,
+  "over50": 55,
+  "a": {
+   "frames": 313,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1267
+  }
+ },
+ {
+  "name": "rc-dark-onward-3",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(25)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 51,
+  "fps": 6.5,
+  "jankPct": 98.04,
+  "p50": 350,
+  "p90": 450,
+  "p99": 500,
+  "over50": 51,
+  "a": {
+   "frames": 296,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1233
+  }
+ },
+ {
+  "name": "rc-dark-page-tap",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 540,
+  "y": 1250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 523,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rc-dark-page-tap-tabbar-away",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "after a page tap while reciting: {\"attached\":true,\"made\":true,\"vis\":0,\"z\":1.5,\"alpha\":1,\"drawn\":true,\"away\":true,\"w\":1080,\"h\":2200,\"top\":2004,\"bh\":198,\"slide\":1,\"draws\":14,\"drawAgo\":468388,\"pic"
+ },
+ {
+  "name": "rc-dark-hide",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 779,
+  "y": 2188,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 512,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rc-dark-hide-say8",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(8)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 50,
+  "fps": 6,
+  "jankPct": 98,
+  "p50": 350,
+  "p90": 500,
+  "p99": 550,
+  "over50": 50,
+  "a": {
+   "frames": 304,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 733
+  }
+ },
+ {
+  "name": "rc-dark-show",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 779,
+  "y": 2188,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 540,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rc-dark-stop",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 138,
+  "y": 2188,
+  "uiMs": 2842,
+  "showMs": 1664,
+  "alive": true,
+  "frames": 21,
+  "fps": 3.2,
+  "jankPct": 100,
+  "p50": 200,
+  "p90": 450,
+  "p99": 500,
+  "over50": 18,
+  "a": {
+   "frames": 170,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2200
+  }
+ },
+ {
+  "name": "rc-dark-finish-continue-place",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 708,
+  "y": 2197,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 181,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rc-dark-finish-ends",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "Recite off after the finish page"
+ },
+ {
+  "name": "rc-dark-page48",
+  "phase": "recite",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/s/2/282",
+  "uiMs": 0,
+  "showMs": 1297,
+  "alive": true,
+  "a": {
+   "frames": 296,
+   "reactMs": 0,
+   "switchMs": 4033,
+   "settleMs": 4133,
+   "blank": "19 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "rc-dark-open2",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 887,
+  "y": 598,
+  "uiMs": 0,
+  "showMs": 767,
+  "alive": true,
+  "a": {
+   "frames": 526,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 333,
+   "settleMs": 867
+  }
+ },
+ {
+  "name": "rc-dark-open2-on",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "body.reciting true after the Recite tap at 887,597.5 (ocr)"
+ },
+ {
+  "name": "rc-dark-p48-say6",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(6)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 32,
+  "fps": 4.9,
+  "jankPct": 96.88,
+  "p50": 300,
+  "p90": 450,
+  "p99": 600,
+  "over50": 31,
+  "a": {
+   "frames": 200,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 333
+  }
+ },
+ {
+  "name": "rc-dark-p48-gap-1",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(12, 4, -1, 3)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 37,
+  "fps": 7.4,
+  "jankPct": 100,
+  "p50": 200,
+  "p90": 350,
+  "p99": 450,
+  "over50": 37,
+  "a": {
+   "frames": 212,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1067
+  }
+ },
+ {
+  "name": "rc-dark-p48-gap-2",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(12, 4, -1, 3)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 41,
+  "fps": 7.6,
+  "jankPct": 97.56,
+  "p50": 250,
+  "p90": 350,
+  "p99": 450,
+  "over50": 41,
+  "a": {
+   "frames": 215,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 933
+  }
+ },
+ {
+  "name": "rc-dark-p48-end",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(140)",
+  "uiMs": 0,
+  "showMs": 72,
+  "alive": true,
+  "frames": 67,
+  "fps": 6.1,
+  "jankPct": 98.51,
+  "p50": 300,
+  "p90": 500,
+  "p99": 550,
+  "over50": 67,
+  "a": {
+   "frames": 400,
+   "reactMs": 0,
+   "switchMs": 900,
+   "settleMs": 2900,
+   "blank": "12 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "rc-dark-slower-card",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "\"Let's go slower\" up"
+ },
+ {
+  "name": "rc-dark-android-back",
+  "phase": "recite",
+  "kind": "key",
+  "rate": 12,
+  "key": 4,
+  "uiMs": 2895,
+  "showMs": 1750,
+  "alive": true,
+  "a": {
+   "frames": 162,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2167
+  }
+ },
+ {
+  "name": "rc-dark-back-ends",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "after Android back: reciting false, #/s/2/282, history.state {\"kitPage\":2}, focus mCurrentFocus=Window{1524878 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}"
+ },
+ {
+  "name": "rc-light-page2",
+  "phase": "recite",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/s/2/1",
+  "uiMs": 0,
+  "showMs": 3097,
+  "alive": true,
+  "a": {
+   "frames": 322,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4133,
+   "blank": "7 frames, first at +233 ms"
+  }
+ },
+ {
+  "name": "rc-light-open",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 887,
+  "y": 597,
+  "uiMs": 0,
+  "showMs": 840,
+  "alive": true,
+  "a": {
+   "frames": 518,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 333,
+   "settleMs": 1367
+  }
+ },
+ {
+  "name": "rc-light-open-on",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "body.reciting true after the Recite tap at 887,597 (ocr)"
+ },
+ {
+  "name": "rc-light-tabbar-away",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "tab bar while reciting: {\"attached\":true,\"made\":true,\"vis\":0,\"z\":1.5,\"alpha\":1,\"drawn\":true,\"away\":true,\"w\":1080,\"h\":2200,\"top\":2004,\"bh\":198,\"slide\":1,\"draws\":31,\"drawAgo\":20718,\"pics\":\"bg 1080x198 ink | off 5/5 | on 5/5 of 5\",\"hits\":\"-1,-1,-1,-1,-1\",\"over\":[\"ClearRoot@z21.0:1974-2160\"]}"
+ },
+ {
+  "name": "rc-light-say12",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(12)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 10,
+  "fps": 2.3,
+  "jankPct": 100,
+  "p50": 250,
+  "p90": 350,
+  "p99": 350,
+  "over50": 10,
+  "a": {
+   "frames": 93,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 467
+  }
+ },
+ {
+  "name": "rc-light-say12b",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(12)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 14,
+  "fps": 3.1,
+  "jankPct": 100,
+  "p50": 250,
+  "p90": 350,
+  "p99": 400,
+  "over50": 14,
+  "a": {
+   "frames": 107,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1000
+  }
+ },
+ {
+  "name": "rc-light-skip3",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(12, 5, -1, 3)",
+  "uiMs": 0,
+  "showMs": 61,
+  "alive": true,
+  "frames": 39,
+  "fps": 5.9,
+  "jankPct": 97.44,
+  "p50": 350,
+  "p90": 450,
+  "p99": 450,
+  "over50": 39,
+  "a": {
+   "frames": 248,
+   "reactMs": 0,
+   "switchMs": 333,
+   "settleMs": 1233
+  }
+ },
+ {
+  "name": "rc-light-say20",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(20)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 55,
+  "fps": 5.7,
+  "jankPct": 100,
+  "p50": 350,
+  "p90": 450,
+  "p99": 650,
+  "over50": 55,
+  "a": {
+   "frames": 348,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1600
+  }
+ },
+ {
+  "name": "rc-light-card-more",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 528,
+  "y": 1844,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 503,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 667
+  }
+ },
+ {
+  "name": "rc-light-card-good",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 249,
+  "y": 1597,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 531,
+   "finger": true,
+   "reactMs": 833,
+   "switchMs": null,
+   "settleMs": 2800
+  }
+ },
+ {
+  "name": "rc-light-card-next",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 542,
+  "y": 1963,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 528,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 933,
+   "settleMs": 667
+  }
+ },
+ {
+  "name": "rc-light-onward-1",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(25)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 52,
+  "fps": 6.2,
+  "jankPct": 92.31,
+  "p50": 350,
+  "p90": 450,
+  "p99": 550,
+  "over50": 52,
+  "a": {
+   "frames": 302,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1167
+  }
+ },
+ {
+  "name": "rc-light-onward-2",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(25)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 51,
+  "fps": 6.5,
+  "jankPct": 100,
+  "p50": 300,
+  "p90": 450,
+  "p99": 500,
+  "over50": 51,
+  "a": {
+   "frames": 292,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1100
+  }
+ },
+ {
+  "name": "rc-light-onward-3",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(25)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 50,
+  "fps": 6.4,
+  "jankPct": 98,
+  "p50": 300,
+  "p90": 500,
+  "p99": 550,
+  "over50": 50,
+  "a": {
+   "frames": 288,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1133
+  }
+ },
+ {
+  "name": "rc-light-card2",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 542,
+  "y": 1963,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 517,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 667,
+   "settleMs": 900
+  }
+ },
+ {
+  "name": "rc-light-page-tap",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 540,
+  "y": 1250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 518,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rc-light-page-tap-tabbar-away",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "after a page tap while reciting: {\"attached\":true,\"made\":true,\"vis\":0,\"z\":1.5,\"alpha\":1,\"drawn\":true,\"away\":true,\"w\":1080,\"h\":2200,\"top\":2004,\"bh\":198,\"slide\":1,\"draws\":31,\"drawAgo\":415154,\"pic"
+ },
+ {
+  "name": "rc-light-hide",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 779,
+  "y": 2188,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 492,
+   "finger": true,
+   "reactMs": 233,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rc-light-hide-say8",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(8)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 47,
+  "fps": 6.5,
+  "jankPct": 97.87,
+  "p50": 300,
+  "p90": 450,
+  "p99": 500,
+  "over50": 47,
+  "a": {
+   "frames": 274,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 733
+  }
+ },
+ {
+  "name": "rc-light-show",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 779,
+  "y": 2188,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 487,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rc-light-back-stop",
+  "phase": "recite",
+  "kind": "key",
+  "rate": 12,
+  "key": 4,
+  "uiMs": 3151,
+  "showMs": 463,
+  "alive": true,
+  "frames": 24,
+  "fps": 3.1,
+  "jankPct": 95.83,
+  "p50": 200,
+  "p90": 450,
+  "p99": 500,
+  "over50": 23,
+  "a": {
+   "frames": 196,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2267
+  }
+ },
+ {
+  "name": "rc-light-back-after-turn",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "Android back after a page turn, no card up: reciting false, hash #/s/2/1"
+ },
+ {
+  "name": "rc-light-finish-continue-place",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 708,
+  "y": 2197,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 91,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rc-light-finish-ends",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "Recite off after the finish page"
+ },
+ {
+  "name": "rc-light-page48",
+  "phase": "recite",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/s/2/282",
+  "uiMs": 0,
+  "showMs": 2740,
+  "alive": true,
+  "a": {
+   "frames": 304,
+   "reactMs": 0,
+   "switchMs": 4567,
+   "settleMs": 4633,
+   "blank": "18 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "rc-light-open2",
+  "phase": "recite",
+  "kind": "tap",
+  "rate": 12,
+  "x": 887,
+  "y": 598,
+  "uiMs": 0,
+  "showMs": 961,
+  "alive": true,
+  "a": {
+   "frames": 481,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 333,
+   "settleMs": 1167
+  }
+ },
+ {
+  "name": "rc-light-open2-on",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "body.reciting true after the Recite tap at 887,597.5 (ocr)"
+ },
+ {
+  "name": "rc-light-p48-say6",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(6)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 11,
+  "fps": 2.4,
+  "jankPct": 100,
+  "p50": 300,
+  "p90": 350,
+  "p99": 400,
+  "over50": 11,
+  "a": {
+   "frames": 89,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 200
+  }
+ },
+ {
+  "name": "rc-light-p48-gap-1",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(12, 4, -1, 3)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 34,
+  "fps": 7.3,
+  "jankPct": 94.12,
+  "p50": 200,
+  "p90": 400,
+  "p99": 450,
+  "over50": 34,
+  "a": {
+   "frames": 200,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 867
+  }
+ },
+ {
+  "name": "rc-light-p48-gap-2",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(12, 4, -1, 3)",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 46,
+  "fps": 7.5,
+  "jankPct": 100,
+  "p50": 250,
+  "p90": 350,
+  "p99": 400,
+  "over50": 46,
+  "a": {
+   "frames": 242,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1000
+  }
+ },
+ {
+  "name": "rc-light-p48-end",
+  "phase": "recite",
+  "kind": "hook",
+  "rate": 12,
+  "feed": "__reciteSay(140)",
+  "uiMs": 0,
+  "showMs": 1,
+  "alive": true,
+  "frames": 64,
+  "fps": 6.4,
+  "jankPct": 98.44,
+  "p50": 300,
+  "p90": 450,
+  "p99": 550,
+  "over50": 64,
+  "a": {
+   "frames": 356,
+   "reactMs": 0,
+   "switchMs": 433,
+   "settleMs": 2100,
+   "blank": "13 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "rc-light-slower-card",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "\"Let's go slower\" up"
+ },
+ {
+  "name": "rc-light-android-back",
+  "phase": "recite",
+  "kind": "key",
+  "rate": 12,
+  "key": 4,
+  "uiMs": 3134,
+  "showMs": 1083,
+  "alive": true,
+  "a": {
+   "frames": 173,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2533
+  }
+ },
+ {
+  "name": "rc-light-back-ends",
+  "phase": "recite",
+  "kind": "check",
+  "ok": true,
+  "note": "after Android back: reciting false, #/s/2/282, history.state {\"kitPage\":4}, focus mCurrentFocus=Window{1524878 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}"
+ }
+]
