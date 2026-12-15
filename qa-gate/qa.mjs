@@ -1863,6 +1863,8 @@ if (ONLY.includes('recite') && !over()) { phase = 'recite';
     return null;
   };
   const reciting = async () => !!(await run(`document.body.classList.contains('reciting')`));
+  // fd31150c: after leaving Recite the reader stays on the page recited to (the address waited while reciting)
+  const stayed = async (name, lo, hi, what) => { const h = (await run('location.hash')) ?? ''; const a = Number((/^#\/s\/2\/(\d+)/.exec(h) ?? [])[1]); check(name, a >= lo && a <= hi, `${what}: hash ${h} (want 2:${lo}-${hi})`); };
   const bars = async (label) => { const v = await run(BARCHECK); log(`rc ${label}: reciting ${await reciting()}, hash ${await run('location.hash')}, tab bar ${v}`); try { return JSON.parse(v).barCheck; } catch { return null; } };
   const feed = (name, expr, o = {}) => step(name, 'hook', () => { void run(expr); return { feed: expr }; }, { gfx: true, uiWait: 800, wait: 2500, ...o });
   const tapIf = async (name, wants, o = {}) => {
@@ -1938,6 +1940,7 @@ if (ONLY.includes('recite') && !over()) { phase = 'recite';
       if (!(await tapIf(`${p}-finish-continue`, ['Continue', 'CONTINUE']))) await step(`${p}-finish-continue-place`, 'tap', tap(708, 2197), { wait: 2500 }); // white on dark green escapes tesseract
       await sleep(2000); shot(`${p}-after-finish`); await bars(`${p}-after-finish`);
       check(`${p}-finish-ends`, !(await reciting()), 'Recite off after the finish page');
+      await stayed(`${p}-stays-on-page`, 6, 16, 'after the finish page (recited 2:1 to 2:13, page 3)');
     } else log(`?? ${p}: no Recite bar found for X`);
     }
     // 2:282: six words left out in one ayah (two 3-word gaps) -> "Let's go slower"; then the Android back ends the mode
@@ -1958,6 +1961,19 @@ if (ONLY.includes('recite') && !over()) { phase = 'recite';
       if (on) { // run 288: back did nothing while a card was up; does a second press (card closed first?) end it
         await step(`${p}-android-back-2`, 'key', key(4), { wait: 3000 });
         log(`rc ${p}-back-2: reciting ${await reciting()}, hash ${await run('location.hash')}`); shot(`${p}-after-back-2`);
+      }
+      if (!(await tapIf(`${p}-p48-continue`, ['Continue', 'CONTINUE']))) await step(`${p}-p48-continue-place`, 'tap', tap(708, 2197), { wait: 2500 });
+      await sleep(2000); shot(`${p}-p48-after-finish`);
+      await stayed(`${p}-p48-stays-on-page`, 283, 286, 'after back + finish (recited 2:282 to 2:284, page 49)');
+      if (m === 'light') { // leaving Recite by a route change (a tab) lands on that tab, not back on the reader
+        await step(`${p}-page2-again`, 'route', route('#/s/2/1'), { wait: 5000 });
+        if (await openRecite(`${p}-open3`)) {
+          await feed(`${p}-open3-say12`, '__reciteSay(12)');
+          await step(`${p}-leave-to-ranks`, 'route', route('#/ranks'), { wait: 5000 });
+          const h1 = await run('location.hash'), r1 = await reciting();
+          await sleep(3000); const h2 = await run('location.hash'); shot(`${p}-left-to-ranks`);
+          check(`${p}-leave-by-tab`, !r1 && /^#\/ranks/.test(h1 ?? '') && /^#\/ranks/.test(h2 ?? ''), `route to #/ranks while reciting: reciting ${r1}, hash ${h1}, 3 s later ${h2}`);
+        }
       }
     }
   }
