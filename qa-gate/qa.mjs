@@ -303,7 +303,7 @@ async function lessonRun(p) {
     }
     // The answer sheet's own Continue (white on green or red: OCR misses it).
     // 15 Dec (run 304): the wrong-answer sheets "Free try, no lamp lost" (red / orange Continue) and "That's fine..." too.
-    const wrongSheet = /Free try|lamp lost|That's fine|Not quite/i.test(all);
+    const wrongSheet = /Free try|lamp lost|That's fine|Not quite|Here's how it goes/i.test(all);
     if ((good || wrongSheet || /Correct solution|solution:/i.test(all)) && !find(words, 'Check', { ymin: 1500 }) && !find(words, 'CHECK', { ymin: 1500 })) {
       const sb = find(words, 'CONTINUE', { ymin: 1900 }) || find(words, 'Continue', { ymin: 1900 }) || greenBtn(`${p}-${k}-sheet-btn`, 1900, 2330, 'accent') || (wrongSheet ? [540, 2198] : null);
       if (sb && (reported || !find(words, 'Report', { ymin: 1200 }))) { picked = false; rightPick = null; await step(`${p}-${k}-sheet-continue`, 'tap', tap(...sb), { wait: 2000 }); continue; }
