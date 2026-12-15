@@ -1,0 +1,196 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "ut-cold-learn-1",
+  "phase": "unittitle",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1260,
+  "showMs": 222,
+  "alive": true,
+  "a": {
+   "frames": 469,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 333,
+   "settleMs": 3100
+  }
+ },
+ {
+  "name": "ut-card-title-1",
+  "phase": "unittitle",
+  "kind": "check",
+  "ok": false,
+  "note": "path card after a cold Learn open: \"9:46 & @- @ 0 0 @ 5/5 START Level 1 - Beginner Meet it: each text with its meani\""
+ },
+ {
+  "name": "ut-cold-learn-2",
+  "phase": "unittitle",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2540,
+  "showMs": 116,
+  "alive": true,
+  "a": {
+   "frames": 387,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ut-card-title-2",
+  "phase": "unittitle",
+  "kind": "check",
+  "ok": false,
+  "note": "path card after a cold Learn open: \"9:48 & @- @ 0 0 @ 5/5 START +10 m \u00a9 (4) \u00a9 @ 9:48 & VA0 @- @0 0 @ 5/5 START +10 G\""
+ },
+ {
+  "name": "ut-cold-learn-3",
+  "phase": "unittitle",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 820,
+  "showMs": 121,
+  "alive": true,
+  "a": {
+   "frames": 405,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ut-card-title-3",
+  "phase": "unittitle",
+  "kind": "check",
+  "ok": false,
+  "note": "path card after a cold Learn open: \"9:49 @- @ 0 0 @ 5/5 START +10 m \u00a9 (4) \u00a9 @ 9:49 VA0 @- @0 0 @ 5/5 START +10 GOAL \""
+ },
+ {
+  "name": "ut-cold-learn-4",
+  "phase": "unittitle",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 891,
+  "showMs": 100,
+  "alive": true,
+  "a": {
+   "frames": 349,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ut-card-title-4",
+  "phase": "unittitle",
+  "kind": "check",
+  "ok": false,
+  "note": "path card after a cold Learn open: \"9:49 @- @ 0 0 @ 5/5 START +10 m \u00a9 (4) \u00a9 @ 9:49 @- @0 0 @ 5/5 START +10 GOAL 6 (4\""
+ },
+ {
+  "name": "ut-ar-learn",
+  "phase": "unittitle",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2778,
+  "showMs": 138,
+  "alive": true,
+  "a": {
+   "frames": 629,
+   "finger": true,
+   "reactMs": 867,
+   "switchMs": 2200,
+   "settleMs": 3233
+  }
+ },
+ {
+  "name": "ut-learn-back",
+  "phase": "unittitle",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1561,
+  "showMs": 248,
+  "alive": true,
+  "a": {
+   "frames": 447,
+   "finger": true,
+   "reactMs": 600,
+   "switchMs": 3233,
+   "settleMs": 3233,
+   "blank": "14 frames, first at +2767 ms"
+  }
+ },
+ {
+  "name": "ut-courses",
+  "phase": "unittitle",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/courses",
+  "uiMs": 2186,
+  "showMs": 1134,
+  "alive": true,
+  "a": {
+   "frames": 247,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ut-course-list",
+  "phase": "unittitle",
+  "kind": "check",
+  "ok": true,
+  "note": "course list: 9:52 < Choose a course Topics The Forty Hadith of An-Nawawi Se Memorise Hifz and tasmi\u2019 on the mushaf Understand the Quran The meanings of the ayat, word by wor"
+ },
+ {
+  "name": "ut-topics",
+  "phase": "unittitle",
+  "kind": "tap",
+  "rate": 6,
+  "x": 328,
+  "y": 412,
+  "uiMs": 2497,
+  "showMs": 2101,
+  "alive": true,
+  "a": {
+   "frames": 162,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 1433,
+   "settleMs": 2133,
+   "blank": "28 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "ut-topics-opens",
+  "phase": "unittitle",
+  "kind": "check",
+  "ok": true,
+  "note": "Topics row -> #/learn/c/arbain/topics"
+ }
+]
