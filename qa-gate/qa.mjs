@@ -312,6 +312,14 @@ async function lessonRun(p) {
     const gbtn = !chk && picked ? greenBtn(`${p}-${k}-btn`, 1500) : null;
     if (gbtn) { picked = false; await step(`${p}-${k}-green-button`, 'tap', tap(...gbtn), { wait: 2000 }); continue; }
     if (chk && picked) { picked = false; await step(`${p}-${k}-check`, 'tap', tap(...chk), { wait: 2000 }); continue; }
+    // A picture choice (Al-Fatiha, 15 Dec: "Which picture shows it?") has no words to OCR: tap the right tile of the 2x2 grid.
+    const pic = picked ? null : await run(`(() => { const r = window.__qaRun; const c = r && r.cards[r.at]; return c && c.k === 'choice' && c.opts.some((o) => o.pic) ? JSON.stringify([c.opts.length, c.right]) : null; })()`);
+    if (pic) {
+      const [n, right] = JSON.parse(pic);
+      picked = true; log(`lesson ${k}: picture choice, right tile ${right + 1} of ${n}`);
+      await step(`${p}-${k}-picture`, 'tap', tap([284, 792][right % 2], [1162, 1648, 2000][Math.floor(right / 2)]), { wait: 1500 });
+      continue;
+    }
     // an option: the last one on screen (often a wrong answer, so the Report button shows too)
     const opt = words.filter((w) => w.y > 900 && w.y < (chk ? chk[1] - 80 : 2000) && w.t.length > 1);
     if (!opt.length) { log(`lesson ${k}: nothing to tap`); if ((misses = (misses || 0) + 1) > 2) break; const gb2 = greenBtn(`${p}-${k}-any`, 1500); if (gb2) await step(`${p}-${k}-any-green`, 'tap', tap(...gb2), { wait: 2000 }); else await sleep(2500); continue; }
