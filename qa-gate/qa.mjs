@@ -322,6 +322,14 @@ async function lessonRun(p) {
       await step(`${p}-${k}-picture`, 'tap', tap([284, 792][right % 2], [1162, 1648, 2000][Math.floor(right / 2)]), { wait: 1500 });
       continue;
     }
+    // "Tap the word that means ..." on a mushaf page: Arabic words OCR can't place. Pick the right word through the running
+    // lesson (choose), then Check by a real tap (run 306 stopped here; a forced skip in 305 left a blank finish screen).
+    const pg = picked ? null : await run(`(() => { const r = window.__qaRun; const c = r && r.cards[r.at]; return c && c.k === 'choice' && c.page && !r.sheet ? String(c.right) : null; })()`);
+    if (pg != null) {
+      picked = true; log(`lesson ${k}: word on the mushaf page picked through the lesson (choose ${pg}), Check by a real tap`);
+      await run(`window.__qaRun.choose(${Number(pg)})`); await sleep(1500); shot(`${p}-${k}-page-pick`);
+      continue;
+    }
     // an option: the last one on screen (often a wrong answer, so the Report button shows too)
     const opt = words.filter((w) => w.y > 900 && w.y < (chk ? chk[1] - 80 : 2000) && w.t.length > 1);
     if (!opt.length) { log(`lesson ${k}: nothing to tap`); misses = lessonMissK === k - 1 ? misses + 1 : 1; lessonMissK = k; if (misses > 2) break; /* 3 in a row, not 3 in the lesson (run 304 stopped at the review) */ const gb2 = greenBtn(`${p}-${k}-any`, 1500); if (gb2) await step(`${p}-${k}-any-green`, 'tap', tap(...gb2), { wait: 2000 }); else await sleep(2500); continue; }
