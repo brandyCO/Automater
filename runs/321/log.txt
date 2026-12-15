@@ -1,0 +1,32 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:07] origin https://localhost
+[0:27] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:16] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:16] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:35] pop-up flags set to shown (week gifts today, season teaser)
+[1:35] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[1:56] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:00] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:00] PASS console console-no-page-errors: 0 lines
+[2:00] native lines ([nbar], goals slow, card times): 2 (native-lines.txt)
+[2:33] (reader bars hidden before the learn tab: page tap to show them)
+[2:47] unittitle ut-cold-learn-1: ui 1617 ms, show 154 ms
+[3:06] FAIL unittitle ut-card-title-1: path card after a cold Learn open: "9:44 & @- @ 0 0 @ 5/5 START £ Level 1 - Beginner Meet it: each text with its mea"
+[3:24] ut 2: after the page tap #/s/1/1
+[3:37] unittitle ut-cold-learn-2: ui 1697 ms, show 68 ms
+[3:47] FAIL unittitle ut-card-title-2: path card after a cold Learn open: "@- @ 0 0 @ 5/5 START +10 6 @ 9:45 & VA0 @0 0 @ 5/5 @- START S £ +10 GOAL 6 (4) @"
+[4:04] ut 3: after the page tap #/s/1/1
+[4:18] unittitle ut-cold-learn-3: ui 1830 ms, show 168 ms
+[4:28] FAIL unittitle ut-card-title-3: path card after a cold Learn open: "9:46 @- @ 0 0 @ 5/5 START +10 m © (4) © @ VA0 @0 0 @ 5/5 @- START +10 GOAL 6 (4)"
+[4:46] ut 4: after the page tap #/s/1/1
+[4:59] unittitle ut-cold-learn-4: ui 599 ms, show 137 ms
+[5:21] FAIL unittitle ut-card-title-4: path card after a cold Learn open: "9:47 & @- @ 0 0 @ 5/5 _m +10 m © (4) © @ 9:47 & VA0 @0 0 @ 5/5 @- START +10 GOAL"
+[5:51] (reader bars hidden before the learn tab: page tap to show them)
+[6:04] unittitle ut-ar-learn: ui 901 ms, show 100 ms
+[6:41] (reader bars hidden before the learn tab: page tap to show them)
+[6:54] unittitle ut-learn-back: ui 627 ms, show 145 ms
+[7:02] unittitle ut-courses: ui 1228 ms, show 836 ms
+[7:04] PASS unittitle ut-course-list: course list: 9:49 < Choose a course Topics The Forty Hadith of An-Nawawi Se Memorise Hifz and tasmi’ on the mushaf Understand the Quran The meanings of the ayat, word by wor
+[7:14] unittitle ut-topics: ui 1395 ms, show 834 ms
+[7:14] PASS unittitle ut-topics-opens: Topics row -> #/learn/c/arbain/topics
+[7:14] done
