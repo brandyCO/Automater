@@ -1847,7 +1847,7 @@ phase = 'goalsprof';
 // recite (named, mushaf thread 14 Dec): Recite mode phase 1. The emulator hears no voice: localStorage reciteTest = 1 gives
 // __reciteSay(n, skip, wrong) (patch.sh lets the test copy pass the "can listen in Arabic" check then). Dark, then light,
 // at QA_RATE: the words fly in, a skip -> dot + card after the ayah, on to the next page, Hide the text, X -> finish page,
-// then 2:282 with 4 skips -> "Let's go slower", Android back ends it. Every feed: recording + frame stats (gfxinfo).
+// then 2:282 with two 3-word gaps -> "Let's go slower", Android back ends it. Every feed: recording + frame stats (gfxinfo).
 if (ONLY.includes('recite') && !over()) { phase = 'recite';
   const HERE = new URL('.', import.meta.url).pathname;
   shq(`adb shell pm grant ${PKG} android.permission.RECORD_AUDIO`);
@@ -1931,19 +1931,24 @@ if (ONLY.includes('recite') && !over()) { phase = 'recite';
       check(`${p}-finish-ends`, !(await reciting()), 'Recite off after the finish page');
     } else log(`?? ${p}: no Recite bar found for X`);
     }
-    // 2:282: four words left out in one ayah -> "Let's go slower"; then the Android back ends the mode
+    // 2:282: six words left out in one ayah (two 3-word gaps) -> "Let's go slower"; then the Android back ends the mode
     await step(`${p}-page48`, 'route', route('#/s/2/282'), { wait: 5000 });
     await clearPopups(`${p}-clear48`); // a day change mid-run brings the week's gift calendar (run 279 at 00:03)
     if (await openRecite(`${p}-open2`)) {
       await feed(`${p}-p48-say6`, '__reciteSay(6)');
-      for (let i = 1; i <= 4; i++) await feed(`${p}-p48-wrong-${i}`, '__reciteSay(4, -1, 1)', { wait: 1500 }); // 4 wrong words in one ayah
+      // two 3-word gaps in the same ayah = 6 shown mistakes (> 3): one wrong word as 'قال' gave only 2 cards of 4 in run 288
+      for (let i = 1; i <= 2; i++) await feed(`${p}-p48-gap-${i}`, '__reciteSay(12, 4, -1, 3)', { wait: 1500 });
       await feed(`${p}-p48-end`, '__reciteSay(140)', { wait: 4500 });
       const w = ocr(`${p}-slower`); check(`${p}-slower-card`, !!find(w, 'slower'), find(w, 'slower') ? '"Let\'s go slower" up' : 'no "slower" on screen');
       await tapIf(`${p}-slower-next`, ['Next', 'Close']);
       await step(`${p}-android-back`, 'key', key(4), { wait: 3000 });
       const on = await reciting(), h = await run('location.hash');
-      check(`${p}-back-ends`, !on && /^#\/s\//.test(h ?? ''), `after Android back: reciting ${on}, ${h}`);
+      check(`${p}-back-ends`, !on && /^#\/s\//.test(h ?? ''), `after Android back: reciting ${on}, ${h}, history.state ${await run('JSON.stringify(history.state)')}, focus ${shq('adb shell dumpsys window | grep mCurrentFocus').trim()}`);
       await sleep(1500); shot(`${p}-after-back`); await bars(`${p}-after-back`);
+      if (on) { // run 288: back did nothing while a card was up; does a second press (card closed first?) end it
+        await step(`${p}-android-back-2`, 'key', key(4), { wait: 3000 });
+        log(`rc ${p}-back-2: reciting ${await reciting()}, hash ${await run('location.hash')}`); shot(`${p}-after-back-2`);
+      }
     }
   }
   void run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: 'dark', hash: location.hash })`); await sleep(6000); await attach(rate); await run(HOOK);
