@@ -1,0 +1,512 @@
+[
+ {
+  "name": "lm-switch-to-dark",
+  "phase": "lightmain",
+  "kind": "hook",
+  "rate": 6,
+  "mode": "dark",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 346,
+   "reactMs": 0,
+   "switchMs": 967,
+   "settleMs": 967
+  }
+ },
+ {
+  "name": "lm-switch-to-dark-same-place",
+  "phase": "lightmain",
+  "kind": "check",
+  "ok": true,
+  "note": "dark: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "lm-dark-cold-goals",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 659,
+  "showMs": 77,
+  "alive": true,
+  "a": {
+   "frames": 268,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1933,
+   "settleMs": 2467
+  }
+ },
+ {
+  "name": "lm-dark-cold-learn",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1351,
+  "showMs": 78,
+  "alive": true,
+  "a": {
+   "frames": 245,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "lm-dark-cold-ranks",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1510,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 262,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "lm-dark-cold-me-landed",
+  "phase": "lightmain",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/ranks\",\"html\":\"calm nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-m (bar-probe.txt, shots/probe-lm-dark-cold-me.jpg)"
+ },
+ {
+  "name": "lm-dark-cold-me",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 4175,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 460,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 867
+  }
+ },
+ {
+  "name": "lm-dark-cold-read",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 15,
+  "alive": true,
+  "a": {
+   "frames": 186,
+   "finger": true,
+   "reactMs": 367,
+   "switchMs": null,
+   "settleMs": 467
+  }
+ },
+ {
+  "name": "lm-dark-warm-goals",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 840,
+  "showMs": 186,
+  "alive": true,
+  "a": {
+   "frames": 244,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2133,
+   "settleMs": 2333
+  }
+ },
+ {
+  "name": "lm-dark-warm-learn",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1273,
+  "showMs": 148,
+  "alive": true,
+  "a": {
+   "frames": 188,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "lm-dark-warm-ranks",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1443,
+  "showMs": 113,
+  "alive": true,
+  "a": {
+   "frames": 203,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "lm-dark-warm-me",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1581,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 189,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1200
+  }
+ },
+ {
+  "name": "lm-dark-warm-read",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 237,
+   "finger": true,
+   "reactMs": 433,
+   "switchMs": null,
+   "settleMs": 533
+  }
+ },
+ {
+  "name": "lm-dark-read-swipe",
+  "phase": "lightmain",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 294,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1867
+  }
+ },
+ {
+  "name": "lm-dark-read-swipe-back",
+  "phase": "lightmain",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 254,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1800
+  }
+ },
+ {
+  "name": "lm-switch-to-light",
+  "phase": "lightmain",
+  "kind": "hook",
+  "rate": 6,
+  "mode": "light",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 266,
+   "reactMs": 0,
+   "switchMs": 933,
+   "settleMs": 933
+  }
+ },
+ {
+  "name": "lm-switch-to-light-same-place",
+  "phase": "lightmain",
+  "kind": "check",
+  "ok": true,
+  "note": "light: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "lm-light-cold-goals",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1656,
+  "showMs": 74,
+  "alive": true,
+  "a": {
+   "frames": 396,
+   "finger": true,
+   "reactMs": 600,
+   "switchMs": 2333,
+   "settleMs": 5367
+  }
+ },
+ {
+  "name": "lm-light-cold-learn",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2735,
+  "showMs": 170,
+  "alive": true,
+  "a": {
+   "frames": 262,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "lm-light-cold-ranks",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1265,
+  "showMs": 4,
+  "alive": true,
+  "a": {
+   "frames": 232,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "lm-light-cold-me",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1154,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 280,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4100
+  }
+ },
+ {
+  "name": "lm-light-cold-read",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 406,
+  "alive": true,
+  "a": {
+   "frames": 164,
+   "finger": true,
+   "reactMs": 1533,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "lm-light-warm-goals",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 779,
+  "showMs": 115,
+  "alive": true,
+  "a": {
+   "frames": 311,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2000,
+   "settleMs": 2100
+  }
+ },
+ {
+  "name": "lm-light-warm-learn",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1278,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 191,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "lm-light-warm-ranks",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1859,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 206,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "lm-light-warm-me",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1349,
+  "showMs": 95,
+  "alive": true,
+  "a": {
+   "frames": 186,
+   "finger": true,
+   "reactMs": 1100,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "lm-light-warm-read",
+  "phase": "lightmain",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 380,
+  "alive": true,
+  "a": {
+   "frames": 196,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "lm-light-read-swipe",
+  "phase": "lightmain",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 196,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 2033
+  }
+ },
+ {
+  "name": "lm-light-read-swipe-back",
+  "phase": "lightmain",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 259,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1767
+  }
+ },
+ {
+  "name": "lm-switch-to-dark",
+  "phase": "lightmain",
+  "kind": "hook",
+  "rate": 6,
+  "mode": "dark",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 346,
+   "reactMs": 0,
+   "switchMs": 967,
+   "settleMs": 967
+  }
+ },
+ {
+  "name": "lm-switch-to-dark-same-place",
+  "phase": "lightmain",
+  "kind": "check",
+  "ok": true,
+  "note": "dark: #/s/1/1 -> #/s/1/1"
+ },
+ {
+  "name": "lm-light-readable",
+  "phase": "lightmain",
+  "kind": "check",
+  "ok": true,
+  "note": "every screen is light and as readable as in dark"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
