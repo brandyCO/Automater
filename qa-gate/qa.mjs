@@ -1925,7 +1925,16 @@ if (ONLY.includes('recite') && !over()) { phase = 'recite';
     } else log(`?? ${p}: no Recite bar found for Hide the text`);
     const sb = barBtn('stop');
     if (sb) {
-      await step(`${p}-stop`, 'tap', tap(...sb), { wait: 3500, gfx: true });
+      // light: end with the Android back after the page turn, no card up (ad687ad6: a page turn kept wiping Recite's
+      // history entry, so back only said "press again"); dark keeps the X. Back failing falls back to the X.
+      let backed = false;
+      if (m === 'light') {
+        log(`rc ${p}-before-back: hash ${await run('location.hash')}, history.state ${await run('JSON.stringify(history.state)')}`);
+        await step(`${p}-back-stop`, 'key', key(4), { wait: 3500, gfx: true });
+        backed = !(await reciting());
+        check(`${p}-back-after-turn`, backed, `Android back after a page turn, no card up: reciting ${!backed}, hash ${await run('location.hash')}`);
+      }
+      if (!backed) await step(`${p}-stop`, 'tap', tap(...(barBtn('stop') || sb)), { wait: 3500, gfx: true });
       if (!(await tapIf(`${p}-finish-continue`, ['Continue', 'CONTINUE']))) await step(`${p}-finish-continue-place`, 'tap', tap(708, 2197), { wait: 2500 }); // white on dark green escapes tesseract
       await sleep(2000); shot(`${p}-after-finish`); await bars(`${p}-after-finish`);
       check(`${p}-finish-ends`, !(await reciting()), 'Recite off after the finish page');
@@ -1941,6 +1950,7 @@ if (ONLY.includes('recite') && !over()) { phase = 'recite';
       await feed(`${p}-p48-end`, '__reciteSay(140)', { wait: 4500 });
       const w = ocr(`${p}-slower`); check(`${p}-slower-card`, !!find(w, 'slower'), find(w, 'slower') ? '"Let\'s go slower" up' : 'no "slower" on screen');
       await tapIf(`${p}-slower-next`, ['Next', 'Close']);
+      log(`rc ${p}-before-back: hash ${await run('location.hash')}, history.state ${await run('JSON.stringify(history.state)')}`);
       await step(`${p}-android-back`, 'key', key(4), { wait: 3000 });
       const on = await reciting(), h = await run('location.hash');
       check(`${p}-back-ends`, !on && /^#\/s\//.test(h ?? ''), `after Android back: reciting ${on}, ${h}, history.state ${await run('JSON.stringify(history.state)')}, focus ${shq('adb shell dumpsys window | grep mCurrentFocus').trim()}`);
