@@ -1,0 +1,51 @@
+name: Harakat test on Marwan's tagged clips (base vs run 3)
+# Scores the clips Marwan tagged on the tagging page (harakat-model/tag/labels.json; clips on branch harakat-tag)
+# with the base model and the run 3 model; per-word results go to branch harakat-results.
+# Start: push a change to harakat-model/tag/test-trigger.
+permissions:
+  contents: write
+on:
+  push:
+    branches: [claude/project-thread-6abf09]
+    paths: [harakat-model/tag/test-trigger]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: harakat-tag, path: tagset }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/download-artifact@v4
+        with: { name: harakat-run3-model, path: /tmp/run3, run-id: 49575151670, github-token: '${{ github.token }}' }
+      - name: Models
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "transformers<5" onnx onnxruntime numpy
+          cd harakat-model && mkdir -p hk && R=https://raw.githubusercontent.com/brandyCO/ayah-studio/main/server/harakat
+          for f in harakat.py follow.py vocab.json thresholds.json; do curl -sfL -o hk/$f $R/$f; done
+          G=https://github.com/brandyCO/automater/releases/download/harakat-model-v1
+          curl -sfL -o quran_text.txt $G/quran_text.txt && curl -sfL -o base.onnx $G/model.onnx
+          find /tmp/run3 -name config.json
+          python - <<'PY'
+          import torch, glob, os
+          from transformers import Wav2Vec2ForCTC
+          d = os.path.dirname(glob.glob('/tmp/run3/**/config.json', recursive=True)[0]); print('run 3 from', d)
+          m = Wav2Vec2ForCTC.from_pretrained(d).eval()
+          torch.onnx.export(m, (torch.randn(1, 64000),), 'new.onnx', input_names=['input_values'], output_names=['logits'],
+                            dynamic_axes={'input_values': {1: 'n'}, 'logits': {1: 't'}}, opset_version=17, dynamo=False)
+          PY
+      - name: Score
+        run: |
+          cd harakat-model
+          python tag/score.py base.onnx ../tagset tag_base.json &
+          python tag/score.py new.onnx ../tagset tag_new3.json; wait
+      - env: { TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir /tmp/r && cd /tmp/r && git init -q && git remote add o "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          git fetch -q o harakat-results && git checkout -q -b harakat-results FETCH_HEAD
+          cp $GITHUB_WORKSPACE/harakat-model/tag_base.json $GITHUB_WORKSPACE/harakat-model/tag_new3.json . && git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "tagged clips $GITHUB_RUN_ID" && git push -q o harakat-results
