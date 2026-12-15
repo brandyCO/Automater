@@ -1878,18 +1878,18 @@ if (ONLY.includes('recite') && !over()) { phase = 'recite';
     return { stop: [v[0] + 90, y], hide: [v[1] - 252, y], mic: [v[1] - 99, y] }[which];
   };
   const openRecite = async (name) => {
-    let at = null, how = '';
-    for (let k = 0; k < 2 && !at; k++) {
+    let at = null, how = '', on = false;
+    for (let k = 0; k < 2 && !on; k++) {
       // the reader's title bar (Listen, Memorise, Recite) comes down with a page tap; dense pages fool barsUp()
       if (k || !barsUp()) { shq('adb shell input tap 540 1250'); await sleep(2500); }
       const w = ocr(`${name}-find${k ? '-2' : ''}`); at = find(w, 'Recite', { ymax: 1200 }); how = 'ocr';
       if (!at) { const l = find(w, 'Listen', { ymax: 1200 }) || find(w, 'Memorise', { ymax: 1200 }); if (l) { at = [887, l[1]]; how = 'row of Listen/Memorise'; } }
+      // white on violet / green on white can both escape tesseract (dark, runs 279/280): the tile's place on the 360 dp reader
+      if (!at) { at = [887, 597]; how = 'fixed place'; }
+      await step(k ? `${name}-2` : name, 'tap', tap(...at), { wait: 3000 });
+      on = await reciting();
     }
-    // white on violet / green on white can both escape tesseract: the tile's place on the 360 dp reader (run 271: 887,597)
-    if (!at) { at = [887, 597]; how = 'fixed place'; }
-    if (!at) { log(`?? ${name}: no Recite button found`); steps.push({ name, phase, kind: 'missing', want: 'Recite' }); save(); return false; }
-    await step(name, 'tap', tap(...at), { wait: 3000 });
-    const on = await reciting(); check(`${name}-on`, on, `body.reciting ${on} after the Recite tap at ${at} (${how})`);
+    check(`${name}-on`, on, `body.reciting ${on} after the Recite tap at ${at} (${how})`);
     return on;
   };
   for (const m of ['dark', 'light']) {
@@ -1924,12 +1924,13 @@ if (ONLY.includes('recite') && !over()) { phase = 'recite';
     const sb = barBtn('stop');
     if (sb) {
       await step(`${p}-stop`, 'tap', tap(...sb), { wait: 3500, gfx: true });
-      await tapIf(`${p}-finish-continue`, ['Continue']);
+      if (!(await tapIf(`${p}-finish-continue`, ['Continue', 'CONTINUE']))) await step(`${p}-finish-continue-place`, 'tap', tap(708, 2197), { wait: 2500 }); // white on dark green escapes tesseract
       await sleep(2000); shot(`${p}-after-finish`); await bars(`${p}-after-finish`);
       check(`${p}-finish-ends`, !(await reciting()), 'Recite off after the finish page');
     } else log(`?? ${p}: no Recite bar found for X`);
     // 2:282: four words left out in one ayah -> "Let's go slower"; then the Android back ends the mode
     await step(`${p}-page48`, 'route', route('#/s/2/282'), { wait: 5000 });
+    await clearPopups(`${p}-clear48`); // a day change mid-run brings the week's gift calendar (run 279 at 00:03)
     if (await openRecite(`${p}-open2`)) {
       await feed(`${p}-p48-say6`, '__reciteSay(6)');
       for (let i = 1; i <= 4; i++) await feed(`${p}-p48-wrong-${i}`, '__reciteSay(4, -1, 1)', { wait: 1500 }); // 4 wrong words in one ayah
