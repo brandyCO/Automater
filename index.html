@@ -55,7 +55,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 <header>
   <h1>Recitation tagging</h1>
   <div class="bar"><i id="fill"></i></div>
-  <div class="meta"><span id="count">Loading clips…</span><button id="dir" class="dirb"></button><span id="save">Saving to the shared list</span><button id="rulesb" class="dirb">Rules</button><button id="teamb" class="dirb" style="display:none">Taggers</button></div>
+  <div class="meta"><span id="count">Loading clips…</span><button id="dir" class="dirb"></button><span id="save">Saving to the shared list</span><button id="rulesb" class="dirb">Rules</button><button id="boardb" class="dirb">Board</button><button id="srcb" class="dirb">All clips</button><button id="teamb" class="dirb" style="display:none">Taggers</button></div>
 </header>
 <main id="m"><div id="trialbar"></div>
   <div class="card">
@@ -96,6 +96,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 <p><button id="rulesx" style="width:100%">Got it</button></p></dialog>
 <dialog id="login"><h2>Recitation tagging</h2><p>Enter the invite code you were given.</p><p><input id="code" autocomplete="off" autocapitalize="characters" style="width:100%;font:inherit;font-size:20px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></p><p id="loginmsg" style="color:var(--bad)"></p><p><button id="loginb" style="width:100%" class="ok">Start</button></p></dialog>
 <dialog id="team"><h2>Taggers</h2><p><input id="invname" placeholder="New tagger's name" style="width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></p><p><button id="invb" style="width:100%">Make an invite code</button></p><p id="invout" style="font-size:20px;font-weight:800"></p><div id="teaml"></div><p><button id="teamx" style="width:100%">Close</button></p></dialog>
+<dialog id="board"><h2>Who has tagged most</h2><p style="color:var(--mute);margin-top:-6px">Clips tagged, not counting the check round. Names and counts only.</p><ol id="boardl" style="padding-inline-start:22px;font-size:17px"></ol><p><button id="boardx" style="width:100%">Close</button></p></dialog>
 <dialog id="trialdlg"><h2 id="tdh"></h2><p id="tdp"></p><p><button id="tdx" style="width:100%">OK</button></p></dialog>
 <audio id="au" preload="auto"></audio><audio id="ra"></audio>
 <script>
@@ -111,29 +112,43 @@ const au=$('au');
 $('types').innerHTML=GROUPS.map(([g,ks])=>`<div class="tg">${g?`<span>${g}</span>`:''}${ks.map(([k,n])=>`<button data-t="${k}">${n}</button>`).join('')}</div>`).join('');
 function local(){try{return JSON.parse(localStorage.getItem('tagLabels_'+code)||'{}')}catch(e){return {}}}
 function keepLocal(){try{localStorage.setItem('tagLabels_'+code,JSON.stringify(labels))}catch(e){}}
-function done(){return list.filter(r=>labels['c'+r.i]).length}
+function done(){return Object.keys(labels).length}
 function progress(){paintTrial();const d=done();$('count').textContent=`${d.toLocaleString()} of ${list.length.toLocaleString()} tagged`;$('fill').style.width=(list.length?100*d/list.length:0)+'%'}
+const AUD='https://raw.githack.com/brandyCO/Automater/tagger-audio/';
+let base=0,more=null,src=localStorage.getItem('tagSrc')||'all';const chunks={};
+function chunk(k){return chunks[k]||(chunks[k]=fetch(AUD+'list/l'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(rs=>{rs.forEach((r,j)=>{list[base+k*more.chunk+j]=r});return rs}).catch(e=>{delete chunks[k];throw e}))}
+const idAt=p=>list[p]?list[p].i:(more&&p>=base?more.first+(p-base):-1);
+async function need(p){if(!list[p]&&more&&p>=base)await chunk(Math.floor((p-base)/more.chunk));return list[p]}
+const isApp=i=>i>=1000000;
+const want=i=>src==='all'||(src==='app')===isApp(i);
 const packs={};
 function pack(k){return packs[k]||(packs[k]=fetch('packs/p'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete packs[k];throw e}))}
-async function clipUrl(i){const p=await pack(Math.floor(i/100));return 'data:audio/mpeg;base64,'+p[i]}
+const appAud={};
+async function clipUrl(i){if(isApp(i)){const b=appAud[i]||(appAud[i]=await rpc('tag_app_clip_audio',{p_code:code,p_id:i-1000000}));return 'data:audio/ogg;base64,'+b}
+  if(i>=697)return AUD+'clips/'+i+'.mp3';const p=await pack(Math.floor(i/100));return 'data:audio/mpeg;base64,'+p[i]}
+const KIND={skip:'skipped words',wrong:'a different word',extra:'an added word',unclear:'unclear',again:'not sure',haraka:'a haraka',madd:'a short madd','madd+':'a long madd',shadda:'a missing shadda','shadda+':'an added shadda'};
+const WHY={right:'I said it right',qiraah:"Different qira'ah",noise:'Noise or someone else',cut:'It cut me off',other:'Other'};
+function appHint(r){if(!r.app)return '';const f=r.flag||{},ms=f.ms||[];const lines=ms.map(m=>`The app heard ${KIND[m.was||m.type]||m.type} at “${r.words[m.w-1]||m.expect||''}”${m.heard?` (heard “${m.heard}”)`:''} · ${Math.round((m.conf||0)*100)}% sure · ${m.src||'phone'}`);
+  const v=r.verdict==='good'?'The reciter pressed Good catch':r.verdict==='not'?'The reciter pressed Not a mistake'+(r.why?': '+(WHY[r.why]||r.why):''):'The reciter did not press anything';
+  return 'From the app (a hint, not a tag):\n'+lines.join('\n')+'\n'+v}
 function show(){
-  const r=list[pos];if(!r)return;
+  const r=list[pos];if(!r){need(pos).then(x=>{if(x)show()}).catch(()=>{$('note').textContent='Could not load the clip list. Check the connection and press Next.'});return}
   mark=false;picked=new Map();act=-1;document.body.classList.remove('mark');
   const L=labels['c'+r.i];
-  $('ref').textContent=`Clip ${pos+1} · Surah ${r.s}, ayah ${r.a}`;
+  $('ref').textContent=`${r.app?'App clip':'Clip '+(pos+1).toLocaleString()} · Surah ${r.s}, ayah ${r.a}`;
   const st=$('state');st.className='tag'+(L?' '+L.v:'');st.textContent=L?({ok:'correct',bad:'mistake',unsure:"can't tell"})[L.v]:'new';
   const gone=new Set(r.miss||[]);const hint=new Map(r.sus.filter(e=>!gone.has(e.w)).map(e=>[e.w,e]));
   const ay=$('ayah');ay.textContent='';
   r.words.forEach((w,i)=>{const s=document.createElement('span');s.textContent=w;s.dataset.i=i;if(gone.has(i))s.className='gone';else if(hint.has(i))s.className='hint';if(L&&L.v==='bad'&&(L.words||[]).includes(i))s.classList.add('bad');ay.append(s,' ')});
-  $('why').textContent='';$('note').textContent='Loading audio…';$('ra').pause();au.pause();au.removeAttribute('src');au.load();
+  $('why').textContent=appHint(r);$('note').textContent='Loading audio…';$('ra').pause();au.pause();au.removeAttribute('src');au.load();
   clipUrl(r.i).then(u=>{if(list[pos]!==r)return;$('note').textContent='';au.src=u;au.playbackRate=rate;au.play().catch(()=>{})}).catch(()=>{$('note').textContent='Could not load this clip'});
-  clipUrl((list[pos+dir]||r).i).catch(()=>{});
+  {const q=list[pos+dir];if(q&&!isApp(q.i))clipUrl(q.i).then(u=>{if(u.startsWith('http'))new Audio().src=u}).catch(()=>{})}
   location.hash='c'+r.i;
 }
 function setPP(){$('pp').textContent=au.paused?'▶ Play':'❚❚ Pause'}
 au.onplay=au.onpause=au.onended=setPP;
 let refs=null;const ra=$('ra');
-$('pro').onclick=async()=>{const r=list[pos];if(!ra.paused){ra.pause();return}au.pause();try{refs=refs||await (await fetch('refs.json')).json();const b=refs[r.s+':'+r.a];if(!b){$('why').textContent='No pro recording for this ayah';return}ra.src='data:audio/mpeg;base64,'+b;ra.play().catch(()=>{})}catch(e){$('why').textContent='Could not load the pro recording'}};
+$('pro').onclick=async()=>{const r=list[pos];if(!ra.paused){ra.pause();return}au.pause();try{refs=refs||await (await fetch('refs.json')).json();const b=refs[r.s+':'+r.a];ra.src=b?'data:audio/mpeg;base64,'+b:`https://everyayah.com/data/Husary_64kbps/${String(r.s).padStart(3,'0')}${String(r.a).padStart(3,'0')}.mp3`;ra.play().catch(()=>{})}catch(e){$('why').textContent='Could not load the pro recording'}};
 ra.onplay=()=>$('pro').textContent='❚❚ Husary';ra.onpause=ra.onended=()=>$('pro').textContent='▶ Husary';
 $('pp').onclick=()=>{ra.pause();au.paused?au.play().catch(()=>{}):au.pause()};
 $('back5').onclick=()=>{au.currentTime=0;au.play().catch(()=>{})};
@@ -162,17 +177,17 @@ function paintMarks(){const r=list[pos];$('ayah').querySelectorAll('span').forEa
   $('note').textContent=act>=0?(al<0?'Tap the letter with the mistake (or keep Whole word), then what is wrong. Another letter? Tap it and pick again.':'Pick what is wrong with this letter.'):'Tap each wrong word. When every mistake is marked, press Done.'}
 function startMark(){mark=true;picked=new Map();act=-1;al=-1;document.body.classList.add('mark');paintMarks()}
 async function save(v){
-  const r=list[pos];const L={v,at:Date.now(),s:r.s,a:r.a,src:r.src,hint:r.sus.map(e=>e.w)};
+  const r=list[pos];const L={v,at:Date.now(),s:r.s,a:r.a,src:r.src,hint:r.sus.map(e=>e.w)};if(r.app)L.app={verdict:r.verdict||null,why:r.why||null};
   if(v==='bad'){if(!picked.size){$('note').textContent='Tap at least one word first';return}L.gone=[...(r.miss||[])];const m=[...picked].sort((a,b)=>a[0]-b[0]);L.words=m.map(x=>x[0]);L.marks=m.flatMap(([w,mm])=>{const g=groups(r.words[w]);const out=[...mm].filter(([l,t])=>t.size).map(([l,t])=>({w,l:l<0?null:l,lt:l<0?null:g[l],t:[...t]}));return out.length?out:[{w,l:null,lt:null,t:[]}]});L.types=[...new Set(L.marks.flatMap(x=>x.t))]}
   labels['c'+r.i]=L;keepLocal();progress();
   rpc('tag_save',{p_code:code,p_clip:r.i,p_label:L}).then(()=>{$('save').textContent='Saved · '+myName}).catch(e=>{$('save').textContent='Not saved: '+e.message})
-  if(trial&&!tagger){if(trialLeft().length===0){setTimeout(finishTrial,800);return}pos=list.findIndex(x=>x.i===trialLeft()[0]);show();return}
+  if(trial&&!tagger){if(trialLeft().length===0){setTimeout(finishTrial,800);return}pos=list.findIndex(x=>x&&x.i===trialLeft()[0]);show();return}
   next(true);
 }
-function taken(r){return labels['c'+r.i]||(!owner&&gold['c'+r.i])}
-function next(untagged){if(trial&&!tagger&&untagged){const t=trialLeft();if(t.length){pos=list.findIndex(x=>x.i===t[0]);show()}return}let p=pos+dir;if(untagged)while(p>=0&&p<list.length&&taken(list[p]))p+=dir;if(p<0||p>=list.length){$('note').textContent='All clips tagged. Jazakallahu khayran!';return}pos=p;show()}
+function taken(i){return !want(i)||labels['c'+i]||(!owner&&gold['c'+i])}
+function next(untagged){if(trial&&!tagger&&untagged){const t=trialLeft();if(t.length){pos=list.findIndex(x=>x&&x.i===t[0]);show()}return}let p=pos+dir;if(untagged)while(p>=0&&p<list.length&&taken(idAt(p)))p+=dir;else while(p>=0&&p<list.length&&!want(idAt(p)))p+=dir;if(p<0||p>=list.length){$('note').textContent='All clips tagged. Jazakallahu khayran!';return}pos=p;show()}
 $('bOk').onclick=()=>save('ok');$('bBad').onclick=startMark;$('bUns').onclick=()=>save('unsure');$('bSave').onclick=()=>save('bad');
-$('bNext').onclick=()=>next(false);$('bPrev').onclick=()=>{if(pos>0){pos--;show()}};
+$('bNext').onclick=()=>next(false);$('bPrev').onclick=()=>{let p=pos-1;while(p>=0&&!want(idAt(p)))p--;if(p>=0){pos=p;show()}};
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
   if(e.key==='1'&&!mark)save('ok');else if(e.key==='2')mark?save('bad'):startMark();else if(e.key==='3'&&!mark)save('unsure');
   else if(e.key===' '){e.preventDefault();$('pp').click()}else if(e.key==='ArrowLeft')$('bPrev').click();else if(e.key==='ArrowRight')$('bNext').click();else if(e.key==='Escape'&&mark)show()});
@@ -185,7 +200,11 @@ async function finishTrial(){let c=null;try{c=await rpc('tag_check',{p_code:code
   $('tdh').textContent=pass?'You passed the check':'Not yet';
   $('tdp').textContent=pass?`You agreed with the main tagger on ${k} of ${n} clips. Your tags now count. Jazakallahu khayran!`:`You agreed with the main tagger on ${k} of ${n} clips (75% is needed). Please read the rules again; you can keep tagging, but your tags are kept apart for now.`;
   $('trialdlg').showModal();paintTrial();pos=dir<0?list.length:-1;next(true)}
-$('teamx').onclick=()=>$('team').close();
+$('teamx').onclick=()=>$('team').close();$('boardx').onclick=()=>$('board').close();
+$('boardb').onclick=async()=>{const ol=$('boardl');ol.textContent='Loading…';$('board').showModal();
+  try{const rows=await rpc('tag_board',{p_code:code});ol.textContent='';rows.forEach(x=>{const li=document.createElement('li');li.textContent=`${x.name}${x.me?' (you)':''}: ${x.tagged.toLocaleString()}`+({owner:' · owner',check:' · in the check round',failed:' · check round not passed'}[x.state]||'');if(x.me)li.style.fontWeight='800';ol.append(li)})}catch(e){ol.textContent=e.message}};
+const SRC={all:'All clips',app:'App clips',tarteel:'Tarteel clips'};
+$('srcb').textContent=SRC[src];$('srcb').onclick=()=>{src=src==='all'?'app':src==='app'?'tarteel':'all';localStorage.setItem('tagSrc',src);$('srcb').textContent=SRC[src];pos=dir<0?list.length:-1;next(true)};
 $('teamb').onclick=async()=>{const box=$('teaml');box.textContent='Loading…';$('team').showModal();
   try{const [ppl,all]=await Promise.all([rpc('tag_people',{p_code:code}),rpc('tag_all',{p_code:code})]);const mine={};all.filter(x=>x.admin).forEach(x=>mine[x.clip]=x.label);box.textContent='';
   ppl.filter(p=>!p.admin).forEach(p=>{const t=all.filter(x=>x.code===p.code);const c=k=>t.filter(x=>x.label.v===k).length;const both=t.filter(x=>mine[x.clip]&&mine[x.clip].v!=='unsure'&&x.label.v!=='unsure');const ag=both.filter(x=>agree(x.label,mine[x.clip])).length;const tr=(p.trial||[]),trd=tr.filter(i=>t.some(x=>x.clip===i)),tra=trd.filter(i=>agree(t.find(x=>x.clip===i).label,mine[i])).length;
@@ -196,7 +215,10 @@ $('tdx').onclick=()=>$('trialdlg').close();$('rulesx').onclick=()=>$('rules').cl
 $('rulesb').onclick=()=>$('rules').showModal();
 async function login(){$('loginmsg').textContent='';const c=$('code').value.trim().toUpperCase();if(!c)return;try{await start(c)}catch(e){$('loginmsg').textContent=e.message}}
 $('loginb').onclick=login;$('code').onkeydown=e=>{if(e.key==='Enter')login()};
-async function start(c){const h=await rpc('tag_hello',{p_code:c});code=c;localStorage.setItem('tagCode',c);owner=!!h.admin;myName=h.name;$('login').close();
+async function appClips(){try{const a=await rpc('tag_app_clips',{p_code:code});return a.map(x=>({i:1000000+x.id,s:x.surah,a:x.ayah,words:x.words,src:'app',app:true,flag:x.flag,verdict:x.verdict,why:x.why,
+  sus:((x.flag&&x.flag.ms)||[]).filter(m=>m.w>0).map(m=>({w:m.w-1,alt:m.heard||'',by:'app'}))}))}catch(e){return []}}
+async function start(c){const h=await rpc('tag_hello',{p_code:c});code=c;
+  if(!list.some(r=>r.app)){const ap=await appClips();list=ap.concat(list.slice(0,697));base=list.length;if(more)list.length=base+more.n;}localStorage.setItem('tagCode',c);owner=!!h.admin;myName=h.name;$('login').close();
   $('save').textContent=myName;if(owner)$('teamb').style.display='';
   labels=local();progress();
   try{const mine=await rpc('tag_mine',{p_code:code});mine.forEach(x=>labels['c'+x.clip]=x.label);keepLocal()}catch(e){}
@@ -206,10 +228,11 @@ async function start(c){const h=await rpc('tag_hello',{p_code:c});code=c;localSt
     if(trial&&!tagger&&!localStorage.getItem('tagWelcome_'+code)){localStorage.setItem('tagWelcome_'+code,1);$('tdh').textContent='Welcome, '+myName;$('tdp').textContent='First, a check round of 30 clips that were already judged. Read the rules (the Rules button at the top), then judge each clip as usual. Afterwards you tag new clips.';$('trialdlg').showModal()}}
   progress();const hh=location.hash.match(/^#c(\d+)$/);
   if(trial&&!tagger){pos=-1;next(true);return}
-  if(hh){const k=list.findIndex(r=>r.i===+hh[1]);if(k>=0){pos=k;show();return}}
+  if(hh){const id=+hh[1];let k=list.findIndex(r=>r&&r.i===id);if(k<0&&more&&id>=more.first&&id<more.first+more.n)k=base+id-more.first;if(k>=0){pos=k;show();return}}
   pos=dir<0?list.length:-1;next(true)}
 async function boot(){
   try{const res=await fetch('list.json');list=await res.json()}catch(e){$('count').textContent='Could not load the clips';return}
+  try{more=await (await fetch(AUD+'list/meta.json')).json()}catch(e){more=null}
   if(code){try{await start(code);return}catch(e){}}
   $('login').showModal();
 }
