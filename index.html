@@ -266,7 +266,16 @@ $('teamb').onclick=async()=>{const box=$('teaml');box.textContent='Loading…';$
   try{const [ppl,all]=await Promise.all([rpc('tag_people',{p_code:code}),rpc('tag_all',{p_code:code})]);const mine={};all.filter(x=>x.admin).forEach(x=>mine[x.clip]=x.label);box.textContent='';
   ppl.filter(p=>!p.admin).forEach(p=>{const t=all.filter(x=>x.code===p.code);const c=k=>t.filter(x=>x.label.v===k).length;const both=t.filter(x=>mine[x.clip]&&mine[x.clip].v!=='unsure'&&x.label.v!=='unsure');const ag=both.filter(x=>agree(x.label,mine[x.clip])).length;const tr=(p.trial||[]),trd=tr.filter(i=>t.some(x=>x.clip===i)),tra=trd.filter(i=>agree(t.find(x=>x.clip===i).label,mine[i])).length;
     const d=document.createElement('p');d.textContent=`${p.name} (code ${p.code}): ${t.length} clips (${c('ok')} correct, ${c('bad')} with a mistake, ${c('unsure')} can't tell). Check round: ${tr.length?(trd.length<tr.length?`${trd.length} of ${tr.length} done`:`${tra} of ${tr.length} agreed, ${tra/tr.length>=0.75?'passed':'not passed'}`):'not started'}. Agrees with you on ${ag} of ${both.length} shared clips.`;box.append(d)});
+  // owner 16 Dec: clips where a tagger differs from you, to re-listen and change your own tag if you like
+  const V={ok:'right',bad:'mistake',unsure:"can't tell"};
+  const diff=all.filter(x=>!x.admin&&mine[x.clip]&&!agree(x.label,mine[x.clip]));
+  if(diff.length){const h=document.createElement('h3');h.textContent=`Where taggers differ from you (${diff.length})`;box.append(h);
+    diff.sort((a,b)=>a.clip-b.clip).forEach(x=>{const g=mine[x.clip],L=x.label;const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0';
+      const w=(l)=>l.v==='bad'?` (${(l.types||[]).map(t=>KINDN[t]||t).join(', ')||'words '+(l.words||[]).join(', ')})`:'';
+      const t=document.createElement('div');t.style.cssText='flex:1;font-size:14px';t.textContent=`${L.s}:${L.a} · ${x.name}: ${V[L.v]}${w(L)} · you: ${V[g.v]}${w(g)}`;
+      const b=document.createElement('button');b.textContent='Open';b.style.minHeight='40px';b.onclick=()=>openClip(x.clip);row.append(t,b);box.append(row)})}
   if(!box.textContent)box.textContent='No other taggers yet.'}catch(e){box.textContent=e.message}};
+function openClip(id){let k=list.findIndex(r=>r&&r.i===id);if(k<0&&more&&id>=more.first&&id<more.first+more.n)k=base+id-more.first;if(k<0)return;$('team').close();pos=k;show();scrollTo(0,0)}
 $('invb').onclick=async()=>{const n=$('invname').value.trim();if(!n)return;try{const c=await rpc('tag_invite',{p_code:code,p_name:n});$('invout').textContent=`${n}: ${c}`;$('invname').value=''}catch(e){$('invout').textContent=e.message}};
 $('tdx').onclick=()=>$('trialdlg').close();$('rulesx').onclick=()=>$('rules').close();
 $('rulesb').onclick=()=>$('rules').showModal();
