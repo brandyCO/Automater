@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Recitation tagging</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5b3fbf"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tagger">
 <meta name="claude:search" content="A phone-friendly page for tagging short Quran recitation clips from learners. Each clip plays with its ayah text; the listener marks it correct, marks the mistaken words and the kind of mistake, or says they can't tell. Words a checking model doubted are dotted as hints. Like a labelling or annotation tool for speech.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
@@ -88,7 +89,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
   <div class="bar"><i id="fill"></i></div>
   <div class="meta"><span id="count">Loading clips…</span><button id="dir" class="dirb"></button><span id="save">Saving to the shared list</span><button id="rulesb" class="dirb">Rules</button><button id="boardb" class="dirb">Board</button><button id="srcb" class="dirb">All clips</button><button id="teamb" class="dirb" style="display:none">Taggers</button></div>
 </header>
-<main id="m"><div id="trialbar"></div>
+<main id="m"><div id="a2hs" style="display:none;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:10px;font-size:14px"><img src="icon-192.png" alt="" width="36" height="36" style="border-radius:9px"><span style="flex:1" id="a2hst">Put the Tagger on your home screen: tap ⋮ in Chrome, then <b>Add to Home screen</b>.</span><button id="a2hsb" hidden style="min-height:38px;background:var(--vio);color:#fff">Add</button><button id="a2hsx" aria-label="Hide" style="min-height:38px;background:none;border:0">✕</button></div><div id="trialbar"></div>
   <div class="card">
     <div class="ref"><span id="ref">…</span><span id="state" class="tag">new</span></div>
     <div class="ayah" id="ayah" dir="rtl"></div>
@@ -307,6 +308,12 @@ async function boot(){
 $('dir').textContent=dir<0?'Tagging from the end':'Tagging from the start';$('dir').onclick=()=>{localStorage.setItem('tagDir',dir<0?'start':'end');history.replaceState(null,'',location.pathname+location.search);location.reload()};
 boot();
 }
+
+{const box=$('a2hs'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ if(!standalone&&!localStorage.getItem("a2hsHide")){box.style.display="flex";if(/iPhone|iPad/.test(navigator.userAgent))$('a2hst').innerHTML='Put the Tagger on your home screen: tap <b>Share</b>, then <b>Add to Home Screen</b>.'}else box.style.display='none';
+ let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('a2hsb').hidden=false});
+ $('a2hsb').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>{});ev=null;box.style.display='none'};
+ $('a2hsx').onclick=()=>{localStorage.setItem('a2hsHide','1');box.style.display='none'};}
 </script>
 </body>
 </html>
