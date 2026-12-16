@@ -1,0 +1,39 @@
+name: Harakat full vs 4-bit (tagged clips, speed, load)
+# 16 Dec: before the Cloud Run plan. Scores Marwan's tagged clips with the 4-bit model (the full one: tag_base.json),
+# then times both on 4 threads. Results to branch harakat-results. Start: push harakat-model/tag/q4-trigger.
+permissions:
+  contents: write
+on:
+  push:
+    branches: [claude/project-thread-6abf09]
+    paths: [harakat-model/tag/q4-trigger]
+jobs:
+  cmp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: harakat-tag, path: tagset }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Models
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q onnxruntime numpy
+          cd harakat-model && mkdir -p hk && R=https://raw.githubusercontent.com/brandyCO/ayah-studio/main/server/harakat
+          for f in harakat.py follow.py vocab.json thresholds.json; do curl -sfL -o hk/$f $R/$f; done
+          G=https://github.com/brandyCO/automater/releases/download/harakat-model-v1
+          curl -sfL -o quran_text.txt $G/quran_text.txt && curl -sfL -o base.onnx $G/model.onnx
+          curl -sfL -o q4.onnx https://huggingface.co/mostafanewir70/quran-recitation-ctc-onnx/resolve/f90650aac5d9dcff15230a19998c0027f45b33f1/onnx/model_q4.onnx
+          ls -la *.onnx; nproc
+      - name: Score 4-bit on the tagged clips
+        run: cd harakat-model && python tag/score.py q4.onnx ../tagset tag_q4.json
+      - name: Speed
+        run: cd harakat-model && python tag/speed.py base.onnx ../tagset speed_full.json && python tag/speed.py q4.onnx ../tagset speed_q4.json
+      - env: { TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir /tmp/r && cd /tmp/r && git init -q && git remote add o "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          git fetch -q o harakat-results && git checkout -q -b harakat-results FETCH_HEAD
+          cp $GITHUB_WORKSPACE/harakat-model/tag_q4.json $GITHUB_WORKSPACE/harakat-model/speed_*.json . && git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "full vs 4-bit $GITHUB_RUN_ID" && git push -q o harakat-results
