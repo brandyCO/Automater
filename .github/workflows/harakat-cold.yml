@@ -1,0 +1,18 @@
+name: Harakat server wake-up time
+# Measures how long our Cloud Run harakat server takes to answer from cold and when warm. Trigger: push
+# harakat-model/cold/trigger. Waits 20 min first so the server has gone to sleep.
+on:
+  push:
+    paths: [harakat-model/cold/trigger]
+  workflow_dispatch:
+jobs:
+  cold:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for the server to sleep
+        run: sleep 1200
+      - name: Measure
+        run: |
+          U=https://harakat-674921848576.europe-west1.run.app
+          for i in 1 2 3 4 5; do curl -s -o /dev/null -w "health $i: %{http_code} %{time_total}s\n" $U/health; sleep 2; done | tee -a $GITHUB_STEP_SUMMARY
+          curl -s -o /dev/null -w "check without sign-in: %{http_code} %{time_total}s\n" -X POST $U/check -d '{}' | tee -a $GITHUB_STEP_SUMMARY
