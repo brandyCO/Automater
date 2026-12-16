@@ -3,7 +3,7 @@
 import sys, json, subprocess
 import numpy as np
 sys.path.insert(0, '.')
-from acc import word_margin, H, V
+from acc import word_margin, H, V, groups, build, ll, tok
 from crowd_util import skel
 def wav(f):
     raw = subprocess.run(['ffmpeg', '-v', 'quiet', '-i', f, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout
@@ -27,6 +27,24 @@ def lined(lp, words):
         if st >= 0 and st % 2 == 1: FIRST.setdefault((st - 1) // 2, t)
     inside = sc[~np.isnan(sc)]
     return sp, wq, float(inside.mean()) if len(inside) else None
+
+CONF = {'ص': 'س', 'س': 'صث', 'ض': 'دظ', 'د': 'ض', 'ط': 'ت', 'ت': 'ط', 'ظ': 'زذض', 'ذ': 'زظ', 'ز': 'ذظ', 'ث': 'س', 'ح': 'هخ',
+        'ه': 'ح', 'خ': 'ح', 'ع': 'اأء', 'أ': 'ع', 'ء': 'ع', 'ق': 'ك', 'ك': 'ق', 'غ': 'خ'}
+def letter_margin(lp, sp, words, wi):
+    """best one-letter change (a letter left out, or said as a nearby letter) minus the expected word"""
+    if wi not in sp: return None, None
+    a, b = sp[wi]; seg = lp[max(0, a - 3): b + 4]; w = words[wi]
+    g = groups(w); n = len(g); last = wi == len(words) - 1; vs = set()
+    for i, (l, m) in enumerate(g):
+        if last and i >= n - 2: continue
+        if n > 1: vs.add(build(g[:i] + g[i + 1:]))
+        for c in CONF.get(l, ''):
+            if c in V: vs.add(build(g[:i] + [[c, m]] + g[i + 1:]))
+    vs.discard(w)
+    if not vs: return None, None
+    e = ll(seg, tok(w))
+    best, bv = max((ll(seg, tok(v)), v) for v in vs)
+    return best - e, bv
 FIRST = {}
 def starts(wi):
     # frame where each letter of word wi starts, plus where the next token starts (word end)
@@ -49,6 +67,6 @@ for i, L in labels.items():
         if wi in L['gone']: continue
         m, alt = word_margin(lp, sp, words, wi)
         items.append({'i': int(i), 'k': f"{r['s']}:{r['a']}", 'wi': wi, 'last': wi == len(words) - 1, 'hint': bool(r['sus']),
-                      'ml': [mk[2] for mk in L['marks'] if mk[0] == wi and len(mk) > 2], 'kind': ','.join(sorted(set(marked[wi]))) if wi in marked else 'ok', 'm': m, 'gr': H.greedy(lp[max(0, sp[wi][0] - 4): sp[wi][1] + 5]) if wi in sp else None, 'st': starts(wi), 'wq': wq.get(wi), 'cq': cq})
+                      'ml': [mk[2] for mk in L['marks'] if mk[0] == wi and len(mk) > 2], 'kind': ','.join(sorted(set(marked[wi]))) if wi in marked else 'ok', 'm': m, 'lm': letter_margin(lp, sp, words, wi)[0], 'gr': H.greedy(lp[max(0, sp[wi][0] - 4): sp[wi][1] + 5]) if wi in sp else None, 'st': starts(wi), 'wq': wq.get(wi), 'cq': cq})
 json.dump(items, open(out, 'w'), ensure_ascii=False)
 print('items', len(items))
