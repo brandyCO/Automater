@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recitation tagging</title>
+<meta name="claude:search" content="A phone-friendly page for tagging short Quran recitation clips from learners. Each clip plays with its ayah text; the listener marks it correct, marks the mistaken words and the kind of mistake, or says they can't tell. Words a checking model doubted are dotted as hints. Like a labelling or annotation tool for speech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1fb,#120e1f);--card:light-dark(#fff,#1d1730);--ink:light-dark(#1b1430,#efeaff);--mute:light-dark(#6c6488,#a59cc4);--vio:#5b3fbf;--ok:#1f9d55;--bad:#d64545;--amb:#e0a100;--line:light-dark(#e3ddf3,#2e2647)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--vio);color:#fff;padding:14px 16px 18px}
+header h1{margin:0;font-size:22px;font-weight:800;line-height:1.1}
+.bar{height:8px;background:#ffffff33;border-radius:8px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:#fff;width:0}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-top:6px;opacity:.9;flex-wrap:wrap}
+main{max-width:640px;margin:0 auto;padding:14px 14px 190px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.ref{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mute);font-size:14px}
+.tag{font-size:13px;padding:2px 9px;border-radius:99px;background:var(--line)}
+.tag.ok{background:var(--ok);color:#fff}.tag.bad{background:var(--bad);color:#fff}.tag.unsure{background:#888;color:#fff}
+.ayah{direction:rtl;font-family:'Amiri Quran',serif;font-size:31px;line-height:2.3;text-align:center;margin:10px 0 4px;word-spacing:.12em}
+.ayah span{cursor:pointer;border-radius:8px;padding:0 3px;border-bottom:3px solid transparent}
+.ayah span.hint{border-bottom:3px dotted var(--amb)}
+.ayah span.gone{color:var(--mute);opacity:.45;border-bottom:0;cursor:default}
+.ayah span.act{outline:3px solid var(--amb)!important}
+.ayah span.bad{background:var(--bad);color:#fff}
+.mark .ayah span{outline:1px dashed var(--line)}
+.why{min-height:22px;text-align:center;color:var(--mute);font-size:14px}
+.play{display:flex;gap:10px;justify-content:center;margin:12px 0 4px}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:48px;padding:0 16px;cursor:pointer;color:inherit;background:var(--line);border-bottom:4px solid #0002}
+button:active{transform:translateY(2px);border-bottom-width:2px}
+button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+#pp{background:var(--vio);color:#fff;min-width:120px}
+.types{display:none;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.mark .types{display:flex}
+.lets{display:none;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}.mark .lets.show{display:flex}
+.lets button{font-family:'Amiri Quran',serif;font-size:30px;min-width:52px;min-height:58px;padding:0 8px;line-height:1}.lets button.on{background:var(--amb);color:#000}.lets button.has{box-shadow:inset 0 -4px var(--bad)}
+#types:before{content:'What is wrong:';width:100%;text-align:center;color:var(--mute);font-size:14px}
+.types button{min-height:44px;font-size:15px}.types button.on{background:var(--bad);color:#fff}
+.help{color:var(--mute);font-size:14px;margin:14px 2px}
+.dock{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+.dock>div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dock .ok{background:var(--ok);color:#fff}.dock .bad{background:var(--bad);color:#fff}
+.dock .sub{display:flex;gap:8px;grid-column:1/-1}.dock .sub button{flex:1;min-height:44px;font-size:15px}
+.save{display:none}.mark .save{display:block;grid-column:1/-1;background:var(--bad);color:#fff}
+.mark .choose{display:none}
+#note{min-height:20px;text-align:center;font-size:14px;color:var(--mute);grid-column:1/-1}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}}
+.dirb{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:99px;padding:3px 10px;font:inherit;font-size:12px}#why{white-space:pre-line}.tg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;padding:4px 0;border-bottom:1px solid rgba(127,127,127,.15)}.tg span{width:100%;font-size:13px;color:var(--mute);font-weight:700}.tg button{flex:1 1 0;min-width:30%}dialog{border:0;border-radius:18px;background:var(--card);color:var(--ink);max-width:640px;width:calc(100% - 24px);max-height:86vh;padding:18px}dialog::backdrop{background:#0008}dialog h2{margin:.2em 0 .4em}dialog h3{margin:1em 0 .2em;font-size:16px}dialog p,dialog li{line-height:1.45;font-size:15px}dialog .ar{font-family:'Amiri Quran',serif;font-size:19px}#trialbar{display:none;background:var(--amb);color:#000;font-weight:700;border-radius:12px;padding:8px 12px;margin:0 0 10px}</style>
+</head>
+<body>
+<header>
+  <h1>Recitation tagging</h1>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="meta"><span id="count">Loading clips…</span><button id="dir" class="dirb"></button><span id="save">Saving to the shared list</span><button id="rulesb" class="dirb">Rules</button><button id="teamb" class="dirb" style="display:none">Taggers</button></div>
+</header>
+<main id="m"><div id="trialbar"></div>
+  <div class="card">
+    <div class="ref"><span id="ref">…</span><span id="state" class="tag">new</span></div>
+    <div class="ayah" id="ayah" dir="rtl"></div>
+    <div class="why" id="why"></div>
+    <div class="play"><button id="pp">▶ Play</button><button id="slow">1×</button><button id="back5">↺ Again</button><button id="pro">▶ Husary</button></div>
+    <div class="lets" id="lets" dir="rtl"></div>
+    <div class="types" id="types"></div>
+  </div>
+  <p class="help">Judge the person reciting, like a teacher. <b>Recited right</b> if every word was said right. <b>Has a mistake</b>: tap a wrong word, pick what is wrong (tap the exact letter too if you like), tap the next wrong word and pick its kind, then Save. Tap another word to mark it too; marks stay when you switch. ✕ Unmark word removes one. Press Done only after marking every mistake in the clip. <b>Can't tell</b> for noise, cut-off or the wrong ayah. Grey words are not in this clip (the recording starts late or stops early): ignore them. ▶ Husary plays the ayah by a pro reciter to compare. Dotted words are ones a model doubted: they are only hints, often wrong. Keys: 1 correct, 2 mistake, 3 can't tell, space play, ← back.</p>
+  <p class="help">Clips: Tarteel's public tlog recordings (CC BY 4.0, © Tarteel).</p>
+</main>
+<div class="dock" id="dock"><div>
+  <button class="ok choose" id="bOk">✓ Recited right</button>
+  <button class="bad choose" id="bBad">✗ Has a mistake</button>
+  <button class="choose" id="bUns">? Can't tell</button>
+  <button class="save" id="bSave">Done: save this clip</button>
+  <div class="sub"><button id="bPrev">← Back</button><button id="bNext">Skip →</button></div>
+  <div id="note"></div>
+</div></div>
+<dialog id="rules"><h2>How to judge a clip</h2>
+<p>Riwayah: Hafs. Judge only what you hear clearly. Cut, noisy, or not sure? Press <b>Can't tell</b>. Never mark words cut off at the start or end of the clip. Stopping at the end of the ayah (dropping the last vowel) is never a mistake.</p>
+<h3>Haraka</h3><p><b>Wrong vowel</b>: a fatha, damma or kasra said as another. <b>Dropped</b>: a vowel said as sukun.</p>
+<h3>Sukun</h3><p><b>Not kept</b>: a letter with sukun said with a vowel.</p>
+<h3>Tanween</h3><p><b>Missing</b>: the ending "n" sound left out while continuing. <b>Added</b>: an "n" said where there is no tanween.</p>
+<h3>Shadda</h3><p><b>Missing</b>: the doubled letter said once, without pressing it. <b>Added</b>: a single letter pressed as if doubled.</p>
+<h3>Madd</h3><p>Natural madd (alif, waw, ya after their vowel) = 2 counts. Hamza after it in the same word (muttasil) = 4 to 5. Hamza at the start of the next word (munfasil) = 4 to 5. Sukun or shadda after it (lazim) = 6. Before a stop at the ayah end, 2, 4 or 6 are all fine. <b>Too short</b>: shorter than this. <b>Too long</b>: a natural madd clearly over 2, or a short vowel stretched into a madd.</p>
+<h3>Ghunnah</h3><p>Noon or meem with shadda (<span class="ar">نّ مّ</span>) = a nasal hold of 2 counts. <b>Missing / too short</b> or <b>added / too long</b>.</p>
+<h3>Ikhfa</h3><p>Noon sakinah or tanween before <span class="ar">ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك</span>, and meem sakinah before <span class="ar">ب</span>: hidden, with ghunnah. <b>Said clearly</b> = mistake. <b>Hidden</b> where it should be clear = mistake.</p>
+<h3>Idgham</h3><p>Noon sakinah or tanween before <span class="ar">ي ن م و</span> (with ghunnah) or <span class="ar">ل ر</span> (without), and meem sakinah before meem: merged into the next letter. <b>Not merged</b> = mistake. <b>Merged</b> where it should not be = mistake.</p>
+<h3>Iqlab</h3><p>Noon sakinah or tanween before <span class="ar">ب</span>: turned into a hidden meem with ghunnah. <b>Not turned</b> = mistake.</p>
+<h3>Izhar</h3><p>Noon sakinah or tanween before <span class="ar">ء ه ع ح غ خ</span>: said clearly, no ghunnah. <b>Merged or hidden</b> = mistake.</p>
+<h3>Qalqalah</h3><p><span class="ar">ق ط ب ج د</span> with sukun, or when stopping on them: a small bounce. <b>Missing</b>: no bounce. <b>Added</b>: a bounce on another letter.</p>
+<h3>Heavy / light letter</h3><p>Always heavy: <span class="ar">خ ص ض غ ط ق ظ</span>. Raa heavy with fatha or damma, light with kasra. Laam of Allah heavy after fatha or damma, light after kasra. All other letters light. <b>Too light / too heavy</b>.</p>
+<h3>Letter</h3><p><b>Wrong letter</b>: said as another letter (e.g. <span class="ar">ص</span> as <span class="ar">س</span>, <span class="ar">ح</span> as <span class="ar">ه</span>). <b>Missing</b> or <b>added</b> letter.</p>
+<h3>Word</h3><p><b>Skipped</b>: a word left out. <b>Added</b>: a word not in the ayah (going back to repeat words for breath is <i>not</i> a mistake). <b>Stopped wrong</b>: a stop that clearly breaks the meaning.</p>
+<p><button id="rulesx" style="width:100%">Got it</button></p></dialog>
+<dialog id="login"><h2>Recitation tagging</h2><p>Enter the invite code you were given.</p><p><input id="code" autocomplete="off" autocapitalize="characters" style="width:100%;font:inherit;font-size:20px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></p><p id="loginmsg" style="color:var(--bad)"></p><p><button id="loginb" style="width:100%" class="ok">Start</button></p></dialog>
+<dialog id="team"><h2>Taggers</h2><p><input id="invname" placeholder="New tagger's name" style="width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></p><p><button id="invb" style="width:100%">Make an invite code</button></p><p id="invout" style="font-size:20px;font-weight:800"></p><div id="teaml"></div><p><button id="teamx" style="width:100%">Close</button></p></dialog>
+<dialog id="trialdlg"><h2 id="tdh"></h2><p id="tdp"></p><p><button id="tdx" style="width:100%">OK</button></p></dialog>
+<audio id="au" preload="auto"></audio><audio id="ra"></audio>
+<script>
+{
+const $=id=>document.getElementById(id);
+const GROUPS=[['Haraka',[['haraka','Wrong vowel'],['haraka-','Dropped (said with sukun)']]],['Sukun',[['sukun-','Not kept (vowel added)']]],['Tanween',[['tanween-','Missing'],['tanween+','Added']]],['Shadda',[['shadda-','Missing'],['shadda+','Added']]],['Madd',[['madd-','Too short / missing'],['madd+','Too long / added']]],['Ghunnah',[['ghunnah-','Missing / too short'],['ghunnah+','Added / too long']]],['Ikhfa',[['ikhfa-','Said clearly (not hidden)'],['ikhfa+','Hidden where it should be clear']]],['Idgham',[['idgham-','Not merged'],['idgham+','Merged where it should not be']]],['Iqlab',[['iqlab-','Not turned into meem']]],['Izhar',[['izhar-','Not clear (merged or hidden)']]],['Qalqalah',[['qalqalah-','Missing'],['qalqalah+','Added']]],['Heavy / light letter',[['tafkhim-','Too light (should be heavy)'],['tafkhim+','Too heavy (should be light)']]],['Letter',[['letter','Wrong letter'],['letter-','Missing'],['letter+','Added']]],['Word',[['skip','Skipped'],['extra','Added (not in the ayah)'],['stop','Stopped wrong']]],['',[['other','Other']]]];
+const TYPES=GROUPS.flatMap(([g,ks])=>ks.map(([k,n])=>[k,g?g+' '+n.toLowerCase():n])).concat([['sukun','Sukun'],['tanween','Tanween'],['ghunnah','Ghunnah'],['qalqalah','Qalqalah']]);
+const SB='https://jposubjybzstfmnngews.supabase.co',KEY='sb_publishable_Su6KSbkC7LHqqLwoKbrj6w_aevj2aY9';
+async function rpc(f,a){const r=await fetch(SB+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(a)});const t=await r.text();const j=t?JSON.parse(t):null;if(!r.ok)throw new Error((j&&j.message)||('Error '+r.status));return j}
+let owner=false,code=localStorage.getItem('tagCode')||'',uid='',gold={},trial=null,tagger=null,myName='';
+let dir=localStorage.getItem('tagDir')==='end'?-1:1,list=[],labels={},pos=0,mark=false,picked=new Map(),act=-1,db=null,rate=1;
+const au=$('au');
+$('types').innerHTML=GROUPS.map(([g,ks])=>`<div class="tg">${g?`<span>${g}</span>`:''}${ks.map(([k,n])=>`<button data-t="${k}">${n}</button>`).join('')}</div>`).join('');
+function local(){try{return JSON.parse(localStorage.getItem('tagLabels_'+code)||'{}')}catch(e){return {}}}
+function keepLocal(){try{localStorage.setItem('tagLabels_'+code,JSON.stringify(labels))}catch(e){}}
+function done(){return list.filter(r=>labels['c'+r.i]).length}
+function progress(){paintTrial();const d=done();$('count').textContent=`${d.toLocaleString()} of ${list.length.toLocaleString()} tagged`;$('fill').style.width=(list.length?100*d/list.length:0)+'%'}
+const packs={};
+function pack(k){return packs[k]||(packs[k]=fetch('packs/p'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete packs[k];throw e}))}
+async function clipUrl(i){const p=await pack(Math.floor(i/100));return 'data:audio/mpeg;base64,'+p[i]}
+function show(){
+  const r=list[pos];if(!r)return;
+  mark=false;picked=new Map();act=-1;document.body.classList.remove('mark');
+  const L=labels['c'+r.i];
+  $('ref').textContent=`Clip ${pos+1} · Surah ${r.s}, ayah ${r.a}`;
+  const st=$('state');st.className='tag'+(L?' '+L.v:'');st.textContent=L?({ok:'correct',bad:'mistake',unsure:"can't tell"})[L.v]:'new';
+  const gone=new Set(r.miss||[]);const hint=new Map(r.sus.filter(e=>!gone.has(e.w)).map(e=>[e.w,e]));
+  const ay=$('ayah');ay.textContent='';
+  r.words.forEach((w,i)=>{const s=document.createElement('span');s.textContent=w;s.dataset.i=i;if(gone.has(i))s.className='gone';else if(hint.has(i))s.className='hint';if(L&&L.v==='bad'&&(L.words||[]).includes(i))s.classList.add('bad');ay.append(s,' ')});
+  $('why').textContent='';$('note').textContent='Loading audio…';$('ra').pause();au.pause();au.removeAttribute('src');au.load();
+  clipUrl(r.i).then(u=>{if(list[pos]!==r)return;$('note').textContent='';au.src=u;au.playbackRate=rate;au.play().catch(()=>{})}).catch(()=>{$('note').textContent='Could not load this clip'});
+  clipUrl((list[pos+dir]||r).i).catch(()=>{});
+  location.hash='c'+r.i;
+}
+function setPP(){$('pp').textContent=au.paused?'▶ Play':'❚❚ Pause'}
+au.onplay=au.onpause=au.onended=setPP;
+let refs=null;const ra=$('ra');
+$('pro').onclick=async()=>{const r=list[pos];if(!ra.paused){ra.pause();return}au.pause();try{refs=refs||await (await fetch('refs.json')).json();const b=refs[r.s+':'+r.a];if(!b){$('why').textContent='No pro recording for this ayah';return}ra.src='data:audio/mpeg;base64,'+b;ra.play().catch(()=>{})}catch(e){$('why').textContent='Could not load the pro recording'}};
+ra.onplay=()=>$('pro').textContent='❚❚ Husary';ra.onpause=ra.onended=()=>$('pro').textContent='▶ Husary';
+$('pp').onclick=()=>{ra.pause();au.paused?au.play().catch(()=>{}):au.pause()};
+$('back5').onclick=()=>{au.currentTime=0;au.play().catch(()=>{})};
+$('slow').onclick=()=>{rate=rate===1?0.75:1;au.playbackRate=rate;$('slow').textContent=rate===1?'1×':'0.75×'};
+$('ayah').onclick=e=>{
+  const s=e.target.closest('span');if(!s)return;if(s.classList.contains('gone')){$('why').textContent='Not in this clip';return}const i=+s.dataset.i,r=list[pos];
+  if(!mark){const h=r.sus.find(x=>x.w===i);$('why').textContent=h&&h.alt?`A model thought it might be: ${h.alt}`:'Tap ✗ Mistake to mark words';return}
+  if(!picked.has(i))picked.set(i,new Map([[-1,new Set()]]));act=i;{const m=picked.get(i);const f=[...m].find(([l,t])=>t.size);al=f?f[0]:-1}
+  paintMarks();
+};
+let al=-1;
+const NAME=Object.fromEntries(TYPES);
+const MARKS='ً-ْٰٕٓٔ';
+const groups=w=>w.match(new RegExp('[^'+MARKS+']['+MARKS+']*','gu'))||[w];
+function cur(){const m=picked.get(act);if(!m.has(al))m.set(al,new Set());return m.get(al)}
+$('types').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(act<0){$('note').textContent='Tap the word first';return}const k=cur(),t=b.dataset.t;k.has(t)?k.delete(t):k.add(t);paintMarks()};
+$('lets').onclick=e=>{const b=e.target.closest('button');if(!b||act<0)return;if(b.dataset.l==='x'){picked.delete(act);act=-1;paintMarks();return}const j=+b.dataset.l;al=al===j?-1:j;paintMarks()};
+const esc=x=>x.replace(/[<>&"]/g,'');
+function desc(w,m){const r=list[pos];const g=groups(r.words[w]);return [...m].filter(([l,t])=>t.size).map(([l,t])=>(l<0?r.words[w]:r.words[w]+' › '+g[l])+': '+[...t].map(x=>NAME[x]).join(', '))}
+function paintMarks(){const r=list[pos];$('ayah').querySelectorAll('span').forEach(s=>{const i=+s.dataset.i;s.classList.toggle('bad',picked.has(i));s.classList.toggle('act',i===act)});
+  const lets=$('lets');lets.classList.toggle('show',act>=0);
+  const m=act>=0?picked.get(act):null,k=m&&m.get(al)||new Set();
+  [...$('types').children].forEach(b=>b.classList.toggle('on',k.has(b.dataset.t)));
+  if(m){lets.innerHTML=`<button data-l="-1" class="${al<0?'on':''}${m.get(-1)&&m.get(-1).size?' has':''}" style="font-family:Figtree;font-size:15px">Whole word</button><button data-l="x" style="font-family:Figtree;font-size:15px">✕ Unmark word</button>`+groups(r.words[act]).map((g,j)=>`<button data-l="${j}" class="${al===j?'on':''}${m.get(j)&&m.get(j).size?' has':''}">${esc(g)}</button>`).join('')}
+  $('why').textContent=[...picked].sort((a,b)=>a[0]-b[0]).flatMap(([w,mm])=>desc(w,mm).length?desc(w,mm):[r.words[w]+': ?']).join('\n');
+  $('note').textContent=act>=0?(al<0?'Tap the letter with the mistake (or keep Whole word), then what is wrong. Another letter? Tap it and pick again.':'Pick what is wrong with this letter.'):'Tap each wrong word. When every mistake is marked, press Done.'}
+function startMark(){mark=true;picked=new Map();act=-1;al=-1;document.body.classList.add('mark');paintMarks()}
+async function save(v){
+  const r=list[pos];const L={v,at:Date.now(),s:r.s,a:r.a,src:r.src,hint:r.sus.map(e=>e.w)};
+  if(v==='bad'){if(!picked.size){$('note').textContent='Tap at least one word first';return}L.gone=[...(r.miss||[])];const m=[...picked].sort((a,b)=>a[0]-b[0]);L.words=m.map(x=>x[0]);L.marks=m.flatMap(([w,mm])=>{const g=groups(r.words[w]);const out=[...mm].filter(([l,t])=>t.size).map(([l,t])=>({w,l:l<0?null:l,lt:l<0?null:g[l],t:[...t]}));return out.length?out:[{w,l:null,lt:null,t:[]}]});L.types=[...new Set(L.marks.flatMap(x=>x.t))]}
+  labels['c'+r.i]=L;keepLocal();progress();
+  rpc('tag_save',{p_code:code,p_clip:r.i,p_label:L}).then(()=>{$('save').textContent='Saved · '+myName}).catch(e=>{$('save').textContent='Not saved: '+e.message})
+  if(trial&&!tagger){if(trialLeft().length===0){setTimeout(finishTrial,800);return}pos=list.findIndex(x=>x.i===trialLeft()[0]);show();return}
+  next(true);
+}
+function taken(r){return labels['c'+r.i]||(!owner&&gold['c'+r.i])}
+function next(untagged){if(trial&&!tagger&&untagged){const t=trialLeft();if(t.length){pos=list.findIndex(x=>x.i===t[0]);show()}return}let p=pos+dir;if(untagged)while(p>=0&&p<list.length&&taken(list[p]))p+=dir;if(p<0||p>=list.length){$('note').textContent='All clips tagged. Jazakallahu khayran!';return}pos=p;show()}
+$('bOk').onclick=()=>save('ok');$('bBad').onclick=startMark;$('bUns').onclick=()=>save('unsure');$('bSave').onclick=()=>save('bad');
+$('bNext').onclick=()=>next(false);$('bPrev').onclick=()=>{if(pos>0){pos--;show()}};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+  if(e.key==='1'&&!mark)save('ok');else if(e.key==='2')mark?save('bad'):startMark();else if(e.key==='3'&&!mark)save('unsure');
+  else if(e.key===' '){e.preventDefault();$('pp').click()}else if(e.key==='ArrowLeft')$('bPrev').click();else if(e.key==='ArrowRight')$('bNext').click();else if(e.key==='Escape'&&mark)show()});
+function trialLeft(){return (trial||[]).filter(i=>!labels['c'+i])}
+function paintTrial(){const b=$('trialbar');if(trial&&!tagger){b.style.display='block';b.textContent=`Check round: clip ${Math.min(30,30-trialLeft().length+1)} of 30. These clips were already judged; your answers are compared, then you tag new clips.`}else b.style.display='none'}
+function agree(a,g){if(!a||!g||a.v==='unsure')return false;if(a.v!==g.v)return false;if(a.v==='ok')return true;const x=new Set(a.words||[]),y=new Set(g.words||[]);let n=0;x.forEach(w=>{if(y.has(w))n++});return n/(new Set([...x,...y]).size||1)>=0.5}
+async function finishTrial(){let c=null;try{c=await rpc('tag_check',{p_code:code})}catch(e){}
+  if(!c||c.left){$('note').textContent='Saving… try Done again in a moment';return}
+  const k=c.agree,n=c.n,pass=c.pass;tagger=c;
+  $('tdh').textContent=pass?'You passed the check':'Not yet';
+  $('tdp').textContent=pass?`You agreed with the main tagger on ${k} of ${n} clips. Your tags now count. Jazakallahu khayran!`:`You agreed with the main tagger on ${k} of ${n} clips (75% is needed). Please read the rules again; you can keep tagging, but your tags are kept apart for now.`;
+  $('trialdlg').showModal();paintTrial();pos=dir<0?list.length:-1;next(true)}
+$('teamx').onclick=()=>$('team').close();
+$('teamb').onclick=async()=>{const box=$('teaml');box.textContent='Loading…';$('team').showModal();
+  try{const [ppl,all]=await Promise.all([rpc('tag_people',{p_code:code}),rpc('tag_all',{p_code:code})]);const mine={};all.filter(x=>x.admin).forEach(x=>mine[x.clip]=x.label);box.textContent='';
+  ppl.filter(p=>!p.admin).forEach(p=>{const t=all.filter(x=>x.code===p.code);const c=k=>t.filter(x=>x.label.v===k).length;const both=t.filter(x=>mine[x.clip]&&mine[x.clip].v!=='unsure'&&x.label.v!=='unsure');const ag=both.filter(x=>agree(x.label,mine[x.clip])).length;const tr=(p.trial||[]),trd=tr.filter(i=>t.some(x=>x.clip===i)),tra=trd.filter(i=>agree(t.find(x=>x.clip===i).label,mine[i])).length;
+    const d=document.createElement('p');d.textContent=`${p.name} (code ${p.code}): ${t.length} clips (${c('ok')} correct, ${c('bad')} with a mistake, ${c('unsure')} can't tell). Check round: ${tr.length?(trd.length<tr.length?`${trd.length} of ${tr.length} done`:`${tra} of ${tr.length} agreed, ${tra/tr.length>=0.75?'passed':'not passed'}`):'not started'}. Agrees with you on ${ag} of ${both.length} shared clips.`;box.append(d)});
+  if(!box.textContent)box.textContent='No other taggers yet.'}catch(e){box.textContent=e.message}};
+$('invb').onclick=async()=>{const n=$('invname').value.trim();if(!n)return;try{const c=await rpc('tag_invite',{p_code:code,p_name:n});$('invout').textContent=`${n}: ${c}`;$('invname').value=''}catch(e){$('invout').textContent=e.message}};
+$('tdx').onclick=()=>$('trialdlg').close();$('rulesx').onclick=()=>$('rules').close();
+$('rulesb').onclick=()=>$('rules').showModal();
+async function login(){$('loginmsg').textContent='';const c=$('code').value.trim().toUpperCase();if(!c)return;try{await start(c)}catch(e){$('loginmsg').textContent=e.message}}
+$('loginb').onclick=login;$('code').onkeydown=e=>{if(e.key==='Enter')login()};
+async function start(c){const h=await rpc('tag_hello',{p_code:c});code=c;localStorage.setItem('tagCode',c);owner=!!h.admin;myName=h.name;$('login').close();
+  $('save').textContent=myName;if(owner)$('teamb').style.display='';
+  labels=local();progress();
+  try{const mine=await rpc('tag_mine',{p_code:code});mine.forEach(x=>labels['c'+x.clip]=x.label);keepLocal()}catch(e){}
+  if(!owner){try{(await rpc('tag_done',{p_code:code})).forEach(i=>gold['c'+i]=1)}catch(e){}
+    try{const t=await rpc('tag_trial',{p_code:code});trial=t&&t.length?t:null}catch(e){}
+    if(trial){const c2=await rpc('tag_check',{p_code:code}).catch(()=>null);if(c2&&!c2.left)tagger=c2}
+    if(trial&&!tagger&&!localStorage.getItem('tagWelcome_'+code)){localStorage.setItem('tagWelcome_'+code,1);$('tdh').textContent='Welcome, '+myName;$('tdp').textContent='First, a check round of 30 clips that were already judged. Read the rules (the Rules button at the top), then judge each clip as usual. Afterwards you tag new clips.';$('trialdlg').showModal()}}
+  progress();const hh=location.hash.match(/^#c(\d+)$/);
+  if(trial&&!tagger){pos=-1;next(true);return}
+  if(hh){const k=list.findIndex(r=>r.i===+hh[1]);if(k>=0){pos=k;show();return}}
+  pos=dir<0?list.length:-1;next(true)}
+async function boot(){
+  try{const res=await fetch('list.json');list=await res.json()}catch(e){$('count').textContent='Could not load the clips';return}
+  if(code){try{await start(code);return}catch(e){}}
+  $('login').showModal();
+}
+$('dir').textContent=dir<0?'Tagging from the end':'Tagging from the start';$('dir').onclick=()=>{localStorage.setItem('tagDir',dir<0?'start':'end');history.replaceState(null,'',location.pathname+location.search);location.reload()};
+boot();
+}
+</script>
+</body>
+</html>
