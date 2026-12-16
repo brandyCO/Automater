@@ -49,6 +49,6 @@ for i, L in labels.items():
         if wi in L['gone']: continue
         m, alt = word_margin(lp, sp, words, wi)
         items.append({'i': int(i), 'k': f"{r['s']}:{r['a']}", 'wi': wi, 'last': wi == len(words) - 1, 'hint': bool(r['sus']),
-                      'ml': [mk[2] for mk in L['marks'] if mk[0] == wi and len(mk) > 2], 'kind': ','.join(sorted(set(marked[wi]))) if wi in marked else 'ok', 'm': m, 'st': starts(wi), 'wq': wq.get(wi), 'cq': cq})
+                      'ml': [mk[2] for mk in L['marks'] if mk[0] == wi and len(mk) > 2], 'kind': ','.join(sorted(set(marked[wi]))) if wi in marked else 'ok', 'm': m, 'gr': H.greedy(lp[max(0, sp[wi][0] - 4): sp[wi][1] + 5]) if wi in sp else None, 'st': starts(wi), 'wq': wq.get(wi), 'cq': cq})
 json.dump(items, open(out, 'w'), ensure_ascii=False)
 print('items', len(items))
