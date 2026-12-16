@@ -96,7 +96,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
     <div class="lets" id="lets" dir="rtl"></div>
     <div class="types" id="types"></div>
   </div>
-  <p class="help">Judge the person reciting, like a teacher. <b>Recited right</b> if every word was said right. <b>Has a mistake</b>: tap a wrong word, pick what is wrong (tap the exact letter too if you like), tap the next wrong word and pick its kind, then Save. Tap another word to mark it too; marks stay when you switch. ✕ Unmark word removes one. Press Done only after marking every mistake in the clip. <b>Can't tell</b> for noise, cut-off or the wrong ayah. Grey words are not in this clip (the recording starts late or stops early): ignore them. ▶ Husary plays the ayah by a pro reciter to compare. Dotted words are ones a model doubted: they are only hints, often wrong. Keys: 1 correct, 2 mistake, 3 can't tell, space play, ← back.</p>
+  <p class="help">Judge the person reciting, like a teacher. <b>Recited right</b> if every word was said right. <b>Has a mistake</b>: tap a wrong word, pick what is wrong (tap the exact letter too if you like), tap the next wrong word and pick its kind, then Save. Tap another word to mark it too; marks stay when you switch. ✕ Unmark word removes one. Press Done only after marking every mistake in the clip. <b>Can't tell</b> for noise, cut-off or the wrong ayah. Grey words are not in this clip (the recording starts late or stops early): ignore them. ▶ Husary plays the ayah by a pro reciter to compare. Keys: 1 correct, 2 mistake, 3 can't tell, space play, ← back.</p>
   <p class="help">Clips: Tarteel's public tlog recordings (CC BY 4.0, © Tarteel).</p>
 </main>
 <div class="dock" id="dock"><div>
@@ -169,8 +169,8 @@ function show(){
   const st=$('state');st.className='tag'+(L?' '+L.v:'');st.textContent=L?({ok:'correct',bad:'mistake',unsure:"can't tell"})[L.v]:'new';
   const gone=new Set(r.miss||[]);const hint=new Map(r.sus.filter(e=>!gone.has(e.w)).map(e=>[e.w,e]));
   const ay=$('ayah');ay.textContent='';
-  r.words.forEach((w,i)=>{const s=document.createElement('span');s.textContent=w;s.dataset.i=i;if(gone.has(i))s.className='gone';else if(hint.has(i))s.className='hint';if(L&&L.v==='bad'&&(L.words||[]).includes(i))s.classList.add('bad');ay.append(s,' ')});
-  $('why').textContent=appHint(r);$('note').textContent='Loading audio…';$('ra').pause();au.pause();au.removeAttribute('src');au.load();
+  r.words.forEach((w,i)=>{const s=document.createElement('span');s.textContent=w;s.dataset.i=i;if(gone.has(i))s.className='gone';else if(owner&&hint.has(i))s.className='hint';if(L&&L.v==='bad'&&(L.words||[]).includes(i))s.classList.add('bad');ay.append(s,' ')});
+  $('why').textContent=owner?appHint(r):''; // taggers judge by ear: the model's doubts and the app's flags only for the owner$('note').textContent='Loading audio…';$('ra').pause();au.pause();au.removeAttribute('src');au.load();
   clipUrl(r.i).then(u=>{if(list[pos]!==r)return;$('note').textContent='';au.src=u;au.playbackRate=rate;au.play().catch(()=>{})}).catch(()=>{$('note').textContent='Could not load this clip'});
   {const q=list[pos+dir];if(q&&!isApp(q.i))clipUrl(q.i).then(u=>{if(u.startsWith('http'))new Audio().src=u}).catch(()=>{})}
   location.hash='c'+r.i;
