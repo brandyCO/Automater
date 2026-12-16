@@ -79,6 +79,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .pv-sec{font-size:13px;color:var(--mute);font-weight:800;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}
 .kd{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px}.kd .mb{grid-column:1/-1;margin:0 0 4px}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}}
+.dock .choose.sel{outline:3px solid var(--ink);outline-offset:2px;opacity:1}.dock .choose.sel:after{content:' ✓'}.dock.has .choose:not(.sel){opacity:.5}
 </style>
 </head>
 <body>
@@ -166,11 +167,12 @@ function show(){
   mark=false;picked=new Map();act=-1;document.body.classList.remove('mark');
   const L=labels['c'+r.i];
   $('ref').textContent=`${r.app?'App clip':'Clip '+(pos+1).toLocaleString()} · Surah ${r.s}, ayah ${r.a}`;
+  [['bOk','ok'],['bBad','bad'],['bUns','unsure']].forEach(([id,v])=>$(id).classList.toggle('sel',!!L&&L.v===v));$('dock').classList.toggle('has',!!L);
   const st=$('state');st.className='tag'+(L?' '+L.v:'');st.textContent=L?({ok:'correct',bad:'mistake',unsure:"can't tell"})[L.v]:'new';
   const gone=new Set(r.miss||[]);const hint=new Map(r.sus.filter(e=>!gone.has(e.w)).map(e=>[e.w,e]));
   const ay=$('ayah');ay.textContent='';
   r.words.forEach((w,i)=>{const s=document.createElement('span');s.textContent=w;s.dataset.i=i;if(gone.has(i))s.className='gone';else if(owner&&hint.has(i))s.className='hint';if(L&&L.v==='bad'&&(L.words||[]).includes(i))s.classList.add('bad');ay.append(s,' ')});
-  $('why').textContent=owner?appHint(r):''; // taggers judge by ear: the model's doubts and the app's flags only for the owner$('note').textContent='Loading audio…';$('ra').pause();au.pause();au.removeAttribute('src');au.load();
+  $('why').textContent=owner?appHint(r):''; /* taggers judge by ear: the model's doubts and the app's flags only for the owner */$('note').textContent='Loading audio…';$('ra').pause();au.pause();au.removeAttribute('src');au.load();
   clipUrl(r.i).then(u=>{if(list[pos]!==r)return;$('note').textContent='';au.src=u;au.playbackRate=rate;au.play().catch(()=>{})}).catch(()=>{$('note').textContent='Could not load this clip'});
   {const q=list[pos+dir];if(q&&!isApp(q.i))clipUrl(q.i).then(u=>{if(u.startsWith('http'))new Audio().src=u}).catch(()=>{})}
   location.hash='c'+r.i;
@@ -205,7 +207,7 @@ function paintMarks(){const r=list[pos];$('ayah').querySelectorAll('span').forEa
   if(m){lets.innerHTML=`<button data-l="-1" class="${al<0?'on':''}${m.get(-1)&&m.get(-1).size?' has':''}" style="font-family:Figtree;font-size:15px">Whole word</button><button data-l="x" style="font-family:Figtree;font-size:15px">✕ Unmark word</button>`+groups(r.words[act]).map((g,j)=>`<button data-l="${j}" class="${al===j?'on':''}${m.get(j)&&m.get(j).size?' has':''}">${esc(g)}</button>`).join('')}
   $('why').textContent=[...picked].sort((a,b)=>a[0]-b[0]).flatMap(([w,mm])=>desc(w,mm).length?desc(w,mm):[r.words[w]+': ?']).join('\n');
   $('note').textContent=act>=0?(al<0?'Tap the letter with the mistake (or keep Whole word), then what is wrong. Another letter? Tap it and pick again.':'Pick what is wrong with this letter.'):'Tap each wrong word. When every mistake is marked, press Done.'}
-function startMark(){mark=true;picked=new Map();act=-1;al=-1;document.body.classList.add('mark');paintMarks()}
+function startMark(){mark=true;picked=new Map();act=-1;al=-1;{const L=labels['c'+list[pos].i];if(L&&L.v==='bad')(L.marks||(L.words||[]).map(w=>({w,l:null,t:[]}))).forEach(m=>{if(!picked.has(m.w))picked.set(m.w,new Map());const mm=picked.get(m.w),l=m.l==null?-1:m.l;if(!mm.has(l))mm.set(l,new Set());(m.t||[]).forEach(t=>mm.get(l).add(t))})}document.body.classList.add('mark');paintMarks()}
 async function save(v){
   const r=list[pos];const L={v,at:Date.now(),s:r.s,a:r.a,src:r.src,hint:r.sus.map(e=>e.w)};if(r.app)L.app={verdict:r.verdict||null,why:r.why||null};
   if(v==='bad'){if(!picked.size){$('note').textContent='Tap at least one word first';return}L.gone=[...(r.miss||[])];const m=[...picked].sort((a,b)=>a[0]-b[0]);L.words=m.map(x=>x[0]);L.marks=m.flatMap(([w,mm])=>{const g=groups(r.words[w]);const out=[...mm].filter(([l,t])=>t.size).map(([l,t])=>({w,l:l<0?null:l,lt:l<0?null:g[l],t:[...t]}));return out.length?out:[{w,l:null,lt:null,t:[]}]});L.types=[...new Set(L.marks.flatMap(x=>x.t))]}
