@@ -1,0 +1,80 @@
+name: Harakat tagging set, 25,000 clips
+# 16 Dec (Marwan: "load the 25000"): 60 tlog shards never used in training, testing or the first set (CC BY 4.0,
+# (c) Tarteel), 20 parts in parallel, each clip checked by base + run 3; merged so doubted clips come first, spread
+# across surahs. Pushes clips/{i}.mp3 + list/ to branch tagger-audio (served by raw.githack to the tagging page).
+# Start: push a change to harakat-model/tag/trigger25.
+permissions:
+  contents: write
+  actions: read
+on:
+  push:
+    branches: [claude/project-thread-6abf09]
+    paths: [harakat-model/tag/trigger25]
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      SHARDS: "4 10 17 23 30 36 43 50 57 63 69 76 82 89 95 103 109 116 122 129 135 142 148 155 161 167 174 180 187 193 200 206 213 219 226 232 239 245 251 258 264 271 277 284 290 297 303 310 316 323 329 335 342 348 355 361 368 374 381 387"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/download-artifact@v4
+        with: { name: harakat-run3-model, path: /tmp/run3, run-id: 49575151670, github-token: '${{ github.token }}' }
+      - name: Models and data
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "transformers<5" onnx onnxruntime numpy pyarrow
+          cd harakat-model && mkdir -p hk && R=https://raw.githubusercontent.com/brandyCO/ayah-studio/main/server/harakat
+          for f in harakat.py follow.py vocab.json thresholds.json; do curl -sfL -o hk/$f $R/$f; done
+          G=https://github.com/brandyCO/automater/releases/download/harakat-model-v1
+          curl -sfL -o quran_text.txt $G/quran_text.txt && curl -sfL -o base.onnx $G/model.onnx
+          python - <<'PY'
+          import torch, glob, os
+          from transformers import Wav2Vec2ForCTC
+          d = os.path.dirname(sorted((p for p in glob.glob('/tmp/run3/**/config.json', recursive=True) if 'ft_last' not in p), key=len)[0])
+          m = Wav2Vec2ForCTC.from_pretrained(d).eval()
+          torch.onnx.export(m, (torch.randn(1, 64000),), 'new.onnx', input_names=['input_values'], output_names=['logits'],
+                            dynamic_axes={'input_values': {1: 'n'}, 'logits': {1: 't'}}, opset_version=17, dynamo=False)
+          PY
+          rm -rf /tmp/run3; mkdir -p tag_in
+          set -- $SHARDS; shift $(( ${{ matrix.k }} * 3 ))
+          for i in $1 $2 $3; do f=$(printf 'clean-%05d-of-00411.parquet' $i)
+            curl -sfL --retry 4 -H "Authorization: Bearer $HF_TOKEN" -o /tmp/$f https://huggingface.co/datasets/tarteel-ai/tlog/resolve/main/data/$f; done
+          python - <<'PY'
+          import pyarrow.parquet as pq, glob, json, os
+          out = open('tag_in/list.jsonl', 'w')
+          for p in sorted(glob.glob('/tmp/clean-*.parquet')):
+              for r in pq.read_table(p, columns=['audio']).to_pylist():
+                  name = os.path.basename(r['audio']['path'] or '')
+                  try: s, a = map(int, name.split('_')[:2])
+                  except Exception: continue
+                  f = 'tag_in/' + name; open(f, 'wb').write(r['audio']['bytes'])
+                  out.write(json.dumps({'f': f, 's': s, 'a': a}) + '\n')
+          PY
+          rm -f /tmp/clean-*.parquet; wc -l tag_in/list.jsonl
+      - name: Check every clip with both models
+        run: cd harakat-model && python tag/prep25.py base.onnx new.onnx tag_in/list.jsonl /tmp/part
+      - uses: actions/upload-artifact@v4
+        with: { name: 'tag25-${{ matrix.k }}', path: /tmp/part, retention-days: 3 }
+  merge:
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'tag25-*', path: /tmp/parts }
+      - env: { TOKEN: '${{ github.token }}' }
+        run: |
+          python harakat-model/tag/merge25.py /tmp/parts /tmp/out 697 25000
+          cd /tmp/out && printf 'Clips: Tarteel tlog (CC BY 4.0, (c) Tarteel), checked by the Monaya harakat models.\n' > CREDITS.txt
+          du -sh . && git init -q && git checkout -q -b tagger-audio && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "25,000 tagging clips $GITHUB_RUN_ID"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" tagger-audio
