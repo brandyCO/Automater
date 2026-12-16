@@ -49,7 +49,37 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .mark .choose{display:none}
 #note{min-height:20px;text-align:center;font-size:14px;color:var(--mute);grid-column:1/-1}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
-.dirb{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:99px;padding:3px 10px;font:inherit;font-size:12px}#why{white-space:pre-line}.tg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;padding:4px 0;border-bottom:1px solid rgba(127,127,127,.15)}.tg span{width:100%;font-size:13px;color:var(--mute);font-weight:700}.tg button{flex:1 1 0;min-width:30%}dialog{border:0;border-radius:18px;background:var(--card);color:var(--ink);max-width:640px;width:calc(100% - 24px);max-height:86vh;padding:18px}dialog::backdrop{background:#0008}dialog h2{margin:.2em 0 .4em}dialog h3{margin:1em 0 .2em;font-size:16px}dialog p,dialog li{line-height:1.45;font-size:15px}dialog .ar{font-family:'Amiri Quran',serif;font-size:19px}#trialbar{display:none;background:var(--amb);color:#000;font-weight:700;border-radius:12px;padding:8px 12px;margin:0 0 10px}</style>
+.dirb{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:99px;padding:3px 10px;font:inherit;font-size:12px}#why{white-space:pre-line}.tg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;padding:4px 0;border-bottom:1px solid rgba(127,127,127,.15)}.tg span{width:100%;font-size:13px;color:var(--mute);font-weight:700}.tg button{flex:1 1 0;min-width:30%}dialog{border:0;border-radius:18px;background:var(--card);color:var(--ink);max-width:640px;width:calc(100% - 24px);max-height:86vh;padding:18px}dialog::backdrop{background:#0008}dialog h2{margin:.2em 0 .4em}dialog h3{margin:1em 0 .2em;font-size:16px}dialog p,dialog li{line-height:1.45;font-size:15px}dialog .ar{font-family:'Amiri Quran',serif;font-size:19px}#trialbar{display:none;background:var(--amb);color:#000;font-weight:700;border-radius:12px;padding:8px 12px;margin:0 0 10px}
+/* board (owner 16 Dec: gamified, calm) */
+#board{width:min(560px,94vw)}.bsub{color:var(--mute);font-size:14px;margin:0 0 12px}
+#podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin:6px 0 14px}
+.pd{border:0;background:none;padding:0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800}
+.pd .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:21px;color:#fff;background:var(--vio);box-shadow:0 0 0 4px var(--md)}
+.pd.p1 .av{width:64px;height:64px;font-size:25px}
+.pd .nm{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd .ct{font-size:13px;color:var(--mute)}
+.pd .st{width:100%;border-radius:12px 12px 4px 4px;background:var(--md);color:#3b2a00;display:grid;place-items:center;font-size:20px}
+.pd.p1{--md:#f5c542}.pd.p2{--md:#c9d1dc}.pd.p3{--md:#dd9a5f}.pd.p1 .st{height:74px}.pd.p2 .st{height:54px}.pd.p3 .st{height:40px}
+#boardl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.br{display:grid;grid-template-columns:28px 40px 1fr auto;gap:10px;align-items:center;width:100%;text-align:start;background:var(--bg);border:1px solid var(--line);border-bottom:4px solid var(--line);border-radius:16px;padding:8px 12px;min-height:58px;font-weight:700}
+.br.me{border-color:var(--vio)}.br .rk{color:var(--mute);font-weight:800;text-align:center}
+.br .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--vio);font-weight:800}
+.br .nm{display:flex;flex-direction:column;line-height:1.25}.br .nm small{color:var(--mute);font-weight:600;font-size:12.5px}
+.br .n{font-size:18px;font-weight:800}
+.chip{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:1px 8px;margin-inline-end:4px;background:var(--line);color:var(--ink)}
+.chip.tdy{background:#d8f5e3;color:#13703c}
+@media (prefers-color-scheme:dark){.chip.tdy{background:#123a24;color:#8fe0b0}}
+.mb{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}.mb i{display:block;height:100%;background:var(--vio);border-radius:6px}
+.rise{animation:rise .42s cubic-bezier(.2,.9,.3,1.15) both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.pv-h{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.pv-h .av{width:58px;height:58px;font-size:24px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--vio);font-weight:800}
+.pv-h h2{margin:0;font-size:21px}.pv-h small{color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center}.tile b{display:block;font-size:21px}.tile span{font-size:12.5px;color:var(--mute);font-weight:700}
+.split{display:flex;height:12px;border-radius:8px;overflow:hidden;margin:4px 0 4px}.split i{display:block;height:100%}
+.legend{display:flex;gap:12px;font-size:12.5px;color:var(--mute);flex-wrap:wrap}.legend b{color:var(--ink)}
+.pv-sec{font-size:13px;color:var(--mute);font-weight:800;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.kd{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px}.kd .mb{grid-column:1/-1;margin:0 0 4px}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+</style>
 </head>
 <body>
 <header>
@@ -96,7 +126,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 <p><button id="rulesx" style="width:100%">Got it</button></p></dialog>
 <dialog id="login"><h2>Recitation tagging</h2><p>Enter the invite code you were given.</p><p><input id="code" autocomplete="off" autocapitalize="characters" style="width:100%;font:inherit;font-size:20px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></p><p id="loginmsg" style="color:var(--bad)"></p><p><button id="loginb" style="width:100%" class="ok">Start</button></p></dialog>
 <dialog id="team"><h2>Taggers</h2><p><input id="invname" placeholder="New tagger's name" style="width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></p><p><button id="invb" style="width:100%">Make an invite code</button></p><p id="invout" style="font-size:20px;font-weight:800"></p><div id="teaml"></div><p><button id="teamx" style="width:100%">Close</button></p></dialog>
-<dialog id="board"><h2>Who has tagged most</h2><p style="color:var(--mute);margin-top:-6px">Clips tagged, not counting the check round. Names and counts only.</p><ol id="boardl" style="padding-inline-start:22px;font-size:17px"></ol><p><button id="boardx" style="width:100%">Close</button></p></dialog>
+<dialog id="board"><div id="bview"><h2 style="margin-bottom:2px">Leaderboard</h2><p class="bsub">Clips tagged, not counting the check round. Tap anyone for their stats. Counts only, never anyone's tags.</p><div id="podium"></div><ol id="boardl"></ol></div><div id="pview" hidden></div><p><button id="boardx" style="width:100%">Close</button></p></dialog>
 <dialog id="trialdlg"><h2 id="tdh"></h2><p id="tdp"></p><p><button id="tdx" style="width:100%">OK</button></p></dialog>
 <audio id="au" preload="auto"></audio><audio id="ra"></audio>
 <script>
@@ -201,8 +231,35 @@ async function finishTrial(){let c=null;try{c=await rpc('tag_check',{p_code:code
   $('tdp').textContent=pass?`You agreed with the main tagger on ${k} of ${n} clips. Your tags now count. Jazakallahu khayran!`:`You agreed with the main tagger on ${k} of ${n} clips (75% is needed). Please read the rules again; you can keep tagging, but your tags are kept apart for now.`;
   $('trialdlg').showModal();paintTrial();pos=dir<0?list.length:-1;next(true)}
 $('teamx').onclick=()=>$('team').close();$('boardx').onclick=()=>$('board').close();
-$('boardb').onclick=async()=>{const ol=$('boardl');ol.textContent='Loading…';$('board').showModal();
-  try{const rows=await rpc('tag_board',{p_code:code});ol.textContent='';rows.forEach(x=>{const li=document.createElement('li');li.textContent=`${x.name}${x.me?' (you)':''}: ${x.tagged.toLocaleString()}`+({owner:' · owner',check:' · in the check round',failed:' · check round not passed'}[x.state]||'');if(x.me)li.style.fontWeight='800';ol.append(li)})}catch(e){ol.textContent=e.message}};
+const KINDN={};GROUPS.forEach(([g,ks])=>ks.forEach(([k,n])=>KINDN[k]=(g&&!n.startsWith(g)?g+': ':'')+n));
+const hx=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ini=n=>hx((n.trim()[0]||'?').toUpperCase());
+const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `hsl(${h} 45% 45%)`};
+const fmt=n=>Number(n||0).toLocaleString();
+let board=[];
+function stateTxt(x){return x.owner?'Owner':x.check?(x.check.pass===true?'Check passed':x.check.pass===false?'Check not passed':`Check round · ${x.check.left} left`):'Check round'}
+function paintBoard(){const ol=$('boardl'),pd=$('podium');ol.textContent='';pd.textContent='';
+  const top=board.slice(0,3);if(top.length>=2){[1,0,2].forEach((k,j)=>{const x=top[k];if(!x)return;const b=document.createElement('button');b.className=`pd p${k+1} rise`;b.style.animationDelay=(j*70)+'ms';
+    b.innerHTML=`<span class="av" style="background:${hue(x.name)}">${ini(x.name)}</span><span class="nm">${hx(x.name)}${x.me?' (you)':''}</span><span class="ct">${fmt(x.tagged)}</span><span class="st">${k+1}</span>`;b.onclick=()=>showPerson(x);pd.append(b)})}
+  board.forEach((x,i)=>{const li=document.createElement('li');const b=document.createElement('button');b.className='br rise'+(x.me?' me':'');b.style.animationDelay=(Math.min(i,8)*45+150)+'ms';
+    b.innerHTML=`<span class="rk">${i+1}</span><span class="av" style="background:${hue(x.name)}">${ini(x.name)}</span><span class="nm">${hx(x.name)}${x.me?' (you)':''}<small>${x.today?`<span class="chip tdy">+${fmt(x.today)} today</span>`:''}${stateTxt(x)}</small></span><span class="n">${fmt(x.tagged)}</span>`;
+    b.onclick=()=>showPerson(x);li.append(b);ol.append(li)})}
+function showPerson(x){const v=$('pview'),all=(x.ok+x.bad+x.unsure)||1;
+  const chk=x.check?(x.check.n?`<b>${x.check.agree}/${x.check.n}</b> agree with Marwan (${Math.round(100*x.check.agree/x.check.n)}%) · ${x.check.pass?'passed ✓':'not passed yet (75% needed)'}`:`${x.check.left} check clips left`):(x.owner?'The owner sets the answers':'Not started');
+  const ks=Object.entries(x.kinds||{}),km=Math.max(1,...ks.map(e=>e[1]));
+  v.innerHTML=`<button id="pback" class="dirb" style="background:var(--line);color:var(--ink);min-height:36px">‹ Leaderboard</button>
+  <div class="pv-h rise"><span class="av" style="background:${hue(x.name)}">${ini(x.name)}</span><div><h2>${hx(x.name)}${x.me?' (you)':''}</h2><small>#${board.indexOf(x)+1} · ${stateTxt(x)}</small></div></div>
+  <div class="tiles rise" style="animation-delay:60ms"><div class="tile"><b>${fmt(x.tagged)}</b><span>tagged</span></div><div class="tile"><b>${fmt(x.today)}</b><span>today</span></div><div class="tile"><b>${fmt(x.week)}</b><span>this week</span></div></div>
+  <div class="pv-sec">Verdicts</div><div class="split rise" style="animation-delay:120ms"><i style="width:${100*x.ok/all}%;background:var(--ok)"></i><i style="width:${100*x.bad/all}%;background:var(--bad)"></i><i style="width:${100*x.unsure/all}%;background:#888"></i></div>
+  <div class="legend"><span><b>${fmt(x.ok)}</b> recited right</span><span><b>${fmt(x.bad)}</b> has a mistake</span><span><b>${fmt(x.unsure)}</b> can't tell</span></div>
+  <div class="pv-sec">Check round</div><div style="font-size:14px">${chk}</div>
+  <div class="pv-sec">Mistakes found most</div>${ks.length?`<div class="kd">${ks.map(([k,n])=>`<span>${hx(KINDN[k]||k)}</span><b>${fmt(n)}</b><span class="mb"><i style="width:${100*n/km}%;background:var(--bad)"></i></span>`).join('')}</div>`:'<div class="legend">None yet</div>'}
+  ${x.last?`<div class="legend" style="margin-top:12px">Last tag ${new Date(x.last).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}</div>`:''}`;
+  $('bview').hidden=true;v.hidden=false;$('pback').onclick=()=>{v.hidden=true;$('bview').hidden=false};}
+$('boardb').onclick=async()=>{const ol=$('boardl');$('pview').hidden=true;$('bview').hidden=false;if(!board.length)ol.textContent='Loading…';$('board').showModal();
+  try{board=await rpc('tag_stats',{p_code:code})||[];}
+  catch(e){try{board=(await rpc('tag_board',{p_code:code})).map(x=>({name:x.name,me:x.me,owner:x.state==='owner',tagged:x.tagged,ok:0,bad:0,unsure:0,today:0,week:0,days:0,streak:0,kinds:{},check:x.state==='passed'?{pass:true,n:0,agree:0}:x.state==='failed'?{pass:false,n:0,agree:0}:x.owner?null:{left:'some'}}))}catch(e2){ol.textContent=e2.message;return}}
+  paintBoard()};
 const SRC={all:'All clips',app:'App clips',tarteel:'Tarteel clips'};
 $('srcb').textContent=SRC[src];$('srcb').onclick=()=>{src=src==='all'?'app':src==='app'?'tarteel':'all';localStorage.setItem('tagSrc',src);$('srcb').textContent=SRC[src];pos=dir<0?list.length:-1;next(true)};
 $('teamb').onclick=async()=>{const box=$('teaml');box.textContent='Loading…';$('team').showModal();
