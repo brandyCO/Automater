@@ -1,0 +1,115 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body><canvas id=o width=1080 height=1920></canvas><script type="module">
+import * as THREE from 'three';
+import {SVGLoader} from 'three/addons/loaders/SVGLoader.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const W=1080,H=1920,DUR=8.4,Q=new URLSearchParams(location.search);const SUB=+(Q.get('sub')||4);
+const cl=v=>Math.min(1,Math.max(0,v)),eo=t=>1-Math.pow(1-cl(t),3),e5=t=>1-Math.pow(1-cl(t),5),sm=t=>{t=cl(t);return t*t*(3-2*t)},sm5=t=>{t=cl(t);return t*t*t*(t*(t*6-15)+10)};
+const bk=(t,s=1.7)=>{t=cl(t);return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+const rnd=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+const GJ=await (await fetch('glyphs.json')).json();
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.setPixelRatio(1);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const S=new THREE.Scene();const BG=new THREE.Color('#060914');S.background=BG;S.fog=new THREE.FogExp2(0x060914,.018);
+const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.4;
+const cam=new THREE.PerspectiveCamera(38,W/H,.1,200);
+const key=new THREE.DirectionalLight(0xffe2b0,1.7);key.position.set(3,4,6);S.add(key);
+const rim=new THREE.DirectionalLight(0x6f8cff,3.2);rim.position.set(-4,2,-5);S.add(rim);
+const sweep=new THREE.PointLight(0xffd59a,30,12,1.6);S.add(sweep);
+S.add(new THREE.HemisphereLight(0x22305a,0x05060a,.6));
+// materials: one look = ivory + gold on night navy
+const IVORY=new THREE.MeshPhysicalMaterial({color:0xe6ddcc,metalness:.05,roughness:.45,clearcoat:.6,clearcoatRoughness:.3});
+const GOLD=new THREE.MeshPhysicalMaterial({color:0xffbf52,metalness:1,roughness:.22,clearcoat:.6,emissive:0x3a1c00,emissiveIntensity:.5});
+// floor + backdrop glow + dust
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshPhysicalMaterial({color:0x070a14,metalness:.6,roughness:.35,clearcoat:.8}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.4;S.add(floor);
+const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(90,120,255,.55)');g.addColorStop(.5,'rgba(60,70,200,.15)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(c);return t})();
+const glow=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshBasicMaterial({map:glowTex,transparent:true,opacity:.35,depthWrite:false,fog:false}));glow.position.set(0,1,-25);S.add(glow);
+const dust=(()=>{const n=1400,p=new Float32Array(n*3);for(let i=0;i<n;i++){p[i*3]=(rnd(i)-.5)*30;p[i*3+1]=(rnd(i+999)-.5)*18;p[i*3+2]=-rnd(i+555)*60+8}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));const pt=new THREE.Points(g,new THREE.PointsMaterial({color:0xffe6b8,size:.035,transparent:true,opacity:.6,depthWrite:false}));S.add(pt);return pt})();
+// gold arcs (B scene)
+const arcs=[];for(let i=0;i<9;i++){const a=new THREE.Mesh(new THREE.TorusGeometry(4.2,.018,8,160,Math.PI*1.2),GOLD);a.position.z=4-i*5;a.rotation.z=i*.7;S.add(a);arcs.push(a)}
+// ---------- 3D words from shaped glyph outlines
+const loader=new SVGLoader();const EXT={depth:150,bevelEnabled:true,bevelThickness:28,bevelSize:14,bevelSegments:4,curveSegments:7};
+function word(str,mat,size=1,o={}){const w=GJ.words[str];const g=new THREE.Group();const s=size/1000;const L=[];
+ w.glyphs.forEach((gl,i)=>{if(!gl.d)return;const data=loader.parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${gl.d}"/></svg>`);const shapes=[];data.paths.forEach(p=>SVGLoader.createShapes(p).forEach(sh=>shapes.push(sh)));if(!shapes.length)return;
+  const geo=new THREE.ExtrudeGeometry(shapes,{...EXT,depth:o.depth??EXT.depth});geo.computeBoundingBox();const bb=geo.boundingBox;const cx=(bb.min.x+bb.max.x)/2,cy=(bb.min.y+bb.max.y)/2;geo.translate(-cx,-cy,-(o.depth??EXT.depth)/2);
+  const m=new THREE.Mesh(geo,mat);m.scale.setScalar(s);const bx=(gl.x+cx-w.adv/2)*s,by=(gl.y+cy-330)*s;m.userData={bx,by,i:L.length,n:0};m.position.set(bx,by,0);g.add(m);L.push(m)});
+ L.forEach(m=>m.userData.n=L.length);
+ // RTL order: first letter is rightmost -> sort by bx descending for stagger
+ L.sort((a,b)=>b.userData.bx-a.userData.bx).forEach((m,i)=>m.userData.i=i);
+ g.userData={L,w:w.adv*s};g.visible=false;S.add(g);return g}
+// per-letter entrance kinds
+function letters(g,t,t0,st,kind){g.visible=t>=t0-.001;if(!g.visible)return;g.userData.L.forEach(m=>{const{bx,by,i}=m.userData;const k=(t-t0-i*st)/.42;const s0=m.scale.x;
+ let px=bx,py=by,pz=0,rx=0,ry=0,rz=0,sc=1;
+ if(kind=='rise'){const e=bk(k);py=by-1.2*(1-e);rx=(1-e)*1.4;sc=cl(k*3)}
+ else if(kind=='drop'){const e=bk(k,2.2);py=by+2.2*(1-cl(k*1.2));rx=-(1-e)*.6;sc=cl(k*4)}
+ else if(kind=='flip'){const e=bk(k,1.4);ry=(1-e)*Math.PI*.9;pz=-.6*(1-e);sc=cl(k*3)}
+ else if(kind=='push'){const e=e5(k);pz=-3*(1-e);sc=cl(k*2.5)}
+ else if(kind=='zoom'){const e=e5(k);pz=5*(1-e);sc=cl(k*3)}
+ m.position.set(px,py,pz);m.rotation.set(rx,ry,rz);m.visible=sc>0;m.userData.sc=sc});}
+function applyScale(g,base){g.userData.L.forEach(m=>{const s=(m.userData.sc??1)*base;m.scale.setScalar(Math.max(1e-4,s))})}
+function crumble(g,dt,base){if(dt<=0)return;g.userData.L.forEach(m=>{const{bx,by,i}=m.userData;const d=Math.max(0,dt-i*.07);const vx=(rnd(i+7)-.5)*1.6,vy=.8+rnd(i+3)*1.4,vz=rnd(i+11)*1.5;
+ m.position.set(bx+vx*d,by+vy*d-6*d*d,vz*d);m.rotation.set(d*(rnd(i+1)-.5)*7,d*(rnd(i+2)-.5)*7,d*(rnd(i+5)-.5)*5)})}
+const s1=1000/1000;
+const A1=word('أوه',IVORY,1.35),A2=word('ماي',IVORY,1.35),A3=word('جاد!',GOLD,1.7,{depth:220});
+const B=[['لِمَ',0,1.1],['يجب',-6,-1.1],['عليّ',-12,1.1],['تعلّم',-18,-.9]].map(([s,z,x],i)=>{const g=word(s,i==3?GOLD:IVORY,1.0);g.position.set(x,i%2?-.25:.25,z);return g});
+const B5=word('ذي',IVORY,.48),B5b=word('اللغة',IVORY,.48),B6=word('العربية؟',GOLD,.68,{depth:200});
+const C1=word('لِمَ',IVORY,1.0),C2=word('أُقحم',IVORY,1.3),C3=word('في',IVORY,.8),C4=word('مخّي',GOLD,2.1,{depth:260});
+const D1=word('لغةً',IVORY,1.7),D2=word('لا',GOLD,1.45),D3=word('طائل',GOLD,1.45),D4=word('منها',IVORY,1.25);
+const F=.62,root=new THREE.Group();root.scale.setScalar(F);S.add(root);[A1,A2,A3,C1,C2,C3,C4,D1,D2,D3,D4].forEach(g=>{S.remove(g);root.add(g)});
+function row(gs,y,z=0,gap=.32){const tw=gs.reduce((a,g)=>a+g.userData.w,0)+gap*(gs.length-1);let px=tw/2;gs.forEach(g=>{g.position.set(px-g.userData.w/2,y,z);px-=g.userData.w+gap})}
+const ALL=[A1,A2,A3,...B,B5,B5b,B6,C1,C2,C3,C4,D1,D2,D3,D4];
+// composer
+const comp=new EffectComposer(R);comp.setPixelRatio(1);comp.setSize(W,H);comp.addPass(new RenderPass(S,cam));
+const bloom=new UnrealBloomPass(new THREE.Vector2(W/2,H/2),.35,.5,.9);comp.addPass(bloom);
+const bokeh=new BokehPass(S,cam,{focus:8,aperture:.0005,maxblur:.006});comp.addPass(bokeh);comp.addPass(new OutputPass());
+const look=new THREE.Vector3();
+const KF=(t,K)=>{if(t<=K[0][0])return K[0].slice(1);for(let i=0;i<K.length-1;i++)if(t<=K[i+1][0]){const a=K[i],b=K[i+1],u=sm5((t-a[0])/(b[0]-a[0]));return a.slice(1).map((v,j)=>v+(b[j+1]-v)*u)}return K[K.length-1].slice(1)};
+function setScene(t){ALL.forEach(g=>g.visible=false);arcs.forEach(a=>a.visible=false);let cp,la,focus,roll=0;
+ if(t<1.45){floor.visible=false;
+  [cp,la]=[KF(t,[[0,2.8,-.7,15],[1.45,-1.6,.35,12.6]]),[0,.1,0]];focus=cp[2];
+  row([A1,A2],1.6,0,.6);A3.position.set(0,-.65,0);
+  letters(A1,t,.08,.07,'rise');letters(A2,t,.46,.07,'rise');letters(A3,t,.86,.05,'drop');[A1,A2].forEach(g=>applyScale(g,1.35/1000));applyScale(A3,1.7/1000);
+  sweep.position.set(-4+8*sm((t-.8)/.6),.2,2.2)}
+ else if(t<3.7){floor.visible=false;arcs.forEach((a,i)=>{a.visible=true;a.rotation.z=i*.7+t*.25*(i%2?1:-1)});
+  const z=KF(t,[[1.45,14],[1.62,10],[1.92,4],[2.17,-2],[2.47,-8],[2.72,-8.5],[3.0,-23],[3.7,-24]])[0];
+  cp=[Math.sin(t*1.6)*.3,.15,z];la=[0,0,z-10];roll=Math.sin(t*1.3)*.05;focus=t>2.9?9.5:10;
+  B.forEach((g,i)=>{const d=z-g.position.z;g.rotation.y=(1-sm((12-d)/6))*.8*(i%2?-1:1);letters(g,t,[1.5,1.8,2.05,2.3][i]-.05,.05,i%2?'flip':'rise');applyScale(g,1.0/1000)});
+  row([B5,B5b],.85,-33,.2);B6.position.set(0,-.15,-33);
+  letters(B5,t,2.82,.04,'rise');letters(B5b,t,2.9,.04,'rise');letters(B6,t,2.98,.02,'flip');applyScale(B5,.48/1000);applyScale(B5b,.48/1000);applyScale(B6,.68/1000);
+  if(t>3.0){B6.rotation.y=Math.sin((t-3)*2.2)*.12*Math.exp(-(t-3)*.6)}
+  sweep.position.set(3-6*sm((t-3.05)/.6),.6,z-3.5)}
+ else if(t<5.6){floor.visible=false;
+  cp=KF(t,[[3.7,-2.1,2.1,14.7],[5.6,1.75,-.7,12.8]]);la=[0,.1,0];roll=-.03+.06*sm((t-3.7)/1.9);focus=Math.hypot(cp[0],cp[1],cp[2]);
+  row([C1,C2],2.15,0,.45);C3.position.set(0,1.05,0);C4.position.set(-.1,-1.25,0);
+  letters(C1,t,3.75,.05,'rise');letters(C2,t,4.05,.05,'push');letters(C3,t,4.5,.05,'rise');letters(C4,t,4.7,.06,'zoom');
+  applyScale(C1,1/1000);applyScale(C2,1.3/1000);applyScale(C3,.8/1000);applyScale(C4,2.1/1000);
+  if(t>4.7){const d=t-4.7,j=Math.exp(-d*2.5)*Math.sin(d*18);C4.scale.set(1+.1*j,1-.1*j,1+.6*Math.exp(-d*3))}else C4.scale.set(1,1,1);
+  sweep.position.set(4-8*sm((t-4.75)/.7),-.4,2.4)}
+ else{floor.visible=false;
+  cp=KF(t,[[5.6,1.6,1.6,15.4],[8.4,-1.2,.2,13.3]]);la=[0,.2,0];focus=Math.hypot(cp[0],cp[1],cp[2]);roll=.03-.05*sm((t-5.6)/2.8);
+  D1.position.set(0,1.95,0);row([D2,D3],.1,0,.5);D4.position.set(0,-1.75,0);
+  letters(D1,t,5.62,.06,'flip');letters(D2,t,6.4,.05,'drop');letters(D3,t,6.7,.05,'drop');letters(D4,t,7.2,.06,'rise');
+  crumble(D2,t-7.75);crumble(D3,t-7.8);
+  applyScale(D1,1.7/1000);applyScale(D2,1.45/1000);applyScale(D3,1.45/1000);applyScale(D4,1.25/1000);
+  sweep.position.set(-4+8*sm((t-5.7)/1.2),.9,2.4)}
+ // small hit kick on camera (no harsh shake)
+ const HITS=[.86,1.5,1.8,2.05,2.3,3.0,3.75,4.05,4.7,5.62,6.4,6.7,7.2];let kz=0;HITS.forEach(h=>{const d=t-h;if(d>0)kz+=Math.exp(-d*7)*Math.sin(d*30)*.5});
+ cam.position.set(cp[0],cp[1]+kz*.03,cp[2]-kz*.12);look.set(...la);cam.lookAt(look);cam.rotateZ(roll);
+ bokeh.uniforms.focus.value=focus;glow.position.z=cam.position.z-25;dust.rotation.y=t*.02}
+const O=document.getElementById('o'),x=O.getContext('2d');
+const grains=[];for(let i=0;i<6;i++){const g=document.createElement('canvas');g.width=g.height=256;const gx=g.getContext('2d'),d=gx.createImageData(256,256);for(let p=0;p<d.data.length;p+=4){const v=rnd(i*70000+p)*255;d.data[p]=d.data[p+1]=d.data[p+2]=v;d.data[p+3]=10}gx.putImageData(d,0,0);grains.push(x.createPattern(g,'repeat'))}
+window.frame=t=>{x.globalCompositeOperation='source-over';
+ for(let k=0;k<SUB;k++){const tt=t+(k/SUB)*(0.5/60);setScene(tt);comp.render();x.globalAlpha=1/(k+1);x.drawImage(R.domElement,0,0)}
+ x.globalAlpha=1;x.fillStyle=grains[Math.floor(t*30)%6];x.save();x.translate((t*997)%256,(t*613)%256);x.fillRect(-256,-256,W+512,H+512);x.restore();
+ const v=x.createRadialGradient(W/2,H*.42,H*.25,W/2,H*.42,H*.8);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=v;x.fillRect(0,0,W,H);
+ // soft cross-dissolve flashes between lines (premium, not strobe)
+ [[1.45,.18],[3.7,.18],[5.6,.18]].forEach(([h,d])=>{const u=1-Math.abs(t-h)/d;if(u>0){x.fillStyle=`rgba(6,9,20,${u*.9})`;x.fillRect(0,0,W,H)}});
+ const f=Math.min(1,(DUR-t)/.35,t/.15);if(f<1){x.fillStyle=`rgba(0,0,0,${1-Math.max(0,f)})`;x.fillRect(0,0,W,H)}
+ return O.toDataURL('image/jpeg',.93)};
+window.ready=true;
+</script></body></html>
