@@ -2,7 +2,7 @@
 # on the tagged clips. Per clip: Muaalem (obadx/muaalem-model-v3_2, QML-1.0: phonemes + sifat, and its own error
 # explainer against the Hafs phonetic script), Whisper-small with tashkeel (NightPrince), wav2vec2 Quran phonetics
 # (TBOGamer22). Free GitHub runners only.  python tag/multi.py part nparts rows.json out.json
-import sys, json, subprocess, tempfile, os, urllib.request, dataclasses, traceback
+import time, sys, json, subprocess, tempfile, os, urllib.request, dataclasses, traceback
 import numpy as np, torch
 part, nparts, rowsf, outf = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3], sys.argv[4]
 torch.set_num_threads(4)
@@ -27,7 +27,7 @@ for n, r in enumerate(rows):
         res = {'i': r['i']}
         uth = Aya(r['s'], r['a']).get().uthmani; res['uthmani'] = uth
         ref = quran_phonetizer(uth, MOSHAF, remove_spaces=True, sura_idx=r['s'])
-        o = mu([a], [ref], sampling_rate=16000)[0]
+        t0 = time.time(); o = mu([a], [ref], sampling_rate=16000)[0]; res['mu_ms'] = round((time.time() - t0) * 1000); res['sec'] = round(len(a) / 16000, 2)
         res['mu_ph'] = o.phonemes.text; res['ref_ph'] = ref.phonemes
         res['mu_err'] = [js(e) for e in explain_error(uthmani_text=uth, ref_ph_text=ref.phonemes, predicted_ph_text=o.phonemes.text, mappings=ref.mappings)]
         res['mu_sifat'] = [js(s) for s in o.sifat]
