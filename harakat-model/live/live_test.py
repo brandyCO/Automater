@@ -30,7 +30,7 @@ def one(pcm, s, a, frm, n, cut, final):
     f2 = pool.submit(MU.run, np.frombuffer(pcm, dtype='<i2').astype(np.float32) / 32768.0, s, mw) if mw else None
     ours = f1.result(); errs = f2.result() if f2 else None
     r = mistakes(ours, errs, w, cut, final, frm + n >= of)
-    r['ms'] = round((time.time() - t) * 1000); r['sec'] = round(len(pcm) / 32000, 2); r['at'] = ours.get('at', {}); r['mu'] = errs; r['ours'] = ours
+    r['ms'] = round((time.time() - t) * 1000); r['sec'] = round(len(pcm) / 32000, 2); r['at'] = {str(int(k) + frm): v for k, v in ours.get('at', {}).items()}; r['mu'] = errs; r['ours'] = ours
     return r
 ONLY = os.environ.get('ONLY', '')
 out = {'A': [], 'B': [], 'C': []}
@@ -44,8 +44,10 @@ if part == 0:
                 for end in list(np.arange(4, T, 4)) + [T]:
                     st = max(0.0, end - 6)
                     p = pcm[int(st * 16000) * 2:int(end * 16000) * 2]
-                    r = one(p, 1, a, 0, n, st > 0, end >= T)
-                    roll.append({'st': round(st, 1), 'end': round(float(end), 1), 'm': r['mistakes'], 'chk': r['checked'], 'ms': r['ms']})
+                    at = whole.get('at', {})  # like the app: words from the one before the first word inside the window
+                    frm = 0 if st <= 0 else max(0, min([int(k) for k, v in at.items() if v[0] >= st] or [n - 1]) - 1)
+                    r = one(p, 1, a, frm, n - frm, st > 0, end >= T)
+                    roll.append({'frm': frm if st > 0 else 0, 'st': round(st, 1), 'end': round(float(end), 1), 'm': r['mistakes'], 'chk': r['checked'], 'ms': r['ms']})
                 out['A'].append({'rec': rec, 'a': a, 'm': whole['mistakes'], 'chk': whole['checked'], 'ms': whole['ms'], 'sec': whole['sec'], 'roll': roll})
                 print('A', rec, a, whole['mistakes'], whole['ms'], flush=True)
             except Exception: traceback.print_exc()
