@@ -1980,6 +1980,49 @@ if (ONLY.includes('unittitle') && !over()) { phase = 'unittitle';
   else check('ut-topics-opens', false, `no Topics row in the course list (course ${was})`);
 }
 
+// Reciter names (named only; 17 Dec, next-update 7e3c35cf: Marwan saw English reciter names in the Arabic app). The
+// player's own reciter sheet in Arabic, then in English: names and the recording chips (Murattal / Mujawwad / Muallim).
+// The phone's sheet has no search box (only the web lists: Studio, lessons), so the search runs through the app's own
+// reciterSearchBox on the real list (qa:rec-search): English spellings must still find the Arabic names.
+if (ONLY.includes('reciterar') && !over()) { phase = 'reciterar';
+  const uiNodes = () => { const x = shq('adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml'); const o = [];
+    for (const mm of x.matchAll(/<node [^>]*>/g)) { const nd = mm[0]; const t = (/ text="([^"]*)"/.exec(nd) || [])[1] || '', d = (/content-desc="([^"]*)"/.exec(nd) || [])[1] || ''; const b = /bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(nd); if ((t || d) && b) o.push({ t: t || d, x: (+b[1] + +b[3]) >> 1, y: (+b[2] + +b[4]) >> 1 }); }
+    return o; };
+  const LATIN = /Alafasy|Mishary|Sudais|Husary|Minshawi|Murattal|Mujawwad|Muallim|AbdulBaset|Rashid/i;
+  const sheet = async (p, who) => {
+    await step(`${p}-play`, 'hook', hook('qa:play'), { wait: 7000 });
+    const at = uiNodes().find((n) => who.test(n.t));
+    log(`rn ${p}: reciter line ${at ? `"${at.t}" at ${at.x},${at.y}` : 'not found in the view tree, fixed place'}`);
+    await step(`${p}-picker`, 'tap', tap(...(at ? [at.x, at.y] : [400, 2010])), { wait: 3000 });
+    const nodes = uiNodes().filter((n) => n.y > 300).map((n) => n.t);
+    log(`rn ${p}: sheet texts ${JSON.stringify(nodes.slice(0, 24)).slice(0, 900)}`);
+    const w = ocr(`${p}-sheet`).map((z) => z.t).join(' ');
+    swipe(540, 1900, 540, 1100); await sleep(1500);
+    const w2 = ocr(`${p}-sheet-2`).map((z) => z.t).join(' ');
+    await step(`${p}-close`, 'key', key('KEYCODE_BACK'), { wait: 1500 });
+    await run(`globalThis.__check && globalThis.__check.run('qa:stop')`); await sleep(1500);
+    return { nodes, latin: (`${nodes.join(' ')} ${w} ${w2}`.match(new RegExp(LATIN.source, 'gi')) || []) };
+  };
+  await start(rate, 3000);
+  await run(`localStorage.setItem('uiLang', 'ar')`); await sleep(9000);
+  await start(rate, 15000);
+  const ar = await sheet('rn-ar', /قارئك|قارئ/);
+  const arabicNames = ar.nodes.filter((t) => /[\u0600-\u06FF]{3,}/.test(t)).length;
+  check('rn-ar-names-arabic', ar.latin.length === 0, ar.latin.length ? `English left in the Arabic sheet: ${[...new Set(ar.latin)].join(', ')}` : `no English reciter names or recording words in the Arabic sheet (${arabicNames} Arabic labels in the view tree)`);
+  await run(`globalThis.__check && globalThis.__check.run('qa:rec-search')`); await sleep(2500);
+  const rs = JSON.parse((await run('window.__recSearch')) || '{}');
+  log(`rn search (Arabic interface): ${JSON.stringify(rs).slice(0, 900)}`);
+  const hit = (q, want) => (rs[q] || []).some((x) => want.test(x));
+  check('rn-search-english', hit('Alafasy', /العفاسي/) && hit('Sudais', /السديس/) && hit('Husary', /الحصري/), `English spellings -> ${['Alafasy', 'Sudais', 'Husary'].map((q) => `${q}: ${(rs[q] || [])[0] ?? 'nothing'}`).join('; ')}`);
+  check('rn-search-arabic', hit('العفاسي', /العفاسي/), `العفاسي -> ${(rs['العفاسي'] || [])[0] ?? 'nothing'}`);
+  await run(`localStorage.setItem('uiLang', 'en')`); await sleep(9000);
+  await start(rate, 15000);
+  const en = await sheet('rn-en', /Your reciter/i);
+  check('rn-en-names-english', /Alafasy|Sudais|Husary|Mishary/i.test(en.latin.join(' ')), `English sheet: ${[...new Set(en.latin)].slice(0, 8).join(', ') || 'no English names read'}`);
+  await run(`globalThis.__check && globalThis.__check.run('qa:rec-search')`); await sleep(2500);
+  log(`rn search (English interface): ${String(await run('window.__recSearch')).slice(0, 600)}`);
+}
+
 if (ONLY.includes('recite') && !over()) { phase = 'recite';
   const HERE = new URL('.', import.meta.url).pathname;
   shq(`adb shell pm grant ${PKG} android.permission.RECORD_AUDIO`);
