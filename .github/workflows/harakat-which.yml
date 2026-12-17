@@ -1,0 +1,40 @@
+name: Which ayah is really recited (tagging set check)
+# Free transcript of every weakly matching tagging clip vs every ayah (harakat-model/tag/whichayah.py).
+# Start: push a change to harakat-model/tag/which-trigger. Result: which.json on harakat-results.
+permissions:
+  contents: write
+on:
+  push:
+    branches: [claude/project-thread-6abf09]
+    paths: [harakat-model/tag/which-trigger]
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { matrix: { k: [0,1,2,3,4,5,6,7,8,9,10,11] }, max-parallel: 12 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q onnxruntime numpy
+          cd harakat-model && mkdir -p hk && R=https://raw.githubusercontent.com/brandyCO/ayah-studio/main/server/harakat
+          for f in harakat.py follow.py vocab.json thresholds.json; do curl -sfL -o hk/$f $R/$f; done
+          G=https://github.com/brandyCO/automater/releases/download/harakat-model-v1
+          curl -sfL -o quran_text.txt $G/quran_text.txt && curl -sfL -o base.onnx $G/model.onnx
+          python tag/whichayah.py base.onnx ${{ matrix.k }} 12 tag/which_rows.json which_${{ matrix.k }}.json
+      - uses: actions/upload-artifact@v4
+        with: { name: 'which-${{ matrix.k }}', path: 'harakat-model/which_${{ matrix.k }}.json' }
+  merge:
+    needs: part
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: parts, pattern: 'which-*', merge-multiple: true }
+      - env: { TOKEN: '${{ github.token }}' }
+        run: |
+          python -c "import json,glob;json.dump(sum((json.load(open(f)) for f in glob.glob('parts/*.json')),[]),open('which.json','w'),ensure_ascii=False)"
+          mkdir /tmp/r && cd /tmp/r && git init -q && git remote add o "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          git fetch -q o harakat-results && git checkout -q -b harakat-results FETCH_HEAD
+          cp $GITHUB_WORKSPACE/which.json . && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "which $GITHUB_RUN_ID" && git push -q o harakat-results
