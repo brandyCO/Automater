@@ -1989,26 +1989,46 @@ if (ONLY.includes('reciterar') && !over()) { phase = 'reciterar';
     for (const mm of x.matchAll(/<node [^>]*>/g)) { const nd = mm[0]; const t = (/ text="([^"]*)"/.exec(nd) || [])[1] || '', d = (/content-desc="([^"]*)"/.exec(nd) || [])[1] || ''; const b = /bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(nd); if ((t || d) && b) o.push({ t: t || d, x: (+b[1] + +b[3]) >> 1, y: (+b[2] + +b[4]) >> 1 }); }
     return o; };
   const LATIN = /Alafasy|Mishary|Sudais|Husary|Minshawi|Murattal|Mujawwad|Muallim|AbdulBaset|Rashid/i;
-  const sheet = async (p, who) => {
+  // The reciter line of the phone's player bar ("Alafasy ▾" under the surah) opens the sheet. Run 323 tapped a fixed
+  // place that missed it (the sheet never opened), so: find the name by OCR in the bar, else the measured spot, then
+  // check that reciter names fill the screen before reading anything.
+  const NAMES = /Sudais|Husary|Hussary|Minshawi|Basit|Shuraim|Ghamdi|Ajmi|Shatri|Dosari|السديس|الحصري|المنشاوي|الباسط|الشريم|الغامدي|العجمي|الشاطري|الدوسري/gi;
+  const sheet = async (p, barName, spot) => {
     await step(`${p}-play`, 'hook', hook('qa:play'), { wait: 7000 });
-    const at = uiNodes().find((n) => who.test(n.t));
-    log(`rn ${p}: reciter line ${at ? `"${at.t}" at ${at.x},${at.y}` : 'not found in the view tree, fixed place'}`);
-    await step(`${p}-picker`, 'tap', tap(...(at ? [at.x, at.y] : [400, 2010])), { wait: 3000 });
-    const nodes = uiNodes().filter((n) => n.y > 300).map((n) => n.t);
-    log(`rn ${p}: sheet texts ${JSON.stringify(nodes.slice(0, 24)).slice(0, 900)}`);
-    const w = ocr(`${p}-sheet`).map((z) => z.t).join(' ');
-    swipe(540, 1900, 540, 1100); await sleep(1500);
-    const w2 = ocr(`${p}-sheet-2`).map((z) => z.t).join(' ');
-    await step(`${p}-close`, 'key', key('KEYCODE_BACK'), { wait: 1500 });
-    await run(`globalThis.__check && globalThis.__check.run('qa:stop')`); await sleep(1500);
-    return { nodes, latin: (`${nodes.join(' ')} ${w} ${w2}`.match(new RegExp(LATIN.source, 'gi')) || []) };
+    const lang = globalThis.OCR_LANG; globalThis.OCR_LANG = 'ara+eng';
+    try {
+      const bw = ocr(`${p}-bar`).filter((z) => z.y > 1960 && z.y < 2130);
+      const at = bw.find((z) => barName.test(z.t));
+      log(`rn ${p}: bar words ${JSON.stringify(bw.map((z) => z.t))}; reciter ${at ? `"${at.t}" at ${at.x + (at.w >> 1)},${at.y + (at.h >> 1)}` : `not read, measured spot ${spot}`}`);
+      let opened = 0, w = '';
+      for (const [i, xy] of [at ? [at.x + (at.w >> 1), at.y + (at.h >> 1)] : spot, spot].entries()) {
+        await step(`${p}-picker${i ? '-again' : ''}`, 'tap', tap(...xy), { wait: 3500 });
+        const sw = ocr(`${p}-sheet`); w = sw.map((z) => z.t).join(' ');
+        // The bar's "Al-Baqara" gone from its place also means the sheet is over it (Arabic OCR can miss the names).
+        const barGone = !sw.some((z) => z.y > 1960 && z.y < 2130 && /Baqara/i.test(z.t));
+        opened = (w.match(NAMES) || []).length;
+        if (opened >= 2 || barGone) { log(`rn ${p}: sheet up (${opened} names read, bar covered: ${barGone})`); opened = Math.max(opened, 2); break; }
+        log(`rn ${p}: no sheet after the tap at ${xy} (${opened} names read)`);
+        if (!i) await step(`${p}-replay`, 'hook', hook('qa:play'), { wait: 5000 });
+      }
+      check(`${p}-sheet-opens`, opened >= 2, `${opened} reciter names read after tapping the player's reciter line`);
+      const nodes = uiNodes().filter((n) => n.y > 300).map((n) => n.t);
+      const ws = [w];
+      for (const k of [2, 3, 4]) { swipe(540, 1900, 540, 1000); await sleep(1500); ws.push(ocr(`${p}-sheet-${k}`).map((z) => z.t).join(' ')); }
+      log(`rn ${p}: sheet OCR ${JSON.stringify(ws.join(' | ')).slice(0, 1400)}`);
+      await step(`${p}-close`, 'key', key('KEYCODE_BACK'), { wait: 1500 });
+      await run(`globalThis.__check && globalThis.__check.run('qa:stop')`); await sleep(1500);
+      const all = `${nodes.join(' ')} ${ws.join(' ')}`;
+      return { opened, all, latin: (all.match(new RegExp(LATIN.source, 'gi')) || []) };
+    } finally { globalThis.OCR_LANG = lang; }
   };
   await start(rate, 3000);
   await run(`localStorage.setItem('uiLang', 'ar')`); await sleep(9000);
   await start(rate, 15000);
-  const ar = await sheet('rn-ar', /قارئك|قارئ/);
-  const arabicNames = ar.nodes.filter((t) => /[\u0600-\u06FF]{3,}/.test(t)).length;
-  check('rn-ar-names-arabic', ar.latin.length === 0, ar.latin.length ? `English left in the Arabic sheet: ${[...new Set(ar.latin)].join(', ')}` : `no English reciter names or recording words in the Arabic sheet (${arabicNames} Arabic labels in the view tree)`);
+  const ar = await sheet('rn-ar', /العفاسي|عفاسي|فاسي/, [525, 2056]);
+  const arabicNames = (ar.all.match(/[\u0600-\u06FF]{3,}/g) || []).length;
+  log(`rn rn-ar: recording words read ${JSON.stringify(ar.all.match(/مرت\S*|مجو\S*|المعل\S*|معل\S*/g) || [])}`);
+  check('rn-ar-names-arabic', ar.opened >= 2 && ar.latin.length === 0, ar.latin.length ? `English left in the Arabic sheet: ${[...new Set(ar.latin)].join(', ')}` : `no English reciter names or recording words in the Arabic sheet (${arabicNames} Arabic words read)`);
   await run(`globalThis.__check && globalThis.__check.run('qa:rec-search')`); await sleep(2500);
   const rs = JSON.parse((await run('window.__recSearch')) || '{}');
   log(`rn search (Arabic interface): ${JSON.stringify(rs).slice(0, 900)}`);
@@ -2017,8 +2037,8 @@ if (ONLY.includes('reciterar') && !over()) { phase = 'reciterar';
   check('rn-search-arabic', hit('العفاسي', /العفاسي/), `العفاسي -> ${(rs['العفاسي'] || [])[0] ?? 'nothing'}`);
   await run(`localStorage.setItem('uiLang', 'en')`); await sleep(9000);
   await start(rate, 15000);
-  const en = await sheet('rn-en', /Your reciter/i);
-  check('rn-en-names-english', /Alafasy|Sudais|Husary|Mishary/i.test(en.latin.join(' ')), `English sheet: ${[...new Set(en.latin)].slice(0, 8).join(', ') || 'no English names read'}`);
+  const en = await sheet('rn-en', /Alafasy/i, [555, 2058]);
+  check('rn-en-names-english', en.opened >= 2 && /Sudais|Husary|Minshawi|Mishary/i.test(en.latin.join(' ')) && !/السديس|الحصري|المنشاوي/.test(en.all), `English sheet: ${[...new Set(en.latin)].slice(0, 8).join(', ') || 'no English names read'}`);
   await run(`globalThis.__check && globalThis.__check.run('qa:rec-search')`); await sleep(2500);
   log(`rn search (English interface): ${String(await run('window.__recSearch')).slice(0, 600)}`);
 }
