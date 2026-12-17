@@ -152,7 +152,8 @@ def load(r):
     if 'w' in r: return r['w']
     b = fetch(RAW + f"tagger-audio/clips/{r['i']}.mp3")
     return dec(b) if b else None
-tok = mu.multi_level_tokenizer; proc = mu.processor; model = mu.model
+tok = mu.multi_level_tokenizer; proc = mu.processor; model = mu.model.float(); mu.model, mu.dtype = model, torch.float32
+# Muaalem ships in bf16; the fp16 GradScaler cannot unscale bf16 grads (run 2): weights in fp32, autocast fp16 for speed
 # ---- our model as the teacher (ONNX on the GPU) and the new head
 AS = 'https://raw.githubusercontent.com/brandyCO/ayah-studio/claude/recite-clips/'
 os.makedirs('/kaggle/tmp/h', exist_ok=True); sys.path.insert(0, '/kaggle/tmp/h')
@@ -164,7 +165,8 @@ try:
     sh('pip install -q onnxruntime-gpu')
     import onnxruntime as ort
     open('/kaggle/tmp/h/model.onnx', 'wb').write(fetch('https://github.com/brandyCO/Automater/releases/download/harakat-model-v1/model.onnx'))
-    TEACH = ort.InferenceSession('/kaggle/tmp/h/model.onnx', providers=['CUDAExecutionProvider', 'CPUExecutionProvider'])
+    TEACH = ort.InferenceSession('/kaggle/tmp/h/model.onnx', providers=[('CUDAExecutionProvider', {'cudnn_conv_algo_search': 'HEURISTIC', 'arena_extend_strategy': 'kSameAsRequested'}), 'CPUExecutionProvider'])
+    TEACH_CPU = ort.InferenceSession('/kaggle/tmp/h/model.onnx', providers=['CPUExecutionProvider'])  # a clip the GPU refuses (run 2: cudnn asked 17.6 GB)
     log('teacher on', TEACH.get_providers())
     if 'CUDAExecutionProvider' not in TEACH.get_providers(): log('teacher has no GPU: no distillation'); TEACH = None
 except Exception as e: log('teacher failed', repr(e)[:300]); TEACH = None
@@ -174,7 +176,9 @@ def teach(w):
     """Our model's frame log-probabilities for one clip (as harakat.Model.logp, one window: clips are <= 20 s)."""
     c = ((w - w.mean()) / (w.std() + 1e-7)).astype(np.float32).reshape(1, -1)
     try: lg = TEACH.run(None, {TEACH.get_inputs()[0].name: c})[0][0]
-    except Exception as e: log('teach skip', len(w), repr(e)[:120]); return None
+    except Exception:
+        try: lg = TEACH_CPU.run(None, {TEACH_CPU.get_inputs()[0].name: c})[0][0]
+        except Exception as e: log('teach skip', len(w), repr(e)[:120]); return None
     lg = lg - lg.max(-1, keepdims=True); return lg - np.log(np.exp(lg).sum(-1, keepdims=True))
 hid = {}
 model.wav2vec2_bert.register_forward_hook(lambda m, i, o: hid.__setitem__('h', o[0]))
