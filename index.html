@@ -92,7 +92,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .br.me{border-color:var(--vio)}.br .rk{color:var(--mute);font-weight:800;text-align:center}
 .br .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--vio);font-weight:800}
 .br .nm{display:flex;flex-direction:column;line-height:1.25}.br .nm small{color:var(--mute);font-weight:600;font-size:12.5px}
-.br .n{font-size:18px;font-weight:800}
+.br .n{font-size:24px;font-weight:900;text-align:end;line-height:1}.br .n small{display:block;font-size:11px;font-weight:700;color:var(--mute);margin-top:2px}.pd .ct{font-size:22px!important;font-weight:900;color:var(--ink)!important;line-height:1}.pd .ct small{display:block;font-size:11px;font-weight:700;color:var(--mute);text-align:center}
 .chip{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:1px 8px;margin-inline-end:4px;background:var(--line);color:var(--ink)}
 .chip.tdy{background:#d8f5e3;color:#13703c}
 @media (prefers-color-scheme:dark){.chip.tdy{background:#123a24;color:#8fe0b0}}
@@ -283,9 +283,9 @@ let board=[];
 function stateTxt(x){return x.owner?'Owner':x.check?(x.check.pass===true?'Check passed':x.check.pass===false?'Check not passed':`Check round · ${x.check.left} left`):'Check round'}
 function paintBoard(){const ol=$('boardl'),pd=$('podium');ol.textContent='';pd.textContent='';
   const top=board.slice(0,3);if(top.length>=2){[1,0,2].forEach((k,j)=>{const x=top[k];if(!x)return;const b=document.createElement('button');b.className=`pd p${k+1} rise`;b.style.animationDelay=(j*70)+'ms';
-    b.innerHTML=`<span class="av" style="background:${hue(x.name)}">${ini(x.name)}</span><span class="nm">${hx(x.name)}${x.me?' (you)':''}</span><span class="ct">${fmt(x.tagged)}</span><span class="st">${k+1}</span>`;b.onclick=()=>showPerson(x);pd.append(b)})}
+    b.innerHTML=`<span class="av" style="background:${hue(x.name)}">${ini(x.name)}</span><span class="nm">${hx(x.name)}${x.me?' (you)':''}</span><span class="ct">${fmt(x.tagged)}<small>clips</small></span><span class="st">${k+1}</span>`;b.onclick=()=>showPerson(x);pd.append(b)})}
   board.forEach((x,i)=>{const li=document.createElement('li');const b=document.createElement('button');b.className='br rise'+(x.me?' me':'');b.style.animationDelay=(Math.min(i,8)*45+150)+'ms';
-    b.innerHTML=`<span class="rk">${i+1}</span><span class="av" style="background:${hue(x.name)}">${ini(x.name)}</span><span class="nm">${hx(x.name)}${x.me?' (you)':''}<small>${x.today?`<span class="chip tdy">+${fmt(x.today)} today</span>`:''}${stateTxt(x)}</small></span><span class="n">${fmt(x.tagged)}</span>`;
+    b.innerHTML=`<span class="rk">${i+1}</span><span class="av" style="background:${hue(x.name)}">${ini(x.name)}</span><span class="nm">${hx(x.name)}${x.me?' (you)':''}<small>${x.today?`<span class="chip tdy">+${fmt(x.today)} today</span>`:''}${stateTxt(x)}</small></span><span class="n">${fmt(x.tagged)}<small>clips</small></span>`;
     b.onclick=()=>showPerson(x);li.append(b);ol.append(li)})}
 function showPerson(x){const v=$('pview'),all=(x.ok+x.bad+x.unsure)||1;
   const chk=x.check?(x.check.n?`<b>${x.check.agree}/${x.check.n}</b> agree with Marwan (${Math.round(100*x.check.agree/x.check.n)}%) · ${x.check.pass?'passed ✓':'not passed yet (75% needed)'}`:`${x.check.left} check clips left`):(x.owner?'The owner sets the answers':'Not started');
