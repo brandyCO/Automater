@@ -11,7 +11,10 @@ q8 = Muaalem(device='cpu'); q8.model = torch.quantization.quantize_dynamic(q8.mo
 def wav(f):
     raw = subprocess.run(['ffmpeg', '-v', 'quiet', '-i', f, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout
     return np.frombuffer(raw, dtype=np.float32).copy()
-js = lambda o: json.loads(json.dumps(dataclasses.asdict(o), ensure_ascii=False, default=str))
+def js(o):
+    if dataclasses.is_dataclass(o): o = dataclasses.asdict(o)
+    elif hasattr(o, 'model_dump'): o = o.model_dump()
+    return json.loads(json.dumps(o, ensure_ascii=False, default=str))
 def run(m, a, ref, uth, th):
     torch.set_num_threads(th); t0 = time.time(); o = m([a], [ref], sampling_rate=16000)[0]; ms = round((time.time() - t0) * 1000)
     pr = o.phonemes.probs; pr = pr.tolist() if hasattr(pr, 'tolist') else list(pr)
@@ -27,7 +30,6 @@ for n, r in enumerate(rows):
         uth = Aya(r['s'], r['a']).get().uthmani
         ref = quran_phonetizer(uth, MOSHAF, remove_spaces=True, sura_idx=r['s'])
         res = {'i': r['i'], 'sec': round(len(a) / 16000, 2), 'uthmani': uth, 'ref_ph': ref.phonemes,
-               'ref_sifat': [{k: (v if not isinstance(v, dict) else v) for k, v in js(s).items()} for s in ref.sifat],
                'fp': run(mu, a, ref, uth, 4), 'q8': run(q8, a, ref, uth, 4)}
         if n < 6: res['fp2'] = run(mu, a, ref, uth, 2)['ms']; res['q82'] = run(q8, a, ref, uth, 2)['ms']
         out.append(res)
