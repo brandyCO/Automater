@@ -1,92 +1,99 @@
-[{"stream_name":"stdout","time":0.843909033,"data":"$ pip install -q \"transformers\u003e=4.55,\u003c5\" quran-transcript diff-match-patch rich soundfile pandas pyarrow \u0026\u0026 pip install -q --no-deps quran-muaalem\n"}
-,{"stream_name":"stderr","time":25.787089731000002,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
-,{"stream_name":"stderr","time":25.787117268,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
-,{"stream_name":"stderr","time":25.787123795,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.5.5 which is incompatible.\n"}
-,{"stream_name":"stderr","time":25.787129201,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
-,{"stream_name":"stderr","time":25.787134103,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
-,{"stream_name":"stderr","time":25.787139179,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
-,{"stream_name":"stderr","time":25.787144168,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.5.5 which is incompatible.\n"}
-,{"stream_name":"stderr","time":25.787149069,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
-,{"stream_name":"stderr","time":25.787154478,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
-,{"stream_name":"stderr","time":25.787159494,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
-,{"stream_name":"stderr","time":25.78716473,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
-,{"stream_name":"stdout","time":26.988041348,"data":"/usr/bin/ffmpeg\n"}
-,{"stream_name":"stderr","time":56.134768012,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
-,{"stream_name":"stderr","time":56.134804103,"data":"I0000 00:00:1797514178.103561       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
-,{"stream_name":"stdout","time":644.559954502,"data":"exams {'tags': 378, 'ikhlas': 299, 'qdat': 31, 'sobolev': 451, 'quranvoice': 686} extra train 1560 583\n"}
-,{"stream_name":"stdout","time":644.615641043,"data":"qdat ref قَالُوا۟ لَا عِلْمَ لَنَآ إِنَّكَ أَنتَ عَلَّـٰمُ ٱلْغُيُوبِ\n"}
-,{"stream_name":"stdout","time":644.759922891,"data":"base exams kept from the earlier run\n"}
-,{"stream_name":"stdout","time":644.949235819,"data":"train by source {'qdat': 646, 'qdat_bench': 384, 'tarteel': 1214, 'ikhlas': 530} hours {'qdat': 1.97, 'qdat_bench': 0.97, 'tarteel': 2.14, 'ikhlas': 0.49}\n"}
-,{"stream_name":"stdout","time":644.951349353,"data":"clean 1314 train 2774 incl. open sets 1560 val 100\n"}
-,{"stream_name":"stdout","time":645.635142599,"data":"$ pip install -q onnxruntime-gpu\n"}
-,{"stream_name":"stdout","time":667.146127389,"data":"teacher on ['CUDAExecutionProvider', 'CPUExecutionProvider']\n"}
-,{"stream_name":"stdout","time":668.972870065,"data":"layers 24 training from 12 params 290297731\n"}
-,{"stream_name":"stderr","time":668.973836526,"data":"/kaggle/src/script.py:233: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
-,{"stream_name":"stderr","time":668.973869261,"data":"  scaler = torch.cuda.amp.GradScaler()\n"}
-,{"stream_name":"stderr","time":672.991249581,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stderr","time":672.991925327,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_base.py\", line 796, in convert_to_tensors\n"}
-,{"stream_name":"stderr","time":672.991942456,"data":"    tensor = as_tensor(value)\n"}
-,{"stream_name":"stderr","time":672.992044126,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_base.py\", line 743, in as_tensor\n"}
-,{"stream_name":"stderr","time":672.99205277,"data":"    return torch.tensor(value, dtype=dtype)\n"}
-,{"stream_name":"stderr","time":672.99205682,"data":"           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":672.993413348,"data":"RuntimeError: Could not infer dtype of NoneType\n"}
-,{"stream_name":"stderr","time":672.99342658,"data":"\n"}
-,{"stream_name":"stderr","time":672.99343018,"data":"The above exception was the direct cause of the following exception:\n"}
-,{"stream_name":"stderr","time":672.993433664,"data":"\n"}
-,{"stream_name":"stderr","time":672.99344282,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stderr","time":672.994989981,"data":"  File \"/kaggle/src/script.py\", line 249, in \u003cmodule\u003e\n"}
-,{"stream_name":"stderr","time":672.995004221,"data":"    _b = batch(_long, list(map(load, _long)))\n"}
-,{"stream_name":"stderr","time":672.995109545,"data":"  File \"/kaggle/src/script.py\", line 208, in batch\n"}
-,{"stream_name":"stderr","time":672.99511554,"data":"    lab = tok.tokenize(phs, sfs, to_dict=True, padding=True, return_tensors='pt')\n"}
-,{"stream_name":"stderr","time":672.995207648,"data":"  File \"/usr/local/lib/python3.13/dist-packages/quran_muaalem/modeling/multi_level_tokenizer.py\", line 79, in tokenize\n"}
-,{"stream_name":"stderr","time":672.995213654,"data":"    level_to_tokenized[level] = self.level_to_tokenizer[level](\n"}
-,{"stream_name":"stderr","time":672.995217707,"data":"                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n"}
-,{"stream_name":"stderr","time":672.995221424,"data":"        level_to_text_list[level], **kwargs\n"}
-,{"stream_name":"stderr","time":672.995225133,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":672.995228938,"data":"    )\n"}
-,{"stream_name":"stderr","time":672.995232461,"data":"    ^\n"}
-,{"stream_name":"stderr","time":672.995349367,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_base.py\", line 3078, in __call__\n"}
-,{"stream_name":"stderr","time":672.995358271,"data":"    encodings = self._call_one(text=text, text_pair=text_pair, **all_kwargs)\n"}
-,{"stream_name":"stderr","time":672.995446067,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_base.py\", line 3166, in _call_one\n"}
-,{"stream_name":"stderr","time":672.995452153,"data":"    return self.batch_encode_plus(\n"}
-,{"stream_name":"stderr","time":672.995455838,"data":"           ~~~~~~~~~~~~~~~~~~~~~~^\n"}
-,{"stream_name":"stderr","time":672.995459477,"data":"        batch_text_or_text_pairs=batch_text_or_text_pairs,\n"}
-,{"stream_name":"stderr","time":672.995463749,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":672.995467552,"data":"    ...\u003c17 lines\u003e...\n"}
-,{"stream_name":"stderr","time":672.995471356,"data":"        **kwargs,\n"}
-,{"stream_name":"stderr","time":672.995474984,"data":"        ^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":672.995478511,"data":"    )\n"}
-,{"stream_name":"stderr","time":672.995508726,"data":"    ^\n"}
-,{"stream_name":"stderr","time":672.995579518,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_base.py\", line 3367, in batch_encode_plus\n"}
-,{"stream_name":"stderr","time":672.995585497,"data":"    return self._batch_encode_plus(\n"}
-,{"stream_name":"stderr","time":672.995589135,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~^\n"}
-,{"stream_name":"stderr","time":672.995592753,"data":"        batch_text_or_text_pairs=batch_text_or_text_pairs,\n"}
-,{"stream_name":"stderr","time":672.995596402,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":672.995600138,"data":"    ...\u003c17 lines\u003e...\n"}
-,{"stream_name":"stderr","time":672.995603858,"data":"        **kwargs,\n"}
-,{"stream_name":"stderr","time":672.995607418,"data":"        ^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":672.99561098,"data":"    )\n"}
-,{"stream_name":"stderr","time":672.995614464,"data":"    ^\n"}
-,{"stream_name":"stderr","time":672.99571225,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils.py\", line 893, in _batch_encode_plus\n"}
-,{"stream_name":"stderr","time":672.995718222,"data":"    batch_outputs = self._batch_prepare_for_model(\n"}
-,{"stream_name":"stderr","time":672.995721982,"data":"        input_ids,\n"}
-,{"stream_name":"stderr","time":672.995725491,"data":"    ...\u003c14 lines\u003e...\n"}
-,{"stream_name":"stderr","time":672.995729189,"data":"        split_special_tokens=split_special_tokens,\n"}
-,{"stream_name":"stderr","time":672.995732755,"data":"    )\n"}
-,{"stream_name":"stderr","time":672.995811664,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils.py\", line 980, in _batch_prepare_for_model\n"}
-,{"stream_name":"stderr","time":672.995817523,"data":"    batch_outputs = BatchEncoding(batch_outputs, tensor_type=return_tensors)\n"}
-,{"stream_name":"stderr","time":672.995899,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_base.py\", line 249, in __init__\n"}
-,{"stream_name":"stderr","time":672.995904847,"data":"    self.convert_to_tensors(tensor_type=tensor_type, prepend_batch_axis=prepend_batch_axis)\n"}
-,{"stream_name":"stderr","time":672.99590872,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":672.995988583,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_base.py\", line 812, in convert_to_tensors\n"}
-,{"stream_name":"stderr","time":672.99599469,"data":"    raise ValueError(\n"}
-,{"stream_name":"stderr","time":672.995998208,"data":"    ...\u003c4 lines\u003e...\n"}
-,{"stream_name":"stderr","time":672.996001998,"data":"    ) from e\n"}
-,{"stream_name":"stderr","time":672.99611046,"data":"ValueError: Unable to create tensor, you should probably activate truncation and/or padding with 'padding=True' 'truncation=True' to have batched tensors with the same length. Perhaps your features (`input_ids` in this case) have excessive nesting (inputs type `list` where type `int` is expected).\n"}
-,{"stream_name":"stderr","time":681.388755638,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":681.388797571,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":681.585061373,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":681.585089432,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":682.376374586,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
-,{"stream_name":"stderr","time":682.988893409,"data":"[NbConvertApp] Writing 409775 bytes to __results__.html\n"}
+[{"stream_name":"stdout","time":1.109263368,"data":"$ pip install -q \"transformers\u003e=4.55,\u003c5\" quran-transcript diff-match-patch rich soundfile pandas pyarrow \u0026\u0026 pip install -q --no-deps quran-muaalem\n"}
+,{"stream_name":"stderr","time":25.986904409,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":25.986963309,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":25.986970156,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.5.5 which is incompatible.\n"}
+,{"stream_name":"stderr","time":25.986975204,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":25.986979371,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":25.986983037999998,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":25.986997705,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.5.5 which is incompatible.\n"}
+,{"stream_name":"stderr","time":25.987001473,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":25.987005961,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":25.98701036,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":25.987014107,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":27.225236377,"data":"/usr/bin/ffmpeg\n"}
+,{"stream_name":"stderr","time":56.704753231,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":56.704792706,"data":"I0000 00:00:1797515518.908978       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":626.769298395,"data":"exams {'tags': 378, 'ikhlas': 299, 'qdat': 31, 'sobolev': 451, 'quranvoice': 686} extra train 1560 565\n"}
+,{"stream_name":"stdout","time":626.835557675,"data":"qdat ref قَالُوا۟ لَا عِلْمَ لَنَآ إِنَّكَ أَنتَ عَلَّـٰمُ ٱلْغُيُوبِ\n"}
+,{"stream_name":"stdout","time":626.985478389,"data":"base exams kept from the earlier run\n"}
+,{"stream_name":"stdout","time":627.198066695,"data":"train by source {'qdat': 646, 'qdat_bench': 384, 'tarteel': 1214, 'ikhlas': 530} hours {'qdat': 1.97, 'qdat_bench': 0.97, 'tarteel': 2.14, 'ikhlas': 0.49}\n"}
+,{"stream_name":"stdout","time":627.200186934,"data":"clean 1314 train 2774 incl. open sets 1560 val 100\n"}
+,{"stream_name":"stdout","time":627.769016268,"data":"$ pip install -q onnxruntime-gpu\n"}
+,{"stream_name":"stdout","time":650.664503533,"data":"teacher on ['CUDAExecutionProvider', 'CPUExecutionProvider']\n"}
+,{"stream_name":"stdout","time":650.684080546,"data":"layers 24 training from 12 params 290297731\n"}
+,{"stream_name":"stderr","time":650.684879318,"data":"/kaggle/src/script.py:238: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":650.68490526,"data":"  scaler = torch.cuda.amp.GradScaler()\n"}
+,{"stream_name":"stdout","time":663.751945211,"data":"labels ok 2774 of 2774\n"}
+,{"stream_name":"stderr","time":669.216760448,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":669.218670391,"data":"  File \"/kaggle/src/script.py\", line 263, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":669.218688319,"data":"    with torch.autocast('cuda', dtype=torch.float16): _o = model(**_b[0], labels=_b[1])\n"}
+,{"stream_name":"stderr","time":669.218693113,"data":"                                                           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":669.218697666,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":669.218702783,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":669.218707096,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":669.218711788,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":669.218716582,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":669.218720517,"data":"  File \"/usr/local/lib/python3.13/dist-packages/quran_muaalem/modeling/modeling_multi_level_ctc.py\", line 82, in forward\n"}
+,{"stream_name":"stderr","time":669.218725047,"data":"    outputs = self.wav2vec2_bert(\n"}
+,{"stream_name":"stderr","time":669.218729336,"data":"        input_features,\n"}
+,{"stream_name":"stderr","time":669.218733132,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":669.218737445,"data":"        return_dict=return_dict,\n"}
+,{"stream_name":"stderr","time":669.218741266,"data":"    )\n"}
+,{"stream_name":"stderr","time":669.218745581,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":669.218750062,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":669.218754569,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":669.218758536,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl\n"}
+,{"stream_name":"stderr","time":669.218762637,"data":"    return inner()\n"}
+,{"stream_name":"stderr","time":669.218766666,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1833, in inner\n"}
+,{"stream_name":"stderr","time":669.218770958,"data":"    result = forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":669.218775383,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/wav2vec2_bert/modeling_wav2vec2_bert.py\", line 1011, in forward\n"}
+,{"stream_name":"stderr","time":669.218780391,"data":"    encoder_outputs = self.encoder(\n"}
+,{"stream_name":"stderr","time":669.218784541,"data":"        hidden_states,\n"}
+,{"stream_name":"stderr","time":669.218788502,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":669.218792643,"data":"        return_dict=return_dict,\n"}
+,{"stream_name":"stderr","time":669.218796943,"data":"    )\n"}
+,{"stream_name":"stderr","time":669.218800895,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":669.218804981,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":669.218809556,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":669.218824807,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":669.218828474,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":669.218831615,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/wav2vec2_bert/modeling_wav2vec2_bert.py\", line 522, in forward\n"}
+,{"stream_name":"stderr","time":669.218835475,"data":"    layer_outputs = layer(\n"}
+,{"stream_name":"stderr","time":669.218838507,"data":"        hidden_states,\n"}
+,{"stream_name":"stderr","time":669.218842484,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":669.218845774,"data":"        conv_attention_mask=conv_attention_mask,\n"}
+,{"stream_name":"stderr","time":669.218849326,"data":"    )\n"}
+,{"stream_name":"stderr","time":669.218852442,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py\", line 94, in __call__\n"}
+,{"stream_name":"stderr","time":669.218855849,"data":"    return super().__call__(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":669.218859516,"data":"           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":669.218862642,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":669.218865917,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":669.218868944,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":669.218872272,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":669.21887547,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":669.218878666,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/wav2vec2_bert/modeling_wav2vec2_bert.py\", line 440, in forward\n"}
+,{"stream_name":"stderr","time":669.218881879,"data":"    hidden_states, attn_weigts = self.self_attn(\n"}
+,{"stream_name":"stderr","time":669.218884836,"data":"                                 ~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":669.218887907,"data":"        hidden_states=hidden_states,\n"}
+,{"stream_name":"stderr","time":669.218891274,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":669.21889444,"data":"    ...\u003c2 lines\u003e...\n"}
+,{"stream_name":"stderr","time":669.218897629,"data":"        output_attentions=output_attentions,\n"}
+,{"stream_name":"stderr","time":669.218900957,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":669.218904067,"data":"    )\n"}
+,{"stream_name":"stderr","time":669.218907415,"data":"    ^\n"}
+,{"stream_name":"stderr","time":669.218910465,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":669.218913647,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":669.21891671,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":669.218920196,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":669.218923514,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":669.218930048,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/wav2vec2_bert/modeling_wav2vec2_bert.py\", line 306, in forward\n"}
+,{"stream_name":"stderr","time":669.218938908,"data":"    scores = torch.matmul(query, key.transpose(-2, -1)) / math.sqrt(self.head_size)\n"}
+,{"stream_name":"stderr","time":669.21894326,"data":"             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":669.218947877,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 216.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 62.81 MiB is free. Including non-PyTorch memory, this process has 14.50 GiB memory in use. Of the allocated memory 12.68 GiB is allocated by PyTorch, and 51.36 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stderr","time":677.122921004,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":677.122947446,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":677.306619521,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":677.306653242,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":678.080779847,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":678.683538097,"data":"[NbConvertApp] Writing 415893 bytes to __results__.html\n"}
 ]

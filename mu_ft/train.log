@@ -1,7 +1,8 @@
-exams {'tags': 378, 'ikhlas': 299, 'qdat': 31, 'sobolev': 451, 'quranvoice': 686} extra train 1560 583
+exams {'tags': 378, 'ikhlas': 299, 'qdat': 31, 'sobolev': 451, 'quranvoice': 686} extra train 1560 565
 qdat ref قَالُوا۟ لَا عِلْمَ لَنَآ إِنَّكَ أَنتَ عَلَّـٰمُ ٱلْغُيُوبِ
 base exams kept from the earlier run
 train by source {'qdat': 646, 'qdat_bench': 384, 'tarteel': 1214, 'ikhlas': 530} hours {'qdat': 1.97, 'qdat_bench': 0.97, 'tarteel': 2.14, 'ikhlas': 0.49}
 clean 1314 train 2774 incl. open sets 1560 val 100
 teacher on ['CUDAExecutionProvider', 'CPUExecutionProvider']
 layers 24 training from 12 params 290297731
+labels ok 2774 of 2774
