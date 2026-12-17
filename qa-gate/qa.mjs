@@ -1997,7 +1997,16 @@ if (ONLY.includes('reciterar') && !over()) { phase = 'reciterar';
     await step(`${p}-play`, 'hook', hook('qa:play'), { wait: 7000 });
     const lang = globalThis.OCR_LANG; globalThis.OCR_LANG = 'ara+eng';
     try {
-      const bw = ocr(`${p}-bar`).filter((z) => z.y > 1960 && z.y < 2130);
+      // Run 326: the recording loaded slowly and the "Still loading… / Choose another reciter / Continue" sheet covered
+      // the bar; Continue (fixed 540,2208) closes it and leaves the bar showing (with its "loading" text).
+      let pre = ocr(`${p}-bar`);
+      if (/CHOOSE|ANOTHER|متابعة|اختر|Still|التحميل|CONTINUE/i.test(pre.map((z) => z.t).join(' '))) {
+        log(`rn ${p}: slow-loading sheet over the bar, Continue`);
+        await step(`${p}-slow-continue`, 'tap', tap(540, 2208), { wait: 3000 }); pre = ocr(`${p}-bar2`);
+      }
+      const ref = String((await run(`(document.querySelector('.pl-ref') || {}).textContent || ''`)) || '');
+      log(`rn ${p}: player label (the native bar's ref) "${ref}"`);
+      const bw = pre.filter((z) => z.y > 1960 && z.y < 2130);
       const at = bw.find((z) => barName.test(z.t));
       log(`rn ${p}: bar words ${JSON.stringify(bw.map((z) => z.t))}; reciter ${at ? `"${at.t}" at ${at.x + (at.w >> 1)},${at.y + (at.h >> 1)}` : `not read, measured spot ${spot}`}`);
       let opened = 0, w = '';
@@ -2019,7 +2028,7 @@ if (ONLY.includes('reciterar') && !over()) { phase = 'reciterar';
       await step(`${p}-close`, 'key', key('KEYCODE_BACK'), { wait: 1500 });
       await run(`globalThis.__check && globalThis.__check.run('qa:stop')`); await sleep(1500);
       const all = `${nodes.join(' ')} ${ws.join(' ')}`;
-      return { opened, all, bar: bw.map((z) => z.t).join(' '), latin: (all.match(new RegExp(LATIN.source, 'gi')) || []) };
+      return { opened, all, ref, bar: bw.map((z) => z.t).join(' '), latin: (all.match(new RegExp(LATIN.source, 'gi')) || []) };
     } finally { globalThis.OCR_LANG = lang; }
   };
   await start(rate, 3000);
@@ -2029,7 +2038,7 @@ if (ONLY.includes('reciterar') && !over()) { phase = 'reciterar';
   const arabicNames = (ar.all.match(/[\u0600-\u06FF]{3,}/g) || []).length;
   log(`rn rn-ar: recording words read ${JSON.stringify(ar.all.match(/مرت\S*|مجو\S*|المعل\S*|معل\S*/g) || [])}`);
   // 307c419b: the player bar names the surah in Arabic in Arabic-script interfaces (was o.meta[].en, "Al-Baqara").
-  check('rn-ar-bar-surah', !/Al-|Al\b|Baq/i.test(ar.bar), `Arabic player bar reads: ${ar.bar}`);
+  check('rn-ar-bar-surah', /[\u0600-\u06FF]{3,}/.test(ar.ref) && !/Al-|Baq|Faat|loading/i.test(ar.ref), `Arabic player label: "${ar.ref}" (bar OCR: ${ar.bar})`);
   check('rn-ar-names-arabic', ar.opened >= 2 && ar.latin.length === 0, ar.latin.length ? `English left in the Arabic sheet: ${[...new Set(ar.latin)].join(', ')}` : `no English reciter names or recording words in the Arabic sheet (${arabicNames} Arabic words read)`);
   await run(`globalThis.__check && globalThis.__check.run('qa:rec-search')`); await sleep(2500);
   const rs = JSON.parse((await run('window.__recSearch')) || '{}');
@@ -2040,7 +2049,7 @@ if (ONLY.includes('reciterar') && !over()) { phase = 'reciterar';
   await run(`localStorage.setItem('uiLang', 'en')`); await sleep(9000);
   await start(rate, 15000);
   const en = await sheet('rn-en', /Alafasy/i, [555, 2058]);
-  check('rn-en-bar-surah', /Al-|Baq/i.test(en.bar), `English player bar reads: ${en.bar}`);
+  check('rn-en-bar-surah', /Al-/.test(en.ref) && !/[\u0600-\u06FF]{3,}/.test(en.ref), `English player label: "${en.ref}" (bar OCR: ${en.bar})`);
   check('rn-en-names-english', en.opened >= 2 && /Sudais|Husary|Minshawi|Mishary/i.test(en.latin.join(' ')) && !/السديس|الحصري|المنشاوي/.test(en.all), `English sheet: ${[...new Set(en.latin)].slice(0, 8).join(', ') || 'no English names read'}`);
   await run(`globalThis.__check && globalThis.__check.run('qa:rec-search')`); await sleep(2500);
   log(`rn search (English interface): ${String(await run('window.__recSearch')).slice(0, 600)}`);
