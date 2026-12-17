@@ -1,0 +1,165 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "rn-ar-play",
+  "phase": "reciterar",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 4465,
+  "alive": true,
+  "a": {
+   "frames": 786,
+   "reactMs": 0,
+   "switchMs": 4367,
+   "settleMs": 4367
+  }
+ },
+ {
+  "name": "rn-ar-picker",
+  "phase": "reciterar",
+  "kind": "tap",
+  "rate": 6,
+  "x": 525,
+  "y": 2056,
+  "uiMs": 0,
+  "showMs": 1107,
+  "alive": true,
+  "a": {
+   "frames": 399,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3067
+  }
+ },
+ {
+  "name": "rn-ar-sheet-opens",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "5 reciter names read after tapping the player's reciter line"
+ },
+ {
+  "name": "rn-ar-close",
+  "phase": "reciterar",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 269,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rn-ar-bar-surah",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "Arabic player bar reads: "
+ },
+ {
+  "name": "rn-ar-names-arabic",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "no English reciter names or recording words in the Arabic sheet (132 Arabic words read)"
+ },
+ {
+  "name": "rn-search-english",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "English spellings -> Alafasy: \u0645\u0634\u0627\u0631\u064a \u0631\u0627\u0634\u062f \u0627\u0644\u0639\u0641\u0627\u0633\u064a; Sudais: \u0639\u0628\u062f \u0627\u0644\u0631\u062d\u0645\u0646 \u0627\u0644\u0633\u062f\u064a\u0633; Husary: \u0645\u062d\u0645\u0648\u062f \u062e\u0644\u064a\u0644 \u0627\u0644\u062d\u0635\u0631\u064a"
+ },
+ {
+  "name": "rn-search-arabic",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "\u0627\u0644\u0639\u0641\u0627\u0633\u064a -> \u0645\u0634\u0627\u0631\u064a \u0631\u0627\u0634\u062f \u0627\u0644\u0639\u0641\u0627\u0633\u064a"
+ },
+ {
+  "name": "rn-en-play",
+  "phase": "reciterar",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 5541,
+  "alive": true,
+  "a": {
+   "frames": 783,
+   "reactMs": 0,
+   "switchMs": 4567,
+   "settleMs": 4667
+  }
+ },
+ {
+  "name": "rn-en-picker",
+  "phase": "reciterar",
+  "kind": "tap",
+  "rate": 6,
+  "x": 555,
+  "y": 2058,
+  "uiMs": 0,
+  "showMs": 998,
+  "alive": true,
+  "a": {
+   "frames": 348,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3100
+  }
+ },
+ {
+  "name": "rn-en-sheet-opens",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "4 reciter names read after tapping the player's reciter line"
+ },
+ {
+  "name": "rn-en-close",
+  "phase": "reciterar",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 287,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rn-en-bar-surah",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": false,
+  "note": "English player bar reads: "
+ },
+ {
+  "name": "rn-en-names-english",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "English sheet: Mishary, Rashid, Alafasy, Murattal, Husary, Mujawwad, Muallim, AbdulBaset"
+ }
+]
