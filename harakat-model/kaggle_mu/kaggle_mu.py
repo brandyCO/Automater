@@ -172,8 +172,9 @@ import harakat as HK
 NV = len(HK.V)
 def teach(w):
     """Our model's frame log-probabilities for one clip (as harakat.Model.logp, one window: clips are <= 20 s)."""
-    c = ((w - w.mean()) / (w.std() + 1e-7)).astype(np.float32)[None, :]
-    lg = TEACH.run(None, {TEACH.get_inputs()[0].name: c})[0][0]
+    c = ((w - w.mean()) / (w.std() + 1e-7)).astype(np.float32).reshape(1, -1)
+    try: lg = TEACH.run(None, {TEACH.get_inputs()[0].name: c})[0][0]
+    except Exception as e: log('teach skip', len(w), repr(e)[:120]); return None
     lg = lg - lg.max(-1, keepdims=True); return lg - np.log(np.exp(lg).sum(-1, keepdims=True))
 hid = {}
 model.wav2vec2_bert.register_forward_hook(lambda m, i, o: hid.__setitem__('h', o[0]))
@@ -182,7 +183,9 @@ KD_W = 0.5
 def batch(rs, waves):
     ws, phs, sfs = [], [], []
     for r, w in zip(rs, waves):
-        if w is None or len(w) < 8000: continue
+        if w is None: continue
+        w = np.asarray(w, dtype=np.float32).reshape(-1)
+        if len(w) < 8000 or len(w) > 20 * 16000: continue  # first run: one long open-set clip asked the teacher for 17.6 GB
         if 'ph' in r:
             try: sf = [SifaOutput(**d) for d in r['sf']]
             except Exception: continue
@@ -195,8 +198,9 @@ def batch(rs, waves):
     labels = {lv: ids.masked_fill(lab['attention_mask'][lv] == 0, -100).to(dev) for lv, ids in lab['input_ids'].items()}
     tg = None
     if tl:
-        T = max(len(x) for x in tl); tg = torch.zeros(len(tl), T, NV); tm = torch.zeros(len(tl), T)
-        for j, x in enumerate(tl): tg[j, :len(x)] = torch.from_numpy(x); tm[j, :len(x)] = 1
+        T = max((len(x) for x in tl if x is not None), default=1); tg = torch.zeros(len(tl), T, NV); tm = torch.zeros(len(tl), T)
+        for j, x in enumerate(tl):
+            if x is not None: tg[j, :len(x)] = torch.from_numpy(x); tm[j, :len(x)] = 1
         tg = (tg.to(dev), tm.to(dev))
     return {k: v.to(dev) for k, v in f.items()}, labels, tg
 def kd_loss(tg):
