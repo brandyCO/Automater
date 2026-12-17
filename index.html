@@ -325,15 +325,17 @@ const ini=n=>hx((n.trim()[0]||'?').toUpperCase());
 const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `hsl(${h} 45% 45%)`};
 const fmt=n=>Number(n||0).toLocaleString();
 let board=[];
-function stateTxt(x){return x.owner?'Owner':x.check?(x.check.pass===true?'Check passed':x.check.pass===false?'Check not passed':`Check round · ${x.check.left} left`):'Check round'}
+const inChk=x=>x.check&&typeof x.check.left==='number'&&x.check.pass==null&&!x.tagged;
+const cnt=x=>inChk(x)?`${30-x.check.left}/30<small>check</small>`:`${fmt(x.tagged)}<small>clips</small>`;
+function stateTxt(x){return x.owner?'Owner':x.check?(x.check.pass===true?'Check passed':x.check.pass===false?'Check not passed':(typeof x.check.left==='number'?`Check round · ${30-x.check.left} of 30 done`:'Check round')):'Check round'}
 function paintBoard(){const ol=$('boardl'),pd=$('podium');ol.textContent='';pd.textContent='';
   const top=board.slice(0,3);if(top.length>=2){[1,0,2].forEach((k,j)=>{const x=top[k];if(!x)return;const b=document.createElement('button');b.className=`pd p${k+1} rise`;b.style.animationDelay=(j*70)+'ms';
-    b.innerHTML=`<span class="av" style="background:${hue(x.name)}">${ini(x.name)}</span><span class="nm">${hx(x.name)}${x.me?' (you)':''}</span><span class="ct">${fmt(x.tagged)}<small>clips</small></span><span class="st">${k+1}</span>`;b.onclick=()=>showPerson(x);pd.append(b)})}
+    b.innerHTML=`<span class="av" style="background:${hue(x.name)}">${ini(x.name)}</span><span class="nm">${hx(x.name)}${x.me?' (you)':''}</span><span class="ct">${cnt(x)}</span><span class="st">${k+1}</span>`;b.onclick=()=>showPerson(x);pd.append(b)})}
   board.forEach((x,i)=>{const li=document.createElement('li');const b=document.createElement('button');b.className='br rise'+(x.me?' me':'');b.style.animationDelay=(Math.min(i,8)*45+150)+'ms';
-    b.innerHTML=`<span class="rk">${i+1}</span><span class="av" style="background:${hue(x.name)}">${ini(x.name)}</span><span class="nm">${hx(x.name)}${x.me?' (you)':''}<small>${x.today?`<span class="chip tdy">+${fmt(x.today)} today</span>`:''}${stateTxt(x)}</small></span><span class="n">${fmt(x.tagged)}<small>clips</small></span>`;
+    b.innerHTML=`<span class="rk">${i+1}</span><span class="av" style="background:${hue(x.name)}">${ini(x.name)}</span><span class="nm">${hx(x.name)}${x.me?' (you)':''}<small>${x.today?`<span class="chip tdy">+${fmt(x.today)} today</span>`:''}${stateTxt(x)}</small></span><span class="n">${cnt(x)}</span>`;
     b.onclick=()=>showPerson(x);li.append(b);ol.append(li)})}
 function showPerson(x){const v=$('pview'),all=(x.ok+x.bad+x.unsure)||1;
-  const chk=x.check?(x.check.n?`<b>${x.check.agree}/${x.check.n}</b> agree with Marwan (${Math.round(100*x.check.agree/x.check.n)}%) · ${x.check.pass?'passed ✓':'not passed yet (75% needed)'}`:`${x.check.left} check clips left`):(x.owner?'The owner sets the answers':'Not started');
+  const chk=x.check?(x.check.n?`<b>${x.check.agree}/${x.check.n}</b> agree with Marwan (${Math.round(100*x.check.agree/x.check.n)}%) · ${x.check.pass?'passed ✓':'not passed yet (75% needed)'}`:(typeof x.check.left==='number'?`${30-x.check.left} of 30 check clips done (these don't count as tagged clips until the check is passed)`:'In the check round')):(x.owner?'The owner sets the answers':'Not started');
   const ks=Object.entries(x.kinds||{}),km=Math.max(1,...ks.map(e=>e[1]));
   v.innerHTML=`<button id="pback" class="dirb" style="background:var(--line);color:var(--ink);min-height:36px">‹ Leaderboard</button>
   <div class="pv-h rise"><span class="av" style="background:${hue(x.name)}">${ini(x.name)}</span><div><h2>${hx(x.name)}${x.me?' (you)':''}</h2><small>#${board.indexOf(x)+1} · ${stateTxt(x)}</small></div></div>
