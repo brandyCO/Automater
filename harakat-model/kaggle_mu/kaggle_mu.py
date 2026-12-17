@@ -5,7 +5,8 @@
 # Marwan 17 Dec ("add the components from our model to Muaalem"): our model teaches a second head on Muaalem's encoder
 # (frame-level distillation from its letter+haraka probabilities, 20 ms frames on both), so one Muaalem pass also gives
 # our model's reading and the server can drop our model. exam_tags_kd.json: our check() run on our model and on the head.
-import os, sys, subprocess, json, time, random, io, math, traceback, urllib.request, concurrent.futures as cf
+import os; os.environ.setdefault('PYTORCH_CUDA_ALLOC_CONF', 'expandable_segments:True')
+import sys, subprocess, json, time, random, io, math, traceback, urllib.request, concurrent.futures as cf
 def sh(c): print('$', c, flush=True); subprocess.run(c, shell=True, check=False)
 sh('pip install -q "transformers>=4.55,<5" quran-transcript diff-match-patch rich soundfile pandas pyarrow && pip install -q --no-deps quran-muaalem')
 if subprocess.run('which ffmpeg', shell=True).returncode: sh('apt-get -qq install -y ffmpeg > /dev/null 2>&1 || pip install -q imageio-ffmpeg')
@@ -237,17 +238,47 @@ log('layers', nl, 'training from', TRAIN_FROM, 'params', sum(p.numel() for p in 
 opt = torch.optim.AdamW(params, lr=1e-5, weight_decay=0.01)
 scaler = torch.cuda.amp.GradScaler()
 BS, EPOCHS = 8, 1
+# run 5 (17 Dec) ran out of the T4's 15 GB on 8 clips of ~20 s: recompute activations, and split a batch into parts of
+# at most PART_SEC seconds of audio whose gradients add up (same update as one batch of 8)
+PART_SEC = 45
+try: model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant': False}); log('gradient checkpointing on')
+except Exception as e: log('no gradient checkpointing', repr(e)[:120])
+def parts(rs, waves):
+    out, cur, sec = [], [], 0.0
+    for r, w in zip(rs, waves):
+        if w is None: continue
+        d = len(np.asarray(w).reshape(-1)) / 16000
+        if cur and sec + d > PART_SEC: out.append(cur); cur, sec = [], 0.0
+        cur.append((r, w)); sec += d
+    if cur: out.append(cur)
+    return out
+def grad_step(rs, waves, apply=True):
+    ps = parts(rs, waves); tot = sum(len(p) for p in ps); loss_sum = lk_sum = 0.0; done = 0
+    for p in ps:
+        b = batch([r for r, _ in p], [w for _, w in p])
+        if not b: continue
+        with torch.autocast('cuda', dtype=torch.float16): out = model(**b[0], labels=b[1])
+        lk = kd_loss(b[2]); loss = (out.loss + KD_W * lk) * (len(p) / tot)
+        if not torch.isfinite(loss): opt.zero_grad(); return None
+        scaler.scale(loss).backward(); loss_sum += float(loss); lk_sum += float(lk) * len(p) / tot; done += 1
+        del out, loss, b
+    if not done: return None
+    scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(params, 1.0)
+    if apply: scaler.step(opt); scaler.update()
+    opt.zero_grad(); return loss_sum, lk_sum
 steps = EPOCHS * math.ceil(len(train) / BS); sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=1e-5, total_steps=steps, pct_start=0.1)
 pool = cf.ThreadPoolExecutor(16)
 def evaluate():
     model.eval(); tot, n = 0.0, 0; kdt.clear()
     for k in range(0, len(val), BS):
-        rs = val[k:k + BS]; b = batch(rs, list(pool.map(load, rs)))
-        if not b: continue
-        with torch.no_grad(), torch.autocast('cuda', dtype=torch.float16):
-            out = model(**b[0], labels=b[1])
-        tot += float(out.loss); n += 1
-        if b[2]: kdt.append(float(kd_loss(b[2])))
+        rs = val[k:k + BS]
+        for p in parts(rs, list(pool.map(load, rs))):
+            b = batch([r for r, _ in p], [w for _, w in p])
+            if not b: continue
+            with torch.no_grad(), torch.autocast('cuda', dtype=torch.float16):
+                out = model(**b[0], labels=b[1])
+            tot += float(out.loss); n += 1
+            if b[2]: kdt.append(float(kd_loss(b[2])))
     model.train(); return tot / max(1, n)
 # every row's labels tokenized once before the GPU work (run 4 died on one open-set row at the smoke step)
 def lab_ok(r):
@@ -259,9 +290,7 @@ def lab_ok(r):
 _n0 = len(train); train = [r for r in train if lab_ok(r)]; log('labels ok', len(train), 'of', _n0)
 # smoke: one forward + backward on the longest clips with the real model and precision, so a crash shows in minutes
 _long = sorted(train, key=lambda r: -(r.get('sec') or (len(r['w']) / 16000 if r.get('w') is not None else 0)))[:BS]
-_b = batch(_long, list(map(load, _long)))
-with torch.autocast('cuda', dtype=torch.float16): _o = model(**_b[0], labels=_b[1])
-_l = _o.loss + KD_W * kd_loss(_b[2]); scaler.scale(_l).backward(); scaler.unscale_(opt); opt.zero_grad(); del _o, _l, _b
+model.train(); torch.cuda.reset_peak_memory_stats(); assert grad_step(_long, list(map(load, _long)), apply=False) is not None, 'smoke gave no loss'
 log('smoke ok', torch.cuda.max_memory_allocated() // 2**20, 'MB'); scaler = torch.cuda.amp.GradScaler()
 kdt = []
 EVAL_EVERY, PATIENCE = 250, 3
@@ -280,19 +309,13 @@ for ep in range(EPOCHS):
     for k in range(0, len(train), BS):
         rs = train[k:k + BS]; waves = nxt.result()
         if k + BS < len(train): nxt = pool.submit(lambda rs: list(map(load, rs)), train[k + BS:k + 2 * BS])
-        try: b = batch(rs, waves)
-        except Exception as e: log('batch skip', k, repr(e)[:150]); continue
-        if not b: continue
-        try:
-            with torch.autocast('cuda', dtype=torch.float16):
-                out = model(**b[0], labels=b[1])
-            lk = kd_loss(b[2]); loss = out.loss + KD_W * lk
-            if not torch.isfinite(loss): opt.zero_grad(); continue
-            scaler.scale(loss).backward(); scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(params, 1.0)
-            scaler.step(opt); scaler.update(); opt.zero_grad(); sched.step(); step += 1
+        try: g = grad_step(rs, waves)
         except torch.cuda.OutOfMemoryError:
             opt.zero_grad(); torch.cuda.empty_cache(); log('oom', k); continue
-        if step % 50 == 0: log('step', step, steps, 'loss', round(float(loss), 4), 'kd', round(float(lk), 4), round(time.time() - T0))
+        except Exception as e: opt.zero_grad(); log('batch skip', k, repr(e)[:150]); continue
+        if g is None: continue
+        sched.step(); step += 1; loss, lk = g
+        if step % 50 == 0: log('step', step, steps, 'loss', round(loss, 4), 'kd', round(lk, 4), 'peak', torch.cuda.max_memory_allocated() // 2**20, round(time.time() - T0))
         if step and step % EVAL_EVERY == 0:
             v = evaluate(); stop = keep_if_best(v)
             log('val', step, round(v, 4), 'kd', round(sum(kdt) / max(1, len(kdt)), 4), 'best', round(best['loss'], 4), best['step'])
