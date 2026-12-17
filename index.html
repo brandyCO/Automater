@@ -108,13 +108,16 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .kd{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px}.kd .mb{grid-column:1/-1;margin:0 0 4px}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}}
 .dock .choose.sel{outline:3px solid var(--ink);outline-offset:2px;opacity:1}.dock.has .choose:not(.sel){opacity:.5}
+#tryd{max-width:560px;width:calc(100% - 24px)}#tryd .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}#tryd input{width:70px;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit}
+#tryd .ar{direction:rtl;font:26px/1.9 "Amiri Quran","Amiri",serif;margin:4px 0 0}#tryd .lb{color:var(--mu,#9a96ad);font-size:13px;margin-top:12px}#tryd mark{background:#ffb86b33;color:#ffb86b;border-radius:4px}
+#trec.on{background:#e0566f}#tryd .st{font-size:14px;min-height:20px;margin-top:8px}
 </style>
 </head>
 <body>
 <header>
   <h1>Recitation tagging</h1>
   <div class="bar"><i id="fill"></i></div>
-  <div class="meta"><button id="count" class="cnt">Loading clips…</button><button id="dir" class="dirb"></button><span id="save">Saving to the shared list</span><button id="rulesb" class="dirb">Rules</button><button id="boardb" class="dirb">Board</button><button id="srcb" class="dirb">All clips</button><button id="teamb" class="dirb" style="display:none">Taggers</button></div>
+  <div class="meta"><button id="count" class="cnt">Loading clips…</button><button id="dir" class="dirb"></button><span id="save">Saving to the shared list</span><button id="rulesb" class="dirb">Rules</button><button id="boardb" class="dirb">Board</button><button id="srcb" class="dirb">All clips</button><button id="teamb" class="dirb" style="display:none">Taggers</button><button id="tryb" class="dirb" style="display:none">Try it</button></div>
 </header>
 <main id="m"><div id="a2hs" style="display:none;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:10px;font-size:14px"><img src="icon-192.png" alt="" width="36" height="36" style="border-radius:9px"><span style="flex:1" id="a2hst">Put the Tagger on your home screen: tap ⋮ in Chrome, then <b>Add to Home screen</b>.</span><button id="a2hsb" hidden style="min-height:38px;background:var(--vio);color:#fff">Add</button><button id="a2hsx" aria-label="Hide" style="min-height:38px;background:none;border:0">✕</button></div><div id="trialbar"></div>
   <div class="card">
@@ -157,6 +160,12 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 <dialog id="team"><h2>Taggers</h2><p><input id="invname" placeholder="New tagger's name" style="width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></p><p><button id="invb" style="width:100%">Make an invite code</button></p><p id="invout" style="font-size:20px;font-weight:800"></p><div id="teaml"></div><p><button id="teamx" style="width:100%">Close</button></p></dialog>
 <dialog id="miles"><div class="mhd"><h2>Team milestones</h2><p>Every clip anyone tags counts toward the next one.</p><div class="mbig" id="mbig"></div><div class="mring"><i id="mfill"></i></div><p id="mnext"></p></div><ol class="mlist" id="mlist"></ol><div class="mfoot"><span id="mme"></span><button class="dirb" style="background:var(--vio)" onclick="this.closest('dialog').close()">Back to tagging</button></div></dialog><div id="mtoast"></div>
 <dialog id="board"><div id="bview"><h2 style="margin-bottom:2px">Leaderboard</h2><p class="bsub">Clips tagged, not counting the check round. Tap anyone for their stats. Counts only, never anyone's tags.</p><div id="podium"></div><ol id="boardl"></ol></div><div id="pview" hidden></div><p><button id="boardx" style="width:100%">Close</button></p></dialog>
+<dialog id="tryd"><h2 style="margin-bottom:2px">Try it</h2><p class="bsub">Recite an ayah and see exactly what the model hears, letter by letter with harakat, with no correction. Only you see this.</p>
+<div class="row">Surah <input id="tys" type="number" min="1" max="114"> Ayah <input id="tya" type="number" min="1" max="286"></div>
+<div class="lb">Mushaf</div><div class="ar" id="tym"></div>
+<div class="row"><button id="trec" class="dirb" style="background:var(--vio)">● Record</button><button id="tpl" class="dirb" disabled>▶ My recording</button></div>
+<div class="st" id="tst"></div><div class="lb">What the model heard</div><div class="ar" id="thd">…</div>
+<p><button class="dirb" onclick="this.closest('dialog').close()" style="width:100%">Back to tagging</button></p></dialog>
 <dialog id="trialdlg"><h2 id="tdh"></h2><p id="tdp"></p><p><button id="tdx" style="width:100%">OK</button></p></dialog>
 <audio id="au" preload="auto"></audio><audio id="ra"></audio>
 <script>if(/githack/.test(location.host))location.replace("https://brandyco.github.io/Automater/index.html"+location.hash);</script><script>
@@ -192,7 +201,8 @@ function chunk(k){return chunks[k]||(chunks[k]=fetch(AUD+'list/l'+k+'.json').the
 const idAt=p=>list[p]?list[p].i:(more&&p>=base?more.first+(p-base):-1);
 async function need(p){if(!list[p]&&more&&p>=base)await chunk(Math.floor((p-base)/more.chunk));return list[p]}
 const isApp=i=>i>=1000000;
-const want=i=>src==='all'||(src==='app')===isApp(i);
+let wrong=new Set(); /* 17 Dec: clips whose audio recites another ayah than their label (tag/whichayah.py) */
+const want=i=>!(wrong.has(i)&&!(trial&&trial.includes(i)))&&(src==='all'||(src==='app')===isApp(i));
 const packs={};
 function pack(k){return packs[k]||(packs[k]=fetch('packs/p'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete packs[k];throw e}))}
 const appAud={};
@@ -207,7 +217,7 @@ function show(){
   const r=list[pos];if(!r){need(pos).then(x=>{if(x)show()}).catch(()=>{$('note').textContent='Could not load the clip list. Check the connection and press Next.'});return}
   mark=false;picked=new Map();act=-1;document.body.classList.remove('mark');
   const L=labels['c'+r.i];
-  $('ref').textContent=`${r.app?'App clip':'Clip '+(pos+1).toLocaleString()} · Surah ${r.s}, ayah ${r.a}`;
+  curRef={s:r.s,a:r.a};$('ref').textContent=`${r.app?'App clip':'Clip '+(pos+1).toLocaleString()} · Surah ${r.s}, ayah ${r.a}`;
   [['bOk','ok'],['bBad','bad'],['bUns','unsure']].forEach(([id,v])=>$(id).classList.toggle('sel',!!L&&L.v===v));$('dock').classList.toggle('has',!!L);
   const st=$('state');st.className='tag'+(L?' '+L.v:'');st.textContent=L?({ok:'correct',bad:'mistake',unsure:"can't tell"})[L.v]:'new';
   const gone=new Set(r.miss||[]);const hint=new Map(r.sus.filter(e=>!gone.has(e.w)).map(e=>[e.w,e]));
@@ -274,6 +284,41 @@ async function finishTrial(){let c=null;try{c=await rpc('tag_check',{p_code:code
   $('tdp').textContent=pass?`You agreed with the main tagger on ${k} of ${n} clips. Your tags now count. Jazakallahu khayran!`:`You agreed with the main tagger on ${k} of ${n} clips (75% is needed). Please read the rules again; you can keep tagging, but your tags are kept apart for now.`;
   $('trialdlg').showModal();paintTrial();pos=dir<0?list.length:-1;next(true)}
 $('teamx').onclick=()=>$('team').close();$('boardx').onclick=()=>$('board').close();
+
+/* 17 Dec: Try it (owner only): record an ayah, the cloud model's raw hearing beside the mushaf */
+let curRef={s:1,a:1},tyWords=[],tyRec=null,tyBlob=null;
+const HK='https://harakat-674921848576.europe-west1.run.app';
+const tyDiff=(a,b)=>{const n=a.length,m=b.length,d=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  let i=0,j=0,o='',run='';const fl=()=>{if(run){o+='<mark>'+hx(run)+'</mark>';run=''}};
+  while(j<m){if(i<n&&a[i]===b[j]){fl();o+=hx(b[j]);i++;j++}else if(i<n&&d[i+1][j]>=d[i][j+1])i++;else{run+=b[j];j++}}fl();return o};
+const tyLoad=async()=>{const s=+$('tys').value,a=+$('tya').value;$('tym').textContent='…';tyWords=[];
+  try{const r=await (await fetch(`https://api.quran.com/api/v4/verses/by_key/${s}:${a}?words=true&word_fields=text_uthmani`)).json();
+    tyWords=r.verse.words.filter(w=>w.char_type_name==='word').map(w=>w.text_uthmani);$('tym').textContent=tyWords.join(' ')}
+  catch(e){$('tym').textContent='Could not load that ayah.'}};
+$('tys').onchange=$('tya').onchange=tyLoad;
+$('tryb').onclick=()=>{$('tys').value=curRef.s;$('tya').value=curRef.a;$('thd').textContent='…';$('tst').textContent='';tyLoad();$('tryd').showModal()};
+$('tpl').onclick=()=>{if(tyBlob)new Audio(URL.createObjectURL(tyBlob)).play()};
+const tySend=async blob=>{$('tst').textContent='Listening to it… (the first try can take ~10 s while the server wakes)';
+  try{const ctx=new OfflineAudioContext(1,1,16000);const buf=await ctx.decodeAudioData(await blob.arrayBuffer());
+    const len=Math.min(Math.ceil(buf.duration*16000),16000*30),off=new OfflineAudioContext(1,len,16000),src=off.createBufferSource();
+    src.buffer=buf;src.connect(off.destination);src.start();const f=(await off.startRendering()).getChannelData(0);
+    const pcm=new Int16Array(f.length);for(let k=0;k<f.length;k++)pcm[k]=Math.max(-1,Math.min(1,f[k]))*32767;
+    let bin='';const u=new Uint8Array(pcm.buffer);for(let k=0;k<u.length;k+=32768)bin+=String.fromCharCode.apply(null,u.subarray(k,k+32768));
+    const r=await fetch(HK+'/check',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Tag '+code},body:JSON.stringify({audio:btoa(bin),words:tyWords.length?tyWords:['بِسْمِ'],level:'hafiz'})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
+    const ref=(j.mushaf||[]).join(' ');$('thd').innerHTML=ref?tyDiff(ref,j.heard||''):hx(j.heard||'');
+    $('tst').textContent=`Heard ${j.seconds}s of audio in ${(j.ms/1000).toFixed(1)}s. Orange = differs from the mushaf.`}
+  catch(e){$('tst').textContent='Could not check it: '+e.message}};
+$('trec').onclick=async()=>{const b=$('trec');
+  if(tyRec){tyRec.stop();return}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}});
+    const ch=[];tyRec=new MediaRecorder(st);tyRec.ondataavailable=e=>ch.push(e.data);
+    tyRec.onstop=()=>{st.getTracks().forEach(t=>t.stop());tyRec=null;b.classList.remove('on');b.textContent='● Record';
+      tyBlob=new Blob(ch,{type:ch[0]&&ch[0].type||'audio/webm'});$('tpl').disabled=false;tySend(tyBlob)};
+    tyRec.start();b.classList.add('on');b.textContent='■ Stop';$('tst').textContent='Recording… tap Stop when you finish the ayah (30 s max).';
+    setTimeout(()=>{if(tyRec)tyRec.stop()},30000)}
+  catch(e){$('tst').textContent='The microphone is not available: '+e.message}};
 const KINDN={};GROUPS.forEach(([g,ks])=>ks.forEach(([k,n])=>KINDN[k]=(g&&!n.startsWith(g)?g+': ':'')+n));
 const hx=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ini=n=>hx((n.trim()[0]||'?').toUpperCase());
@@ -328,7 +373,7 @@ async function appClips(){try{const a=await rpc('tag_app_clips',{p_code:code});r
   sus:((x.flag&&x.flag.ms)||[]).filter(m=>m.w>0).map(m=>({w:m.w-1,alt:m.heard||'',by:'app'}))}))}catch(e){return []}}
 async function start(c){const h=await rpc('tag_hello',{p_code:c});code=c;
   if(!list.some(r=>r.app)){const ap=await appClips();list=ap.concat(list.slice(0,697));base=list.length;if(more)list.length=base+more.n;}localStorage.setItem('tagCode',c);owner=!!h.admin;myName=h.name;$('login').close();
-  $('save').textContent=myName;if(owner)$('teamb').style.display='';
+  $('save').textContent=myName;if(owner){$('teamb').style.display='';$('tryb').style.display=''}
   labels=local();progress();
   try{const mine=await rpc('tag_mine',{p_code:code});mine.forEach(x=>labels['c'+x.clip]=x.label);keepLocal()}catch(e){}
   if(!owner){try{(await rpc('tag_done',{p_code:code})).forEach(i=>gold['c'+i]=1)}catch(e){}
@@ -340,6 +385,7 @@ async function start(c){const h=await rpc('tag_hello',{p_code:c});code=c;
   if(hh){const id=+hh[1];let k=list.findIndex(r=>r&&r.i===id);if(k<0&&more&&id>=more.first&&id<more.first+more.n)k=base+id-more.first;if(k>=0){pos=k;show();return}}
   pos=dir<0?list.length:-1;next(true)}
 async function boot(){
+  try{wrong=new Set(await (await fetch('wrong.json')).json())}catch(e){}
   try{const res=await fetch('list.json');list=await res.json()}catch(e){$('count').textContent='Could not load the clips';return}
   try{more=await (await fetch(AUD+'list/meta.json')).json()}catch(e){more=null}
   if(code){try{await start(code);return}catch(e){}}
