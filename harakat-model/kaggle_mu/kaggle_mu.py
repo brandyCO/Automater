@@ -1,0 +1,154 @@
+# 17 Dec (Marwan "start step 1"): fine-tune Muaalem (obadx/muaalem-model-v3_2, QML-1.0) on everyday Tarteel tlog clips
+# (CC BY 4.0, (c) Tarteel) that our two models AND Muaalem all hear as recited right (filt25.json), so it adapts to phone
+# voices. Exams, original vs tuned, never trained on: Marwan's tags (multi_rows.json), Surah Al-Ikhlas error set
+# (MuazAhmad7, CC BY 4.0), qdat_bench (obadx, Apache 2.0). Writes exam_*.json + the tuned model (fp16) to /kaggle/working.
+import os, sys, subprocess, json, time, random, io, math, traceback, urllib.request, concurrent.futures as cf
+def sh(c): print('$', c, flush=True); subprocess.run(c, shell=True, check=False)
+sh('pip install -q "transformers>=4.55,<5" quran-transcript diff-match-patch rich soundfile pandas pyarrow && pip install -q --no-deps quran-muaalem')
+if subprocess.run('which ffmpeg', shell=True).returncode: sh('apt-get -qq install -y ffmpeg > /dev/null 2>&1 || pip install -q imageio-ffmpeg')
+import numpy as np, torch, dataclasses
+from quran_transcript import Aya, MoshafAttributes, quran_phonetizer, explain_error
+from quran_muaalem import Muaalem
+W = '/kaggle/working'; T0 = time.time(); LOG = open(W + '/train.log', 'a')
+def log(*a):
+    s = ' '.join(str(x) for x in a); print(s, flush=True); LOG.write(s + '\n'); LOG.flush()
+FF = 'ffmpeg'
+try:
+    if subprocess.run('which ffmpeg', shell=True, capture_output=True).returncode:
+        import imageio_ffmpeg; FF = imageio_ffmpeg.get_ffmpeg_exe()
+except Exception: pass
+MOSHAF = MoshafAttributes(rewaya='hafs', madd_monfasel_len=4, madd_mottasel_len=4, madd_mottasel_waqf=4, madd_aared_len=4)
+RAW = 'https://raw.githubusercontent.com/brandyCO/Automater/'
+def fetch(u, tries=5):
+    for t in range(tries):
+        try: return urllib.request.urlopen(u, timeout=60).read()
+        except Exception:
+            time.sleep(2 + 3 * t)
+    return None
+def dec(b):
+    raw = subprocess.run([FF, '-v', 'quiet', '-i', '-', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], input=b, capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).copy()
+refs = {}
+def ref_of(s, a):
+    if (s, a) not in refs:
+        uth = Aya(s, a).get().uthmani; refs[(s, a)] = (uth, quran_phonetizer(uth, MOSHAF, remove_spaces=True, sura_idx=s))
+    return refs[(s, a)]
+def js(o):
+    if dataclasses.is_dataclass(o): o = dataclasses.asdict(o)
+    elif hasattr(o, 'model_dump'): o = o.model_dump()
+    return json.loads(json.dumps(o, ensure_ascii=False, default=str))
+
+# ---- exams (audio kept in memory)
+def exam_sets():
+    ex = {}
+    rows = json.loads(fetch(RAW + 'claude/project-thread-6abf09/harakat-model/tag/multi_rows.json')); seen = set(); mine = []
+    for r in rows:
+        if r['i'] in seen: continue
+        seen.add(r['i']); mine.append(r)
+    with cf.ThreadPoolExecutor(16) as p: bs = list(p.map(lambda r: fetch(r['url']), mine))
+    ex['tags'] = [{'i': r['i'], 's': r['s'], 'a': r['a'], 'w': dec(b)} for r, b in zip(mine, bs) if b]
+    try:
+        import pandas as pd
+        H = 'https://huggingface.co/datasets/MuazAhmad7/Surah_Ikhlas-Labeled_Dataset/resolve/main/'
+        meta = pd.read_csv(io.BytesIO(fetch(H + 'metadata.csv'))); meta.to_csv(W + '/ikhlas_meta.csv', index=False)
+        fs = list(meta['file_name'])
+        with cf.ThreadPoolExecutor(16) as p: bs = list(p.map(lambda f: fetch(H + f), fs))
+        ex['ikhlas'] = [{'i': f, 's': 112, 'a': int(v), 'w': dec(b)} for f, v, b in zip(fs, meta['verse_number'], bs) if b]
+    except Exception: traceback.print_exc()
+    try:
+        import pandas as pd
+        q = pd.read_parquet(io.BytesIO(fetch('https://huggingface.co/datasets/obadx/qdat_bench/resolve/main/data/train-00000-of-00001.parquet')))
+        keep = [c for c in q.columns if c not in ('audio', 'sifat')]; q[keep].to_json(W + '/qdat_meta.json', orient='records', force_ascii=False)
+        ex['qdat'] = [{'i': r['id'], 'w': dec(r['audio']['bytes']), 'ph_ref': r['phonetic_transcript']} for _, r in q.iterrows()]
+    except Exception: traceback.print_exc()
+    log('exams', {k: len(v) for k, v in ex.items()}, round(time.time() - T0))
+    return ex
+def run_exam(mu, ex, tag):
+    mu.model.eval()
+    for name, items in ex.items():
+        out = []
+        for it in items:
+            try:
+                uth, ref = QDAT_REF if name == 'qdat' else ref_of(it['s'], it['a'])
+                with torch.no_grad(): o = mu([it['w']], [ref], sampling_rate=16000)[0]
+                pr = o.phonemes.probs; pr = pr.tolist() if hasattr(pr, 'tolist') else list(pr)
+                out.append({'i': it['i'], 'uthmani': uth, 'ref_ph': ref.phonemes, 'ph': o.phonemes.text, 'pr': [round(float(x), 3) for x in pr],
+                            'lab': it.get('ph_ref'), 'err': [js(e) for e in explain_error(uthmani_text=uth, ref_ph_text=ref.phonemes, predicted_ph_text=o.phonemes.text, mappings=ref.mappings)]})
+            except Exception as e: out.append({'i': it['i'], 'fail': str(e)[:200]})
+        json.dump(out, open(f'{W}/exam_{name}_{tag}.json', 'w'), ensure_ascii=False)
+        log('exam', name, tag, len(out), sum('fail' in o for o in out), round(time.time() - T0))
+
+dev = 'cuda'
+mu = Muaalem(device=dev)
+ex = exam_sets()
+QDAT_REF = None
+try:  # qdat: the end of 5:109 from "qalu"; its labels are what each reader really said (phonetic_transcript)
+    u = Aya(5, 109).get().uthmani; k = u.index('قَالُوا'); uq = u[k:]
+    QDAT_REF = (uq, quran_phonetizer(uq, MOSHAF, remove_spaces=True, sura_idx=5)); log('qdat ref', uq)
+except Exception: traceback.print_exc()
+run_exam(mu, ex, 'base')
+
+# ---- training data
+filt = json.loads(fetch(RAW + 'harakat-results/filt25.json'))
+clean = [r for r in filt if r.get('ok') and 1.0 <= r.get('sec', 0) <= 20]
+random.Random(7).shuffle(clean); nval = max(100, len(clean) // 20); val, train = clean[:nval], clean[nval:]
+log('clean', len(clean), 'train', len(train), 'val', len(val))
+def load(r):
+    b = fetch(RAW + f"tagger-audio/clips/{r['i']}.mp3")
+    return dec(b) if b else None
+tok = mu.multi_level_tokenizer; proc = mu.processor; model = mu.model
+def batch(rs, waves):
+    ws, phs, sfs = [], [], []
+    for r, w in zip(rs, waves):
+        if w is None or len(w) < 8000: continue
+        uth, ref = ref_of(r['s'], r['a']); ws.append(w); phs.append(ref.phonemes); sfs.append(ref.sifat)
+    if not ws: return None
+    f = proc(ws, sampling_rate=16000, return_tensors='pt', padding=True)
+    lab = tok.tokenize(phs, sfs, to_dict=True, padding=True, return_tensors='pt')
+    labels = {lv: ids.masked_fill(lab['attention_mask'][lv] == 0, -100).to(dev) for lv, ids in lab['input_ids'].items()}
+    return {k: v.to(dev) for k, v in f.items()}, labels
+# freeze the lower half; train upper conformer layers + heads
+for p in model.parameters(): p.requires_grad = False
+layers = model.wav2vec2_bert.encoder.layers if hasattr(model, 'wav2vec2_bert') else None
+nl = len(layers); TRAIN_FROM = nl // 2
+for l in layers[TRAIN_FROM:]:
+    for p in l.parameters(): p.requires_grad = True
+for p in model.level_to_lm_head.parameters(): p.requires_grad = True
+params = [p for p in model.parameters() if p.requires_grad]
+log('layers', nl, 'training from', TRAIN_FROM, 'params', sum(p.numel() for p in params))
+opt = torch.optim.AdamW(params, lr=1e-5, weight_decay=0.01)
+scaler = torch.cuda.amp.GradScaler()
+BS, EPOCHS = 8, 1
+steps = EPOCHS * math.ceil(len(train) / BS); sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=1e-5, total_steps=steps, pct_start=0.1)
+pool = cf.ThreadPoolExecutor(16)
+def evaluate():
+    model.eval(); tot, n = 0.0, 0
+    for k in range(0, len(val), BS):
+        rs = val[k:k + BS]; b = batch(rs, list(pool.map(load, rs)))
+        if not b: continue
+        with torch.no_grad(), torch.autocast('cuda', dtype=torch.float16):
+            out = model(**b[0], labels=b[1])
+        tot += float(out.loss); n += 1
+    model.train(); return tot / max(1, n)
+log('val loss before', round(evaluate(), 4), round(time.time() - T0))
+model.train(); step = 0; nxt = pool.submit(lambda rs: list(map(load, rs)), train[0:BS])
+for ep in range(EPOCHS):
+    for k in range(0, len(train), BS):
+        rs = train[k:k + BS]; waves = nxt.result()
+        if k + BS < len(train): nxt = pool.submit(lambda rs: list(map(load, rs)), train[k + BS:k + 2 * BS])
+        b = batch(rs, waves)
+        if not b: continue
+        try:
+            with torch.autocast('cuda', dtype=torch.float16):
+                out = model(**b[0], labels=b[1])
+            loss = out.loss
+            if not torch.isfinite(loss): opt.zero_grad(); continue
+            scaler.scale(loss).backward(); scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(params, 1.0)
+            scaler.step(opt); scaler.update(); opt.zero_grad(); sched.step(); step += 1
+        except torch.cuda.OutOfMemoryError:
+            opt.zero_grad(); torch.cuda.empty_cache(); log('oom', k); continue
+        if step % 50 == 0: log('step', step, steps, 'loss', round(float(loss), 4), round(time.time() - T0))
+        if time.time() - T0 > 9.5 * 3600: log('time limit'); break
+log('val loss after', round(evaluate(), 4), round(time.time() - T0))
+model.eval(); run_exam(mu, ex, 'new')
+model.half().save_pretrained(W + '/mu_ft'); log('saved', round(time.time() - T0))
