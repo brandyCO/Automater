@@ -1,10 +1,12 @@
-exams {'tags': 378, 'ikhlas': 299, 'qdat': 31, 'sobolev': 451, 'quranvoice': 686} extra train 1560 588
+exams {'tags': 378, 'ikhlas': 299, 'qdat': 31, 'sobolev': 451, 'quranvoice': 686} extra train 1560 592
 qdat ref قَالُوا۟ لَا عِلْمَ لَنَآ إِنَّكَ أَنتَ عَلَّـٰمُ ٱلْغُيُوبِ
-exam tags base 378 0 718
-exam ikhlas base 299 0 759
-exam qdat base 31 0 770
+exam tags base 378 0 722
+exam ikhlas base 299 0 762
+exam qdat base 31 0 774
 exam sobolev base 451 0 901
-exam quranvoice base 686 0 1021
+exam quranvoice base 686 0 1020
 clean 1314 train 1215 incl. open sets 1560 val 100
 teacher on ['CUDAExecutionProvider', 'CPUExecutionProvider']
 layers 24 training from 12 params 290297731
+teach skip 38639 Fail("[ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running Conv node. Name:'/wav2vec2/encoder/pos
+val loss before 0.025 kd 4.7752 1090
