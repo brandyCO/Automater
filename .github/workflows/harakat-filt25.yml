@@ -1,0 +1,38 @@
+name: Muaalem int8 clean filter on the 25k (step 1)
+# Muaalem, Whisper-tashkeel, wav2vec2 phonetics, raw, on the tagged clips (harakat-model/tag/filt25.py).
+# Start: push a change to harakat-model/tag/filt25-trigger. Result: filt25.json on harakat-results.
+permissions:
+  contents: write
+on:
+  push:
+    branches: [claude/project-thread-6abf09]
+    paths: [harakat-model/tag/filt25-trigger]
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, matrix: { k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] }, max-parallel: 15 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q 'transformers>=4.55,<5' quran-transcript diff-match-patch numpy sentencepiece rich
+          pip install -q --no-deps quran-muaalem
+          cd harakat-model && python tag/filt25.py ${{ matrix.k }} 16 tag/clean25_rows.json filt25_${{ matrix.k }}.json
+      - uses: actions/upload-artifact@v4
+        with: { name: 'filt25-${{ matrix.k }}', path: 'harakat-model/filt25_${{ matrix.k }}.json' }
+  merge:
+    needs: part
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: parts, pattern: 'filt25-*', merge-multiple: true }
+      - env: { TOKEN: '${{ github.token }}' }
+        run: |
+          python -c "import json,glob;json.dump(sum((json.load(open(f)) for f in glob.glob('parts/*.json')),[]),open('filt25.json','w'),ensure_ascii=False)"
+          mkdir /tmp/r && cd /tmp/r && git init -q && git remote add o "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          git fetch -q o harakat-results && git checkout -q -b harakat-results FETCH_HEAD
+          cp $GITHUB_WORKSPACE/filt25.json . && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "filt25 $GITHUB_RUN_ID" && git push -q o harakat-results
