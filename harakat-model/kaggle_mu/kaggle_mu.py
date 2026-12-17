@@ -1,13 +1,13 @@
 # 17 Dec (Marwan "start step 1"): fine-tune Muaalem (obadx/muaalem-model-v3_2, QML-1.0) on everyday Tarteel tlog clips
 # (CC BY 4.0, (c) Tarteel) that our two models AND Muaalem all hear as recited right (filt25.json), so it adapts to phone
 # voices. Exams, original vs tuned, never trained on: Marwan's tags (multi_rows.json), Surah Al-Ikhlas error set
-# (MuazAhmad7, CC BY 4.0), qdat_bench (obadx, Apache 2.0). Writes exam_*.json + the tuned model (fp16) to /kaggle/working.
+# (MuazAhmad7, CC BY 4.0), qdat_bench (obadx, Apache 2.0): 80 % of their speakers also train, 20 % stay exams. Writes exam_*.json + the tuned model (fp16) to /kaggle/working.
 import os, sys, subprocess, json, time, random, io, math, traceback, urllib.request, concurrent.futures as cf
 def sh(c): print('$', c, flush=True); subprocess.run(c, shell=True, check=False)
 sh('pip install -q "transformers>=4.55,<5" quran-transcript diff-match-patch rich soundfile pandas pyarrow && pip install -q --no-deps quran-muaalem')
 if subprocess.run('which ffmpeg', shell=True).returncode: sh('apt-get -qq install -y ffmpeg > /dev/null 2>&1 || pip install -q imageio-ffmpeg')
 import numpy as np, torch, dataclasses
-from quran_transcript import Aya, MoshafAttributes, quran_phonetizer, explain_error
+from quran_transcript import Aya, MoshafAttributes, quran_phonetizer, explain_error, SifaOutput
 from quran_muaalem import Muaalem
 W = '/kaggle/working'; T0 = time.time(); LOG = open(W + '/train.log', 'a')
 def log(*a):
@@ -53,16 +53,25 @@ def exam_sets():
         meta = pd.read_csv(io.BytesIO(fetch(H + 'metadata.csv'))); meta.to_csv(W + '/ikhlas_meta.csv', index=False)
         fs = list(meta['file_name'])
         with cf.ThreadPoolExecutor(16) as p: bs = list(p.map(lambda f: fetch(H + f), fs))
-        ex['ikhlas'] = [{'i': f, 's': 112, 'a': int(v), 'w': dec(b)} for f, v, b in zip(fs, meta['verse_number'], bs) if b]
+        ex['ikhlas'] = [{'i': f, 's': 112, 'a': int(v), 'ok': int(l) == 1, 'spk': f.split('/')[-1].split('V')[0], 'w': dec(b)} for f, v, l, b in zip(fs, meta['verse_number'], meta['label'], bs) if b]
     except Exception: traceback.print_exc()
     try:
         import pandas as pd
         q = pd.read_parquet(io.BytesIO(fetch('https://huggingface.co/datasets/obadx/qdat_bench/resolve/main/data/train-00000-of-00001.parquet')))
         keep = [c for c in q.columns if c not in ('audio', 'sifat')]; q[keep].to_json(W + '/qdat_meta.json', orient='records', force_ascii=False)
-        ex['qdat'] = [{'i': r['id'], 'w': dec(r['audio']['bytes']), 'ph_ref': r['phonetic_transcript']} for _, r in q.iterrows()]
+        ex['qdat'] = [{'i': r['id'], 'spk': str(r['original_id']), 'w': dec(r['audio']['bytes']), 'ph_ref': r['phonetic_transcript'], 'sf': [dict(x) for x in r['sifat']]} for _, r in q.iterrows()]
     except Exception: traceback.print_exc()
-    log('exams', {k: len(v) for k, v in ex.items()}, round(time.time() - T0))
-    return ex
+    # Marwan 17 Dec: the open sets train too. Split by speaker, 80 % train / 20 % exam (seeded, never mixed).
+    extra = []
+    for name in ('ikhlas', 'qdat'):
+        if name not in ex: continue
+        spk = sorted({it['spk'] for it in ex[name]}); random.Random(11).shuffle(spk); held = set(spk[:max(1, len(spk) // 5)])
+        tr = [it for it in ex[name] if it['spk'] not in held]; ex[name] = [it for it in ex[name] if it['spk'] in held]
+        json.dump(sorted(held), open(f'{W}/{name}_held_speakers.json', 'w'))
+        if name == 'ikhlas': extra += [{'w': it['w'], 's': 112, 'a': it['a']} for it in tr if it['ok']]  # right ones: the ayah is the label
+        else: extra += [{'w': it['w'], 'ph': it['ph_ref'], 'sf': it['sf']} for it in tr for _ in range(3)]  # real mistakes, labelled by a hafiz
+    log('exams', {k: len(v) for k, v in ex.items()}, 'extra train', len(extra), round(time.time() - T0))
+    return ex, extra
 def run_exam(mu, ex, tag):
     mu.model.eval()
     for name, items in ex.items():
@@ -80,7 +89,7 @@ def run_exam(mu, ex, tag):
 
 dev = 'cuda'
 mu = Muaalem(device=dev)
-ex = exam_sets()
+ex, extra = exam_sets()
 QDAT_REF = None
 try:  # qdat: the end of 5:109 from "qalu"; its labels are what each reader really said (phonetic_transcript)
     u = Aya(5, 109).get().uthmani; k = u.index('قَالُوا'); uq = u[k:]
@@ -91,9 +100,10 @@ run_exam(mu, ex, 'base')
 # ---- training data
 filt = json.loads(fetch(RAW + 'harakat-results/filt25.json'))
 clean = [r for r in filt if r.get('ok') and 1.0 <= r.get('sec', 0) <= 20]
-random.Random(7).shuffle(clean); nval = max(100, len(clean) // 20); val, train = clean[:nval], clean[nval:]
-log('clean', len(clean), 'train', len(train), 'val', len(val))
+random.Random(7).shuffle(clean); nval = max(100, len(clean) // 20); val, train = clean[:nval], clean[nval:] + extra; random.Random(8).shuffle(train)
+log('clean', len(clean), 'train', len(train), 'incl. open sets', len(extra), 'val', len(val))
 def load(r):
+    if 'w' in r: return r['w']
     b = fetch(RAW + f"tagger-audio/clips/{r['i']}.mp3")
     return dec(b) if b else None
 tok = mu.multi_level_tokenizer; proc = mu.processor; model = mu.model
@@ -101,6 +111,10 @@ def batch(rs, waves):
     ws, phs, sfs = [], [], []
     for r, w in zip(rs, waves):
         if w is None or len(w) < 8000: continue
+        if 'ph' in r:
+            try: sf = [SifaOutput(**d) for d in r['sf']]
+            except Exception: continue
+            ws.append(w); phs.append(r['ph']); sfs.append(sf); continue
         uth, ref = ref_of(r['s'], r['a']); ws.append(w); phs.append(ref.phonemes); sfs.append(ref.sifat)
     if not ws: return None
     f = proc(ws, sampling_rate=16000, return_tensors='pt', padding=True)
