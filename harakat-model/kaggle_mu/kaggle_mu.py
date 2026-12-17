@@ -191,6 +191,9 @@ hid = {}
 model.wav2vec2_bert.register_forward_hook(lambda m, i, o: hid.__setitem__('h', o[0]))
 kd = torch.nn.Linear(model.config.hidden_size, NV).to(dev)
 KD_W = 0.5
+try:
+    from dataclasses import asdict as _ad; from quran_transcript import alphabet as _alph; PH_OK = set(_ad(_alph.phonetics).values())
+except Exception: PH_OK = None
 def batch(rs, waves):
     ws, phs, sfs = [], [], []
     for r, w in zip(rs, waves):
@@ -200,7 +203,9 @@ def batch(rs, waves):
         if 'ph' in r:
             try: sf = [SifaOutput(**d) for d in r['sf']]
             except Exception: continue
-            ws.append(w); phs.append(r['ph']); sfs.append(sf); continue
+            ph = r['ph'].replace(' ', '')  # qdat_bench keeps word spaces; Muaalem's vocab has none (run 4 died on this)
+            if PH_OK and not set(ph) <= PH_OK: continue
+            ws.append(w); phs.append(ph); sfs.append(sf); continue
         uth, ref = QDAT_REF if r.get('qdat') else ref_of(r['s'], r['a']); ws.append(w); phs.append(ref.phonemes); sfs.append(ref.sifat)
     if not ws: return None
     tl = [teach(w) for w in ws] if TEACH else None
@@ -244,6 +249,14 @@ def evaluate():
         tot += float(out.loss); n += 1
         if b[2]: kdt.append(float(kd_loss(b[2])))
     model.train(); return tot / max(1, n)
+# every row's labels tokenized once before the GPU work (run 4 died on one open-set row at the smoke step)
+def lab_ok(r):
+    try:
+        if 'ph' in r: ph, sf = r['ph'].replace(' ', ''), [SifaOutput(**d) for d in r['sf']]
+        else: ref = (QDAT_REF if r.get('qdat') else ref_of(r['s'], r['a']))[1]; ph, sf = ref.phonemes, ref.sifat
+        tok.tokenize([ph], [sf], to_dict=True, padding=True, return_tensors='pt'); return True
+    except Exception: return False
+_n0 = len(train); train = [r for r in train if lab_ok(r)]; log('labels ok', len(train), 'of', _n0)
 # smoke: one forward + backward on the longest clips with the real model and precision, so a crash shows in minutes
 _long = sorted(train, key=lambda r: -(r.get('sec') or (len(r['w']) / 16000 if r.get('w') is not None else 0)))[:BS]
 _b = batch(_long, list(map(load, _long)))
@@ -267,7 +280,8 @@ for ep in range(EPOCHS):
     for k in range(0, len(train), BS):
         rs = train[k:k + BS]; waves = nxt.result()
         if k + BS < len(train): nxt = pool.submit(lambda rs: list(map(load, rs)), train[k + BS:k + 2 * BS])
-        b = batch(rs, waves)
+        try: b = batch(rs, waves)
+        except Exception as e: log('batch skip', k, repr(e)[:150]); continue
         if not b: continue
         try:
             with torch.autocast('cuda', dtype=torch.float16):
