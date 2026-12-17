@@ -61,7 +61,7 @@ if part == 0:
                              'ours': {x: r['ours'].get(x) for x in ('said', 'wrong', 'unclear', 'skipped', 'heard')}, 'mu': r['mu']})
             print('B', s, a, k, r['mistakes'], flush=True)
         except Exception: traceback.print_exc()
-rows = [] if ONLY == 'B' else json.load(open(rowsf)); seen = set(); rows = [r for r in rows if not (r['i'] in seen or seen.add(r['i']))][part::nparts]
+rows = [] if ONLY in ('B', 'AB') else json.load(open(rowsf)); seen = set(); rows = [r for r in rows if not (r['i'] in seen or seen.add(r['i']))][part::nparts]
 for r in rows:
     try:
         pcm = wav_url(r['url']); n = len(words_of(r['s'], r['a']))
