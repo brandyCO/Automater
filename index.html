@@ -51,6 +51,33 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 #note{min-height:20px;text-align:center;font-size:14px;color:var(--mute);grid-column:1/-1}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 .dirb{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:99px;padding:3px 10px;font:inherit;font-size:12px}#why{white-space:pre-line}.tg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;padding:4px 0;border-bottom:1px solid rgba(127,127,127,.15)}.tg span{width:100%;font-size:13px;color:var(--mute);font-weight:700}.tg button{flex:1 1 0;min-width:30%}dialog{border:0;border-radius:18px;background:var(--card);color:var(--ink);max-width:640px;width:calc(100% - 24px);max-height:86vh;padding:18px}dialog::backdrop{background:#0008}dialog h2{margin:.2em 0 .4em}dialog h3{margin:1em 0 .2em;font-size:16px}dialog p,dialog li{line-height:1.45;font-size:15px}dialog .ar{font-family:'Amiri Quran',serif;font-size:19px}#trialbar{display:none;background:var(--amb);color:#000;font-weight:700;border-radius:12px;padding:8px 12px;margin:0 0 10px}
+/* milestones (owner 17 Dec: team goals instead of x of 25,000) */
+#count{background:#ffffff26;border:0;color:#fff;font:inherit;font-weight:800;border-radius:99px;padding:3px 12px 3px 6px;display:inline-flex;gap:7px;align-items:center;cursor:pointer}
+#count .mb{width:20px;height:20px;border-radius:50%;background:#f5c542;color:#3b2a00;display:grid;place-items:center;font-size:11px;font-weight:900}
+#count .me2{opacity:.75;font-weight:600}
+#miles{width:min(520px,94vw);max-height:92vh;padding:0;overflow:hidden;flex-direction:column;}#miles[open]{display:flex}#miles .mlist{overflow:auto;flex:1}#miles{border:0;border-radius:24px;background:var(--card)}
+.mhd{background:radial-gradient(120% 90% at 50% 0,#8a6cf5,#5b3fbf 60%,#3f2a8f);color:#fff;padding:22px 20px 20px;text-align:center}
+.mhd{flex:none}.mfoot{flex:none;padding-top:10px!important}.mhd h2{margin:0;font-size:22px}.mhd p{margin:4px 0 0;opacity:.85;font-size:14px}
+.mbig{font-size:38px;font-weight:900;letter-spacing:-.5px;margin-top:10px;line-height:1}.mbig small{font-size:16px;opacity:.75;font-weight:700}
+.mring{height:10px;background:#ffffff33;border-radius:9px;margin:12px auto 0;max-width:320px;overflow:hidden}.mring i{display:block;height:100%;background:linear-gradient(90deg,#ffe08a,#f5c542);border-radius:9px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.mlist{list-style:none;margin:0;padding:18px 18px 8px;position:relative}
+.ml{display:grid;grid-template-columns:56px 1fr;gap:14px;position:relative;padding-bottom:18px}
+.ml:not(:last-child)::before{content:"";position:absolute;inset-inline-start:27px;top:56px;bottom:0;width:3px;border-radius:2px;background:var(--line)}
+.ml.got:not(:last-child)::before{background:#f5c542}
+.mm{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;background:var(--bg);color:var(--mute);border:3px solid var(--line);position:relative}
+.ml.got .mm{background:radial-gradient(circle at 35% 30%,#fff3c4,#f5c542 55%,#c98d00);border-color:#ffe08a;color:#3b2a00;box-shadow:0 4px 14px #f5c54255}
+.ml.now .mm{border-color:transparent;background:conic-gradient(#f5c542 var(--p),var(--line) 0);color:var(--ink)}
+.ml.now .mm::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card)}
+.ml.now .mm span{position:relative;z-index:1}
+.ml.now .mm::before{content:"";position:absolute;inset:-6px;border-radius:50%;box-shadow:0 0 0 2px #f5c54266;animation:mpulse 2.4s ease-in-out infinite}
+@keyframes mpulse{50%{transform:scale(1.08);opacity:.4}}
+@media (prefers-reduced-motion:reduce){.ml.now .mm::before{animation:none}}
+.mt{padding-top:4px}.mt b{display:block;font-size:16px}.mt .mu{color:var(--mute);font-size:14px;line-height:1.4}
+.ml.lock .mt b{color:var(--mute)}.mt .mx{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px;background:var(--bg);color:var(--mute)}
+.ml.got .mt .mx{background:#f5c54233;color:light-dark(#8a5a00,#ffd97a)}.ml.now .mt .mx{background:#5b3fbf22;color:light-dark(#5b3fbf,#c9b8ff)}
+.mfoot{padding:0 18px 18px;display:flex;gap:10px;align-items:center;justify-content:space-between;color:var(--mute);font-size:13px}
+#mtoast{position:fixed;top:14px;left:50%;transform:translate(-50%,-140%);background:linear-gradient(90deg,#f5c542,#ffe08a);color:#3b2a00;font-weight:900;border-radius:99px;padding:10px 18px;z-index:9;transition:transform .5s cubic-bezier(.2,1.4,.4,1);box-shadow:0 8px 24px #0004}
+#mtoast:not(.on){visibility:hidden;transition:transform .5s,visibility 0s .5s}#mtoast.on{transform:translate(-50%,0)}
 /* board (owner 16 Dec: gamified, calm) */
 #board{width:min(560px,94vw)}.bsub{color:var(--mute);font-size:14px;margin:0 0 12px}
 #podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin:6px 0 14px}
@@ -87,7 +114,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 <header>
   <h1>Recitation tagging</h1>
   <div class="bar"><i id="fill"></i></div>
-  <div class="meta"><span id="count">Loading clips…</span><button id="dir" class="dirb"></button><span id="save">Saving to the shared list</span><button id="rulesb" class="dirb">Rules</button><button id="boardb" class="dirb">Board</button><button id="srcb" class="dirb">All clips</button><button id="teamb" class="dirb" style="display:none">Taggers</button></div>
+  <div class="meta"><button id="count" class="cnt">Loading clips…</button><button id="dir" class="dirb"></button><span id="save">Saving to the shared list</span><button id="rulesb" class="dirb">Rules</button><button id="boardb" class="dirb">Board</button><button id="srcb" class="dirb">All clips</button><button id="teamb" class="dirb" style="display:none">Taggers</button></div>
 </header>
 <main id="m"><div id="a2hs" style="display:none;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:10px;font-size:14px"><img src="icon-192.png" alt="" width="36" height="36" style="border-radius:9px"><span style="flex:1" id="a2hst">Put the Tagger on your home screen: tap ⋮ in Chrome, then <b>Add to Home screen</b>.</span><button id="a2hsb" hidden style="min-height:38px;background:var(--vio);color:#fff">Add</button><button id="a2hsx" aria-label="Hide" style="min-height:38px;background:none;border:0">✕</button></div><div id="trialbar"></div>
   <div class="card">
@@ -128,6 +155,7 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 <p><button id="rulesx" style="width:100%">Got it</button></p></dialog>
 <dialog id="login"><h2>Recitation tagging</h2><p>Enter the invite code you were given.</p><p><input id="code" autocomplete="off" autocapitalize="characters" style="width:100%;font:inherit;font-size:20px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></p><p id="loginmsg" style="color:var(--bad)"></p><p><button id="loginb" style="width:100%" class="ok">Start</button></p></dialog>
 <dialog id="team"><h2>Taggers</h2><p><input id="invname" placeholder="New tagger's name" style="width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></p><p><button id="invb" style="width:100%">Make an invite code</button></p><p id="invout" style="font-size:20px;font-weight:800"></p><div id="teaml"></div><p><button id="teamx" style="width:100%">Close</button></p></dialog>
+<dialog id="miles"><div class="mhd"><h2>Team milestones</h2><p>Every clip anyone tags counts toward the next one.</p><div class="mbig" id="mbig"></div><div class="mring"><i id="mfill"></i></div><p id="mnext"></p></div><ol class="mlist" id="mlist"></ol><div class="mfoot"><span id="mme"></span><button class="dirb" style="background:var(--vio)" onclick="this.closest('dialog').close()">Back to tagging</button></div></dialog><div id="mtoast"></div>
 <dialog id="board"><div id="bview"><h2 style="margin-bottom:2px">Leaderboard</h2><p class="bsub">Clips tagged, not counting the check round. Tap anyone for their stats. Counts only, never anyone's tags.</p><div id="podium"></div><ol id="boardl"></ol></div><div id="pview" hidden></div><p><button id="boardx" style="width:100%">Close</button></p></dialog>
 <dialog id="trialdlg"><h2 id="tdh"></h2><p id="tdp"></p><p><button id="tdx" style="width:100%">OK</button></p></dialog>
 <audio id="au" preload="auto"></audio><audio id="ra"></audio>
@@ -145,7 +173,19 @@ $('types').innerHTML=GROUPS.map(([g,ks])=>`<div class="tg">${g?`<span>${g}</span
 function local(){try{return JSON.parse(localStorage.getItem('tagLabels_'+code)||'{}')}catch(e){return {}}}
 function keepLocal(){try{localStorage.setItem('tagLabels_'+code,JSON.stringify(labels))}catch(e){}}
 function done(){return Object.keys(labels).length}
-function progress(){paintTrial();const d=done();$('count').textContent=`${d.toLocaleString()} of ${list.length.toLocaleString()} tagged`;$('fill').style.width=(list.length?100*d/list.length:0)+'%'}
+const MILES=[[1000,'First teacher-trained model','The model learns from real teachers for the first time, not only from correct recitations.'],[5000,'Free beta checker','Good enough to check learners in a free beta inside Monaya.'],[15000,'Reliable on every voice','Men, women and children, fast and slow, all checked fairly.'],[25000,'Premium quality','Catches tajweed mistakes the way a good teacher would.'],[30000,'The final polish','The rare, hard mistakes too. The checker is finished.']];
+let team=0,teamAt=0,teamOk=false;
+function mileOf(n){let k=MILES.findIndex(m=>n<m[0]);return k<0?MILES.length-1:k}
+async function teamLoad(force){if(!code||(!force&&Date.now()-teamAt<90000))return;teamAt=Date.now();try{const b=await rpc('tag_board',{p_code:code})||[];const t=b.reduce((a,x)=>a+(+x.tagged||0),0);if(t>=team)team=t;teamOk=true;progress()}catch(e){}}
+function mileCheer(){if(!teamOk)return;const k=MILES.filter(m=>team>=m[0]).length;const seen=+localStorage.getItem('mileSeen')||0;if(seen===0&&k>0&&!localStorage.getItem('mileInit')){localStorage.setItem('mileInit',1);localStorage.setItem('mileSeen',k);return}localStorage.setItem('mileInit',1);if(k>seen){localStorage.setItem('mileSeen',k);const t=$('mtoast');t.textContent=`Milestone ${k} reached: ${MILES[k-1][1]}!`;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),4200)}}
+function paintMiles(){const k=mileOf(team),got=MILES.filter(m=>team>=m[0]).length,prev=k?MILES[k-1][0]:0,goal=MILES[k][0],all=got===MILES.length;
+  $('mbig').innerHTML=`${team.toLocaleString()} <small>/ ${goal.toLocaleString()}</small>`;$('mfill').style.width=(all?100:Math.min(100,100*(team-prev)/(goal-prev)))+'%';
+  $('mnext').textContent=all?'Every milestone reached. Thank you!':`${(goal-team).toLocaleString()} clips to Milestone ${k+1}`;
+  $('mme').textContent=`You've tagged ${done().toLocaleString()}`;
+  $('mlist').innerHTML=MILES.map((m,i)=>{const st=team>=m[0]?'got':i===k?'now':'lock';const p=st==='now'?Math.round(100*(team-prev)/(goal-prev)):0;
+    return `<li class="ml ${st}" style="--p:${p}%"><div class="mm"><span>${st==='got'?'✓':st==='lock'?'🔒':p+'%'}</span></div><div class="mt"><b>${i+1}. ${hx(m[1])}</b><div class="mu">${hx(m[2])}</div><span class="mx">${st==='got'?'Unlocked':m[0].toLocaleString()+' clips'+(st==='now'?' · next':'')}</span></div></li>`}).join('')}
+document.addEventListener('click',e=>{if(!e.target.closest('#count'))return;paintMiles();$('miles').showModal();teamLoad(true).then(paintMiles)});
+function progress(){paintTrial();const d=done();const T=Math.max(team,d),k=mileOf(T),prev=k?MILES[k-1][0]:0,goal=MILES[k][0];team=T;$('count').innerHTML=`<span class="mb">${k+1}</span>${T.toLocaleString()} / ${goal.toLocaleString()}<span class="me2">· you ${d.toLocaleString()}</span>`;$('count').title='Team milestone '+(k+1);$('fill').style.width=Math.min(100,100*(T-prev)/(goal-prev))+'%';mileCheer()}
 const AUD='https://raw.githack.com/brandyCO/Automater/tagger-audio/';
 let base=0,more=null,src=localStorage.getItem('tagSrc')||'all';const chunks={};
 function chunk(k){return chunks[k]||(chunks[k]=fetch(AUD+'list/l'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(rs=>{rs.forEach((r,j)=>{list[base+k*more.chunk+j]=r});return rs}).catch(e=>{delete chunks[k];throw e}))}
@@ -212,7 +252,7 @@ function startMark(){mark=true;picked=new Map();act=-1;al=-1;{const L=labels['c'
 async function save(v){
   const r=list[pos];const L={v,at:Date.now(),s:r.s,a:r.a,src:r.src,hint:r.sus.map(e=>e.w)};if(r.app)L.app={verdict:r.verdict||null,why:r.why||null};
   if(v==='bad'){if(!picked.size){$('note').textContent='Tap at least one word first';return}L.gone=[...(r.miss||[])];const m=[...picked].sort((a,b)=>a[0]-b[0]);L.words=m.map(x=>x[0]);L.marks=m.flatMap(([w,mm])=>{const g=groups(r.words[w]);const out=[...mm].filter(([l,t])=>t.size).map(([l,t])=>({w,l:l<0?null:l,lt:l<0?null:g[l],t:[...t]}));return out.length?out:[{w,l:null,lt:null,t:[]}]});L.types=[...new Set(L.marks.flatMap(x=>x.t))]}
-  labels['c'+r.i]=L;keepLocal();progress();
+  if(!labels['c'+r.i])team++;labels['c'+r.i]=L;keepLocal();progress();teamLoad();
   rpc('tag_save',{p_code:code,p_clip:r.i,p_label:L}).then(()=>{$('save').textContent='Saved · '+myName}).catch(e=>{$('save').textContent='Not saved: '+e.message})
   if(trial&&!tagger){if(trialLeft().length===0){setTimeout(finishTrial,800);return}pos=list.findIndex(x=>x&&x.i===trialLeft()[0]);show();return}
   next(true);
@@ -295,7 +335,7 @@ async function start(c){const h=await rpc('tag_hello',{p_code:c});code=c;
     try{const t=await rpc('tag_trial',{p_code:code});trial=t&&t.length?t:null}catch(e){}
     if(trial){const c2=await rpc('tag_check',{p_code:code}).catch(()=>null);if(c2&&!c2.left)tagger=c2}
     if(trial&&!tagger&&!localStorage.getItem('tagWelcome_'+code)){localStorage.setItem('tagWelcome_'+code,1);$('tdh').textContent='Welcome, '+myName;$('tdp').textContent='First, a check round of 30 clips that were already judged. Read the rules (the Rules button at the top), then judge each clip as usual. Afterwards you tag new clips.';$('trialdlg').showModal()}}
-  progress();const hh=location.hash.match(/^#c(\d+)$/);
+  progress();teamLoad(true);const hh=location.hash.match(/^#c(\d+)$/);
   if(trial&&!tagger){pos=-1;next(true);return}
   if(hh){const id=+hh[1];let k=list.findIndex(r=>r&&r.i===id);if(k<0&&more&&id>=more.first&&id<more.first+more.n)k=base+id-more.first;if(k>=0){pos=k;show();return}}
   pos=dir<0?list.length:-1;next(true)}
@@ -309,11 +349,11 @@ $('dir').textContent=dir<0?'Tagging from the end':'Tagging from the start';$('di
 boot();
 }
 
-{const box=$('a2hs'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
- if(!standalone&&!localStorage.getItem("a2hsHide")){box.style.display="flex";if(/iPhone|iPad/.test(navigator.userAgent))$('a2hst').innerHTML='Put the Tagger on your home screen: tap <b>Share</b>, then <b>Add to Home Screen</b>.'}else box.style.display='none';
- let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('a2hsb').hidden=false});
- $('a2hsb').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>{});ev=null;box.style.display='none'};
- $('a2hsx').onclick=()=>{localStorage.setItem('a2hsHide','1');box.style.display='none'};}
+{const box=document.getElementById('a2hs'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ if(!standalone&&!localStorage.getItem("a2hsHide")){box.style.display="flex";if(/iPhone|iPad/.test(navigator.userAgent))document.getElementById('a2hst').innerHTML='Put the Tagger on your home screen: tap <b>Share</b>, then <b>Add to Home Screen</b>.'}else box.style.display='none';
+ let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;document.getElementById('a2hsb').hidden=false});
+ document.getElementById('a2hsb').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>{});ev=null;box.style.display='none'};
+ document.getElementById('a2hsx').onclick=()=>{localStorage.setItem('a2hsHide','1');box.style.display='none'};}
 </script>
 </body>
 </html>
