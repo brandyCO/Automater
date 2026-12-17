@@ -137,16 +137,23 @@ try:  # qdat: the end of 5:109 from "qalu"; its labels are what each reader real
     u = Aya(5, 109).get().uthmani; k = u.index('قَالُوا'); uq = u[k:]
     QDAT_REF = (uq, quran_phonetizer(uq, MOSHAF, remove_spaces=True, sura_idx=5)); log('qdat ref', uq)
 except Exception: traceback.print_exc()
-run_exam(mu, ex, 'base')
+try:  # the "before" exams are saved on harakat-results already: not run again on GPU time
+    fetch(RAW + 'harakat-results/mu_ft/exam_tags_base.json'); log('base exams kept from the earlier run')
+except Exception: run_exam(mu, ex, 'base')
 
 # ---- training data
 filt = json.loads(fetch(RAW + 'harakat-results/filt25.json'))
 clean = [r for r in filt if r.get('ok') and 1.0 <= r.get('sec', 0) <= 20]
 random.seed(7); np.random.seed(7); torch.manual_seed(7)
 random.Random(7).shuffle(clean); nval = max(100, len(clean) // 20); val, train = clean[:nval], clean[nval:] + extra; random.Random(8).shuffle(train)
-_seen = set(); train = [r for r in train if not (json.dumps(r.get('i', r.get('id')), sort_keys=True) in _seen or _seen.add(json.dumps(r.get('i', r.get('id')), sort_keys=True)))]
+_seen = set(); train = [r for r in train if r.get('i') is None or not (r['i'] in _seen or _seen.add(r['i']))]
 # the exact data of this run, so it can be repeated and compared
-json.dump({'train': [r.get('i', r.get('id')) for r in train], 'val': [r.get('i', r.get('id')) for r in val]}, open(W + '/manifest.json', 'w'))
+src = lambda r: 'tarteel' if r.get('i') is not None else 'qdat' if r.get('qdat') else 'qdat_bench' if 'ph' in r else 'ikhlas'
+_n = {}; _sec = {}
+for r in train: k = src(r); _n[k] = _n.get(k, 0) + 1; _sec[k] = _sec.get(k, 0) + (r.get('sec') or (len(r['w']) / 16000 if r.get('w') is not None else 0))
+log('train by source', _n, 'hours', {k: round(v / 3600, 2) for k, v in _sec.items()})
+assert len(train) > len(clean) - len(val), 'open sets missing from train'
+json.dump({'train': [r.get('i', src(r)) for r in train], 'val': [r.get('i') for r in val], 'by_source': _n}, open(W + '/manifest.json', 'w'))
 log('clean', len(clean), 'train', len(train), 'incl. open sets', len(extra), 'val', len(val))
 def load(r):
     if 'w' in r: return r['w']
@@ -237,6 +244,12 @@ def evaluate():
         tot += float(out.loss); n += 1
         if b[2]: kdt.append(float(kd_loss(b[2])))
     model.train(); return tot / max(1, n)
+# smoke: one forward + backward on the longest clips with the real model and precision, so a crash shows in minutes
+_long = sorted(train, key=lambda r: -(r.get('sec') or (len(r['w']) / 16000 if r.get('w') is not None else 0)))[:BS]
+_b = batch(_long, list(map(load, _long)))
+with torch.autocast('cuda', dtype=torch.float16): _o = model(**_b[0], labels=_b[1])
+_l = _o.loss + KD_W * kd_loss(_b[2]); scaler.scale(_l).backward(); scaler.unscale_(opt); opt.zero_grad(); del _o, _l, _b
+log('smoke ok', torch.cuda.max_memory_allocated() // 2**20, 'MB'); scaler = torch.cuda.amp.GradScaler()
 kdt = []
 EVAL_EVERY, PATIENCE = 250, 3
 best = {'loss': float('inf'), 'state': None, 'step': 0}; worse = 0
