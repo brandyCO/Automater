@@ -1,0 +1,330 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "rn-ar-play",
+  "phase": "reciterar",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 230,
+  "alive": true,
+  "a": {
+   "frames": 615,
+   "reactMs": 0,
+   "switchMs": 2467,
+   "settleMs": 2633
+  }
+ },
+ {
+  "name": "rn-ar-go-away",
+  "phase": "reciterar",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/1/1",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 310,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rn-ar-more",
+  "phase": "reciterar",
+  "kind": "tap",
+  "rate": 6,
+  "x": 260,
+  "y": 2032,
+  "uiMs": 0,
+  "showMs": 847,
+  "alive": true,
+  "a": {
+   "frames": 326,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 967
+  }
+ },
+ {
+  "name": "rn-ar-more-has-back-to-page",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "\u22ef sheet: 8:04 Q + + 5/5 4 9 \u0627\u0633\u062a\u0645\u0627\u0639 \u0627\u062d\u0641\u0638 ya = \u0633\u0627 A 2 \\ zi \u0647\u0645\u200e \u0627\u0644\u062a\u0643\u0631\u0627\u0631 BI\u200f \u0627\u0644\u0633\u0648\u0631\u0629 \u200f \u0627\u0644\u062c\u0632\u0639 \u0627\u0644\u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0644\u0635\u0641\u062d\u0629 \u062a\u064f\u062a\u0644\u0649 6 \u061f 8:04 Q + 5/5 6 49 \u0661\u200f 5 \u0627\u0639 \u0627\u062d\u0641\u0638 \u0627\u0644\u0645\u0627 \u0661 22 \u0644\u064e\u0647 \u0631\u062a \\ A 0 \u00a9 \u0661 \u00a9 2 \u064a\u0648\u0645\u200e | = = A 2 42 \u0633\u062d\u0628 \u0648 5 5 5G a \u0627\u0644\u062a\u0643\u0631\u0627\u0631 \u0627\u0644\u0622\u064a\u0629 \u0627\u0644\u0633\u0648\u0631"
+ },
+ {
+  "name": "rn-ar-more-close",
+  "phase": "reciterar",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 249,
+   "reactMs": 0,
+   "switchMs": 67,
+   "settleMs": 333
+  }
+ },
+ {
+  "name": "rn-ar-surah-back",
+  "phase": "reciterar",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2008,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 363,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rn-ar-surah-taps-back",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "tap on the surah name at 540,2008: #/s/1/1 -> #/s/2/6, listening-away true -> false"
+ },
+ {
+  "name": "rn-ar-picker",
+  "phase": "reciterar",
+  "kind": "tap",
+  "rate": 6,
+  "x": 530,
+  "y": 2062,
+  "uiMs": 0,
+  "showMs": 252,
+  "alive": true,
+  "a": {
+   "frames": 407,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2133
+  }
+ },
+ {
+  "name": "rn-ar-sheet-opens",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "5 reciter names read after tapping the player's reciter line"
+ },
+ {
+  "name": "rn-ar-close",
+  "phase": "reciterar",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 1483,
+  "alive": true,
+  "a": {
+   "frames": 258,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1800
+  }
+ },
+ {
+  "name": "rn-ar-bar-surah",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "Arabic bar OCR (judge by the shots ocr-rn-ar-bar*): \u0627\u0644\u0628\u064e\u0642\u0631\u0651\u0629 < > \u0627\u0644\u0639\u0641\u0627\u0633\u0649 xX jal < > \u0627\u0644\u0639\u0641\u0627\u0633\u0649 xX"
+ },
+ {
+  "name": "rn-ar-names-arabic",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "no English reciter names or recording words in the Arabic sheet (130 Arabic words read)"
+ },
+ {
+  "name": "rn-search-english",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "English spellings -> Alafasy: \u0645\u0634\u0627\u0631\u064a \u0631\u0627\u0634\u062f \u0627\u0644\u0639\u0641\u0627\u0633\u064a; Sudais: \u0639\u0628\u062f \u0627\u0644\u0631\u062d\u0645\u0646 \u0627\u0644\u0633\u062f\u064a\u0633; Husary: \u0645\u062d\u0645\u0648\u062f \u062e\u0644\u064a\u0644 \u0627\u0644\u062d\u0635\u0631\u064a"
+ },
+ {
+  "name": "rn-search-arabic",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "\u0627\u0644\u0639\u0641\u0627\u0633\u064a -> \u0645\u0634\u0627\u0631\u064a \u0631\u0627\u0634\u062f \u0627\u0644\u0639\u0641\u0627\u0633\u064a"
+ },
+ {
+  "name": "rn-en-play",
+  "phase": "reciterar",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 3381,
+  "alive": true,
+  "a": {
+   "frames": 621,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3200
+  }
+ },
+ {
+  "name": "rn-en-go-away",
+  "phase": "reciterar",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/1/1",
+  "uiMs": 0,
+  "showMs": 615,
+  "alive": true,
+  "a": {
+   "frames": 328,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1033
+  }
+ },
+ {
+  "name": "rn-en-more",
+  "phase": "reciterar",
+  "kind": "tap",
+  "rate": 6,
+  "x": 820,
+  "y": 2032,
+  "uiMs": 0,
+  "showMs": 523,
+  "alive": true,
+  "a": {
+   "frames": 300,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 600
+  }
+ },
+ {
+  "name": "rn-en-more-has-back-to-page",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "\u22ef sheet: 8 8:13 & + Q 1. Al-Faatiha 6 5/5 + \u0644 2 9 60 Recite Memorise Listen ya 49 TNS Aus - 2:10 Repeat \u00a9 Ayah Surah Juz Play a juz\u200f \u0644\u0644\u0627 Back to the page being recited\u200f \u0644\u0644\u0627 (\u00a9) Make of this ayah \u00a9 Night listening F Report a probl"
+ },
+ {
+  "name": "rn-en-more-close",
+  "phase": "reciterar",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 242,
+   "reactMs": 0,
+   "switchMs": 400,
+   "settleMs": 467
+  }
+ },
+ {
+  "name": "rn-en-surah-back",
+  "phase": "reciterar",
+  "kind": "tap",
+  "rate": 6,
+  "x": 585,
+  "y": 2007,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 305,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rn-en-surah-taps-back",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "tap on the surah name at 585,2007: #/s/1/1 -> #/s/2/6, listening-away true -> false"
+ },
+ {
+  "name": "rn-en-picker",
+  "phase": "reciterar",
+  "kind": "tap",
+  "rate": 6,
+  "x": 560,
+  "y": 2062,
+  "uiMs": 0,
+  "showMs": 449,
+  "alive": true,
+  "a": {
+   "frames": 289,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1467
+  }
+ },
+ {
+  "name": "rn-en-sheet-opens",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "4 reciter names read after tapping the player's reciter line"
+ },
+ {
+  "name": "rn-en-close",
+  "phase": "reciterar",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 970,
+  "alive": true,
+  "a": {
+   "frames": 288,
+   "reactMs": 0,
+   "switchMs": 333,
+   "settleMs": 1367
+  }
+ },
+ {
+  "name": "rn-en-bar-surah",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "English bar OCR (judge by the shots ocr-rn-en-bar*): xX 2:14 \u0661 Alafas > < xX Al-Baqara > < 2:14 - Alafas"
+ },
+ {
+  "name": "rn-en-names-english",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "English sheet: Mishary, Rashid, Alafasy, Murattal, Husary, Mujawwad, Muallim, AbdulBaset"
+ }
+]
