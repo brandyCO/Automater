@@ -2019,7 +2019,7 @@ if (ONLY.includes('reciterar') && !over()) { phase = 'reciterar';
       await step(`${p}-close`, 'key', key('KEYCODE_BACK'), { wait: 1500 });
       await run(`globalThis.__check && globalThis.__check.run('qa:stop')`); await sleep(1500);
       const all = `${nodes.join(' ')} ${ws.join(' ')}`;
-      return { opened, all, latin: (all.match(new RegExp(LATIN.source, 'gi')) || []) };
+      return { opened, all, bar: bw.map((z) => z.t).join(' '), latin: (all.match(new RegExp(LATIN.source, 'gi')) || []) };
     } finally { globalThis.OCR_LANG = lang; }
   };
   await start(rate, 3000);
@@ -2028,6 +2028,8 @@ if (ONLY.includes('reciterar') && !over()) { phase = 'reciterar';
   const ar = await sheet('rn-ar', /العفاسي|عفاسي|فاسي/, [525, 2056]);
   const arabicNames = (ar.all.match(/[\u0600-\u06FF]{3,}/g) || []).length;
   log(`rn rn-ar: recording words read ${JSON.stringify(ar.all.match(/مرت\S*|مجو\S*|المعل\S*|معل\S*/g) || [])}`);
+  // 307c419b: the player bar names the surah in Arabic in Arabic-script interfaces (was o.meta[].en, "Al-Baqara").
+  check('rn-ar-bar-surah', !/Al-|Al\b|Baq/i.test(ar.bar), `Arabic player bar reads: ${ar.bar}`);
   check('rn-ar-names-arabic', ar.opened >= 2 && ar.latin.length === 0, ar.latin.length ? `English left in the Arabic sheet: ${[...new Set(ar.latin)].join(', ')}` : `no English reciter names or recording words in the Arabic sheet (${arabicNames} Arabic words read)`);
   await run(`globalThis.__check && globalThis.__check.run('qa:rec-search')`); await sleep(2500);
   const rs = JSON.parse((await run('window.__recSearch')) || '{}');
@@ -2038,6 +2040,7 @@ if (ONLY.includes('reciterar') && !over()) { phase = 'reciterar';
   await run(`localStorage.setItem('uiLang', 'en')`); await sleep(9000);
   await start(rate, 15000);
   const en = await sheet('rn-en', /Alafasy/i, [555, 2058]);
+  check('rn-en-bar-surah', /Al-|Baq/i.test(en.bar), `English player bar reads: ${en.bar}`);
   check('rn-en-names-english', en.opened >= 2 && /Sudais|Husary|Minshawi|Mishary/i.test(en.latin.join(' ')) && !/السديس|الحصري|المنشاوي/.test(en.all), `English sheet: ${[...new Set(en.latin)].slice(0, 8).join(', ') || 'no English names read'}`);
   await run(`globalThis.__check && globalThis.__check.run('qa:rec-search')`); await sleep(2500);
   log(`rn search (English interface): ${String(await run('window.__recSearch')).slice(0, 600)}`);
