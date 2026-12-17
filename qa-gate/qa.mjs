@@ -2004,8 +2004,27 @@ if (ONLY.includes('reciterar') && !over()) { phase = 'reciterar';
         log(`rn ${p}: slow-loading sheet over the bar, Continue`);
         await step(`${p}-slow-continue`, 'tap', tap(540, 2208), { wait: 3000 }); pre = ocr(`${p}-bar2`);
       }
-      const ref = String((await run(`(document.querySelector('.pl-ref') || {}).textContent || ''`)) || '');
-      log(`rn ${p}: player label (the native bar's ref) "${ref}"`);
+      // 7265b246: no book button in the bar any more. Away from the page being recited, line 1 (the surah) taps back to
+      // it; line 2 ("2:1 · Alafasy ▾") opens the reciter sheet; ⋯ still has "back to the page".
+      const L = /ar/.test(p) ? { one: [540, 2008], more: [260, 2032] } : { one: [560, 2008], more: [820, 2032] };
+      const isAway = async () => !!(await run(`document.body.classList.contains('listening-away')`));
+      await step(`${p}-go-away`, 'route', route('#/s/1/1'), { wait: 4000 });
+      const awayBefore = await isAway();
+      const aw = ocr(`${p}-bar-away`).filter((z) => z.y > 1960 && z.y < 2130);
+      log(`rn ${p}: away from the recited page: listening-away ${awayBefore}, bar words ${JSON.stringify(aw.map((z) => z.t))}`);
+      await step(`${p}-more`, 'tap', tap(...L.more), { wait: 3000 });
+      const mw = ocr(`${p}-more-sheet`).map((z) => z.t).join(' ');
+      check(`${p}-more-has-back-to-page`, /Back to the page|being recited|العودة|الصفحة التي/i.test(mw), `⋯ sheet: ${mw.slice(0, 220)}`);
+      await step(`${p}-more-close`, 'key', key('KEYCODE_BACK'), { wait: 2000 });
+      if (!(await isAway())) { await step(`${p}-go-away-2`, 'route', route('#/s/1/1'), { wait: 4000 }); }
+      const hashAway = String(await run('location.hash'));
+      const one = aw.find((z) => /Baq|البق|بقر/.test(z.t));
+      const oneXY = one && !/ar/.test(p) ? [one.x + (one.w >> 1), one.y + (one.h >> 1)] : L.one;
+      await step(`${p}-surah-back`, 'tap', tap(...oneXY), { wait: 4000 });
+      const hashBack = String(await run('location.hash')), awayAfter = await isAway();
+      check(`${p}-surah-taps-back`, awayBefore && !awayAfter && /#\/s\/2\b/.test(hashBack), `tap on the surah name at ${oneXY}: ${hashAway} -> ${hashBack}, listening-away ${awayBefore} -> ${awayAfter}`);
+      pre = ocr(`${p}-bar-following`);
+      const ref = '';
       const bw = pre.filter((z) => z.y > 1960 && z.y < 2130);
       const at = bw.find((z) => barName.test(z.t));
       log(`rn ${p}: bar words ${JSON.stringify(bw.map((z) => z.t))}; reciter ${at ? `"${at.t}" at ${at.x + (at.w >> 1)},${at.y + (at.h >> 1)}` : `not read, measured spot ${spot}`}`);
@@ -2026,10 +2045,6 @@ if (ONLY.includes('reciterar') && !over()) { phase = 'reciterar';
       for (const k of [2, 3, 4]) { swipe(540, 1900, 540, 1000); await sleep(1500); ws.push(ocr(`${p}-sheet-${k}`).map((z) => z.t).join(' ')); }
       log(`rn ${p}: sheet OCR ${JSON.stringify(ws.join(' | ')).slice(0, 1400)}`);
       await step(`${p}-close`, 'key', key('KEYCODE_BACK'), { wait: 1500 });
-      // The bar shot above has the book button (the reader is on another page than 2:1, so "back to the page" shows);
-      // on the playing page itself the button goes and the label gets its room back.
-      await step(`${p}-onpage`, 'route', route('#/s/2/1'), { wait: 4000 });
-      ocr(`${p}-bar-onpage`);
       await run(`globalThis.__check && globalThis.__check.run('qa:stop')`); await sleep(1500);
       const all = `${nodes.join(' ')} ${ws.join(' ')}`;
       return { opened, all, ref, bar: bw.map((z) => z.t).join(' '), latin: (all.match(new RegExp(LATIN.source, 'gi')) || []) };
@@ -2038,7 +2053,7 @@ if (ONLY.includes('reciterar') && !over()) { phase = 'reciterar';
   await start(rate, 3000);
   await run(`localStorage.setItem('uiLang', 'ar')`); await sleep(9000);
   await start(rate, 15000);
-  const ar = await sheet('rn-ar', /العفاسي|عفاسي|فاسي/, [525, 2056]);
+  const ar = await sheet('rn-ar', /العفاسي|عفاسي|فاسي/, [530, 2062]);
   const arabicNames = (ar.all.match(/[\u0600-\u06FF]{3,}/g) || []).length;
   log(`rn rn-ar: recording words read ${JSON.stringify(ar.all.match(/مرت\S*|مجو\S*|المعل\S*|معل\S*/g) || [])}`);
   // 307c419b: the player bar names the surah in Arabic in Arabic-script interfaces (was o.meta[].en, "Al-Baqara").
@@ -2052,7 +2067,7 @@ if (ONLY.includes('reciterar') && !over()) { phase = 'reciterar';
   check('rn-search-arabic', hit('العفاسي', /العفاسي/), `العفاسي -> ${(rs['العفاسي'] || [])[0] ?? 'nothing'}`);
   await run(`localStorage.setItem('uiLang', 'en')`); await sleep(9000);
   await start(rate, 15000);
-  const en = await sheet('rn-en', /Alafasy/i, [555, 2058]);
+  const en = await sheet('rn-en', /Alafasy/i, [560, 2062]);
   check('rn-en-bar-surah', /Al/.test(en.bar), `English bar OCR (judge by the shots ocr-rn-en-bar*): ${en.bar}`);
   check('rn-en-names-english', en.opened >= 2 && /Sudais|Husary|Minshawi|Mishary/i.test(en.latin.join(' ')) && !/السديس|الحصري|المنشاوي/.test(en.all), `English sheet: ${[...new Set(en.latin)].slice(0, 8).join(', ') || 'no English names read'}`);
   await run(`globalThis.__check && globalThis.__check.run('qa:rec-search')`); await sleep(2500);
