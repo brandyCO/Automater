@@ -2,6 +2,9 @@
 # (CC BY 4.0, (c) Tarteel) that our two models AND Muaalem all hear as recited right (filt25.json), so it adapts to phone
 # voices. Exams, original vs tuned, never trained on: Marwan's tags (multi_rows.json), Surah Al-Ikhlas error set
 # (MuazAhmad7, CC BY 4.0), qdat_bench (obadx, Apache 2.0): 80 % of their speakers also train, 20 % stay exams. Writes exam_*.json + the tuned model (fp16) to /kaggle/working.
+# Marwan 17 Dec ("add the components from our model to Muaalem"): our model teaches a second head on Muaalem's encoder
+# (frame-level distillation from its letter+haraka probabilities, 20 ms frames on both), so one Muaalem pass also gives
+# our model's reading and the server can drop our model. exam_tags_kd.json: our check() run on our model and on the head.
 import os, sys, subprocess, json, time, random, io, math, traceback, urllib.request, concurrent.futures as cf
 def sh(c): print('$', c, flush=True); subprocess.run(c, shell=True, check=False)
 sh('pip install -q "transformers>=4.55,<5" quran-transcript diff-match-patch rich soundfile pandas pyarrow && pip install -q --no-deps quran-muaalem')
@@ -146,6 +149,32 @@ def load(r):
     b = fetch(RAW + f"tagger-audio/clips/{r['i']}.mp3")
     return dec(b) if b else None
 tok = mu.multi_level_tokenizer; proc = mu.processor; model = mu.model
+# ---- our model as the teacher (ONNX on the GPU) and the new head
+AS = 'https://raw.githubusercontent.com/brandyCO/ayah-studio/claude/recite-clips/'
+os.makedirs('/kaggle/tmp/h', exist_ok=True); sys.path.insert(0, '/kaggle/tmp/h')
+for f in ['harakat.py', 'follow.py', 'kinds.py', 'kinds.json', 'vocab.json', 'thresholds.json']:
+    open('/kaggle/tmp/h/' + f, 'wb').write(fetch(AS + 'server/harakat/' + f))
+QTEXT = json.loads(fetch(AS + 'public/data/quran-uthmani.json'))['surahs']
+TEACH = None
+try:
+    sh('pip install -q onnxruntime-gpu')
+    import onnxruntime as ort
+    open('/kaggle/tmp/h/model.onnx', 'wb').write(fetch('https://github.com/brandyCO/Automater/releases/download/harakat-model-v1/model.onnx'))
+    TEACH = ort.InferenceSession('/kaggle/tmp/h/model.onnx', providers=['CUDAExecutionProvider', 'CPUExecutionProvider'])
+    log('teacher on', TEACH.get_providers())
+    if 'CUDAExecutionProvider' not in TEACH.get_providers(): log('teacher has no GPU: no distillation'); TEACH = None
+except Exception as e: log('teacher failed', repr(e)[:300]); TEACH = None
+import harakat as HK
+NV = len(HK.V)
+def teach(w):
+    """Our model's frame log-probabilities for one clip (as harakat.Model.logp, one window: clips are <= 20 s)."""
+    c = ((w - w.mean()) / (w.std() + 1e-7)).astype(np.float32)[None, :]
+    lg = TEACH.run(None, {TEACH.get_inputs()[0].name: c})[0][0]
+    lg = lg - lg.max(-1, keepdims=True); return lg - np.log(np.exp(lg).sum(-1, keepdims=True))
+hid = {}
+model.wav2vec2_bert.register_forward_hook(lambda m, i, o: hid.__setitem__('h', o[0]))
+kd = torch.nn.Linear(model.config.hidden_size, NV).to(dev)
+KD_W = 0.5
 def batch(rs, waves):
     ws, phs, sfs = [], [], []
     for r, w in zip(rs, waves):
@@ -156,10 +185,22 @@ def batch(rs, waves):
             ws.append(w); phs.append(r['ph']); sfs.append(sf); continue
         uth, ref = QDAT_REF if r.get('qdat') else ref_of(r['s'], r['a']); ws.append(w); phs.append(ref.phonemes); sfs.append(ref.sifat)
     if not ws: return None
+    tl = [teach(w) for w in ws] if TEACH else None
     f = proc(ws, sampling_rate=16000, return_tensors='pt', padding=True)
     lab = tok.tokenize(phs, sfs, to_dict=True, padding=True, return_tensors='pt')
     labels = {lv: ids.masked_fill(lab['attention_mask'][lv] == 0, -100).to(dev) for lv, ids in lab['input_ids'].items()}
-    return {k: v.to(dev) for k, v in f.items()}, labels
+    tg = None
+    if tl:
+        T = max(len(x) for x in tl); tg = torch.zeros(len(tl), T, NV); tm = torch.zeros(len(tl), T)
+        for j, x in enumerate(tl): tg[j, :len(x)] = torch.from_numpy(x); tm[j, :len(x)] = 1
+        tg = (tg.to(dev), tm.to(dev))
+    return {k: v.to(dev) for k, v in f.items()}, labels, tg
+def kd_loss(tg):
+    if not tg: return 0.0
+    h = hid['h'].float(); lp = torch.log_softmax(kd(h), -1)
+    T = min(lp.shape[1], tg[0].shape[1]); t, m = tg[0][:, :T], tg[1][:, :T]
+    k = (t.exp() * (t - lp[:, :T])).sum(-1)
+    return (k * m).sum() / m.sum().clamp(min=1)
 # freeze the lower half; train upper conformer layers + heads
 for p in model.parameters(): p.requires_grad = False
 layers = model.wav2vec2_bert.encoder.layers if hasattr(model, 'wav2vec2_bert') else None
@@ -167,7 +208,7 @@ nl = len(layers); TRAIN_FROM = nl // 2
 for l in layers[TRAIN_FROM:]:
     for p in l.parameters(): p.requires_grad = True
 for p in model.level_to_lm_head.parameters(): p.requires_grad = True
-params = [p for p in model.parameters() if p.requires_grad]
+params = [p for p in model.parameters() if p.requires_grad] + list(kd.parameters())
 log('layers', nl, 'training from', TRAIN_FROM, 'params', sum(p.numel() for p in params))
 opt = torch.optim.AdamW(params, lr=1e-5, weight_decay=0.01)
 scaler = torch.cuda.amp.GradScaler()
@@ -175,15 +216,17 @@ BS, EPOCHS = 8, 1
 steps = EPOCHS * math.ceil(len(train) / BS); sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=1e-5, total_steps=steps, pct_start=0.1)
 pool = cf.ThreadPoolExecutor(16)
 def evaluate():
-    model.eval(); tot, n = 0.0, 0
+    model.eval(); tot, n = 0.0, 0; kdt.clear()
     for k in range(0, len(val), BS):
         rs = val[k:k + BS]; b = batch(rs, list(pool.map(load, rs)))
         if not b: continue
         with torch.no_grad(), torch.autocast('cuda', dtype=torch.float16):
             out = model(**b[0], labels=b[1])
         tot += float(out.loss); n += 1
+        if b[2]: kdt.append(float(kd_loss(b[2])))
     model.train(); return tot / max(1, n)
-log('val loss before', round(evaluate(), 4), round(time.time() - T0))
+kdt = []
+log('val loss before', round(evaluate(), 4), 'kd', round(sum(kdt) / max(1, len(kdt)), 4), round(time.time() - T0))
 model.train(); step = 0; nxt = pool.submit(lambda rs: list(map(load, rs)), train[0:BS])
 for ep in range(EPOCHS):
     for k in range(0, len(train), BS):
@@ -194,14 +237,32 @@ for ep in range(EPOCHS):
         try:
             with torch.autocast('cuda', dtype=torch.float16):
                 out = model(**b[0], labels=b[1])
-            loss = out.loss
+            lk = kd_loss(b[2]); loss = out.loss + KD_W * lk
             if not torch.isfinite(loss): opt.zero_grad(); continue
             scaler.scale(loss).backward(); scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(params, 1.0)
             scaler.step(opt); scaler.update(); opt.zero_grad(); sched.step(); step += 1
         except torch.cuda.OutOfMemoryError:
             opt.zero_grad(); torch.cuda.empty_cache(); log('oom', k); continue
-        if step % 50 == 0: log('step', step, steps, 'loss', round(float(loss), 4), round(time.time() - T0))
+        if step % 50 == 0: log('step', step, steps, 'loss', round(float(loss), 4), 'kd', round(float(lk), 4), round(time.time() - T0))
         if time.time() - T0 > 9.5 * 3600: log('time limit'); break
-log('val loss after', round(evaluate(), 4), round(time.time() - T0))
+log('val loss after', round(evaluate(), 4), 'kd', round(sum(kdt) / max(1, len(kdt)), 4), round(time.time() - T0))
 model.eval(); run_exam(mu, ex, 'new')
+# the head as our model: our own check() on Marwan's tagged clips, from our model and from the head
+class LP:
+    def __init__(self, f): self.f = f
+    def logp(self, a): return self.f(a)
+def head_lp(a):
+    with torch.no_grad():
+        f = proc([a], sampling_rate=16000, return_tensors='pt'); model(**{k: v.to(dev) for k, v in f.items()})
+        return torch.log_softmax(kd(hid['h'].float()), -1)[0].cpu().numpy()
+if TEACH:
+    kdx = []
+    for it in ex.get('tags', []):
+        try:
+            words = [w for w in QTEXT[it['s'] - 1][it['a'] - 1].split(' ') if w]
+            pcm = (np.clip(it['w'], -1, 1) * 32767).astype('<i2').tobytes()
+            kdx.append({'i': it['i'], 'ours': HK.check(LP(teach), pcm, words), 'head': HK.check(LP(head_lp), pcm, words)})
+        except Exception as e: kdx.append({'i': it['i'], 'fail': str(e)[:200]})
+    json.dump(kdx, open(f'{W}/exam_tags_kd.json', 'w'), ensure_ascii=False); log('kd exam', len(kdx))
+    torch.save(kd.state_dict(), W + '/kd_head.pt')
 model.half().save_pretrained(W + '/mu_ft'); log('saved', round(time.time() - T0))
