@@ -1,0 +1,54 @@
+[{"stream_name":"stdout","time":1.065402514,"data":"$ pip install -q \"transformers\u003e=4.55,\u003c5\" quran-transcript diff-match-patch rich soundfile pandas pyarrow \u0026\u0026 pip install -q --no-deps quran-muaalem\n"}
+,{"stream_name":"stderr","time":26.342208977,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":26.342234352,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":26.342239749,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.5.5 which is incompatible.\n"}
+,{"stream_name":"stderr","time":26.342244209,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":26.342248469,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":26.342252632,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":26.342264035,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.5.5 which is incompatible.\n"}
+,{"stream_name":"stderr","time":26.342268182,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":26.342272462,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":26.342276701,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":26.342280837,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":27.556943361,"data":"/usr/bin/ffmpeg\n"}
+,{"stream_name":"stderr","time":57.278503787,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":57.27856336,"data":"I0000 00:00:1797498848.429902       6 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":650.031327666,"data":"exams {'tags': 378, 'ikhlas': 299, 'qdat': 31, 'sobolev': 451, 'quranvoice': 686} extra train 1560 588\n"}
+,{"stream_name":"stdout","time":650.067906555,"data":"qdat ref قَالُوا۟ لَا عِلْمَ لَنَآ إِنَّكَ أَنتَ عَلَّـٰمُ ٱلْغُيُوبِ\n"}
+,{"stream_name":"stdout","time":780.53072465,"data":"exam tags base 378 0 718\n"}
+,{"stream_name":"stdout","time":821.349770823,"data":"exam ikhlas base 299 0 759\n"}
+,{"stream_name":"stdout","time":832.936253258,"data":"exam qdat base 31 0 770\n"}
+,{"stream_name":"stdout","time":963.156823398,"data":"exam sobolev base 451 0 901\n"}
+,{"stream_name":"stdout","time":1083.24278006,"data":"exam quranvoice base 686 0 1021\n"}
+,{"stream_name":"stdout","time":1083.45101986,"data":"clean 1314 train 1215 incl. open sets 1560 val 100\n"}
+,{"stream_name":"stdout","time":1083.981927073,"data":"$ pip install -q onnxruntime-gpu\n"}
+,{"stream_name":"stdout","time":1103.326424079,"data":"teacher on ['CUDAExecutionProvider', 'CPUExecutionProvider']\n"}
+,{"stream_name":"stdout","time":1103.34343901,"data":"layers 24 training from 12 params 290297731\n"}
+,{"stream_name":"stderr","time":1103.344267841,"data":"/kaggle/src/script.py:218: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":1103.34429417,"data":"  scaler = torch.cuda.amp.GradScaler()\n"}
+,{"stream_name":"stderr","time":1105.113066415,"data":"\u001b[1;31m2026-12-17 09:31:36.264456196 [E:onnxruntime:, sequential_executor.cc:677 ExecuteKernel] Non-zero status code returned while running Conv node. Name:'/wav2vec2/encoder/pos_conv_embed/conv/Conv' Status Message: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:360 void* onnxruntime::BFCArena::AllocateRawInternal(size_t, bool, onnxruntime::Stream*) Failed to allocate memory for requested buffer of size 17601396736\n"}
+,{"stream_name":"stderr","time":1105.113108243,"data":"\u001b[m\n"}
+,{"stream_name":"stderr","time":1105.114661879,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1105.115672928,"data":"  File \"/kaggle/src/script.py\", line 242, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1105.115689661,"data":"    v0 = evaluate(); step = 0; keep_if_best(v0)\n"}
+,{"stream_name":"stderr","time":1105.115694399,"data":"  File \"/kaggle/src/script.py\", line 225, in evaluate\n"}
+,{"stream_name":"stderr","time":1105.115698348,"data":"    rs = val[k:k + BS]; b = batch(rs, list(pool.map(load, rs)))\n"}
+,{"stream_name":"stderr","time":1105.115702218,"data":"                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1105.115705807,"data":"  File \"/kaggle/src/script.py\", line 192, in batch\n"}
+,{"stream_name":"stderr","time":1105.115709125,"data":"    tl = [teach(w) for w in ws] if TEACH else None\n"}
+,{"stream_name":"stderr","time":1105.115712878,"data":"          ~~~~~^^^\n"}
+,{"stream_name":"stderr","time":1105.115716382,"data":"  File \"/kaggle/src/script.py\", line 176, in teach\n"}
+,{"stream_name":"stderr","time":1105.115719869,"data":"    lg = TEACH.run(None, {TEACH.get_inputs()[0].name: c})[0][0]\n"}
+,{"stream_name":"stderr","time":1105.115723378,"data":"         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1105.11574694,"data":"  File \"/usr/local/lib/python3.13/dist-packages/onnxruntime/capi/onnxruntime_inference_collection.py\", line 406, in run\n"}
+,{"stream_name":"stderr","time":1105.115753026,"data":"    return self._sess.run(output_names, input_feed, run_options)\n"}
+,{"stream_name":"stderr","time":1105.115756977,"data":"           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1105.11576054,"data":"onnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running Conv node. Name:'/wav2vec2/encoder/pos_conv_embed/conv/Conv' Status Message: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:360 void* onnxruntime::BFCArena::AllocateRawInternal(size_t, bool, onnxruntime::Stream*) Failed to allocate memory for requested buffer of size 17601396736\n"}
+,{"stream_name":"stderr","time":1105.115765367,"data":"\n"}
+,{"stream_name":"stderr","time":1114.493334052,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1114.493366146,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1114.688101341,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1114.688131487,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1115.504865922,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1116.118786955,"data":"[NbConvertApp] Writing 397530 bytes to __results__.html\n"}
+]
