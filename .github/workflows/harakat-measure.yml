@@ -1,0 +1,37 @@
+name: Harakat measuring layer on Marwan's tagged clips
+# Model check + acoustic measures against Husary for every word of the tagged clips (harakat-model/tag/measure.py).
+# Start: write a number (clip limit, 0 = all) to harakat-model/tag/measure-trigger and push. Result: measure.json on harakat-results.
+permissions:
+  contents: write
+on:
+  push:
+    branches: [claude/project-thread-6abf09]
+    paths: [harakat-model/tag/measure-trigger]
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: harakat-tag, path: tagset }
+      - uses: actions/checkout@v4
+        with: { ref: tagger-site, path: site, sparse-checkout: refs.json, sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Model
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q onnxruntime numpy librosa
+          cd harakat-model && mkdir -p hk && R=https://raw.githubusercontent.com/brandyCO/ayah-studio/main/server/harakat
+          for f in harakat.py follow.py vocab.json thresholds.json; do curl -sfL -o hk/$f $R/$f; done
+          G=https://github.com/brandyCO/automater/releases/download/harakat-model-v1
+          curl -sfL -o quran_text.txt $G/quran_text.txt && curl -sfL -o base.onnx $G/model.onnx
+      - name: Measure
+        run: cd harakat-model && LIMIT=$(cat tag/measure-trigger) PYTHONPATH=hk python tag/measure.py base.onnx ../tagset ../site/refs.json measure.json
+      - env: { TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir /tmp/r && cd /tmp/r && git init -q && git remote add o "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          git fetch -q o harakat-results && git checkout -q -b harakat-results FETCH_HEAD
+          cp $GITHUB_WORKSPACE/harakat-model/measure.json . && git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "measure $GITHUB_RUN_ID" && git push -q o harakat-results

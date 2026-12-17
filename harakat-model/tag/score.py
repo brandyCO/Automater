@@ -51,22 +51,23 @@ def starts(wi):
     own = FIRST.get('owner', []); idx = [j for j, o in enumerate(own) if o == wi]
     if not idx: return None
     return [FIRST.get(j) for j in idx] + [FIRST.get(idx[-1] + 1, FIRST['n'])]
-model, tagdir, out = sys.argv[1:4]
-M = H.Model(model, threads=4)
-rows = {r['i']: r for r in json.load(open(tagdir + '/list.json', encoding='utf-8'))}
-labels = json.load(open('tag/labels.json', encoding='utf-8'))
-items = []
-for i, L in labels.items():
-    r = rows[int(i)]; words = r['words']
-    if L['v'] == 'bad' and not L['marks']: continue
-    lp = M.logp(wav(f'{tagdir}/clips/{i}.mp3'))
-    sp, wq, cq = lined(lp, words)
-    marked = {}
-    for w, t, *_ in L['marks']: marked.setdefault(w, []).extend(t)
-    for wi in range(len(words)):
-        if wi in L['gone']: continue
-        m, alt = word_margin(lp, sp, words, wi)
-        items.append({'i': int(i), 'k': f"{r['s']}:{r['a']}", 'wi': wi, 'last': wi == len(words) - 1, 'hint': bool(r['sus']),
-                      'ml': [mk[2] for mk in L['marks'] if mk[0] == wi and len(mk) > 2], 'kind': ','.join(sorted(set(marked[wi]))) if wi in marked else 'ok', 'm': m, 'lm': letter_margin(lp, sp, words, wi)[0], 'gr': H.greedy(lp[max(0, sp[wi][0] - 4): sp[wi][1] + 5]) if wi in sp else None, 'st': starts(wi), 'wq': wq.get(wi), 'cq': cq})
-json.dump(items, open(out, 'w'), ensure_ascii=False)
-print('items', len(items))
+if __name__ == '__main__':
+    model, tagdir, out = sys.argv[1:4]
+    M = H.Model(model, threads=4)
+    rows = {r['i']: r for r in json.load(open(tagdir + '/list.json', encoding='utf-8'))}
+    labels = json.load(open('tag/labels.json', encoding='utf-8'))
+    items = []
+    for i, L in labels.items():
+        r = rows[int(i)]; words = r['words']
+        if L['v'] == 'bad' and not L['marks']: continue
+        lp = M.logp(wav(f'{tagdir}/clips/{i}.mp3'))
+        sp, wq, cq = lined(lp, words)
+        marked = {}
+        for w, t, *_ in L['marks']: marked.setdefault(w, []).extend(t)
+        for wi in range(len(words)):
+            if wi in L['gone']: continue
+            m, alt = word_margin(lp, sp, words, wi)
+            items.append({'i': int(i), 'k': f"{r['s']}:{r['a']}", 'wi': wi, 'last': wi == len(words) - 1, 'hint': bool(r['sus']),
+                          'ml': [mk[2] for mk in L['marks'] if mk[0] == wi and len(mk) > 2], 'kind': ','.join(sorted(set(marked[wi]))) if wi in marked else 'ok', 'm': m, 'lm': letter_margin(lp, sp, words, wi)[0], 'gr': H.greedy(lp[max(0, sp[wi][0] - 4): sp[wi][1] + 5]) if wi in sp else None, 'st': starts(wi), 'wq': wq.get(wi), 'cq': cq})
+    json.dump(items, open(out, 'w'), ensure_ascii=False)
+    print('items', len(items))
