@@ -1,0 +1,48 @@
+name: Live check test (Muaalem int8 + ours)
+# harakat-model/live/live_test.py on the server code of ayah-studio claude/recite-clips. Free runners only.
+# Start: push a change to harakat-model/live/trigger. Result: live.json on harakat-results.
+permissions:
+  contents: write
+on:
+  push:
+    branches: [claude/project-thread-6abf09]
+    paths: [harakat-model/live/trigger]
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy: { fail-fast: false, matrix: { k: [0,1,2,3,4,5] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q onnxruntime==1.29.0 numpy
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q 'transformers>=4.55,<5' quran-transcript==0.11.0 diff-match-patch numpy sentencepiece rich huggingface_hub
+          pip install -q --no-deps quran-muaalem==0.4.6
+          git clone -q --depth 1 -b claude/recite-clips https://github.com/brandyCO/ayah-studio /tmp/as
+          curl -sL -o /tmp/as/server/harakat/model.onnx https://github.com/brandyCO/Automater/releases/download/harakat-model-v1/model.onnx
+          python /tmp/as/server/harakat/build_mu.py /tmp/mu
+          cd harakat-model && python live/live_test.py /tmp/as/server/harakat /tmp/as/public/data/quran-uthmani.json ${{ matrix.k }} 6 tag/multi_rows.json live_${{ matrix.k }}.json
+      - uses: actions/upload-artifact@v4
+        with: { name: 'live-${{ matrix.k }}', path: 'harakat-model/live_${{ matrix.k }}.json' }
+  merge:
+    needs: part
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: parts, pattern: 'live-*', merge-multiple: true }
+      - env: { TOKEN: '${{ github.token }}' }
+        run: |
+          python -c "
+          import json,glob
+          o={'A':[],'B':[],'C':[]}
+          for f in glob.glob('parts/*.json'):
+              d=json.load(open(f))
+              for k in o: o[k]+=d[k]
+          json.dump(o,open('live.json','w'),ensure_ascii=False)"
+          mkdir /tmp/r && cd /tmp/r && git init -q && git remote add o "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          git fetch -q o harakat-results && git checkout -q -b harakat-results FETCH_HEAD
+          cp $GITHUB_WORKSPACE/live.json . && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "live $GITHUB_RUN_ID" && git push -q o harakat-results
