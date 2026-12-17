@@ -25,6 +25,8 @@ jobs:
           git clone -q --depth 1 -b claude/recite-clips https://github.com/brandyCO/ayah-studio /tmp/as
           curl -sL -o /tmp/as/server/harakat/model.onnx https://github.com/brandyCO/Automater/releases/download/harakat-model-v1/model.onnx
           python /tmp/as/server/harakat/build_mu.py /tmp/mu
+          export ONLY=$(grep -o '^B' harakat-model/live/trigger || true)
+          if [ "$ONLY" = B ] && [ ${{ matrix.k }} != 0 ]; then echo '{"A":[],"B":[],"C":[]}' > harakat-model/live_${{ matrix.k }}.json; exit 0; fi
           cd harakat-model && python live/live_test.py /tmp/as/server/harakat /tmp/as/public/data/quran-uthmani.json ${{ matrix.k }} 6 tag/multi_rows.json live_${{ matrix.k }}.json
       - uses: actions/upload-artifact@v4
         with: { name: 'live-${{ matrix.k }}', path: 'harakat-model/live_${{ matrix.k }}.json' }
@@ -42,7 +44,7 @@ jobs:
           for f in glob.glob('parts/*.json'):
               d=json.load(open(f))
               for k in o: o[k]+=d[k]
-          json.dump(o,open('live.json','w'),ensure_ascii=False)"
+          json.dump(o,open('live.json' if o['A'] or o['C'] else 'liveB.json','w'),ensure_ascii=False)"
           mkdir /tmp/r && cd /tmp/r && git init -q && git remote add o "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
           git fetch -q o harakat-results && git checkout -q -b harakat-results FETCH_HEAD
-          cp $GITHUB_WORKSPACE/live.json . && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "live $GITHUB_RUN_ID" && git push -q o harakat-results
+          cp $GITHUB_WORKSPACE/live*.json . && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "live $GITHUB_RUN_ID" && git push -q o harakat-results

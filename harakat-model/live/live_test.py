@@ -30,11 +30,12 @@ def one(pcm, s, a, frm, n, cut, final):
     f2 = pool.submit(MU.run, np.frombuffer(pcm, dtype='<i2').astype(np.float32) / 32768.0, s, mw) if mw else None
     ours = f1.result(); errs = f2.result() if f2 else None
     r = mistakes(ours, errs, w, cut, final, frm + n >= of)
-    r['ms'] = round((time.time() - t) * 1000); r['sec'] = round(len(pcm) / 32000, 2); r['at'] = ours.get('at', {}); r['mu'] = errs
+    r['ms'] = round((time.time() - t) * 1000); r['sec'] = round(len(pcm) / 32000, 2); r['at'] = ours.get('at', {}); r['mu'] = errs; r['ours'] = ours
     return r
+ONLY = os.environ.get('ONLY', '')
 out = {'A': [], 'B': [], 'C': []}
 if part == 0:
-    for rec in ['Husary_128kbps', 'Alafasy_128kbps', 'Minshawy_Murattal_128kbps']:
+    for rec in ([] if ONLY == 'B' else ['Husary_128kbps', 'Alafasy_128kbps', 'Minshawy_Murattal_128kbps']):
         for a in range(1, 8):
             try:
                 pcm = wav_url(f'https://everyayah.com/data/{rec}/001{a:03d}.mp3'); n = len(words_of(1, a))
@@ -56,10 +57,11 @@ if part == 0:
             st, en = at[str(k)]; nx = at.get(str(k + 1), [en, en])[0]
             cutpcm = pcm[:int(st * 16000) * 2] + pcm[int(nx * 16000) * 2:]
             r = one(cutpcm, s, a, 0, n, False, True)
-            out['B'].append({'rec': rec, 's': s, 'a': a, 'k': k, 'word': words_of(s, a)[k], 'm': r['mistakes'], 'ms': r['ms']})
+            out['B'].append({'rec': rec, 's': s, 'a': a, 'k': k, 'word': words_of(s, a)[k], 'm': r['mistakes'], 'ms': r['ms'],
+                             'ours': {x: r['ours'].get(x) for x in ('said', 'wrong', 'unclear', 'skipped', 'heard')}, 'mu': r['mu']})
             print('B', s, a, k, r['mistakes'], flush=True)
         except Exception: traceback.print_exc()
-rows = json.load(open(rowsf)); seen = set(); rows = [r for r in rows if not (r['i'] in seen or seen.add(r['i']))][part::nparts]
+rows = [] if ONLY == 'B' else json.load(open(rowsf)); seen = set(); rows = [r for r in rows if not (r['i'] in seen or seen.add(r['i']))][part::nparts]
 for r in rows:
     try:
         pcm = wav_url(r['url']); n = len(words_of(r['s'], r['a']))
