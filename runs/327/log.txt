@@ -1,0 +1,37 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:06] origin https://localhost
+[0:26] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:17] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:17] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:36] pop-up flags set to shown (week gifts today, season teaser)
+[1:36] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[1:56] lesson: 4 path tips still up after the taps; rig marks them seen
+[1:59] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:00] PASS console console-no-page-errors: 0 lines
+[2:00] native lines ([nbar], goals slow, card times): 2 (native-lines.txt)
+[2:52] reciterar rn-ar-play: ui - ms, show 2824 ms
+[3:01] rn rn-ar: player label (the native bar's ref) ""
+[3:01] rn rn-ar: bar words ["©","العفا","gw","للا","xX","العفا"]; reciter not read, measured spot 525,2056
+[3:15] reciterar rn-ar-picker: ui - ms, show 847 ms
+[3:16] rn rn-ar: sheet up (3 names read, bar covered: true)
+[3:16] PASS reciterar rn-ar-sheet-opens: 3 reciter names read after tapping the player's reciter line
+[3:39] rn rn-ar: sheet OCR "6:21 & القارئ ©‏ عبد الرحمن السديس مرثل 2 المعلّم مجوّد مرثل 2 عبد الباسط عبد الصمد 00 مرثل 2 مجود 2 0 0 030 ١ 1 ؟ 6:21 2 القارئ ©‏ عبد الرحمن السديس مرثل 2 المعلّم مجوّد مرثل 2 wo مرثل 2 مجود 2 0 0 الله 030 1 | 6:22 2 مرثل 2 سعود الشريم محمود خليل الحصري المعلّم مجوّد مرثل 2 عبد الباسط عبد الصمد 00 مرثل 2 مجود 2 محمد صديق المنشاوي المعلّم 1967 مرثل 2 gil‏ بكر الشاطري * مرثل 2 Glo‏ الرفاعي * ؟ 6:22 2 مرثل 2 سعود الشريم محمود خليل الحصري المعلّم مجوّد مرثل 2 عبد الباسط عبد الصمد wo مرثل 2 مجود 2 محمد صديق المنشاوي plsoll 1967 مرثل 2 gil‏ بكر الشاطري * مرثل 2 Glo‏ الرفاعي * | 6:22 2 مرتل المعلم ‏ مجوّد مرتل 2 عبد الباسط عبد الصمد * wo مرثل 2 مجود 2 * محمد صديق المنشاوي المعلّم 1967 مرثل 2 gil‏ بكر الشاطري * مرثل 2 Glo‏ الرفاعي مرثل 2 ياسر الدوسري مرثل مرشل 2 ؟ 6:22 2 مرتل المعلم ‏ مجوّد مرتل 2 عبد الباسط عبد الصمد * wo مرثل 2 مجود 2 * محمد صديق المنشاوي plsoll 1967 مرثل 2 gil‏ بكر الشاطري * مرثل 2 Glo‏ الرفاعي مرثل 2 ياسر الدوسري مرثل مرشل 2 | 6:22 2 أبو بكر الشاطري مرثل 2 مرثل 2 ياسر الدوسري مرثل 2 ماهر المعيقلي مرثل 2 ناصر القطامي ؟ 6:22 2 أبو بكر الشاطري مرثل 2 مرثل 2 ياسر الدوسري مرثل 2 ماهر المعيقلي مرثل 2 ناصر القطامي"
+[3:48] reciterar rn-ar-close: ui - ms, show - ms
+[3:50] rn rn-ar: recording words read ["المعلّم","مجوّد","مجود","المعلّم","مجوّد","مجود","المعلّم","مجوّد","مجود","المعلّم","المعلّم","مجوّد","مجود","مرتل","المعلم","مجوّد","مرتل","مجود","المعلّم","مرتل","المعلم","مجوّد","مرتل","مجود"]
+[3:50] FAIL reciterar rn-ar-bar-surah: Arabic player label: "" (bar OCR: © العفا gw للا xX العفا)
+[3:50] PASS reciterar rn-ar-names-arabic: no English reciter names or recording words in the Arabic sheet (145 Arabic words read)
+[3:53] rn search (Arabic interface): {"Alafasy":["مشاري راشد العفاسي","مشاري راشد العفاسي","مشاري راشد العفاسي"],"Mishary":["مشاري راشد العفاسي","مشاري راشد العفاسي","مشاري راشد العفاسي"],"Sudais":["عبد الرحمن السديس","عبد الرحمن السديس"],"Husary":["محمود خليل الحصري","محمود خليل الحصري","محمود خليل الحصري"],"Minshawi":["محمد صديق المنشاوي","محمد صديق المنشاوي","محمد صديق المنشاوي"],"العفاسي":["مشاري راشد العفاسي","مشاري راشد العفاسي","مشاري راشد العفاسي"],"sample":[["مشاري راشد العفاسي","العفاسي","مرتّل"],["مشاري راشد العفاسي","العفاسي (2)","مرتّل 2"],["عبد الرحمن السديس","السديس","مرتّل"],["سعود الشريم","الشريم","مرتّل"],["محمود خليل الحصري","الحصري","مرتّل"],["محمود خليل الحصري","الحصري (المعلّم)","المعلّم"]]}
+[3:53] PASS reciterar rn-search-english: English spellings -> Alafasy: مشاري راشد العفاسي; Sudais: عبد الرحمن السديس; Husary: محمود خليل الحصري
+[3:53] PASS reciterar rn-search-arabic: العفاسي -> مشاري راشد العفاسي
+[4:40] reciterar rn-en-play: ui - ms, show 3276 ms
+[4:49] rn rn-en: player label (the native bar's ref) ""
+[4:49] rn rn-en: bar words ["Xx","Al-","11م","xX","للا","Al","Alaf","©"]; reciter not read, measured spot 555,2058
+[5:02] reciterar rn-en-picker: ui - ms, show 467 ms
+[5:07] rn rn-en: sheet up (4 names read, bar covered: true)
+[5:07] PASS reciterar rn-en-sheet-opens: 4 reciter names read after tapping the player's reciter line
+[5:46] rn rn-en: sheet OCR "6:23 & Reciter Offline‏ ”ى Mishary Rashid Alafasy Murattal2 Murattal 3 جل Abdur-Rahman 35-55 Murattal 2 Murattal ash-Shuraim جل جل Mahmoud Khalil Al-Husary Mujawwad Muallim Murattal Murattal 2 جل AbdulBaset AbdulSamad Murattal 2 Murattal Mujawwad Mujawwad 2 ؟ 6:23 & Reciter Offline‏ ”ى Mishary Rashid Alafasy Murattal2 Murattal 3 جل Abdur-Rahman 35-55 Murattal 2 Murattal ash-Shuraim جل جل Mahmoud Khalil Al-Husary Mujawwad Muallim Murattal Murattal 2 جل AbdulBaset AbdulSamad Murattal 2 Murattal Mujawwad Mujawwad 2 | 6:23 2 Murattal 2 Murattal * ash-Shuraim * Mahmoud Khalil Al-Husary Mujawwad Muallim Murattal Murattal 2 * AbdulBaset AbdulSamad Murattal 2 Mujawwad Murattal Mujawwad 2 * Mohamed 510010 al-Minshawi Muallim Mujawwad Murattal Murattal 2 1967 Abu Bakr al-Shatri ؟ 6:23 2 Murattal 2 Murattal * ash-Shuraim * Mahmoud Khalil Al-Husary Mujawwad Muallim Murattal Murattal 2 * AbdulBaset AbdulSamad Murattal 2 Mujawwad Murattal Mujawwad 2 * Mohamed Siddiq al-Minshawi Muallim Mujawwad Murattal Murattal 2 1967 Abu Bakr al-Shatri | 6:24 * AbdulBaset AbdulSamad Murattal 2 Mujawwad Murattal Mujawwad 2 * Mohamed 510010 al-Minshawi Muallim Mujawwad Murattal Murattal 2 1967 Abu Bakr al-Shatri Murattal 2 Murattal Hani ar-Rifai Murattal 2 Murattal Yasser Ad-Dossari Khalifa Al-Tunaiji ؟ 6:24 * AbdulBaset AbdulSamad Murattal 2 Mujawwad Murattal Mujawwad 2 * Mohamed Siddiq al-Minshawi Muallim
+[5:54] reciterar rn-en-close: ui - ms, show - ms
+[5:56] FAIL reciterar rn-en-bar-surah: English player label: "" (bar OCR: Xx Al- 11م xX للا Al Alaf ©)
+[5:56] PASS reciterar rn-en-names-english: English sheet: Mishary, Rashid, Alafasy, Murattal, Husary, Mujawwad, Muallim, AbdulBaset
+[5:58] rn search (English interface): {"Alafasy":["Mishary Rashid Alafasy","Mishary Rashid Alafasy","Mishary Rashid Alafasy"],"Mishary":["Mishary Rashid Alafasy","Mishary Rashid Alafasy","Mishary Rashid Alafasy"],"Sudais":["Abdur-Rahman as-Sudais","Abdur-Rahman as-Sudais"],"Husary":["Mahmoud Khalil Al-Husary","Mahmoud Khalil Al-Husary","Mahmoud Khalil Al-Husary"],"Minshawi":["Mohamed Siddiq al-Minshawi","Mohamed Siddiq al-Minshawi","Mohamed Siddiq al-Minshawi"],"العفاسي":[],"sample":[["Mishary Rashid Alafasy","Alafasy","Murattal"],["Mishary Rashid Alafasy","Alafasy (2)","Murattal 2"],["Abdur-Rahman as-Sudais","Sudais","Murattal"],
+[5:58] done
