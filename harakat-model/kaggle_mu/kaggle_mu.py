@@ -39,6 +39,7 @@ def js(o):
     return json.loads(json.dumps(o, ensure_ascii=False, default=str))
 
 # ---- exams (audio kept in memory)
+QDAT_ALL = []
 def exam_sets():
     ex = {}
     rows = json.loads(fetch(RAW + 'claude/project-thread-6abf09/harakat-model/tag/multi_rows.json')); seen = set(); mine = []
@@ -61,6 +62,42 @@ def exam_sets():
         keep = [c for c in q.columns if c not in ('audio', 'sifat')]; q[keep].to_json(W + '/qdat_meta.json', orient='records', force_ascii=False)
         ex['qdat'] = [{'i': r['id'], 'spk': str(r['original_id']), 'w': dec(r['audio']['bytes']), 'ph_ref': r['phonetic_transcript'], 'sf': [dict(x) for x in r['sifat']]} for _, r in q.iterrows()]
     except Exception: traceback.print_exc()
+    # more open sets (17 Dec, "find more"): sobolev test half (MIT, teacher-marked, Hafs only) and Quran Voice
+    # (RetaSy, no license stated: exam only); QDAT full (MIT): readers right on all 3 rules train, split like qdat_bench.
+    try:
+        import re, unicodedata
+        def norm(t):
+            t = ''.join(c for c in unicodedata.normalize('NFKD', str(t)) if not unicodedata.combining(c))
+            t = re.sub('[إأآٱا]', 'ا', t); t = t.replace('ى', 'ي').replace('ة', 'ه').replace('ـ', '')
+            return re.sub('[^\u0621-\u064A]', '', t)
+        qt = fetch('https://github.com/brandyCO/automater/releases/download/harakat-model-v1/quran_text.txt').decode()
+        NQ = {}
+        for line in qt.splitlines():
+            p = line.split('|')
+            if len(p) >= 3: NQ.setdefault(norm(p[2]), (int(p[0]), int(p[1])))
+        S = 'https://huggingface.co/datasets/sobolev210/quran-recitation-errors-test/resolve/main/'
+        sm = [json.loads(l) for l in fetch(S + 'metadata.jsonl').decode().splitlines() if l.strip()]
+        sm = [m for m in sm if m.get('riwayah') == 'Hafs']
+        with cf.ThreadPoolExecutor(16) as p: bs = list(p.map(lambda m: fetch(S + m['file_name']), sm))
+        ex['sobolev'] = [{'i': m['file_name'], 's': int(m['surah']), 'a': int(m['ayah']), 'errs': m.get('errors') or {}, 'w': dec(b)} for m, b in zip(sm, bs) if b]
+        import pandas as pd
+        R = 'https://huggingface.co/datasets/RetaSy/quranic_audio_dataset/resolve/main/data/'
+        rv = []
+        for k in range(3):
+            d = pd.read_parquet(io.BytesIO(fetch(R + f'train-0000{k}-of-00003.parquet')))
+            for _, r in d.iterrows():
+                sa = None
+                try: sa = (int(r['Surah']), int(r['Aya']))
+                except Exception: sa = NQ.get(norm(r['Aya']))
+                if sa and r['final_label'] in ('correct', 'in_correct'):
+                    rv.append({'i': str(r.get('reciter_id')) + '_' + str(_), 's': sa[0], 'a': sa[1], 'label': r['final_label'], 'w': dec(r['audio']['bytes'])})
+        ex['quranvoice'] = rv
+        Q = 'https://huggingface.co/datasets/obadx/qdat/resolve/main/data/'
+        qd = pd.concat([pd.read_parquet(io.BytesIO(fetch(Q + f'train-0000{k}-of-00002.parquet'))) for k in range(2)])
+        for _, r in qd.iterrows():
+            if int(r['target']) != 1: continue
+            QDAT_ALL.append({'spk': str(r['original_id']), 'w': dec(r['audio']['bytes'])})
+    except Exception: traceback.print_exc()
     # Marwan 17 Dec: the open sets train too. Split by speaker, 80 % train / 20 % exam (seeded, never mixed).
     extra = []
     for name in ('ikhlas', 'qdat'):
@@ -69,7 +106,9 @@ def exam_sets():
         tr = [it for it in ex[name] if it['spk'] not in held]; ex[name] = [it for it in ex[name] if it['spk'] in held]
         json.dump(sorted(held), open(f'{W}/{name}_held_speakers.json', 'w'))
         if name == 'ikhlas': extra += [{'w': it['w'], 's': 112, 'a': it['a']} for it in tr if it['ok']]  # right ones: the ayah is the label
-        else: extra += [{'w': it['w'], 'ph': it['ph_ref'], 'sf': it['sf']} for it in tr for _ in range(3)]  # real mistakes, labelled by a hafiz
+        else:
+            extra += [{'w': it['w'], 'ph': it['ph_ref'], 'sf': it['sf']} for it in tr for _ in range(3)]  # real mistakes, labelled by a hafiz
+            extra += [{'w': x['w'], 'qdat': True} for x in QDAT_ALL if x['spk'] not in held]  # QDAT full: right on all 3 rules
     log('exams', {k: len(v) for k, v in ex.items()}, 'extra train', len(extra), round(time.time() - T0))
     return ex, extra
 def run_exam(mu, ex, tag):
@@ -82,7 +121,7 @@ def run_exam(mu, ex, tag):
                 with torch.no_grad(): o = mu([it['w']], [ref], sampling_rate=16000)[0]
                 pr = o.phonemes.probs; pr = pr.tolist() if hasattr(pr, 'tolist') else list(pr)
                 out.append({'i': it['i'], 'uthmani': uth, 'ref_ph': ref.phonemes, 'ph': o.phonemes.text, 'pr': [round(float(x), 3) for x in pr],
-                            'lab': it.get('ph_ref'), 'err': [js(e) for e in explain_error(uthmani_text=uth, ref_ph_text=ref.phonemes, predicted_ph_text=o.phonemes.text, mappings=ref.mappings)]})
+                            'lab': it.get('ph_ref') or it.get('errs') or it.get('label'), 'err': [js(e) for e in explain_error(uthmani_text=uth, ref_ph_text=ref.phonemes, predicted_ph_text=o.phonemes.text, mappings=ref.mappings)]})
             except Exception as e: out.append({'i': it['i'], 'fail': str(e)[:200]})
         json.dump(out, open(f'{W}/exam_{name}_{tag}.json', 'w'), ensure_ascii=False)
         log('exam', name, tag, len(out), sum('fail' in o for o in out), round(time.time() - T0))
@@ -115,7 +154,7 @@ def batch(rs, waves):
             try: sf = [SifaOutput(**d) for d in r['sf']]
             except Exception: continue
             ws.append(w); phs.append(r['ph']); sfs.append(sf); continue
-        uth, ref = ref_of(r['s'], r['a']); ws.append(w); phs.append(ref.phonemes); sfs.append(ref.sifat)
+        uth, ref = QDAT_REF if r.get('qdat') else ref_of(r['s'], r['a']); ws.append(w); phs.append(ref.phonemes); sfs.append(ref.sifat)
     if not ws: return None
     f = proc(ws, sampling_rate=16000, return_tensors='pt', padding=True)
     lab = tok.tokenize(phs, sfs, to_dict=True, padding=True, return_tensors='pt')
