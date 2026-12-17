@@ -142,7 +142,11 @@ run_exam(mu, ex, 'base')
 # ---- training data
 filt = json.loads(fetch(RAW + 'harakat-results/filt25.json'))
 clean = [r for r in filt if r.get('ok') and 1.0 <= r.get('sec', 0) <= 20]
+random.seed(7); np.random.seed(7); torch.manual_seed(7)
 random.Random(7).shuffle(clean); nval = max(100, len(clean) // 20); val, train = clean[:nval], clean[nval:] + extra; random.Random(8).shuffle(train)
+_seen = set(); train = [r for r in train if not (json.dumps(r.get('i', r.get('id')), sort_keys=True) in _seen or _seen.add(json.dumps(r.get('i', r.get('id')), sort_keys=True)))]
+# the exact data of this run, so it can be repeated and compared
+json.dump({'train': [r.get('i', r.get('id')) for r in train], 'val': [r.get('i', r.get('id')) for r in val]}, open(W + '/manifest.json', 'w'))
 log('clean', len(clean), 'train', len(train), 'incl. open sets', len(extra), 'val', len(val))
 def load(r):
     if 'w' in r: return r['w']
@@ -226,7 +230,17 @@ def evaluate():
         if b[2]: kdt.append(float(kd_loss(b[2])))
     model.train(); return tot / max(1, n)
 kdt = []
-log('val loss before', round(evaluate(), 4), 'kd', round(sum(kdt) / max(1, len(kdt)), 4), round(time.time() - T0))
+EVAL_EVERY, PATIENCE = 250, 3
+best = {'loss': float('inf'), 'state': None, 'step': 0}; worse = 0
+def keep_if_best(v):
+    global worse
+    if v < best['loss'] - 1e-4:
+        best.update(loss=v, step=step, state={k: t.detach().cpu().clone() for k, t in model.state_dict().items() if t.requires_grad or 'lm_head' in k or '.layers.' in k})
+        best['kd'] = {k: t.detach().cpu().clone() for k, t in kd.state_dict().items()}; worse = 0
+    else: worse += 1
+    return worse >= PATIENCE
+v0 = evaluate(); step = 0; keep_if_best(v0)
+log('val loss before', round(v0, 4), 'kd', round(sum(kdt) / max(1, len(kdt)), 4), round(time.time() - T0))
 model.train(); step = 0; nxt = pool.submit(lambda rs: list(map(load, rs)), train[0:BS])
 for ep in range(EPOCHS):
     for k in range(0, len(train), BS):
@@ -244,7 +258,14 @@ for ep in range(EPOCHS):
         except torch.cuda.OutOfMemoryError:
             opt.zero_grad(); torch.cuda.empty_cache(); log('oom', k); continue
         if step % 50 == 0: log('step', step, steps, 'loss', round(float(loss), 4), 'kd', round(float(lk), 4), round(time.time() - T0))
+        if step and step % EVAL_EVERY == 0:
+            v = evaluate(); stop = keep_if_best(v)
+            log('val', step, round(v, 4), 'kd', round(sum(kdt) / max(1, len(kdt)), 4), 'best', round(best['loss'], 4), best['step'])
+            if stop: log('early stop'); break
         if time.time() - T0 > 9.5 * 3600: log('time limit'); break
+v = evaluate(); keep_if_best(v)
+if best['state'] and best['step'] != step:
+    model.load_state_dict(best['state'], strict=False); kd.load_state_dict(best['kd']); log('restored best', best['step'], round(best['loss'], 4))
 log('val loss after', round(evaluate(), 4), 'kd', round(sum(kdt) / max(1, len(kdt)), 4), round(time.time() - T0))
 model.eval(); run_exam(mu, ex, 'new')
 # the head as our model: our own check() on Marwan's tagged clips, from our model and from the head
@@ -265,4 +286,10 @@ if TEACH:
         except Exception as e: kdx.append({'i': it['i'], 'fail': str(e)[:200]})
     json.dump(kdx, open(f'{W}/exam_tags_kd.json', 'w'), ensure_ascii=False); log('kd exam', len(kdx))
     torch.save(kd.state_dict(), W + '/kd_head.pt')
+# the server runs int8 on CPU: the same exam on the int8 copy, so a gain that int8 loses is seen before it ships
+try:
+    q = torch.quantization.quantize_dynamic(model.float().cpu(), {torch.nn.Linear}, dtype=torch.qint8)
+    mu.model, mu.device, mu.dtype = q, 'cpu', torch.float32
+    run_exam(mu, {'tags': ex.get('tags', [])}, 'new_int8')
+except Exception: traceback.print_exc()
 model.half().save_pretrained(W + '/mu_ft'); log('saved', round(time.time() - T0))
