@@ -1,0 +1,138 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "rn-ar-play",
+  "phase": "reciterar",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 1981,
+  "alive": true,
+  "a": {
+   "frames": 540,
+   "reactMs": 0,
+   "switchMs": 2400,
+   "settleMs": 2400
+  }
+ },
+ {
+  "name": "rn-ar-picker",
+  "phase": "reciterar",
+  "kind": "tap",
+  "rate": 6,
+  "x": 400,
+  "y": 2010,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 337,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 233
+  }
+ },
+ {
+  "name": "rn-ar-close",
+  "phase": "reciterar",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 212,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rn-ar-names-arabic",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "no English reciter names or recording words in the Arabic sheet (6 Arabic labels in the view tree)"
+ },
+ {
+  "name": "rn-search-english",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "English spellings -> Alafasy: \u0645\u0634\u0627\u0631\u064a \u0631\u0627\u0634\u062f \u0627\u0644\u0639\u0641\u0627\u0633\u064a; Sudais: \u0639\u0628\u062f \u0627\u0644\u0631\u062d\u0645\u0646 \u0627\u0644\u0633\u062f\u064a\u0633; Husary: \u0645\u062d\u0645\u0648\u062f \u062e\u0644\u064a\u0644 \u0627\u0644\u062d\u0635\u0631\u064a"
+ },
+ {
+  "name": "rn-search-arabic",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "\u0627\u0644\u0639\u0641\u0627\u0633\u064a -> \u0645\u0634\u0627\u0631\u064a \u0631\u0627\u0634\u062f \u0627\u0644\u0639\u0641\u0627\u0633\u064a"
+ },
+ {
+  "name": "rn-en-play",
+  "phase": "reciterar",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:play",
+  "uiMs": 0,
+  "showMs": 3921,
+  "alive": true,
+  "a": {
+   "frames": 603,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1767
+  }
+ },
+ {
+  "name": "rn-en-picker",
+  "phase": "reciterar",
+  "kind": "tap",
+  "rate": 6,
+  "x": 400,
+  "y": 2010,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 300,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rn-en-close",
+  "phase": "reciterar",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 250,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "rn-en-names-english",
+  "phase": "reciterar",
+  "kind": "check",
+  "ok": true,
+  "note": "English sheet: Alafasy"
+ }
+]
