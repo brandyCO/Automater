@@ -1,0 +1,789 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "fs-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1223,
+  "showMs": 157,
+  "alive": true,
+  "a": {
+   "frames": 321,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2833,
+   "settleMs": 3233,
+   "blank": "7 frames, first at +2600 ms",
+   "dark": "dark flash at +2600 ms"
+  }
+ },
+ {
+  "name": "fs-lang-1-ar",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-ar",
+  "uiMs": 15026,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 579,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1700
+  }
+ },
+ {
+  "name": "fs-1-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1336,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 206,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-1-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2412,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 231,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "3 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "fs-1-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1638,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 262,
+   "finger": true,
+   "reactMs": 733,
+   "switchMs": 733,
+   "settleMs": 733
+  }
+ },
+ {
+  "name": "fs-lang-2-en",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-en",
+  "uiMs": 13523,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1091,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-2-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2412,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 242,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "3 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "fs-2-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1869,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 222,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-2-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2368,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 223,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-lang-3-ar",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-ar",
+  "uiMs": 13793,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 502,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-3-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1264,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 225,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1033
+  }
+ },
+ {
+  "name": "fs-3-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2107,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 241,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-3-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1434,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 230,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-lang-4-en",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-en",
+  "uiMs": 13151,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 479,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-4-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1884,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 234,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-4-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2260,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 247,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-4-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2534,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 238,
+   "finger": true,
+   "reactMs": 100,
+   "switchMs": 100,
+   "settleMs": 100
+  }
+ },
+ {
+  "name": "fs-lang-5-ar",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-ar",
+  "uiMs": 13501,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 511,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-5-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2215,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 191,
+   "finger": true,
+   "reactMs": 233,
+   "switchMs": 233,
+   "settleMs": 1200
+  }
+ },
+ {
+  "name": "fs-5-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2753,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 244,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-5-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2375,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 237,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-lang-6-en",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-en",
+  "uiMs": 11865,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 469,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-6-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1490,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 202,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-6-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2621,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 263,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-6-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2463,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 246,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-lang-7-ar",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-ar",
+  "uiMs": 15854,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 600,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-7-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1421,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 240,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "3 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "fs-7-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1701,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 236,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-7-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2133,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 218,
+   "finger": true,
+   "reactMs": 233,
+   "switchMs": 233,
+   "settleMs": 233
+  }
+ },
+ {
+  "name": "fs-lang-8-en",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-en",
+  "uiMs": 11831,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 481,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-8-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1916,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 247,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-8-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1868,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 219,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-8-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2777,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 262,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-lang-9-ar",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-ar",
+  "uiMs": 14874,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 539,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-9-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2408,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 243,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 433,
+   "blank": "13 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "fs-9-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1982,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 211,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-9-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1925,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 234,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-lang-10-en",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-en",
+  "uiMs": 11232,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 439,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-10-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2193,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 247,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-10-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1973,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 233,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-10-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2508,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 257,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-goals-2",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1704,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 231,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-app-survives",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": true,
+  "note": "same pid 5535 through 22 page boots (10 language switches + bare reloads)"
+ },
+ {
+  "name": "fs-no-sigbus",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": true,
+  "note": "no Fatal signal / SIGBUS in logcat"
+ },
+ {
+  "name": "fs-fonts-untouched",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": true,
+  "note": "cache/ui-*.ttf: same size, inode and mtime after every reload"
+ },
+ {
+  "name": "fs-end",
+  "phase": "fontsig",
+  "kind": "shot",
+  "rate": 6,
+  "uiMs": 13148,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 485,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ }
+]
