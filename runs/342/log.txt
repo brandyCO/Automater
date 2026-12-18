@@ -1,0 +1,62 @@
+[0:03] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:09] origin https://localhost
+[0:33] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:28] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:28] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:52] pop-up flags set to shown (week gifts today, season teaser)
+[1:52] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[3:06] lesson: 4 path tips still up after the taps; rig marks them seen
+[3:11] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[3:11] PASS console console-no-page-errors: 0 lines
+[3:11] native lines ([nbar], goals slow, card times): 16 (native-lines.txt)
+[3:30] (reader bars hidden before the learn tab: page tap to show them)
+[3:45] momreload mr-learn-before: ui 963 ms, show 80 ms
+[3:59] momreload mr-chest-at-goals: ui 1430 ms, show 8 ms
+[4:37] momreload mr-chest-show: ui - ms, show 2357 ms, 3.1 fps (102 frames, jank 100%, p90 1050 p99 1250 ms, 102 over 50 ms)
+[4:59] mr mr-chest: reload armed 1, mark after undefined; over the bar mid-moment ["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]; after the reload []; pid 9032
+[4:59] PASS momreload mr-chest-page-reloaded: reload armed 1; page mark after undefined (gone = the page reloaded); app alive
+[4:59] PASS momreload mr-chest-gone-after-reload: after a reload mid-moment: over the bar []
+[5:24] momreload mr-chest-tab-goals: ui 13322 ms, show - ms
+[5:37] momreload mr-chest-tab-ranks: ui 1463 ms, show - ms, 3.7 fps (26 frames, jank 96.15%, p90 850 p99 900 ms, 26 over 50 ms)
+[5:53] momreload mr-chest-tab-learn: ui 2371 ms, show - ms, 3.4 fps (31 frames, jank 96.77%, p90 1000 p99 1300 ms, 31 over 50 ms)
+[5:58] PASS momreload mr-chest-tabs-answer: goals:#/goals ranks:#/ranks learn:#/learn
+[6:21] momreload mr-streak-at-goals: ui 2378 ms, show - ms
+[6:51] momreload mr-streak-show: ui - ms, show - ms, 3.5 fps (85 frames, jank 100%, p90 900 p99 1050 ms, 85 over 50 ms)
+[7:11] mr mr-streak: reload armed 1, mark after undefined; over the bar mid-moment ["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]; after the reload []; pid 9032
+[7:12] PASS momreload mr-streak-page-reloaded: reload armed 1; page mark after undefined (gone = the page reloaded); app alive
+[7:12] PASS momreload mr-streak-gone-after-reload: after a reload mid-moment: over the bar []
+[7:36] momreload mr-streak-tab-goals: ui 14105 ms, show - ms
+[7:51] momreload mr-streak-tab-ranks: ui 2313 ms, show - ms, 3.5 fps (29 frames, jank 96.55%, p90 800 p99 950 ms, 29 over 50 ms)
+[8:05] momreload mr-streak-tab-learn: ui 2167 ms, show - ms, 4.2 fps (35 frames, jank 94.29%, p90 800 p99 900 ms, 35 over 50 ms)
+[8:05] PASS momreload mr-streak-tabs-answer: goals:#/goals ranks:#/ranks learn:#/learn
+[8:30] momreload mr-star-at-learn: ui - ms, show - ms
+[8:59] momreload mr-star-show: ui - ms, show - ms
+[9:20] mr mr-star: reload armed 1, mark after undefined; over the bar mid-moment ["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]; after the reload []; pid 9032
+[9:20] PASS momreload mr-star-page-reloaded: reload armed 1; page mark after undefined (gone = the page reloaded); app alive
+[9:20] PASS momreload mr-star-gone-after-reload: after a reload mid-moment: over the bar []
+[9:31] momreload mr-star-tab-goals: ui 1539 ms, show - ms
+[9:44] momreload mr-star-tab-ranks: ui 1560 ms, show - ms
+[9:56] momreload mr-star-tab-learn: ui 1830 ms, show - ms
+[9:56] PASS momreload mr-star-tabs-answer: goals:#/goals ranks:#/ranks learn:#/learn
+[10:08] momreload mr-goals: ui 1763 ms, show - ms
+[10:30] momreload mr-chest-normal-show: ui 8478 ms, show - ms, 3.3 fps (56 frames, jank 94.64%, p90 950 p99 1300 ms, 56 over 50 ms)
+[11:31] momreload mr-chest-normal-taps: ui 21812 ms, show - ms, 2.8 fps (86 frames, jank 100%, p90 1200 p99 1500 ms, 86 over 50 ms)
+[12:17] momreload mr-chest-normal-continue: ui - ms, show - ms
+[12:17] PASS momreload mr-chest-normal-ends-in-6s: the closing button was up 6 s after the taps
+[12:46] momreload mr-normal-tab-goals: ui - ms, show - ms
+[12:58] momreload mr-normal-tab-ranks: ui 1440 ms, show - ms
+[13:10] momreload mr-normal-tab-learn: ui 1689 ms, show - ms
+[13:10] PASS momreload mr-normal-moment-closes: after a normal chest: over the bar []; goals:#/goals ranks:#/ranks learn:#/learn
+[13:38] momreload mr-learn-after: ui - ms, show - ms
+[13:45] mr: plugin page-start lines:
+12-18 22:37:29.823 W/NativeUiCheck( 8103): stage page start: stage=false figures=0
+12-18 22:37:29.823 W/NativeUiCheck( 8103): moment page start: view=false scenes=0
+12-18 22:38:59.662 W/NativeUiCheck( 9032): stage page start: stage=false figures=0
+12-18 22:38:59.662 W/NativeUiCheck( 9032): moment page start: view=false scenes=0
+12-18 22:40:28.795 W/NativeUiCheck( 9032): stage page start: stage=true figures=0
+12-18 22:40:28.795 W/NativeUiCheck( 9032): moment page start: view=true scenes=1
+12-18 22:42:40.420 W/NativeUiCheck( 9032): stage page start: stage=true figures=0
+12-18 22:42:40.421 W/NativeUiCheck( 9032): moment page start: view=true scenes=1
+12-18 22:44:48.959 W/NativeUiCheck( 9032): stage page start: stage=true figures=0
+12-18 22:44:48.960 W/NativeUiCheck( 9032): moment page start: view=true scenes=1
+[13:46] done
