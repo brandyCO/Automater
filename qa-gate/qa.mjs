@@ -2024,7 +2024,9 @@ if (ONLY.includes('momreload') && !over()) { phase = 'momreload';
     const after = await overNow(); const tl = await tabsLand('mr-normal-tab');
     check('mr-normal-moment-closes', !/MomentView/.test(after) && tl.ok, `after a normal chest: over the bar ${after}; ${tl.got}`);
     await step('mr-learn-after', 'tap', tab('learn'), { wait: 5000 });
+    await sleep(6000); shot('mr-learn-after-11s');
   }
+  log(`mr: plugin page-start lines:\n${shq('adb logcat -d -v time | grep -E "page start" | tail -20')}`);
 }
 
 // —— fontsig (named): Sentry AYAH-STUDIO-N, a native SIGBUS on the phone. NativeUi.font() wrote the kit's TTFs
