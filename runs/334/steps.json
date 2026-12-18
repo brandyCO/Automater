@@ -1,0 +1,824 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "fs-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 737,
+  "showMs": 68,
+  "alive": true,
+  "a": {
+   "frames": 288,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2067,
+   "settleMs": 2500
+  }
+ },
+ {
+  "name": "fs-lang-1-ar",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-ar",
+  "uiMs": 15547,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 571,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-1-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2163,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 241,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-1-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1439,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 204,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-1-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2348,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 318,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5233
+  }
+ },
+ {
+  "name": "fs-lang-2-en",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-en",
+  "uiMs": 11501,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 670,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5700
+  }
+ },
+ {
+  "name": "fs-2-goals-landed",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/learn\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me scr (bar-probe.txt, shots/probe-fs-2-goals.jpg)"
+ },
+ {
+  "name": "fs-2-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 973,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5733
+  }
+ },
+ {
+  "name": "fs-2-ranks-landed",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/learn\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me scr (bar-probe.txt, shots/probe-fs-2-ranks.jpg)"
+ },
+ {
+  "name": "fs-2-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 791,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5633
+  }
+ },
+ {
+  "name": "fs-2-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 661,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5967
+  }
+ },
+ {
+  "name": "fs-lang-3-ar",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-ar",
+  "uiMs": 13428,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 533,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5833
+  }
+ },
+ {
+  "name": "fs-3-goals-landed",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/learn\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"span.tab-av\",\"path\",\"rect\",\"path\",\"path\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me scr (bar-probe.txt, shots/probe-fs-3-goals.jpg)"
+ },
+ {
+  "name": "fs-3-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 850,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5567
+  }
+ },
+ {
+  "name": "fs-3-ranks-landed",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/learn\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"span.tab-av\",\"path\",\"rect\",\"path\",\"path\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me scr (bar-probe.txt, shots/probe-fs-3-ranks.jpg)"
+ },
+ {
+  "name": "fs-3-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 759,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5567
+  }
+ },
+ {
+  "name": "fs-3-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 657,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5700
+  }
+ },
+ {
+  "name": "fs-lang-4-en",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-en",
+  "uiMs": 11526,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 462,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5900
+  }
+ },
+ {
+  "name": "fs-4-goals-landed",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/learn\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me scr (bar-probe.txt, shots/probe-fs-4-goals.jpg)"
+ },
+ {
+  "name": "fs-4-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 913,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5800
+  }
+ },
+ {
+  "name": "fs-4-ranks-landed",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/learn\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me scr (bar-probe.txt, shots/probe-fs-4-ranks.jpg)"
+ },
+ {
+  "name": "fs-4-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 784,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5667
+  }
+ },
+ {
+  "name": "fs-4-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 575,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5833
+  }
+ },
+ {
+  "name": "fs-lang-5-ar",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-ar",
+  "uiMs": 14835,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 524,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5633
+  }
+ },
+ {
+  "name": "fs-5-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 643,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5933
+  }
+ },
+ {
+  "name": "fs-5-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 634,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5733
+  }
+ },
+ {
+  "name": "fs-5-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 683,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5633
+  }
+ },
+ {
+  "name": "fs-lang-6-en",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-en",
+  "uiMs": 9071,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 399,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5933
+  }
+ },
+ {
+  "name": "fs-6-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 665,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5667
+  }
+ },
+ {
+  "name": "fs-6-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 598,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5667
+  }
+ },
+ {
+  "name": "fs-6-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 630,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5700
+  }
+ },
+ {
+  "name": "fs-lang-7-ar",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-ar",
+  "uiMs": 13546,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 503,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5967
+  }
+ },
+ {
+  "name": "fs-7-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 702,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5800
+  }
+ },
+ {
+  "name": "fs-7-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 604,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5600
+  }
+ },
+ {
+  "name": "fs-7-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 667,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5567
+  }
+ },
+ {
+  "name": "fs-lang-8-en",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-en",
+  "uiMs": 10679,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 425,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5500
+  }
+ },
+ {
+  "name": "fs-8-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 646,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5833
+  }
+ },
+ {
+  "name": "fs-8-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 677,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5600
+  }
+ },
+ {
+  "name": "fs-8-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 665,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5933
+  }
+ },
+ {
+  "name": "fs-lang-9-ar",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-ar",
+  "uiMs": 14579,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 546,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5567
+  }
+ },
+ {
+  "name": "fs-9-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 694,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5533
+  }
+ },
+ {
+  "name": "fs-9-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 635,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5400
+  }
+ },
+ {
+  "name": "fs-9-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 619,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5800
+  }
+ },
+ {
+  "name": "fs-lang-10-en",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-en",
+  "uiMs": 11714,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 431,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5767
+  }
+ },
+ {
+  "name": "fs-10-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 679,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5533
+  }
+ },
+ {
+  "name": "fs-10-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 587,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5933
+  }
+ },
+ {
+  "name": "fs-10-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 649,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5467
+  }
+ },
+ {
+  "name": "fs-goals-2",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 686,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5867
+  }
+ },
+ {
+  "name": "fs-app-survives",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": true,
+  "note": "same pid 5476 through 22 page boots (10 language switches + bare reloads)"
+ },
+ {
+  "name": "fs-no-sigbus",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": true,
+  "note": "no Fatal signal / SIGBUS in logcat"
+ },
+ {
+  "name": "fs-fonts-untouched",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": true,
+  "note": "cache/ui-*.ttf: same size, inode and mtime after every reload"
+ },
+ {
+  "name": "fs-end",
+  "phase": "fontsig",
+  "kind": "shot",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 603,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5600
+  }
+ }
+]

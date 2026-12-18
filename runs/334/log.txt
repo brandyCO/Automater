@@ -1,0 +1,152 @@
+[0:01] android sdk 35, WebView versionName=124.0.6367.219, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:07] origin https://localhost
+[0:31] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:23] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:23] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:43] pop-up flags set to shown (week gifts today, season teaser)
+[1:43] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:29] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:40] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:40] PASS console console-no-page-errors: 0 lines
+[2:40] native lines ([nbar], goals slow, card times): 2 (native-lines.txt)
+[2:59] (reader bars hidden before the goals tab: page tap to show them)
+[3:10] fontsig fs-goals: ui 737 ms, show 68 ms
+[3:10] fs: pid 5476; fonts before:
+ui-AmiriQuran.ttf:98468:361710:2026-12-18 19:51:25.252000000 +0000
+ui-ArabicUI-b.ttf:62648:361647:2026-12-18 19:51:23.236000000 +0000
+ui-ArabicUI.ttf:62600:361601:2026-12-18 19:51:22.304000000 +0000
+ui-Nunito.ttf:86700:361540:2026-12-18 19:51:21.616000000 +0000
+ui-UthmanicHafs.ttf:237868:361682:2026-12-18 19:51:23.956000000 +0000
+[3:33] fontsig fs-lang-1-ar: ui 15547 ms, show - ms
+[3:53] fontsig fs-1-goals: ui 2163 ms, show - ms
+[4:04] fontsig fs-1-ranks: ui 1439 ms, show - ms
+[4:18] fontsig fs-1-learn: ui 2348 ms, show - ms
+[4:18] fs: switch 1 (ar) pid 5476; fonts:
+ui-AmiriQuran.ttf:98468:361710:2026-12-18 19:51:25.252000000 +0000
+ui-ArabicUI-b.ttf:62648:361647:2026-12-18 19:51:23.236000000 +0000
+ui-ArabicUI.ttf:62600:361601:2026-12-18 19:51:22.304000000 +0000
+ui-Nunito.ttf:86700:361540:2026-12-18 19:51:21.616000000 +0000
+ui-UthmanicHafs.ttf:237868:361682:2026-12-18 19:51:23.956000000 +0000
+[4:46] fontsig fs-lang-2-en: ui 11501 ms, show - ms
+[5:19] !! fs-2-goals: the goals tap landed on #/learn: tab bar probe
+[5:31] fontsig fs-2-goals: ui - ms, show - ms
+[5:51] !! fs-2-ranks: the ranks tap landed on #/learn: tab bar probe
+[6:01] fontsig fs-2-ranks: ui - ms, show - ms
+[6:28] fontsig fs-2-learn: ui - ms, show - ms
+[6:28] fs: switch 2 (en) pid 5476; fonts:
+ui-AmiriQuran.ttf:98468:361710:2026-12-18 19:51:25.252000000 +0000
+ui-ArabicUI-b.ttf:62648:361647:2026-12-18 19:51:23.236000000 +0000
+ui-ArabicUI.ttf:62600:361601:2026-12-18 19:51:22.304000000 +0000
+ui-Nunito.ttf:86700:361540:2026-12-18 19:51:21.616000000 +0000
+ui-UthmanicHafs.ttf:237868:361682:2026-12-18 19:51:23.956000000 +0000
+[6:51] fontsig fs-lang-3-ar: ui 13428 ms, show - ms
+[7:22] !! fs-3-goals: the goals tap landed on #/learn: tab bar probe
+[7:34] fontsig fs-3-goals: ui - ms, show - ms
+[7:53] !! fs-3-ranks: the ranks tap landed on #/learn: tab bar probe
+[8:03] fontsig fs-3-ranks: ui - ms, show - ms
+[8:29] fontsig fs-3-learn: ui - ms, show - ms
+[8:29] fs: switch 3 (ar) pid 5476; fonts:
+ui-AmiriQuran.ttf:98468:361710:2026-12-18 19:51:25.252000000 +0000
+ui-ArabicUI-b.ttf:62648:361647:2026-12-18 19:51:23.236000000 +0000
+ui-ArabicUI.ttf:62600:361601:2026-12-18 19:51:22.304000000 +0000
+ui-Nunito.ttf:86700:361540:2026-12-18 19:51:21.616000000 +0000
+ui-UthmanicHafs.ttf:237868:361682:2026-12-18 19:51:23.956000000 +0000
+[8:49] fontsig fs-lang-4-en: ui 11526 ms, show - ms
+[9:21] !! fs-4-goals: the goals tap landed on #/learn: tab bar probe
+[9:32] fontsig fs-4-goals: ui - ms, show - ms
+[9:52] !! fs-4-ranks: the ranks tap landed on #/learn: tab bar probe
+[10:02] fontsig fs-4-ranks: ui - ms, show - ms
+[10:25] fontsig fs-4-learn: ui - ms, show - ms
+[10:25] fs: switch 4 (en) pid 5476; fonts:
+ui-AmiriQuran.ttf:98468:361710:2026-12-18 19:51:25.252000000 +0000
+ui-ArabicUI-b.ttf:62648:361647:2026-12-18 19:51:23.236000000 +0000
+ui-ArabicUI.ttf:62600:361601:2026-12-18 19:51:22.304000000 +0000
+ui-Nunito.ttf:86700:361540:2026-12-18 19:51:21.616000000 +0000
+ui-UthmanicHafs.ttf:237868:361682:2026-12-18 19:51:23.956000000 +0000
+[10:47] fontsig fs-lang-5-ar: ui 14835 ms, show - ms
+[11:17] !! fs-5-goals: the goals tap landed on #/learn: tab bar probe
+[11:22] fontsig fs-5-goals: ui - ms, show - ms
+[11:42] !! fs-5-ranks: the ranks tap landed on #/learn: tab bar probe
+[11:48] fontsig fs-5-ranks: ui - ms, show - ms
+[12:15] fontsig fs-5-learn: ui - ms, show - ms
+[12:15] fs: switch 5 (ar) pid 5476; fonts:
+ui-AmiriQuran.ttf:98468:361710:2026-12-18 19:51:25.252000000 +0000
+ui-ArabicUI-b.ttf:62648:361647:2026-12-18 19:51:23.236000000 +0000
+ui-ArabicUI.ttf:62600:361601:2026-12-18 19:51:22.304000000 +0000
+ui-Nunito.ttf:86700:361540:2026-12-18 19:51:21.616000000 +0000
+ui-UthmanicHafs.ttf:237868:361682:2026-12-18 19:51:23.956000000 +0000
+[12:34] fontsig fs-lang-6-en: ui 9071 ms, show - ms
+[13:05] !! fs-6-goals: the goals tap landed on #/learn: tab bar probe
+[13:10] fontsig fs-6-goals: ui - ms, show - ms
+[13:29] !! fs-6-ranks: the ranks tap landed on #/learn: tab bar probe
+[13:34] fontsig fs-6-ranks: ui - ms, show - ms
+[13:59] fontsig fs-6-learn: ui - ms, show - ms
+[13:59] fs: switch 6 (en) pid 5476; fonts:
+ui-AmiriQuran.ttf:98468:361710:2026-12-18 19:51:25.252000000 +0000
+ui-ArabicUI-b.ttf:62648:361647:2026-12-18 19:51:23.236000000 +0000
+ui-ArabicUI.ttf:62600:361601:2026-12-18 19:51:22.304000000 +0000
+ui-Nunito.ttf:86700:361540:2026-12-18 19:51:21.616000000 +0000
+ui-UthmanicHafs.ttf:237868:361682:2026-12-18 19:51:23.956000000 +0000
+[14:20] fontsig fs-lang-7-ar: ui 13546 ms, show - ms
+[14:52] !! fs-7-goals: the goals tap landed on #/learn: tab bar probe
+[14:57] fontsig fs-7-goals: ui - ms, show - ms
+[15:16] !! fs-7-ranks: the ranks tap landed on #/learn: tab bar probe
+[15:21] fontsig fs-7-ranks: ui - ms, show - ms
+[15:47] fontsig fs-7-learn: ui - ms, show - ms
+[15:47] fs: switch 7 (ar) pid 5476; fonts:
+ui-AmiriQuran.ttf:98468:361710:2026-12-18 19:51:25.252000000 +0000
+ui-ArabicUI-b.ttf:62648:361647:2026-12-18 19:51:23.236000000 +0000
+ui-ArabicUI.ttf:62600:361601:2026-12-18 19:51:22.304000000 +0000
+ui-Nunito.ttf:86700:361540:2026-12-18 19:51:21.616000000 +0000
+ui-UthmanicHafs.ttf:237868:361682:2026-12-18 19:51:23.956000000 +0000
+[16:06] fontsig fs-lang-8-en: ui 10679 ms, show - ms
+[16:36] !! fs-8-goals: the goals tap landed on #/learn: tab bar probe
+[16:41] fontsig fs-8-goals: ui - ms, show - ms
+[17:03] !! fs-8-ranks: the ranks tap landed on #/learn: tab bar probe
+[17:08] fontsig fs-8-ranks: ui - ms, show - ms
+[17:35] fontsig fs-8-learn: ui - ms, show - ms
+[17:35] fs: switch 8 (en) pid 5476; fonts:
+ui-AmiriQuran.ttf:98468:361710:2026-12-18 19:51:25.252000000 +0000
+ui-ArabicUI-b.ttf:62648:361647:2026-12-18 19:51:23.236000000 +0000
+ui-ArabicUI.ttf:62600:361601:2026-12-18 19:51:22.304000000 +0000
+ui-Nunito.ttf:86700:361540:2026-12-18 19:51:21.616000000 +0000
+ui-UthmanicHafs.ttf:237868:361682:2026-12-18 19:51:23.956000000 +0000
+[17:58] fontsig fs-lang-9-ar: ui 14579 ms, show - ms
+[18:29] !! fs-9-goals: the goals tap landed on #/learn: tab bar probe
+[18:34] fontsig fs-9-goals: ui - ms, show - ms
+[18:54] !! fs-9-ranks: the ranks tap landed on #/learn: tab bar probe
+[19:00] fontsig fs-9-ranks: ui - ms, show - ms
+[19:26] fontsig fs-9-learn: ui - ms, show - ms
+[19:26] fs: switch 9 (ar) pid 5476; fonts:
+ui-AmiriQuran.ttf:98468:361710:2026-12-18 19:51:25.252000000 +0000
+ui-ArabicUI-b.ttf:62648:361647:2026-12-18 19:51:23.236000000 +0000
+ui-ArabicUI.ttf:62600:361601:2026-12-18 19:51:22.304000000 +0000
+ui-Nunito.ttf:86700:361540:2026-12-18 19:51:21.616000000 +0000
+ui-UthmanicHafs.ttf:237868:361682:2026-12-18 19:51:23.956000000 +0000
+[19:45] fontsig fs-lang-10-en: ui 11714 ms, show - ms
+[20:16] !! fs-10-goals: the goals tap landed on #/learn: tab bar probe
+[20:21] fontsig fs-10-goals: ui - ms, show - ms
+[20:40] !! fs-10-ranks: the ranks tap landed on #/learn: tab bar probe
+[20:45] fontsig fs-10-ranks: ui - ms, show - ms
+[21:10] fontsig fs-10-learn: ui - ms, show - ms
+[21:11] fs: switch 10 (en) pid 5476; fonts:
+ui-AmiriQuran.ttf:98468:361710:2026-12-18 19:51:25.252000000 +0000
+ui-ArabicUI-b.ttf:62648:361647:2026-12-18 19:51:23.236000000 +0000
+ui-ArabicUI.ttf:62600:361601:2026-12-18 19:51:22.304000000 +0000
+ui-Nunito.ttf:86700:361540:2026-12-18 19:51:21.616000000 +0000
+ui-UthmanicHafs.ttf:237868:361682:2026-12-18 19:51:23.956000000 +0000
+[21:31] !! fs-goals-2: the goals tap landed on #/learn: tab bar probe
+[21:38] fontsig fs-goals-2: ui - ms, show - ms
+[24:32] fs: 22 page boots; fonts after:
+ui-AmiriQuran.ttf:98468:361710:2026-12-18 19:51:25.252000000 +0000
+ui-ArabicUI-b.ttf:62648:361647:2026-12-18 19:51:23.236000000 +0000
+ui-ArabicUI.ttf:62600:361601:2026-12-18 19:51:22.304000000 +0000
+ui-Nunito.ttf:86700:361540:2026-12-18 19:51:21.616000000 +0000
+ui-UthmanicHafs.ttf:237868:361682:2026-12-18 19:51:23.956000000 +0000
+signals/tombstones in logcat:
+(none)
+[24:32] PASS fontsig fs-app-survives: same pid 5476 through 22 page boots (10 language switches + bare reloads)
+[24:32] PASS fontsig fs-no-sigbus: no Fatal signal / SIGBUS in logcat
+[24:32] PASS fontsig fs-fonts-untouched: cache/ui-*.ttf: same size, inode and mtime after every reload
+[24:57] fontsig fs-end: ui - ms, show - ms
+[24:57] done
