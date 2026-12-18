@@ -1,0 +1,63 @@
+[0:02] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:09] origin https://localhost
+[0:32] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:26] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:26] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:47] pop-up flags set to shown (week gifts today, season teaser)
+[1:47] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[3:03] lesson: 4 path tips still up after the taps; rig marks them seen
+[3:17] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[3:17] PASS console console-no-page-errors: 0 lines
+[3:17] native lines ([nbar], goals slow, card times): 2 (native-lines.txt)
+[3:35] (reader bars hidden before the learn tab: page tap to show them)
+[3:51] momreload mr-learn-before: ui 3175 ms, show 359 ms
+[4:02] momreload mr-chest-at-goals: ui 1431 ms, show 1 ms
+[4:16] momreload mr-chest-show: ui 1474 ms, show - ms, 4.6 fps (35 frames, jank 100%, p90 750 p99 1200 ms, 35 over 50 ms)
+[4:59] !! no DevTools socket
+[5:05] mr mr-chest: over the bar mid-moment ["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]; after the reload ?; pid 
+[5:05] FAIL momreload mr-chest-gone-after-reload: after a reload mid-moment: over the bar ?
+[5:11] !! mr-chest-tab-goals: the goals tap landed on (no page): tab bar probe
+[5:16] !! mr-chest-tab-goals: the app is not running (crash?)
+[5:35] momreload mr-chest-tab-goals: ui - ms, show - ms CRASH
+[5:38] (reader bars hidden before the ranks tab: page tap to show them)
+[5:49] momreload mr-chest-tab-ranks: ui 893 ms, show 169 ms, 4 fps (33 frames, jank 96.97%, p90 650 p99 700 ms, 31 over 50 ms)
+[6:05] !! mr-chest-tab-learn: the learn tap landed on #/ranks: tab bar probe
+[6:18] momreload mr-chest-tab-learn: ui 10002 ms, show - ms, 3.5 fps (79 frames, jank 100%, p90 950 p99 1000 ms, 79 over 50 ms)
+[6:18] FAIL momreload mr-chest-tabs-answer: goals:#/s/1/1 ranks:#/ranks learn:#/ranks
+[6:30] !! mr-streak-at-goals: the goals tap landed on #/ranks: tab bar probe
+[6:41] momreload mr-streak-at-goals: ui 6058 ms, show - ms
+[6:58] momreload mr-streak-show: ui 7358 ms, show 2817 ms, 4.2 fps (49 frames, jank 100%, p90 750 p99 850 ms, 49 over 50 ms)
+[7:17] mr mr-streak: over the bar mid-moment ["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]; after the reload ["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]; pid 10679
+[7:17] FAIL momreload mr-streak-gone-after-reload: after a reload mid-moment: over the bar ["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]
+[7:30] !! mr-streak-tab-goals: the goals tap landed on #/ranks: tab bar probe
+[7:41] momreload mr-streak-tab-goals: ui 8669 ms, show - ms
+[8:01] momreload mr-streak-tab-ranks: ui 8507 ms, show - ms, 4.2 fps (61 frames, jank 100%, p90 750 p99 850 ms, 61 over 50 ms)
+[8:09] !! mr-streak-tab-learn: the learn tap landed on #/ranks: tab bar probe
+[8:19] momreload mr-streak-tab-learn: ui 1608 ms, show - ms, 4.2 fps (50 frames, jank 100%, p90 800 p99 850 ms, 50 over 50 ms)
+[8:20] FAIL momreload mr-streak-tabs-answer: goals:#/ranks ranks:#/ranks learn:#/ranks
+[8:31] !! mr-star-at-learn: the learn tap landed on #/ranks: tab bar probe
+[8:42] momreload mr-star-at-learn: ui 6461 ms, show - ms
+[9:01] momreload mr-star-show: ui 10035 ms, show - ms
+[9:23] mr mr-star: over the bar mid-moment ["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]; after the reload ["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]; pid 10679
+[9:23] FAIL momreload mr-star-gone-after-reload: after a reload mid-moment: over the bar ["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]
+[9:36] !! mr-star-tab-goals: the goals tap landed on #/ranks: tab bar probe
+[9:42] momreload mr-star-tab-goals: ui 8015 ms, show - ms
+[10:04] momreload mr-star-tab-ranks: ui 11204 ms, show - ms
+[10:13] !! mr-star-tab-learn: the learn tap landed on #/ranks: tab bar probe
+[10:19] momreload mr-star-tab-learn: ui 2435 ms, show - ms
+[10:19] FAIL momreload mr-star-tabs-answer: goals:#/ranks ranks:#/ranks learn:#/ranks
+[10:35] !! mr-goals: the goals tap landed on #/ranks: tab bar probe
+[10:42] momreload mr-goals: ui 10649 ms, show - ms
+[11:07] momreload mr-chest-normal-show: ui 11078 ms, show - ms, 3.4 fps (67 frames, jank 98.51%, p90 1000 p99 1250 ms, 67 over 50 ms)
+[11:48] momreload mr-chest-normal-taps: ui 6460 ms, show - ms, 3.2 fps (48 frames, jank 100%, p90 1050 p99 1150 ms, 48 over 50 ms)
+[11:59] ?? momreload mr-chest-normal-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT","Alhamdulillah"] on screen (ocr/mr-chest-normal-continue.txt)
+[11:59] FAIL momreload mr-chest-normal-ends-in-6s: no Continue/Alhamdulillah 6 s after the taps
+[12:35] !! mr-normal-tab-goals: the goals tap landed on #/ranks: tab bar probe
+[12:40] momreload mr-normal-tab-goals: ui 8628 ms, show - ms
+[12:51] momreload mr-normal-tab-ranks: ui 1529 ms, show - ms
+[12:58] !! mr-normal-tab-learn: the learn tap landed on #/ranks: tab bar probe
+[13:02] momreload mr-normal-tab-learn: ui 1640 ms, show - ms
+[13:02] FAIL momreload mr-normal-moment-closes: after a normal chest: over the bar ["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]; goals:#/ranks ranks:#/ranks learn:#/ranks
+[13:10] !! mr-learn-after: the learn tap landed on #/ranks: tab bar probe
+[13:18] momreload mr-learn-after: ui 2725 ms, show - ms
+[13:19] done

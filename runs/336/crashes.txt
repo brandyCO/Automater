@@ -1,0 +1,62 @@
+momreload/mr-chest-tab-goals
+12-18 20:51:31.523 10125 10125 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-18 20:51:31.523 10125 10125 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys'
+12-18 20:51:31.523 10125 10125 F DEBUG   : Revision: '0'
+12-18 20:51:31.523 10125 10125 F DEBUG   : ABI: 'x86_64'
+12-18 20:51:31.523 10125 10125 F DEBUG   : Timestamp: 2026-12-18 20:51:31.194758408+0000
+12-18 20:51:31.523 10125 10125 F DEBUG   : Process uptime: 61s
+12-18 20:51:31.523 10125 10125 F DEBUG   : Cmdline: com.brandyco.ayahstudio
+12-18 20:51:31.523 10125 10125 F DEBUG   : pid: 9102, tid: 9102, name: dyco.ayahstudio  >>> com.brandyco.ayahstudio <<<
+12-18 20:51:31.523 10125 10125 F DEBUG   : uid: 10174
+12-18 20:51:31.523 10125 10125 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000
+12-18 20:51:31.523 10125 10125 F DEBUG   : Cause: null pointer dereference
+12-18 20:51:31.523 10125 10125 F DEBUG   :     rax 00000000ebad6a89  rbx 0000791d9574f886  rcx 00007ffd56011f50  rdx 0000000000000000
+12-18 20:51:31.523 10125 10125 F DEBUG   :     r8  00dbef9c00000000  r9  0000000000000000  r10 0000000000000003  r11 0000791d9e284db6
+12-18 20:51:31.523 10125 10125 F DEBUG   :     r12 0000791d95591cfc  r13 00007ffd56011f74  r14 0000791dfed66c80  r15 00007ffd56011f68
+12-18 20:51:31.523 10125 10125 F DEBUG   :     rdi 0000791ec0c2a450  rsi 00007920a4a67458
+12-18 20:51:31.523 10125 10125 F DEBUG   :     rbp 00007ffd56011e70  rsp 00007ffd56011e10  rip 0000791d9e284dbf
+12-18 20:51:31.523 10125 10125 F DEBUG   : backtrace:
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #00 pc 0000000003ce6dbf  /data/app/~~Hk2730tpj5iGLI4qKyIDlw==/com.google.android.trichromelibrary_541412337-o9bCcSuI3RoYbcCrg4HLzQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x882000) (Java_J_N_MayS5i9E+9) (BuildId: f1d4dbfe493e11c190bf218ac9032baaa9bd1370)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #01 pc 000000000038390b  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #02 pc 000000000036f659  /apex/com.android.art/lib64/libart.so (nterp_helper+2153) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #03 pc 0000000000180cfc  /data/app/~~sF9HqOY4wHqbz8olbTODhQ==/com.google.android.webview-2ogR0WnZSW9H5vcmRDJGgg==/oat/x86_64/WebViewGoogle.vdex (QO.run+12)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #04 pc 00000000003787c4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #05 pc 00000000003fcdd6  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+214) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #06 pc 00000000008205a3  /apex/com.android.art/lib64/libart.so (art::JValue art::InvokeVirtualOrInterfaceWithVarArgs<art::ArtMethod*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, art::ArtMethod*, __va_list_tag*)+499) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #07 pc 00000000006bf58e  /apex/com.android.art/lib64/libart.so (art::JNI<true>::CallVoidMethodV(_JNIEnv*, _jobject*, _jmethodID*, __va_list_tag*)+686) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #08 pc 0000000000621423  /apex/com.android.art/lib64/libart.so (art::(anonymous namespace)::CheckJNI::CallMethodV(char const*, _JNIEnv*, _jobject*, _jclass*, _jmethodID*, __va_list_tag*, art::Primitive::Type, art::InvokeType)+1091) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #09 pc 000000000060f92e  /apex/com.android.art/lib64/libart.so (art::(anonymous namespace)::CheckJNI::CallVoidMethodV(_JNIEnv*, _jobject*, _jmethodID*, __va_list_tag*) (.llvm.6973224403690363785)+30) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #10 pc 000000000299114f  /data/app/~~Hk2730tpj5iGLI4qKyIDlw==/com.google.android.trichromelibrary_541412337-o9bCcSuI3RoYbcCrg4HLzQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x882000) (BuildId: f1d4dbfe493e11c190bf218ac9032baaa9bd1370)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #11 pc 00000000031a0c0f  /data/app/~~Hk2730tpj5iGLI4qKyIDlw==/com.google.android.trichromelibrary_541412337-o9bCcSuI3RoYbcCrg4HLzQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x882000) (BuildId: f1d4dbfe493e11c190bf218ac9032baaa9bd1370)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #12 pc 00000000031a0b15  /data/app/~~Hk2730tpj5iGLI4qKyIDlw==/com.google.android.trichromelibrary_541412337-o9bCcSuI3RoYbcCrg4HLzQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x882000) (BuildId: f1d4dbfe493e11c190bf218ac9032baaa9bd1370)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #13 pc 000000000299813c  /data/app/~~Hk2730tpj5iGLI4qKyIDlw==/com.google.android.trichromelibrary_541412337-o9bCcSuI3RoYbcCrg4HLzQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x882000) (BuildId: f1d4dbfe493e11c190bf218ac9032baaa9bd1370)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #14 pc 0000000002994dc3  /data/app/~~Hk2730tpj5iGLI4qKyIDlw==/com.google.android.trichromelibrary_541412337-o9bCcSuI3RoYbcCrg4HLzQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x882000) (BuildId: f1d4dbfe493e11c190bf218ac9032baaa9bd1370)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #15 pc 0000000004f9eb3f  /data/app/~~Hk2730tpj5iGLI4qKyIDlw==/com.google.android.trichromelibrary_541412337-o9bCcSuI3RoYbcCrg4HLzQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x882000) (BuildId: f1d4dbfe493e11c190bf218ac9032baaa9bd1370)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #16 pc 000000000344bcc8  /data/app/~~Hk2730tpj5iGLI4qKyIDlw==/com.google.android.trichromelibrary_541412337-o9bCcSuI3RoYbcCrg4HLzQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x882000) (BuildId: f1d4dbfe493e11c190bf218ac9032baaa9bd1370)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #17 pc 000000000344bb93  /data/app/~~Hk2730tpj5iGLI4qKyIDlw==/com.google.android.trichromelibrary_541412337-o9bCcSuI3RoYbcCrg4HLzQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x882000) (BuildId: f1d4dbfe493e11c190bf218ac9032baaa9bd1370)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #18 pc 000000000001076e  /system/lib64/libutils.so (android::Looper::pollOnce(int, int*, int*, void**)+894) (BuildId: bf3f66fd6f5b7c78306a1c8270331f22)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #19 pc 000000000016caf3  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce(_JNIEnv*, _jobject*, long, int)+35) (BuildId: 2a4aa560a892d0dcd59b0b00821a1dfa)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #20 pc 00000000001b5da4  /system/framework/x86_64/boot-framework.oat (art_jni_trampoline+132) (BuildId: 250f96efbdd22b213d58e391bed71acfa743aa83)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #21 pc 000000000200fcd8  /memfd:jit-cache (deleted) (offset 0x2000000) (android.os.MessageQueue.next+248)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #22 pc 000000000201a489  /memfd:jit-cache (deleted) (offset 0x2000000) (android.os.Looper.loopOnce+185)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #23 pc 000000000036f659  /apex/com.android.art/lib64/libart.so (nterp_helper+2153) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #24 pc 0000000000499daa  /system/framework/framework.jar (android.os.Looper.loop+162)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #25 pc 000000000036ee28  /apex/com.android.art/lib64/libart.so (nterp_helper+56) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #26 pc 00000000001bd0de  /system/framework/framework.jar (android.app.ActivityThread.main+202)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #27 pc 0000000000378b26  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #28 pc 00000000003fce09  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+265) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #29 pc 000000000081eb37  /apex/com.android.art/lib64/libart.so (_jobject* art::InvokeMethod<(art::PointerSize)8>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jobject*, _jobject*, unsigned long)+1447) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #30 pc 000000000078e678  /apex/com.android.art/lib64/libart.so (art::Method_invoke(_JNIEnv*, _jobject*, _jobject*, _jobjectArray*)+56) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #31 pc 000000000009b400  /system/framework/x86_64/boot.oat (art_jni_trampoline+128) (BuildId: 8975dfa0bab8693f1c851576629005f1e7eb5def)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #32 pc 000000000036fced  /apex/com.android.art/lib64/libart.so (nterp_helper+3837) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #33 pc 00000000004055ba  /system/framework/framework.jar (com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run+22)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #34 pc 000000000082491e  /system/framework/x86_64/boot-framework.oat (com.android.internal.os.ZygoteInit.main+3022) (BuildId: 250f96efbdd22b213d58e391bed71acfa743aa83)
+12-18 20:51:31.523 10125 10125 F DEBUG   :       #35 pc 0000000000378b26  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.524 10125 10125 F DEBUG   :       #36 pc 00000000003fce09  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+265) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.524 10125 10125 F DEBUG   :       #37 pc 000000000081f4ea  /apex/com.android.art/lib64/libart.so (art::JValue art::InvokeWithVarArgs<art::ArtMethod*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, art::ArtMethod*, __va_list_tag*)+474) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.524 10125 10125 F DEBUG   :       #38 pc 00000000006e48b4  /apex/com.android.art/lib64/libart.so (art::JNI<true>::CallStaticVoidMethodV(_JNIEnv*, _jclass*, _jmethodID*, __va_list_tag*)+676) (BuildId: 83888e21c265ad4f1cc612f8fca2b8fa)
+12-18 20:51:31.524 10125 10125 F DEBUG   :       #39 pc 00000000000d5294  /system/lib64/libandroid_runtime.so (_JNIEnv::CallStaticVoidMethod(_jclass*, _jmethodID*, ...)+164) (BuildId: 2a4aa560a892d0dcd59b0b00821a1dfa)
+12-18 20:51:31.524 10125 10125 F DEBUG   :       #40 pc 00000000000e1e01  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+897) (BuildId: 2a4aa560a892d0dcd59b0b00821a1dfa)
+12-18 20:51:31.524 10125 10125 F DEBUG   :       #41 pc 0000000000002faf  /system/bin/app_process64 (main+1583) (BuildId: a49f9e708801f6a0a629f488a0e449c9)
+12-18 20:51:31.524 10125 10125 F DEBUG   :       #42 pc 0000000000050cc9  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+89) (BuildId: f090904cc3ac285a6f190f8003c3eb0e)
+
