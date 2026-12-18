@@ -1984,6 +1984,47 @@ if (ONLY.includes('unittitle') && !over()) { phase = 'unittitle';
 // player's own reciter sheet in Arabic, then in English: names and the recording chips (Murattal / Mujawwad / Muallim).
 // The phone's sheet has no search box (only the web lists: Studio, lessons), so the search runs through the app's own
 // reciterSearchBox on the real list (qa:rec-search): English spellings must still find the Arabic names.
+// —— fontsig (named): Sentry AYAH-STUDIO-N, a native SIGBUS on the phone. NativeUi.font() wrote the kit's TTFs
+// (cache/ui-*.ttf) again in place on every page boot, truncating files that Typefaces map. A language switch reloads
+// the page (setLang), so: 10 switches en <-> ar with a kit screen up, Goals/Ranks/Learn after each, then 12 bare reloads
+// with Goals scrolled through them; the app's pid must stay the same, no Fatal signal 7, and the font files are listed
+// (name, size, inode, mtime) before and after: on the fix they must not change.
+if (ONLY.includes('fontsig') && !over()) { phase = 'fontsig';
+  const fonts = () => shq(`adb shell "run-as ${PKG} sh -c 'cd cache && stat -c %n:%s:%i:%y ui-*'"`).trim();
+  const sig = () => shq('adb logcat -d -b main,crash,system | grep -E "Fatal signal|SIGBUS|signal 7|Tombstone|tombstone" | tail -20').trim();
+  await start(rate, 12000);
+  await step('fs-goals', 'tap', tab('goals'), { wait: 3000 });
+  const pid0 = shq(`adb shell pidof ${PKG}`).trim(), f0 = fonts();
+  log(`fs: pid ${pid0}; fonts before:\n${f0}`);
+  let lost = '', n = 0;
+  const reloaded = async (why) => {
+    await sleep(2500); await attach(rate); await sleep(5000); n++;
+    const pid = shq(`adb shell pidof ${PKG}`).trim();
+    if (pid !== pid0 && !lost) lost = `${why}: pid ${pid0} -> ${pid || 'none'}`;
+    return pid === pid0;
+  };
+  for (let i = 0; i < 10 && !over() && !lost; i++) {
+    const to = i % 2 ? 'en' : 'ar';
+    await step(`fs-lang-${i + 1}-${to}`, 'hook', hook(`qa:lang-${to}`), { wait: 500 });
+    if (!(await reloaded(`switch ${i + 1} to ${to}`))) break;
+    for (const t of ['goals', 'ranks', 'learn']) await step(`fs-${i + 1}-${t}`, 'tap', tab(t), { wait: 1800 });
+    log(`fs: switch ${i + 1} (${to}) pid ${shq(`adb shell pidof ${PKG}`).trim()}; fonts:\n${fonts()}`);
+  }
+  if (!lost) await step('fs-goals-2', 'tap', tab('goals'), { wait: 3000 });
+  for (let i = 0; i < 12 && !over() && !lost; i++) {
+    void run('location.reload()');
+    for (let k = 0; k < 4; k++) { swipe(540, 1700, 540, 900, 250); swipe(540, 900, 540, 1700, 250); }
+    if (!(await reloaded(`bare reload ${i + 1}`))) break;
+  }
+  const f1 = fonts(), s1 = sig();
+  log(`fs: ${n} page boots; fonts after:\n${f1}\nsignals/tombstones in logcat:\n${s1 || '(none)'}`);
+  fs.writeFileSync(`${OUT}/fontsig.txt`, `pid ${pid0}\nBEFORE\n${f0}\nAFTER\n${f1}\nLOST ${lost || 'no'}\nLOGCAT\n${s1}\n`);
+  check('fs-app-survives', !lost, lost || `same pid ${pid0} through ${n} page boots (10 language switches + bare reloads)`);
+  check('fs-no-sigbus', !/signal 7|SIGBUS/.test(s1), s1 ? s1.split('\n').slice(-3).join(' | ') : 'no Fatal signal / SIGBUS in logcat');
+  check('fs-fonts-untouched', f0 && f0 === f1, f0 === f1 ? 'cache/ui-*.ttf: same size, inode and mtime after every reload' : 'font files changed between before and after (see fontsig.txt)');
+  await step('fs-end', 'shot', () => ({}), { wait: 500 });
+}
+
 if (ONLY.includes('reciterar') && !over()) { phase = 'reciterar';
   const uiNodes = () => { const x = shq('adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml'); const o = [];
     for (const mm of x.matchAll(/<node [^>]*>/g)) { const nd = mm[0]; const t = (/ text="([^"]*)"/.exec(nd) || [])[1] || '', d = (/content-desc="([^"]*)"/.exec(nd) || [])[1] || ''; const b = /bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(nd); if ((t || d) && b) o.push({ t: t || d, x: (+b[1] + +b[3]) >> 1, y: (+b[2] + +b[4]) >> 1 }); }

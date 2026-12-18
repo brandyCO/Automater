@@ -57,6 +57,9 @@ Object.assign(CHECKS, {
     out.sample = R.RECITERS.slice(0, 6).map((r) => [r.name, r.short, R.recordingLabel(r)]);
     (window as any).__recSearch = JSON.stringify(out);
   }),
+  // The app's own language switch (Me → ⚙ → Language calls this: uiLang + a page reload).
+  'qa:lang-ar': () => import('./i18n').then((m) => m.setLang('ar' as any)),
+  'qa:lang-en': () => import('./i18n').then((m) => m.setLang('en' as any)),
   'qa:stop': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).stop()),
   'qa:play': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).playFrom(2, 1)),
 });
