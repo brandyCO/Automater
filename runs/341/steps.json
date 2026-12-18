@@ -1,0 +1,575 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "mr-learn-before",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1429,
+  "showMs": 127,
+  "alive": true,
+  "a": {
+   "frames": 455,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2200,
+   "settleMs": 2800
+  }
+ },
+ {
+  "name": "mr-chest-at-goals",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1554,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 228,
+   "finger": true,
+   "reactMs": 233,
+   "switchMs": 233,
+   "settleMs": 667
+  }
+ },
+ {
+  "name": "mr-chest-show",
+  "phase": "momreload",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:chest",
+  "uiMs": 0,
+  "showMs": 2710,
+  "alive": true,
+  "frames": 82,
+  "fps": 3.1,
+  "jankPct": 100,
+  "p50": 750,
+  "p90": 1150,
+  "p99": 1300,
+  "over50": 83,
+  "a": {
+   "frames": 871,
+   "reactMs": 0,
+   "switchMs": 467,
+   "settleMs": 2500
+  }
+ },
+ {
+  "name": "mr-chest-page-reloaded",
+  "phase": "momreload",
+  "kind": "check",
+  "ok": true,
+  "note": "reload armed 1; page mark after undefined (gone = the page reloaded); app alive"
+ },
+ {
+  "name": "mr-chest-gone-after-reload",
+  "phase": "momreload",
+  "kind": "check",
+  "ok": true,
+  "note": "after a reload mid-moment: over the bar []"
+ },
+ {
+  "name": "mr-chest-tab-goals",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 12241,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 570,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "mr-chest-tab-ranks",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2015,
+  "showMs": 0,
+  "alive": true,
+  "frames": 27,
+  "fps": 3.7,
+  "jankPct": 100,
+  "p50": 700,
+  "p90": 850,
+  "p99": 1000,
+  "over50": 27,
+  "a": {
+   "frames": 256,
+   "finger": true,
+   "reactMs": 667,
+   "switchMs": 667,
+   "settleMs": 667
+  }
+ },
+ {
+  "name": "mr-chest-tab-learn",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1623,
+  "showMs": 0,
+  "alive": true,
+  "frames": 50,
+  "fps": 3.7,
+  "jankPct": 96,
+  "p50": 550,
+  "p90": 850,
+  "p99": 1000,
+  "over50": 50,
+  "a": {
+   "frames": 476,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "mr-chest-tabs-answer",
+  "phase": "momreload",
+  "kind": "check",
+  "ok": true,
+  "note": "goals:#/goals ranks:#/ranks learn:#/learn"
+ },
+ {
+  "name": "mr-streak-at-goals",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 7860,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 451,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "mr-streak-show",
+  "phase": "momreload",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:streak",
+  "uiMs": 12923,
+  "showMs": 0,
+  "alive": true,
+  "frames": 63,
+  "fps": 3.5,
+  "jankPct": 100,
+  "p50": 600,
+  "p90": 950,
+  "p99": 1100,
+  "over50": 63,
+  "a": {
+   "frames": 591,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5567,
+   "blank": "70 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "mr-streak-page-reloaded",
+  "phase": "momreload",
+  "kind": "check",
+  "ok": true,
+  "note": "reload armed 1; page mark after undefined (gone = the page reloaded); app alive"
+ },
+ {
+  "name": "mr-streak-gone-after-reload",
+  "phase": "momreload",
+  "kind": "check",
+  "ok": true,
+  "note": "after a reload mid-moment: over the bar []"
+ },
+ {
+  "name": "mr-streak-tab-goals",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 14186,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 609,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "mr-streak-tab-ranks",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2372,
+  "showMs": 0,
+  "alive": true,
+  "frames": 27,
+  "fps": 3.4,
+  "jankPct": 100,
+  "p50": 600,
+  "p90": 850,
+  "p99": 1100,
+  "over50": 27,
+  "a": {
+   "frames": 296,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "mr-streak-tab-learn",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2641,
+  "showMs": 0,
+  "alive": true,
+  "frames": 36,
+  "fps": 4,
+  "jankPct": 100,
+  "p50": 550,
+  "p90": 800,
+  "p99": 1100,
+  "over50": 36,
+  "a": {
+   "frames": 316,
+   "finger": true,
+   "reactMs": 367,
+   "switchMs": 367,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "mr-streak-tabs-answer",
+  "phase": "momreload",
+  "kind": "check",
+  "ok": true,
+  "note": "goals:#/goals ranks:#/ranks learn:#/learn"
+ },
+ {
+  "name": "mr-star-at-learn",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 681,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "mr-star-show",
+  "phase": "momreload",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:star",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 690,
+   "reactMs": 0,
+   "switchMs": 67,
+   "settleMs": 3833
+  }
+ },
+ {
+  "name": "mr-star-page-reloaded",
+  "phase": "momreload",
+  "kind": "check",
+  "ok": true,
+  "note": "reload armed 1; page mark after undefined (gone = the page reloaded); app alive"
+ },
+ {
+  "name": "mr-star-gone-after-reload",
+  "phase": "momreload",
+  "kind": "check",
+  "ok": true,
+  "note": "after a reload mid-moment: over the bar []"
+ },
+ {
+  "name": "mr-star-tab-goals",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2055,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 262,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "mr-star-tab-ranks",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2213,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 245,
+   "finger": true,
+   "reactMs": 100,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "mr-star-tab-learn",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1947,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 242,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "mr-star-tabs-answer",
+  "phase": "momreload",
+  "kind": "check",
+  "ok": true,
+  "note": "goals:#/goals ranks:#/ranks learn:#/learn"
+ },
+ {
+  "name": "mr-goals",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1748,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 234,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "mr-chest-normal-show",
+  "phase": "momreload",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:chest",
+  "uiMs": 6533,
+  "showMs": 0,
+  "alive": true,
+  "frames": 51,
+  "fps": 3.5,
+  "jankPct": 100,
+  "p50": 600,
+  "p90": 1000,
+  "p99": 1100,
+  "over50": 51,
+  "a": {
+   "frames": 527,
+   "reactMs": 0,
+   "switchMs": 467,
+   "settleMs": 5633
+  }
+ },
+ {
+  "name": "mr-chest-normal-taps",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 740,
+  "uiMs": 13005,
+  "showMs": 0,
+  "alive": true,
+  "frames": 56,
+  "fps": 2.6,
+  "jankPct": 100,
+  "p50": 850,
+  "p90": 1250,
+  "p99": 1450,
+  "over50": 56,
+  "a": {
+   "frames": 709,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5400
+  }
+ },
+ {
+  "name": "mr-chest-normal-continue",
+  "phase": "momreload",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT",
+   "Alhamdulillah"
+  ]
+ },
+ {
+  "name": "mr-chest-normal-ends-in-6s",
+  "phase": "momreload",
+  "kind": "check",
+  "ok": false,
+  "note": "no Continue/Alhamdulillah 6 s after the taps"
+ },
+ {
+  "name": "mr-chest-normal-continue-btn",
+  "phase": "momreload",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "mr-normal-tab-goals",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 15304,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 651,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "mr-normal-tab-ranks",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2075,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 262,
+   "finger": true,
+   "reactMs": 500,
+   "switchMs": 500,
+   "settleMs": 500
+  }
+ },
+ {
+  "name": "mr-normal-tab-learn",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1986,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 231,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "mr-normal-moment-closes",
+  "phase": "momreload",
+  "kind": "check",
+  "ok": false,
+  "note": "after a normal chest: over the bar [\"MomentView@z60.0:0-2200\",\"StageView@z61.0:0-2200\"]; goals:#/goals ranks:#/ranks learn:#/learn"
+ },
+ {
+  "name": "mr-learn-after",
+  "phase": "momreload",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 720,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ }
+]
