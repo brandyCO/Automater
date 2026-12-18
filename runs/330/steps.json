@@ -1,0 +1,787 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "fs-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 502,
+  "showMs": 119,
+  "alive": true,
+  "a": {
+   "frames": 266,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1867,
+   "settleMs": 2233
+  }
+ },
+ {
+  "name": "fs-lang-1-ar",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-ar",
+  "uiMs": 14559,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 530,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-1-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 4303,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 287,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-1-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1522,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 211,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-1-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1488,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 211,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-lang-2-en",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-en",
+  "uiMs": 7421,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 303,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-2-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 3402,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 287,
+   "finger": true,
+   "reactMs": 767,
+   "switchMs": 767,
+   "settleMs": 767,
+   "blank": "26 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "fs-2-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1678,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 199,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-2-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1600,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 220,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-lang-3-ar",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-ar",
+  "uiMs": 11988,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 441,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-3-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1858,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 273,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 667,
+   "blank": "3 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "fs-3-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1523,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 220,
+   "finger": true,
+   "reactMs": 600,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-3-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1515,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 181,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-lang-4-en",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-en",
+  "uiMs": 8190,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 355,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-4-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1280,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 231,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2467
+  }
+ },
+ {
+  "name": "fs-4-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1569,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 199,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-4-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1607,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 208,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-lang-5-ar",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-ar",
+  "uiMs": 12519,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 463,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-5-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2587,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 244,
+   "finger": true,
+   "reactMs": 1733,
+   "switchMs": 1733,
+   "settleMs": 1733
+  }
+ },
+ {
+  "name": "fs-5-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1718,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 216,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-5-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1295,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 209,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-lang-6-en",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-en",
+  "uiMs": 8668,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 343,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-6-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2744,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 246,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2833,
+   "blank": "31 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "fs-6-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1164,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 218,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-6-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1428,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 215,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-lang-7-ar",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-ar",
+  "uiMs": 9168,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 379,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-7-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1383,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 213,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-7-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1295,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 208,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-7-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1152,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 196,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-lang-8-en",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-en",
+  "uiMs": 7954,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 339,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-8-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2175,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 268,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2067
+  }
+ },
+ {
+  "name": "fs-8-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1370,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 179,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-8-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1241,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 208,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-lang-9-ar",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-ar",
+  "uiMs": 11197,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 428,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-9-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2673,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 286,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2233
+  }
+ },
+ {
+  "name": "fs-9-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 737,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 182,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-9-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1512,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 210,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-lang-10-en",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-en",
+  "uiMs": 7672,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 310,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-10-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 4324,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 291,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3733,
+   "blank": "65 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "fs-10-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 861,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 189,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-10-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1521,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 201,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-goals-2",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1254,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 242,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-app-survives",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": false,
+  "note": "bare reload 10: pid 8244 -> none"
+ },
+ {
+  "name": "fs-no-sigbus",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": true,
+  "note": "12-18 19:09:45.337   209   209 I tombstoned: received crash request for pid 8244 | 12-18 19:09:45.670   209   209 E tombstoned: Tombstone written to: tombstone_00 | 12-18 19:09:45.695   506   594 I BootReceiver: Copying /data/tombstones/tombstone_00 to DropBox (SYSTEM_TOMBSTONE)"
+ },
+ {
+  "name": "fs-fonts-untouched",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": false,
+  "note": "font files changed between before and after (see fontsig.txt)"
+ },
+ {
+  "name": "fs-end",
+  "phase": "fontsig",
+  "kind": "shot",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": false,
+  "a": {
+   "frames": 235,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ }
+]
