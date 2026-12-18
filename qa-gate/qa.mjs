@@ -2020,7 +2020,13 @@ if (ONLY.includes('momreload') && !over()) { phase = 'momreload';
   if (!over()) {
     await step('mr-goals', 'tap', tab('goals'), { wait: 2500 });
     await chest('mr-chest-normal');
-    await sleep(2000);
+    // Plan going native 18 Dec: tidy() takes MomentView off only when the close's fade ends ("gone"), on its frame loop:
+    // probe 10 s after the close, after a tab switch, and once the emulator is idle; log the moment's events.
+    const tClose = Date.now();
+    await sleep(10000); log(`mr probe 10 s after the close: ${await overNow()}`);
+    await step('mr-probe-tab', 'tap', tab('ranks'), { wait: 3000 }); log(`mr probe after a tab switch (Ranks): ${await overNow()}`);
+    await sleep(30000); log(`mr probe idle (+${Math.round((Date.now() - tClose) / 1000)} s): ${await overNow()}; dumpsys gfx fps n/a`);
+    log(`mr moment events since the close:\n${shq(`adb logcat -d -v time | grep -E "MomentPlugin|gone|NativeUiCheck" | tail -25`)}`);
     const after = await overNow(); const tl = await tabsLand('mr-normal-tab');
     check('mr-normal-moment-closes', !/MomentView/.test(after) && tl.ok, `after a normal chest: over the bar ${after}; ${tl.got}`);
     await step('mr-learn-after', 'tap', tab('learn'), { wait: 5000 });
