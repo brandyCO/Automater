@@ -1,0 +1,20 @@
+pid 8225
+BEFORE
+ui-AmiriQuran.ttf:98468:133263:2026-12-18 18:56:25.309206849 +0000
+ui-ArabicUI-b.ttf:62648:131257:2026-12-18 18:56:24.585206849 +0000
+ui-ArabicUI.ttf:62600:133295:2026-12-18 18:56:22.937206849 +0000
+ui-Nunito.ttf:86700:131844:2026-12-18 18:56:22.449206849 +0000
+ui-UthmanicHafs.ttf:237868:131152:2026-12-18 18:56:25.065206849 +0000
+AFTER
+ui-AmiriQuran.ttf:98468:133263:2026-12-18 18:56:25.309206849 +0000
+ui-ArabicUI-b.ttf:62648:131257:2026-12-18 18:56:24.585206849 +0000
+ui-ArabicUI.ttf:62600:133295:2026-12-18 18:56:22.937206849 +0000
+ui-Nunito.ttf:86700:131844:2026-12-18 18:56:22.449206849 +0000
+ui-UthmanicHafs.ttf:237868:131152:2026-12-18 18:56:25.065206849 +0000
+LOST switch 2 to en: pid 8225 -> 10209
+LOGCAT
+12-18 18:59:50.772  8225  8225 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 8225 (dyco.ayahstudio), pid 8225 (dyco.ayahstudio)
+12-18 18:59:50.852 10061 10061 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdTombstoneProto
+12-18 18:59:50.856   212   212 I tombstoned: received crash request for pid 8225
+12-18 18:59:51.225   212   212 E tombstoned: Tombstone written to: tombstone_00
+12-18 18:59:51.247   508   596 I BootReceiver: Copying /data/tombstones/tombstone_00 to DropBox (SYSTEM_TOMBSTONE)

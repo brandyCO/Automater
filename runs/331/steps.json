@@ -1,0 +1,150 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "fs-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 978,
+  "showMs": 174,
+  "alive": true,
+  "a": {
+   "frames": 300,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 167,
+   "settleMs": 2433
+  }
+ },
+ {
+  "name": "fs-lang-1-ar",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-ar",
+  "uiMs": 12851,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 482,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-1-goals",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2386,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 268,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-1-ranks",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1605,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 213,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-1-learn",
+  "phase": "fontsig",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1569,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 252,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs-lang-2-en",
+  "phase": "fontsig",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:lang-en",
+  "uiMs": 0,
+  "alive": false,
+  "a": {
+   "frames": 717,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 100
+  }
+ },
+ {
+  "name": "fs-app-survives",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": false,
+  "note": "switch 2 to en: pid 8225 -> 10209"
+ },
+ {
+  "name": "fs-no-sigbus",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": true,
+  "note": "12-18 18:59:50.856   212   212 I tombstoned: received crash request for pid 8225 | 12-18 18:59:51.225   212   212 E tombstoned: Tombstone written to: tombstone_00 | 12-18 18:59:51.247   508   596 I BootReceiver: Copying /data/tombstones/tombstone_00 to DropBox (SYSTEM_TOMBSTONE)"
+ },
+ {
+  "name": "fs-fonts-untouched",
+  "phase": "fontsig",
+  "kind": "check",
+  "ok": true,
+  "note": "cache/ui-*.ttf: same size, inode and mtime after every reload"
+ },
+ {
+  "name": "fs-end",
+  "phase": "fontsig",
+  "kind": "shot",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 209,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ }
+]
