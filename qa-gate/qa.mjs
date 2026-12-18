@@ -1984,6 +1984,46 @@ if (ONLY.includes('unittitle') && !over()) { phase = 'unittitle';
 // player's own reciter sheet in Arabic, then in English: names and the recording chips (Murattal / Mujawwad / Muallim).
 // The phone's sheet has no search box (only the web lists: Studio, lessons), so the search runs through the app's own
 // reciterSearchBox on the real list (qa:rec-search): English spellings must still find the Arabic names.
+// —— momreload (named): run 334 left a moment on screen for good after the page reloaded mid-moment (MomentView@z60 +
+// StageView@z61 over the tab bar, no title, no button). 808fab87: the Moment and Stage plugins clear themselves on
+// every page start. A reload is fired mid-chest (Goals), mid-streak (Goals) and mid-star (Learn); after each: no
+// MomentView over the bar, no rays, Goals/Ranks/Learn taps land; then a normal chest still plays and closes, and Learn
+// shows its path people and the own character again (shots mr-learn-before / -after). DevTools is closed during each
+// reload (runs 330/331: WebView 109 crashed on reloads with the rig attached).
+if (ONLY.includes('momreload') && !over()) { phase = 'momreload';
+  const overNow = async () => { try { return JSON.stringify(JSON.parse(await run(BARCHECK)).barCheck.over || []); } catch { return '?'; } };
+  const tabsLand = async (name) => {
+    const got = [];
+    for (const t of ['goals', 'ranks', 'learn']) { await step(`${name}-${t}`, 'tap', tab(t), { wait: 2200 }); got.push(`${t}:${await run('location.hash')}`); }
+    return { ok: got.every((g) => g.split(':')[1]?.includes(g.split(':')[0])), got: got.join(' ') };
+  };
+  await start(rate, 12000);
+  await step('mr-learn-before', 'tap', tab('learn'), { wait: 5000 });
+  for (const [name, where, hk, ms] of [['mr-chest', 'goals', 'moment:chest', 4500], ['mr-streak', 'goals', 'moment:streak', 2500], ['mr-star', 'learn', 'moment:star', 2500]]) {
+    if (over()) break;
+    await step(`${name}-at-${where}`, 'tap', tab(where), { wait: 2500 });
+    await step(`${name}-show`, 'hook', hook(hk), { wait: ms });
+    const before = await overNow();
+    shot(`${name}-mid`);
+    void run('location.reload()'); await sleep(300);
+    try { ws && ws.close(); } catch { /* gone */ } ws = null; shq('adb forward --remove tcp:9222');
+    await sleep(8000); await attach(rate); await sleep(5000);
+    const after = await overNow(); shot(`${name}-after-reload`);
+    log(`mr ${name}: over the bar mid-moment ${before}; after the reload ${after}; pid ${shq(`adb shell pidof ${PKG}`).trim()}`);
+    check(`${name}-gone-after-reload`, alive() && !/MomentView/.test(after), `after a reload mid-moment: over the bar ${after}`);
+    const tl = await tabsLand(`${name}-tab`);
+    check(`${name}-tabs-answer`, tl.ok, tl.got);
+  }
+  if (!over()) {
+    await step('mr-goals', 'tap', tab('goals'), { wait: 2500 });
+    await chest('mr-chest-normal');
+    await sleep(2000);
+    const after = await overNow(); const tl = await tabsLand('mr-normal-tab');
+    check('mr-normal-moment-closes', !/MomentView/.test(after) && tl.ok, `after a normal chest: over the bar ${after}; ${tl.got}`);
+    await step('mr-learn-after', 'tap', tab('learn'), { wait: 5000 });
+  }
+}
+
 // —— fontsig (named): Sentry AYAH-STUDIO-N, a native SIGBUS on the phone. NativeUi.font() wrote the kit's TTFs
 // (cache/ui-*.ttf) again in place on every page boot, truncating files that Typefaces map. A language switch reloads
 // the page (setLang), so: 10 switches en <-> ar with a kit screen up, Goals/Ranks/Learn after each, then 12 bare reloads
