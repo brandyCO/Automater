@@ -1997,8 +1997,13 @@ if (ONLY.includes('fontsig') && !over()) { phase = 'fontsig';
   const pid0 = shq(`adb shell pidof ${PKG}`).trim(), f0 = fonts();
   log(`fs: pid ${pid0}; fonts before:\n${f0}`);
   let lost = '', n = 0;
+  // fsquiet: DevTools closed while the page reloads (runs 330/331 both died in WebView's own code on a reload with
+  // DevTools attached: is the rig's session part of it?). The 6x throttle goes with it until the next attach.
+  const QUIET = ONLY.includes('fsquiet');
+  const detach = async () => { if (!QUIET) return; await sleep(300); try { ws && ws.close(); } catch { /* gone */ } ws = null; shq('adb forward --remove tcp:9222'); };
   const reloaded = async (why) => {
-    await sleep(2500); await attach(rate); await sleep(5000); n++;
+    await detach();
+    await sleep(QUIET ? 6000 : 2500); await attach(rate); await sleep(5000); n++;
     const pid = shq(`adb shell pidof ${PKG}`).trim();
     if (pid !== pid0 && !lost) lost = `${why}: pid ${pid0} -> ${pid || 'none'}`;
     return pid === pid0;
