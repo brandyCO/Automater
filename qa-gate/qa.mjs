@@ -2005,12 +2005,15 @@ if (ONLY.includes('momreload') && !over()) { phase = 'momreload';
     await step(`${name}-show`, 'hook', hook(hk), { wait: ms });
     const before = await overNow();
     shot(`${name}-mid`);
-    void run('location.reload()'); await sleep(300);
+    // Runs 335-337: a reload sent over DevTools and the socket closed 300 ms later may never have run (a busy page at
+    // 6x): now the page marks itself and reloads 1.5 s after the socket is closed, and the mark must be gone after.
+    const armed = await run(`(() => { window.__mr = 1; setTimeout(() => location.reload(), 1500); return 1; })()`);
     try { ws && ws.close(); } catch { /* gone */ } ws = null; shq('adb forward --remove tcp:9222');
-    await sleep(8000); await attach(rate); await sleep(5000);
-    const after = await overNow(); shot(`${name}-after-reload`);
-    log(`mr ${name}: over the bar mid-moment ${before}; after the reload ${after}; pid ${shq(`adb shell pidof ${PKG}`).trim()}`);
-    check(`${name}-gone-after-reload`, alive() && !/MomentView/.test(after), `after a reload mid-moment: over the bar ${after}`);
+    await sleep(9000); await attach(rate); await sleep(5000);
+    const mark = await run('window.__mr'), after = await overNow(); shot(`${name}-after-reload`);
+    log(`mr ${name}: reload armed ${armed}, mark after ${mark}; over the bar mid-moment ${before}; after the reload ${after}; pid ${shq(`adb shell pidof ${PKG}`).trim()}`);
+    check(`${name}-page-reloaded`, armed === 1 && mark !== 1 && alive(), `reload armed ${armed}; page mark after ${mark} (gone = the page reloaded); app ${alive() ? 'alive' : 'gone'}`);
+    check(`${name}-gone-after-reload`, alive() && mark !== 1 && !/MomentView/.test(after), `after a reload mid-moment: over the bar ${after}`);
     const tl = await tabsLand(`${name}-tab`);
     check(`${name}-tabs-answer`, tl.ok, tl.got);
   }
