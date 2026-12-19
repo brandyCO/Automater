@@ -1,0 +1,93 @@
+[0:02] android sdk 35, WebView versionName=124.0.6367.219, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:13] origin https://localhost
+[0:41] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:40] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:40] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:03] pop-up flags set to shown (week gifts today, season teaser)
+[2:03] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:47] lesson: 4 path tips still up after the taps; rig marks them seen
+[3:05] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[3:06] PASS console console-no-page-errors: 0 lines
+[3:06] native lines ([nbar], goals slow, card times): 2 (native-lines.txt)
+[3:25] (reader bars hidden before the learn tab: page tap to show them)
+[3:40] momreload mr-learn-before: ui 1630 ms, show 172 ms
+[3:53] momreload mr-chest-at-goals: ui 1685 ms, show 1 ms
+[4:09] momreload mr-chest-show: ui 3709 ms, show 2711 ms, 3.1 fps (32 frames, jank 100%, p90 1150 p99 1750 ms, 32 over 50 ms)
+[4:32] mr mr-chest: reload armed 1, mark after undefined; over the bar mid-moment ["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]; after the reload []; pid 5741
+[4:33] PASS momreload mr-chest-page-reloaded: reload armed 1; page mark after undefined (gone = the page reloaded); app alive
+[4:33] PASS momreload mr-chest-gone-after-reload: after a reload mid-moment: over the bar []
+[4:55] momreload mr-chest-tab-goals: ui 11904 ms, show - ms
+[5:09] momreload mr-chest-tab-ranks: ui 1950 ms, show - ms, 3.7 fps (29 frames, jank 96.55%, p90 900 p99 900 ms, 29 over 50 ms)
+[5:26] momreload mr-chest-tab-learn: ui 2283 ms, show - ms, 4 fps (44 frames, jank 97.73%, p90 800 p99 850 ms, 44 over 50 ms)
+[5:39] PASS momreload mr-chest-tabs-answer: goals:#/goals ranks:#/ranks learn:#/learn
+[5:57] momreload mr-streak-at-goals: ui 7392 ms, show - ms
+[6:24] momreload mr-streak-show: ui - ms, show - ms, 3.8 fps (79 frames, jank 100%, p90 800 p99 1050 ms, 79 over 50 ms)
+[6:45] mr mr-streak: reload armed 1, mark after undefined; over the bar mid-moment ["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]; after the reload []; pid 5741
+[6:45] PASS momreload mr-streak-page-reloaded: reload armed 1; page mark after undefined (gone = the page reloaded); app alive
+[6:45] PASS momreload mr-streak-gone-after-reload: after a reload mid-moment: over the bar []
+[7:01] momreload mr-streak-tab-goals: ui 5570 ms, show - ms
+[7:14] momreload mr-streak-tab-ranks: ui 1869 ms, show - ms, 3.9 fps (28 frames, jank 100%, p90 850 p99 950 ms, 28 over 50 ms)
+[7:28] momreload mr-streak-tab-learn: ui 2266 ms, show - ms, 4.2 fps (34 frames, jank 100%, p90 750 p99 900 ms, 34 over 50 ms)
+[7:28] PASS momreload mr-streak-tabs-answer: goals:#/goals ranks:#/ranks learn:#/learn
+[7:55] momreload mr-star-at-learn: ui - ms, show - ms
+[8:25] momreload mr-star-show: ui - ms, show - ms
+[8:48] mr mr-star: reload armed 1, mark after undefined; over the bar mid-moment ["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]; after the reload []; pid 5741
+[8:48] PASS momreload mr-star-page-reloaded: reload armed 1; page mark after undefined (gone = the page reloaded); app alive
+[8:48] PASS momreload mr-star-gone-after-reload: after a reload mid-moment: over the bar []
+[9:02] momreload mr-star-tab-goals: ui 1969 ms, show - ms
+[9:15] momreload mr-star-tab-ranks: ui 1881 ms, show - ms
+[9:28] momreload mr-star-tab-learn: ui 2192 ms, show - ms
+[9:29] PASS momreload mr-star-tabs-answer: goals:#/goals ranks:#/ranks learn:#/learn
+[9:41] momreload mr-goals: ui 1684 ms, show - ms
+[10:06] momreload mr-chest-normal-show: ui 10665 ms, show - ms, 3.5 fps (67 frames, jank 100%, p90 1000 p99 1150 ms, 67 over 50 ms)
+[11:06] momreload mr-chest-normal-taps: ui 13219 ms, show - ms, 2.9 fps (64 frames, jank 100%, p90 1150 p99 1300 ms, 64 over 50 ms)
+[11:35] ?? momreload mr-chest-normal-continue: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT","Alhamdulillah"] on screen (ocr/mr-chest-normal-continue.txt)
+[11:35] FAIL momreload mr-chest-normal-ends-in-6s: no Continue/Alhamdulillah 6 s after the taps
+[12:31] mr probe 10 s after the close: ["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]
+[12:52] !! mr-probe-tab: the ranks tap landed on #/goals: tab bar probe
+[13:05] momreload mr-probe-tab: ui - ms, show - ms
+[13:06] mr probe after a tab switch (Ranks): []
+[13:37] mr probe idle (+76 s): []; dumpsys gfx fps n/a
+[13:37] mr moment events since the close:
+12-18 23:37:43.626 D/DisplayManagerService(  577): Drop pending events for gone uid 10127
+12-18 23:37:43.640 D/DisplayManagerService(  577): Drop pending events for gone uid 10198
+12-18 23:37:43.642 D/DisplayManagerService(  577): Drop pending events for gone uid 10131
+12-18 23:38:14.913 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:38:15.554 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:39:08.263 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:39:08.274 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:39:09.075 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:39:09.208 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:39:09.731 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:39:09.735 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:39:10.645 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:39:10.660 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:39:11.529 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:39:11.827 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:39:11.938 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:39:11.938 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:39:12.531 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:39:19.781 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:39:19.781 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:39:20.278 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:39:20.909 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:41:01.710 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:41:03.739 V/Capacitor/MomentPlugin( 5741): Notifying listeners for event ev
+12-18 23:41:03.864 I/Capacitor/Console( 5741): File:  - Line 333 - Msg: {"id":1,"n":"gone"}
+[14:01] momreload mr-normal-tab-goals: ui 12711 ms, show - ms
+[14:13] momreload mr-normal-tab-ranks: ui 1828 ms, show - ms
+[14:25] momreload mr-normal-tab-learn: ui 2156 ms, show - ms
+[14:25] PASS momreload mr-normal-moment-closes: after a normal chest: over the bar []; goals:#/goals ranks:#/ranks learn:#/learn
+[14:53] momreload mr-learn-after: ui - ms, show - ms
+[15:01] mr: plugin page-start lines:
+12-18 23:30:22.943 W/NativeUiCheck( 5412): stage page start: stage=false figures=0
+12-18 23:30:22.943 W/NativeUiCheck( 5412): moment page start: view=false scenes=0
+12-18 23:31:37.513 W/NativeUiCheck( 5741): stage page start: stage=false figures=0
+12-18 23:31:37.516 W/NativeUiCheck( 5741): moment page start: view=false scenes=0
+12-18 23:32:42.198 W/NativeUiCheck( 5741): stage page start: stage=true figures=0
+12-18 23:32:42.199 W/NativeUiCheck( 5741): moment page start: view=true scenes=1
+12-18 23:34:55.903 W/NativeUiCheck( 5741): stage page start: stage=true figures=0
+12-18 23:34:55.903 W/NativeUiCheck( 5741): moment page start: view=true scenes=1
+12-18 23:36:58.964 W/NativeUiCheck( 5741): stage page start: stage=true figures=0
+12-18 23:36:58.964 W/NativeUiCheck( 5741): moment page start: view=true scenes=1
+[15:02] done
