@@ -1984,6 +1984,107 @@ if (ONLY.includes('unittitle') && !over()) { phase = 'unittitle';
 // player's own reciter sheet in Arabic, then in English: names and the recording chips (Murattal / Mujawwad / Muallim).
 // The phone's sheet has no search box (only the web lists: Studio, lessons), so the search runs through the app's own
 // reciterSearchBox on the real list (qa:rec-search): English spellings must still find the Arabic names.
+// —— gapless (named): PR 434, per-ayah (everyayah) reciters played through src/ui/ayahChain.ts on the Web Audio clock.
+// The chain is instrumented (patch.sh qa:chain-log): every file laid down (ayah, start on the audio clock, end, MP3
+// padding left out) and every event. A join is sample-exact when a file starts exactly where the last one ends
+// (|gap| < 2 ms); a late one (slow download) starts later. Fares Abbad (1005, one of Marwan's reported reciters)
+// across Al-Fatiha and on into Al-Baqara, then pause/resume, next/previous ayah (bar), repeat ayah (⋯), a switch to
+// Maher Al-Muaiqly mid-surah from the reciter sheet; then a Quran.com (Alafasy) and an mp3quran (Nufais) reciter
+// must play and light words. The emulator has no sound card: judged on the audio clock and the player's position.
+if (ONLY.includes('gapless') && !over()) { phase = 'gapless';
+  const B = { prev: [120, 2032], next: [395, 2032], more: [820, 2032], who: [560, 2062] };
+  const pos = async () => { try { return JSON.parse(await run(`JSON.stringify(window.__pl && window.__pl.position())`)); } catch { return null; } };
+  const log2 = async () => { try { return JSON.parse(await run(`JSON.stringify({ segs: window.__chain || [], ev: window.__chainEv || [] })`)); } catch { return { segs: [], ev: [] }; } };
+  const clear = () => run(`(() => { window.__chain = []; window.__chainEv = []; return 1; })()`);
+  const js = (name, e, wait) => step(name, 'hook', () => { void run(e); return { js: e.slice(0, 80) }; }, { wait });
+  const watch = async (secs, every = 3) => { const out = []; for (let t = 0; t < secs && !over(); t += every) { const p = await pos(); out.push(p ? `${p.s}:${p.a}:${p.w ?? '-'}` : 'none'); await sleep(every * 1000); } return out; };
+  const joins = (segs) => {
+    const r = { exact: 0, late: [], restart: 0, pairs: [] };
+    for (let i = 1; i < segs.length; i++) {
+      const g = segs[i].at - segs[i - 1].end;
+      if (segs[i].why === 'pump' && Math.abs(g) < 0.002) { r.exact++; r.pairs.push(`${segs[i - 1].a}>${segs[i].a}`); }
+      else if (segs[i].why === 'pump') r.late.push(`${segs[i - 1].a}>${segs[i].a} +${Math.round(g * 1000)} ms`);
+      else r.restart++;
+    }
+    return r;
+  };
+  const words = (samples) => new Set(samples.filter((x) => !/:-$|none/.test(x))).size;
+  await start(rate, 12000);
+  await run(`(() => { localStorage.setItem('reelReciter', '1005'); localStorage.setItem('listenRepeat', 'off'); return 1; })()`);
+  await step('gl-hooks', 'hook', hook('qa:chain-log'), { wait: 1500 });
+  await step('gl-player', 'hook', hook('qa:player'), { wait: 2500 });
+  await step('gl-reader', 'route', route('#/s/1/1'), { wait: 4000 });
+  await clear();
+  // 1. Across Al-Fatiha and on into Al-Baqara.
+  await js('gl-play-fatiha', 'window.__pl.playFrom(1, 1)', 1000);
+  const w1 = await watch(96, 3);
+  let L = await log2();
+  log(`gl fatiha->baqara positions ${w1.join(' ')}`);
+  log(`gl chain files ${JSON.stringify(L.segs.map((x) => [x.a, x.why, x.at, x.end, x.lead, x.tail, x.st, x.url.slice(-14)]))}`);
+  log(`gl chain events ${JSON.stringify(L.ev).slice(0, 1500)}`);
+  const j1 = joins(L.segs);
+  check('gl-audio-clock-runs', L.segs.length > 0 && L.segs.every((x) => x.st === 'running'), `${L.segs.length} files laid; audio context ${[...new Set(L.segs.map((x) => x.st))].join('/') || 'never started'}`);
+  check('gl-joins-sample-exact', j1.exact >= 5 && !j1.late.length, `${j1.exact} sample-exact joins (${j1.pairs.join(' ')}); late: ${j1.late.join(', ') || 'none'}; restarts ${j1.restart}`);
+  const end = L.ev.find((e) => e[0] === 'ended'), next = end && L.ev.find((e) => e[0] === 'playing' && e[1] > end[1]);
+  check('gl-into-next-surah', w1.some((x) => x.startsWith('2:')) && !!next, `Al-Fatiha ended at ${end ? end[1] : '-'} ms; next "playing" ${next ? `${next[1] - end[1]} ms later` : 'never'}; positions reached ${w1[w1.length - 1]}`);
+  check('gl-words-lit', words(w1) >= 8, `${words(w1)} distinct lit words in ${w1.length} samples`);
+  check('gl-no-stall', !L.ev.some((e) => e[0] === 'waiting' || e[0] === 'error'), `waiting/error events: ${L.ev.filter((e) => /waiting|error/.test(e[0])).map((e) => e.join(':')).join(' ') || 'none'}`);
+  shot('gl-reader-playing');
+  // 2. Pause and resume.
+  await clear();
+  const p0 = await pos();
+  await js('gl-pause', 'window.__pl.pause()', 4000);
+  const p1 = await pos(); await sleep(3000); const p2 = await pos();
+  await js('gl-resume', 'window.__pl.toggle()', 6000);
+  const p3 = await pos(); L = await log2();
+  const rs = L.segs.find((x) => x.why === 'play');
+  check('gl-pause-resume', p1 && p2 && p1.a === p2.a && p1.w === p2.w && rs && rs.a === p1.a && rs.off > rs.lead + 0.05 && p3 && (p3.a > p1.a || (p3.w ?? 0) >= (p1.w ?? 0)), `before ${JSON.stringify(p0)}, paused ${JSON.stringify(p1)} / ${JSON.stringify(p2)}, resumed at ayah ${rs ? `${rs.a} from ${rs.off}s` : '-'}, then ${JSON.stringify(p3)}`);
+  // 3. Next and previous ayah from the bar.
+  const n0 = await pos();
+  await step('gl-next', 'tap', tap(...B.next), { wait: 4000 }); const n1 = await pos();
+  await step('gl-prev', 'tap', tap(...B.prev), { wait: 4000 }); const n2 = await pos();
+  check('gl-next-prev', n0 && n1 && n2 && n1.a === n0.a + 1 && n2.a === n0.a, `ayah ${n0?.s}:${n0?.a} -> next ${n1?.s}:${n1?.a} -> previous ${n2?.s}:${n2?.a}`);
+  // 4. Repeat ayah from ⋯.
+  await clear();
+  await step('gl-more', 'tap', tap(...B.more), { wait: 3000 });
+  const mw = ocr('gl-more-sheet'); const ay = find(mw, 'Ayah', { ymin: 1000 }), su = find(mw, 'Surah', { ymin: 1000 });
+  await step('gl-repeat-ayah', 'tap', tap(...(ay || [430, 1700])), { wait: 2500 });
+  const r0 = await pos(); const wr = await watch(30, 3); L = await log2();
+  const plays = L.segs.filter((x) => x.why === 'play').map((x) => x.a);
+  check('gl-repeat-ayah', r0 && wr.every((x) => x.split(':').slice(0, 2).join(':') === `${r0.s}:${r0.a}`) && plays.filter((a) => a === r0.a).length >= 1, `repeat Ayah on ${r0?.s}:${r0?.a}: positions ${wr.join(' ')}; restarts of ayat ${plays.join(',')}`);
+  await step('gl-more-2', 'tap', tap(...B.more), { wait: 3000 });
+  const mw2 = ocr('gl-more-sheet-2'); const ay2 = find(mw2, 'Ayah', { ymin: 1000 }) || ay, su2 = find(mw2, 'Surah', { ymin: 1000 }) || su, off2 = find(mw2, 'Off', { ymin: 1000 });
+  const offAt = off2 || (ay2 && su2 ? [Math.round(2 * ay2[0] - su2[0]), ay2[1]] : [250, 1700]);
+  await step('gl-repeat-off', 'tap', tap(...offAt), { wait: 2500 });
+  // 5. Another per-ayah reciter mid-surah, from the reciter sheet.
+  await clear();
+  const s0 = await pos();
+  await step('gl-sheet', 'tap', tap(...B.who), { wait: 3500 });
+  let hit = null;
+  for (let k = 0; k < 8 && !hit && !over(); k++) {
+    const sw = ocr(`gl-sheet-${k}`);
+    hit = find(sw, 'Al-Muaiqly') || find(sw, 'Muaiqly') || find(sw, 'Maher');
+    if (!hit) { swipe(540, 1900, 540, 1100); await sleep(1500); }
+  }
+  if (hit) await step('gl-pick-muaiqly', 'tap', tap(...hit), { wait: 9000 });
+  else { log('gl: Maher Al-Muaiqly not found in the sheet, switching in code'); await step('gl-sheet-close', 'key', key('KEYCODE_BACK'), { wait: 1500 }); await js('gl-pick-code', `(() => { localStorage.setItem('reelReciter', '1001'); return window.__pl.playFrom(${s0?.s ?? 2}, ${s0?.a ?? 1}); })()`, 9000); }
+  const ws = await watch(24, 3); L = await log2();
+  const after = L.segs.filter((x) => x.at >= (L.segs.find((y) => /Maher/i.test(y.url))?.at ?? 1e9));
+  const j5 = joins(after);
+  const oldAfter = after.filter((x) => /Fares/i.test(x.url)).length;
+  check('gl-switch-reciter', after.length > 0 && !oldAfter && Math.abs((after[0]?.a ?? -9) - (s0?.a ?? -1)) <= 1, `at ${s0?.s}:${s0?.a}: new voice ${after[0] ? `from ayah ${after[0].a} (${after[0].url})` : 'never'}; old voice files after the switch ${oldAfter}; positions ${ws.join(' ')}`);
+  check('gl-switch-joins-exact', !j5.late.length, `after the switch: ${j5.exact} sample-exact joins, late ${j5.late.join(', ') || 'none'}`);
+  shot('gl-after-switch');
+  // 6. Whole-surah reciters still play and light the words.
+  for (const [name, id] of [['qurancom-alafasy', 7], ['mp3quran-nufais', 1027]]) {
+    await clear();
+    await js(`gl-${name}`, `(() => { localStorage.setItem('reelReciter', '${id}'); window.__pl.stop(); return window.__pl.playFrom(1, 1); })()`, 8000);
+    const wq = await watch(27, 3); L = await log2();
+    check(`gl-${name}-plays-and-lights`, words(wq) >= 4 && !L.segs.length, `${words(wq)} distinct lit words; positions ${wq.join(' ')}; chain files ${L.segs.length} (must be 0: whole-surah file)`);
+  }
+  await js('gl-stop', 'window.__pl.stop()', 1500);
+}
+
 // —— momreload (named): run 334 left a moment on screen for good after the page reloaded mid-moment (MomentView@z60 +
 // StageView@z61 over the tab bar, no title, no button). 808fab87: the Moment and Stage plugins clear themselves on
 // every page start. A reload is fired mid-chest (Goals), mid-streak (Goals) and mid-star (Learn); after each: no

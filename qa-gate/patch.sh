@@ -57,6 +57,20 @@ Object.assign(CHECKS, {
     out.sample = R.RECITERS.slice(0, 6).map((r) => [r.name, r.short, R.recordingLabel(r)]);
     (window as any).__recSearch = JSON.stringify(out);
   }),
+  // Gapless per-ayah playback (PR 434, src/ui/ayahChain.ts): every file laid on the Web Audio clock, and every event.
+  'qa:chain-log': () => import('./ui/ayahChain').then((m) => {
+    const P: any = (m as any).AyahChain.prototype; const w: any = window;
+    if (P.__qa) return; P.__qa = 1;
+    const add = P.add, fire = P.fire;
+    P.add = function (a: number, d: any, at: number, off: number) {
+      const why = this.segs.length ? 'pump' : 'play';
+      const r = add.call(this, a, d, at, off); const sg = this.segs[this.segs.length - 1];
+      (w.__chain = w.__chain || []).push({ a, why, at: +sg.at.toFixed(4), end: +sg.end.toFixed(4), off: +off.toFixed(4), lead: +d.lead.toFixed(4), tail: +d.tail.toFixed(4), dur: +d.buf.duration.toFixed(4), now: +this.ctx.currentTime.toFixed(4), st: this.ctx.state, url: String(d.url).slice(-44) });
+      return r;
+    };
+    P.fire = function (t: string) { if (t !== 'timeupdate') (w.__chainEv = w.__chainEv || []).push([t, Math.round(performance.now()), this.ayah, this.ctx ? +this.ctx.currentTime.toFixed(3) : null]); return fire.call(this, t); };
+  }),
+  'qa:player': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => { (window as any).__pl = await h.loadPlayer(await q.loadMeta()); }),
   // The app's own language switch (Me → ⚙ → Language calls this: uiLang + a page reload).
   'qa:lang-ar': () => import('./i18n').then((m) => m.setLang('ar' as any)),
   'qa:lang-en': () => import('./i18n').then((m) => m.setLang('en' as any)),
