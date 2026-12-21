@@ -1,0 +1,44 @@
+[0:02] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:10] origin https://localhost
+[0:33] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:26] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:26] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:48] pop-up flags set to shown (week gifts today, season teaser)
+[1:48] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:24] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:28] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:29] PASS console console-no-page-errors: 0 lines
+[2:29] native lines ([nbar], goals slow, card times): 5 (native-lines.txt)
+[2:54] gapless gl-hooks: ui - ms, show 1319 ms
+[3:03] gapless gl-player: ui - ms, show - ms
+[3:13] gapless gl-reader: ui - ms, show - ms
+[3:29] gapless gl-play-fatiha: ui - ms, show 2262 ms
+[5:09] gl fatiha->baqara positions 1:2:4 1:3:1 1:3:2 1:4:- 1:5:3 1:5:4 1:6:3 1:7:2 1:7:5 1:7:9 1:7:9 1:7:9 1:7:9 1:7:9 2:1:1 2:1:1 2:1:1 2:2:4 2:2:7 2:3:- 2:3:3 2:3:6 2:3:8 2:4:1 2:4:3 2:4:6 2:4:8 2:4:10 2:4:12 2:5:2 2:5:6 2:5:8
+[5:09] gl chain files [[1,"play",0.0753,5.3889,0.0676,5.3812,"running","bps/001001.mp3"],[2,"pump",5.3889,10.6045,0.0611,5.2767,"running","bps/001002.mp3"],[3,"pump",10.6045,14.746,0.0381,4.1796,"running","bps/001003.mp3"],[4,"pump",14.746,18.4751,0.0586,3.7877,"running","bps/001004.mp3"],[5,"pump",18.4751,24.6093,0.0568,6.191,"running","bps/001005.mp3"],[6,"pump",24.6093,28.9409,0.057,4.3886,"running","bps/001006.mp3"],[7,"pump",28.9409,41.8941,0.0558,13.009,"running","bps/001007.mp3"],[1,"play",50.814,58.6735,0.0295,7.889,"running","bps/002001.mp3"],[2,"pump",58.6735,67.5492,0.0581,8.9339,"running","bps/002002.mp3"],[3,"pump",67.5492,79.0397,0.0295,11.52,"running","bps/002003.mp3"],[4,"pump",79.0397,95.0231,0.0558,16.0392,"running","bps/002004.mp3"],[5,"pump",95.0231,106.6956,0.0304,11.7029,"running","bps/002005.mp3"],[6,"pump",106.6956,121.1882,0.0314,14.5241,"running","bps/002006.mp3"]]
+[5:09] gl chain events [["durationchange",48899,1,0],["play",49092,1,0.045],["playing",49108,1,0.045],["ayah",54509,2,5.421],["durationchange",54511,2,5.421],["ayah",59759,3,10.624],["durationchange",59759,3,10.624],["ayah",63960,4,14.813],["durationchange",63960,4,14.813],["ayah",67719,5,18.603],["durationchange",67719,5,18.603],["ayah",74033,6,24.731],["durationchange",74034,6,24.731],["ayah",78359,7,28.963],["durationchange",78359,7,28.963],["pause",91409,7,41.968],["ended",91419,7,41.968],["durationchange",91791,1,42.32],["play",100328,1,50.784],["playing",100336,1,50.784],["ayah",108298,2,58.675],["durationchange",108298,2,58.675],["ayah",117311,3,67.624],["durationchange",117311,3,67.624],["ayah",128855,4,79.173],["durationchange",128855,4,79.173],["ayah",144741,5,95.043],["durationchange",144741,5,95.043],["ayah",156595,6,106.813],["durationchange",156595,6,106.813]]
+[5:09] PASS gapless gl-audio-clock-runs: 13 files laid; audio context running
+[5:09] PASS gapless gl-joins-sample-exact: 11 sample-exact joins (1>2 2>3 3>4 4>5 5>6 6>7 1>2 2>3 3>4 4>5 5>6); late: none; restarts 1
+[5:09] PASS gapless gl-into-next-surah: Al-Fatiha ended at 91419 ms; next "playing" 8917 ms later; positions reached 2:5:8
+[5:09] PASS gapless gl-words-lit: 24 distinct lit words in 32 samples
+[5:09] PASS gapless gl-no-stall: waiting/error events: none
+[5:24] gapless gl-pause: ui - ms, show - ms
+[5:42] gapless gl-resume: ui - ms, show - ms
+[5:42] PASS gapless gl-pause-resume: before {"s":2,"a":6,"w":4}, paused {"s":2,"a":6,"w":5} / {"s":2,"a":6,"w":5}, resumed at ayah 6 from 5.2638s, then {"s":2,"a":7,"w":6}
+[5:57] gapless gl-next: ui - ms, show - ms
+[6:15] gapless gl-prev: ui - ms, show - ms
+[6:15] FAIL gapless gl-next-prev: ayah 2:7 -> next 2:8 -> previous 2:9
+[6:30] gapless gl-more: ui - ms, show 1292 ms
+[7:33] gapless gl-repeat-ayah: ui - ms, show - ms
+[8:04] PASS gapless gl-repeat-ayah: repeat Ayah on 2:13: positions 2:13:7 2:13:10 2:13:12 2:13:13 2:13:16 2:13:17 2:13:19 2:13:4 2:13:6 2:13:8; restarts of ayat 13,13
+[8:18] gapless gl-more-2: ui - ms, show 846 ms
+[8:55] gapless gl-repeat-off: ui - ms, show - ms
+[9:15] gapless gl-sheet: ui - ms, show 689 ms
+[12:44] gapless gl-pick-muaiqly: ui - ms, show 3691 ms
+[13:09] FAIL gapless gl-switch-reciter: at 2:14: new voice from ayah 25 (ah.com/data/MaherAlMuaiqly128kbps/002025.mp3); old voice files after the switch 0; positions 2:25:16 2:25:20 2:25:24 2:25:29 2:25:31 2:25:29 2:25:31 2:25:34
+[13:09] PASS gapless gl-switch-joins-exact: after the switch: 1 sample-exact joins, late none
+[13:31] gapless gl-qurancom-alafasy: ui - ms, show - ms
+[13:58] PASS gapless gl-qurancom-alafasy-plays-and-lights: 9 distinct lit words; positions 1:3:2 1:4:1 1:4:3 1:5:2 1:5:4 1:6:2 1:6:3 1:7:2 1:7:6; chain files 0 (must be 0: whole-surah file)
+[14:16] gapless gl-mp3quran-nufais: ui - ms, show - ms
+[14:43] PASS gapless gl-mp3quran-nufais-plays-and-lights: 7 distinct lit words; positions 1:3:1 1:3:2 1:4:3 1:4:3 1:5:3 1:5:4 1:6:3 1:6:3 1:7:4; chain files 0 (must be 0: whole-surah file)
+[14:53] gapless gl-stop: ui - ms, show - ms
+[14:53] done
