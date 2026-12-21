@@ -1,0 +1,304 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "gl-hooks",
+  "phase": "gapless",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:chain-log",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "gl-player",
+  "phase": "gapless",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:player",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "gl-reader",
+  "phase": "gapless",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/1/1",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "gl-play-fatiha",
+  "phase": "gapless",
+  "kind": "hook",
+  "rate": 6,
+  "js": "window.__pl.playFrom(1, 1)",
+  "uiMs": 0,
+  "showMs": 1153,
+  "alive": true,
+  "a": {
+   "frames": 633,
+   "reactMs": 0,
+   "switchMs": 12267,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "gl-audio-clock-runs",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "13 files laid; audio context running"
+ },
+ {
+  "name": "gl-joins-sample-exact",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "11 sample-exact joins (1>2 2>3 3>4 4>5 5>6 6>7 1>2 2>3 3>4 4>5 5>6); late: none; restarts 1"
+ },
+ {
+  "name": "gl-into-next-surah",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "Al-Fatiha ended at 98092 ms; next \"playing\" 8249 ms later; positions reached 2:5:6"
+ },
+ {
+  "name": "gl-words-lit",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "26 distinct lit words in 32 samples"
+ },
+ {
+  "name": "gl-no-stall",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "waiting/error events: none"
+ },
+ {
+  "name": "gl-pause-resume",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "before {\"s\":2,\"a\":5,\"w\":8}, paused {\"s\":2,\"a\":5,\"w\":8} / {\"s\":2,\"a\":5,\"w\":8}, resumed at ayah 5 from 10.6739s, then {\"s\":2,\"a\":6,\"w\":4}"
+ },
+ {
+  "name": "gl-next-prev",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": false,
+  "note": "ayah 2:6 -> next 2:6 -> previous 2:5"
+ },
+ {
+  "name": "gl-more",
+  "phase": "gapless",
+  "kind": "tap",
+  "rate": 6,
+  "x": 820,
+  "y": 2032,
+  "uiMs": 0,
+  "showMs": 745,
+  "alive": true,
+  "a": {
+   "frames": 356,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1267
+  }
+ },
+ {
+  "name": "gl-repeat-ayah",
+  "phase": "gapless",
+  "kind": "tap",
+  "rate": 6,
+  "x": 308,
+  "y": 1432,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 278,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "gl-repeat-ayah",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "repeat Ayah on 2:7: positions 2:7:8 2:7:11 2:7:12 2:7:4 2:7:7 2:7:9 2:7:12 2:7:3 2:7:6 2:7:8; restarts of ayat 7,7"
+ },
+ {
+  "name": "gl-more-2",
+  "phase": "gapless",
+  "kind": "tap",
+  "rate": 6,
+  "x": 820,
+  "y": 2032,
+  "uiMs": 0,
+  "showMs": 775,
+  "alive": true,
+  "a": {
+   "frames": 372,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1467
+  }
+ },
+ {
+  "name": "gl-repeat-off",
+  "phase": "gapless",
+  "kind": "tap",
+  "rate": 6,
+  "x": 127,
+  "y": 1434,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 258,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "gl-sheet",
+  "phase": "gapless",
+  "kind": "tap",
+  "rate": 6,
+  "x": 560,
+  "y": 2062,
+  "uiMs": 0,
+  "showMs": 883,
+  "alive": true,
+  "a": {
+   "frames": 356,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2033
+  }
+ },
+ {
+  "name": "gl-pick-muaiqly",
+  "phase": "gapless",
+  "kind": "tap",
+  "rate": 6,
+  "x": 343,
+  "y": 1984,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 500,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "gl-switch-reciter",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "picked at 2:15: new voice from ayah 16 (ah.com/data/MaherAlMuaiqly128kbps/002016.mp3); old voice files after the switch 0; positions 2:17:6 2:17:7 2:17:11 2:17:13 2:17:17 2:18:3 2:18:6 2:19:4"
+ },
+ {
+  "name": "gl-switch-joins-exact",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "after the switch: 3 sample-exact joins, late none"
+ },
+ {
+  "name": "gl-qurancom-alafasy",
+  "phase": "gapless",
+  "kind": "hook",
+  "rate": 6,
+  "js": "(() => { localStorage.setItem('reelReciter', '7'); return window.__pl.playFrom(1",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 442,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 433
+  }
+ },
+ {
+  "name": "gl-qurancom-alafasy-plays-and-lights",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "9 distinct lit words; positions 1:3:2 1:4:1 1:4:3 1:5:2 1:5:4 1:6:2 1:6:3 1:7:2 1:7:6; chain files 0 (must be 0: whole-surah file)"
+ },
+ {
+  "name": "gl-mp3quran-nufais",
+  "phase": "gapless",
+  "kind": "hook",
+  "rate": 6,
+  "js": "(() => { localStorage.setItem('reelReciter', '1027'); return window.__pl.playFro",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 680,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "gl-mp3quran-nufais-plays-and-lights",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "9 distinct lit words; positions 1:3:2 1:4:1 1:4:3 1:5:2 1:5:4 1:6:2 1:6:3 1:7:2 1:7:5; chain files 0 (must be 0: whole-surah file)"
+ },
+ {
+  "name": "gl-stop",
+  "phase": "gapless",
+  "kind": "hook",
+  "rate": 6,
+  "js": "window.__pl.stop()",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 82,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 633
+  }
+ }
+]
