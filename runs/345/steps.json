@@ -1,0 +1,386 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "gl-hooks",
+  "phase": "gapless",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:chain-log",
+  "uiMs": 0,
+  "showMs": 766,
+  "alive": true,
+  "a": {
+   "frames": 129,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "gl-player",
+  "phase": "gapless",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "qa:player",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "gl-reader",
+  "phase": "gapless",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/1/1",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 421,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "gl-play-fatiha",
+  "phase": "gapless",
+  "kind": "hook",
+  "rate": 6,
+  "js": "window.__pl.playFrom(1, 1)",
+  "uiMs": 0,
+  "showMs": 2290,
+  "alive": true,
+  "a": {
+   "frames": 342,
+   "reactMs": 0,
+   "switchMs": 3067,
+   "settleMs": 3067
+  }
+ },
+ {
+  "name": "gl-audio-clock-runs",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "13 files laid; audio context running"
+ },
+ {
+  "name": "gl-joins-sample-exact",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "11 sample-exact joins (1>2 2>3 3>4 4>5 5>6 6>7 1>2 2>3 3>4 4>5 5>6); late: none; restarts 1"
+ },
+ {
+  "name": "gl-into-next-surah",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "Al-Fatiha ended at 92701 ms; next \"playing\" 7832 ms later; positions reached 2:6:4"
+ },
+ {
+  "name": "gl-words-lit",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "26 distinct lit words in 32 samples"
+ },
+ {
+  "name": "gl-no-stall",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "waiting/error events: none"
+ },
+ {
+  "name": "gl-pause",
+  "phase": "gapless",
+  "kind": "hook",
+  "rate": 6,
+  "js": "window.__pl.pause()",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 755,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "gl-resume",
+  "phase": "gapless",
+  "kind": "hook",
+  "rate": 6,
+  "js": "window.__pl.toggle()",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 804,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "gl-pause-resume",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "before {\"s\":2,\"a\":6,\"w\":9}, paused {\"s\":2,\"a\":6,\"w\":11} / {\"s\":2,\"a\":6,\"w\":11}, resumed at ayah 6 from 13.6985s, then {\"s\":2,\"a\":9,\"w\":1}"
+ },
+ {
+  "name": "gl-next",
+  "phase": "gapless",
+  "kind": "tap",
+  "rate": 6,
+  "x": 395,
+  "y": 2032,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 765,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "gl-prev",
+  "phase": "gapless",
+  "kind": "tap",
+  "rate": 6,
+  "x": 120,
+  "y": 2032,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 777,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "gl-next-prev",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": false,
+  "note": "ayah 2:9 -> next 2:12 -> previous 2:13"
+ },
+ {
+  "name": "gl-more",
+  "phase": "gapless",
+  "kind": "tap",
+  "rate": 6,
+  "x": 820,
+  "y": 2032,
+  "uiMs": 0,
+  "showMs": 766,
+  "alive": true,
+  "a": {
+   "frames": 801,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2400
+  }
+ },
+ {
+  "name": "gl-repeat-ayah",
+  "phase": "gapless",
+  "kind": "tap",
+  "rate": 6,
+  "x": 627,
+  "y": 1903,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 866,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1467
+  }
+ },
+ {
+  "name": "gl-repeat-ayah",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": false,
+  "note": "repeat Ayah on 2:19: positions 2:19:12 2:19:12 2:19:12 2:19:12 2:19:12 2:19:12 2:19:12 2:19:12 2:19:12 2:19:12; restarts of ayat "
+ },
+ {
+  "name": "gl-more-2",
+  "phase": "gapless",
+  "kind": "tap",
+  "rate": 6,
+  "x": 820,
+  "y": 2032,
+  "uiMs": 0,
+  "showMs": 611,
+  "alive": true,
+  "a": {
+   "frames": 154,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1300
+  }
+ },
+ {
+  "name": "gl-repeat-off",
+  "phase": "gapless",
+  "kind": "tap",
+  "rate": 6,
+  "x": 733,
+  "y": 1902,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 89,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "gl-sheet",
+  "phase": "gapless",
+  "kind": "tap",
+  "rate": 6,
+  "x": 560,
+  "y": 2062,
+  "uiMs": 0,
+  "showMs": 748,
+  "alive": true,
+  "a": {
+   "frames": 165,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1833
+  }
+ },
+ {
+  "name": "gl-pick-muaiqly",
+  "phase": "gapless",
+  "kind": "tap",
+  "rate": 6,
+  "x": 343,
+  "y": 1786,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 830,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "gl-switch-reciter",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "at 2:19: new voice from ayah 19 (ah.com/data/MaherAlMuaiqly128kbps/002019.mp3); old voice files after the switch 0; positions 2:19:16 2:19:19 2:20:3 2:20:5 2:20:6 2:20:10 2:20:13 2:20:17"
+ },
+ {
+  "name": "gl-switch-joins-exact",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "after the switch: 1 sample-exact joins, late none"
+ },
+ {
+  "name": "gl-qurancom-alafasy",
+  "phase": "gapless",
+  "kind": "hook",
+  "rate": 6,
+  "js": "(() => { localStorage.setItem('reelReciter', '7'); window.__pl.stop(); return wi",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 501,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "gl-qurancom-alafasy-plays-and-lights",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": false,
+  "note": "8 distinct lit words; positions 1:3:1 1:3:2 1:4:3 1:5:1 1:5:4 1:5:4 1:6:3 1:7:1 1:7:4; chain files 1 (must be 0: whole-surah file)"
+ },
+ {
+  "name": "gl-mp3quran-nufais",
+  "phase": "gapless",
+  "kind": "hook",
+  "rate": 6,
+  "js": "(() => { localStorage.setItem('reelReciter', '1027'); window.__pl.stop(); return",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 149,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "gl-mp3quran-nufais-plays-and-lights",
+  "phase": "gapless",
+  "kind": "check",
+  "ok": true,
+  "note": "7 distinct lit words; positions 1:1:- 1:3:2 1:4:2 1:4:3 1:5:3 1:5:4 1:6:3 1:6:3 1:7:3; chain files 0 (must be 0: whole-surah file)"
+ },
+ {
+  "name": "gl-stop",
+  "phase": "gapless",
+  "kind": "hook",
+  "rate": 6,
+  "js": "window.__pl.stop()",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 72,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ }
+]
