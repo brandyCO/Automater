@@ -2041,6 +2041,9 @@ if (ONLY.includes('gapless') && !over()) { phase = 'gapless';
   const rs = L.segs.find((x) => x.why === 'play');
   check('gl-pause-resume', p1 && p2 && p1.a === p2.a && p1.w === p2.w && rs && rs.a === p1.a && rs.off > rs.lead + 0.05 && p3 && (p3.a > p1.a || (p3.w ?? 0) >= (p1.w ?? 0)), `before ${JSON.stringify(p0)}, paused ${JSON.stringify(p1)} / ${JSON.stringify(p2)}, resumed at ayah ${rs ? `${rs.a} from ${rs.off}s` : '-'}, then ${JSON.stringify(p3)}`);
   // 3. Next and previous ayah from the bar.
+  // Run 352: a slow-loading toast (Al-Baqara's first file took ~9 s) covered the bar and ate the next tap: close it first.
+  const slowW = ocr('gl-slow');
+  if (/CHOOSE|ANOTHER|Still loading|seems slow/i.test(slowW.map((z) => z.t).join(' '))) { log('gl: slow-loading sheet over the bar, Continue'); tap(540, 2208)(); await sleep(2500); }
   const n0 = await pos();
   tap(...B.next)(); await sleep(3000); const n1 = await pos(); shot('gl-next');
   tap(...B.prev)(); await sleep(3000); const n2 = await pos(); shot('gl-prev');
@@ -2048,13 +2051,16 @@ if (ONLY.includes('gapless') && !over()) { phase = 'gapless';
   // 4. Repeat ayah from ⋯.
   await clear();
   await step('gl-more', 'tap', tap(...B.more), { wait: 3000 });
-  const mw = ocr('gl-more-sheet'); const su = find(mw, 'Surah', { ymin: 1000 }), ay = find(mw, 'Ayah', { ymin: 1000 }) || (su ? [su[0] - 213, su[1]] : [308, 1586]);
+  const mw = ocr('gl-more-sheet'); const su = find(mw, 'Surah', { ymin: 1000 }), of = find(mw, 'Off', { ymin: 1000 });
+  // Run 353: OCR's "Ayah" was the last word of "Make a reel of this ayah" (opened the reel editor): place the chip from its row.
+  const ay = su ? [su[0] - 212, su[1]] : of ? [of[0] + 186, of[1]] : [308, 1586];
+  log(`gl: repeat chips row: Surah ${JSON.stringify(su)}, Off ${JSON.stringify(of)} -> Ayah tap ${JSON.stringify(ay)}`);
   await step('gl-repeat-ayah', 'tap', tap(...ay), { wait: 2500 });
   const r0 = await pos(); const wr = await watch(30, 3); L = await log2();
   const plays = L.segs.filter((x) => x.why === 'play').map((x) => x.a);
   check('gl-repeat-ayah', r0 && wr.every((x) => x.split(':').slice(0, 2).join(':') === `${r0.s}:${r0.a}`) && plays.filter((a) => a === r0.a).length >= 1, `repeat Ayah on ${r0?.s}:${r0?.a}: positions ${wr.join(' ')}; restarts of ayat ${plays.join(',')}`);
   await step('gl-more-2', 'tap', tap(...B.more), { wait: 3000 });
-  const mw2 = ocr('gl-more-sheet-2'); const ay2 = find(mw2, 'Ayah', { ymin: 1000 }) || ay, su2 = find(mw2, 'Surah', { ymin: 1000 }) || su, off2 = find(mw2, 'Off', { ymin: 1000 });
+  const mw2 = ocr('gl-more-sheet-2'); const su2 = find(mw2, 'Surah', { ymin: 1000 }) || su, off2 = find(mw2, 'Off', { ymin: 1000 });
   const offAt = off2 || (su2 ? [su2[0] - 400, su2[1]] : [120, 1586]);
   await step('gl-repeat-off', 'tap', tap(...offAt), { wait: 2500 });
   // 5. Another per-ayah reciter mid-surah, from the reciter sheet.
