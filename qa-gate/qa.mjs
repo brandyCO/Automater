@@ -2123,6 +2123,8 @@ if (ONLY.includes('boost') && !over()) { phase = 'boost';
 if (ONLY.includes('howmonth') && !over()) { phase = 'howmonth';
   const text = (w) => w.map((z) => z.t).join(' ');
   await start(rate, 9000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups('hm-clear-0');
+  const har = ONLY.includes('hmar');
+  if (har) { void run(`globalThis.__check.run('qa:lang-ar')`); try { ws && ws.close(); } catch { /* gone */ } ws = null; await sleep(12000); await attach(rate); await run(HOOK); await clearPopups('hm-clear-ar'); globalThis.OCR_LANG = 'ara+eng'; }
   const away = async (n) => { for (let i = 0; i < 3; i++) { let o = ''; try { o = JSON.stringify(JSON.parse(await run(BARCHECK)).barCheck.over || []); } catch { /* none */ }
     if (!/MomentView/.test(o)) return; log(`hm ${n}: a moment is up, closing it`);
     if (!(await tapText(`${n}-moment-${i}`, ['Continue', 'CONTINUE', 'Claim', 'CLAIM', 'Collect', 'COLLECT'], { ymin: 1200 }))) { const g = greenBtn(`${n}-btn-${i}`, 1300, 2300, 'green'); if (g) await step(`${n}-btn-${i}`, 'tap', tap(...g), { wait: 2500 }); else await sleep(4000); } } };
@@ -2156,10 +2158,14 @@ if (ONLY.includes('howmonth') && !over()) { phase = 'howmonth';
   if (await run("localStorage.getItem('goals') === null")) { log('hm: setting the pace through the app (qa:pace)'); await run(`globalThis.__check.run('qa:pace')`); await sleep(3000); }
   log(`hm: pace chosen: ${await run("localStorage.getItem('goals') !== null")}`);
   await step('hm-ranks2', 'tap', tab('ranks'), { wait: 2500 }); await step('hm-goals2', 'tap', tab('goals'), { wait: 5000 });
-  const mc = await scrollFind('hm-month', ['Rajab', 'Monthly'], { swipes: 6 });
+  const mc = await scrollFind('hm-month', har ? ['رجب'] : ['Rajab', 'Monthly'], { swipes: 6 });
   if (mc && mc[1] > 1500) { swipe(540, 1700, 540, 1000, 700); await sleep(2500); }
   const mw = text(ocr('hm-month-read'));
-  check('hm-goals-month-card', !!mc && /Meet\s*\d+\s*goals\s*in\s*Rajab/i.test(mw) && /days?\s*left/i.test(mw), `month card ${mc ? 'found' : 'not found'}; ${(/(Monthly|Rajab|Meet).{0,200}/i.exec(mw) || [mw.slice(0, 200)])[0]}`);
+  log(`hm: month card text: ${mw.slice(0, 400)}`);
+  check('hm-month-no-raw-plural', !!mc && !/plural|\{n|\{#|#\s*day/i.test(mw), `days-left line: ${(/(\{n.{0,60}|\d+\s*days?\s*left|(بقي|بقيت|لم يبق)\S*\s*\S+\s*\S*)/i.exec(mw) || ['(not read)'])[0]}`);
+  if (har) check('hm-goals-month-card-ar', !!mc && /رجب/.test(mw) && /(بقي|بقيت|لم يب)/.test(mw), `month card (ar): ${(/.{0,80}رجب.{0,120}/.exec(mw) || [mw.slice(0, 200)])[0]}`);
+  else check('hm-goals-month-card', !!mc && /Meet\s*\d+\s*goals\s*in\s*Rajab/i.test(mw) && /days?\s*left/i.test(mw), `month card ${mc ? 'found' : 'not found'}; ${(/(Monthly|Rajab|Meet).{0,200}/i.exec(mw) || [mw.slice(0, 200)])[0]}`);
+  if (har) globalThis.OCR_LANG = '';
 }
 if (ONLY.includes('hadlevel') && !over()) { phase = 'hadlevel';
   const light = ONLY.includes('hllight'), ar = ONLY.includes('hlar'), en = !ar;
