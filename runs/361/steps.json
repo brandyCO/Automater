@@ -1,0 +1,450 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "bo-ranks",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 682,
+  "showMs": 153,
+  "alive": true,
+  "a": {
+   "frames": 347,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 267,
+   "settleMs": 2000
+  }
+ },
+ {
+  "name": "bo-how",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 221,
+  "y": 576,
+  "uiMs": 5615,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 355,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2000,
+   "settleMs": 2333
+  }
+ },
+ {
+  "name": "bo-how-close",
+  "phase": "boost",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 758,
+  "alive": true,
+  "a": {
+   "frames": 170,
+   "reactMs": 0,
+   "switchMs": 1000,
+   "settleMs": 1067,
+   "blank": "5 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "bo-ranks-again",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 596,
+  "showMs": 61,
+  "alive": true,
+  "a": {
+   "frames": 280,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 67,
+   "settleMs": 2067
+  }
+ },
+ {
+  "name": "bo-ranks-top-again",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1041,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 234,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-ranks-fps-open",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1173,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 254,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-ranks-scroll",
+  "phase": "boost",
+  "kind": "swipe",
+  "rate": 6,
+  "swipes": 4,
+  "uiMs": 6809,
+  "showMs": 0,
+  "alive": true,
+  "frames": 63,
+  "fps": 5.9,
+  "jankPct": 98.41,
+  "p50": 350,
+  "p90": 500,
+  "p99": 550,
+  "over50": 63,
+  "a": {
+   "frames": 390,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1367
+  }
+ },
+ {
+  "name": "bo-goals",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1873,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 298,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 300,
+   "settleMs": 300,
+   "blank": "9 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "bo-goals-top",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1184,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 236,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-goals-fps-open",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1332,
+  "showMs": 76,
+  "alive": true,
+  "a": {
+   "frames": 267,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-goals-scroll",
+  "phase": "boost",
+  "kind": "swipe",
+  "rate": 6,
+  "swipes": 4,
+  "uiMs": 5392,
+  "showMs": 0,
+  "alive": true,
+  "frames": 49,
+  "fps": 5.3,
+  "jankPct": 100,
+  "p50": 400,
+  "p90": 600,
+  "p99": 700,
+  "over50": 49,
+  "a": {
+   "frames": 343,
+   "reactMs": 0,
+   "switchMs": 400,
+   "settleMs": 3633
+  }
+ },
+ {
+  "name": "bo-stats",
+  "phase": "boost",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/stats",
+  "uiMs": 1743,
+  "showMs": 846,
+  "alive": true,
+  "a": {
+   "frames": 217,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1133,
+   "blank": "21 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "bo-news",
+  "phase": "boost",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1162,
+  "showMs": 436,
+  "alive": true,
+  "a": {
+   "frames": 216,
+   "reactMs": 0,
+   "switchMs": 1833,
+   "settleMs": 1833
+  }
+ },
+ {
+  "name": "bo-path-off",
+  "phase": "boost",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 322,
+  "showMs": 105,
+  "alive": true,
+  "a": {
+   "frames": 253,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-no-chip-outside",
+  "phase": "boost",
+  "kind": "check",
+  "ok": true,
+  "note": "course path outside a boost: no chip"
+ },
+ {
+  "name": "bo-on-ranks",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 681,
+  "showMs": 55,
+  "alive": true,
+  "a": {
+   "frames": 329,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2500,
+   "settleMs": 2500,
+   "blank": "12 frames, first at +2100 ms"
+  }
+ },
+ {
+  "name": "bo-on-ranks-idle",
+  "phase": "boost",
+  "kind": "hook",
+  "rate": 6,
+  "idle": 1,
+  "uiMs": 2382,
+  "showMs": 0,
+  "alive": true,
+  "frames": 40,
+  "fps": 4.3,
+  "jankPct": 97.5,
+  "p50": 550,
+  "p90": 750,
+  "p99": 800,
+  "over50": 40,
+  "a": {
+   "frames": 323,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-on-ranks-scroll",
+  "phase": "boost",
+  "kind": "swipe",
+  "rate": 6,
+  "swipes": 4,
+  "uiMs": 11654,
+  "showMs": 0,
+  "alive": true,
+  "frames": 72,
+  "fps": 4.5,
+  "jankPct": 98.61,
+  "p50": 450,
+  "p90": 700,
+  "p99": 800,
+  "over50": 72,
+  "a": {
+   "frames": 530,
+   "reactMs": 0,
+   "switchMs": 433,
+   "settleMs": 3733
+  }
+ },
+ {
+  "name": "bo-on-goals",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1614,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 314,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-on-goals-scroll",
+  "phase": "boost",
+  "kind": "swipe",
+  "rate": 6,
+  "swipes": 4,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 119,
+  "fps": 4.9,
+  "jankPct": 100,
+  "p50": 450,
+  "p90": 650,
+  "p99": 700,
+  "over50": 119,
+  "a": {
+   "frames": 796,
+   "reactMs": 0,
+   "switchMs": 167,
+   "settleMs": 4367
+  }
+ },
+ {
+  "name": "bo-on-path",
+  "phase": "boost",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 2865,
+  "showMs": 286,
+  "alive": true,
+  "a": {
+   "frames": 292,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-on-course-chip",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "course path during the maghrib boost: no chip read"
+ },
+ {
+  "name": "bo-on-path-idle",
+  "phase": "boost",
+  "kind": "hook",
+  "rate": 6,
+  "idle": 1,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 106,
+  "fps": 5.1,
+  "jankPct": 99.06,
+  "p50": 400,
+  "p90": 600,
+  "p99": 650,
+  "over50": 106,
+  "a": {
+   "frames": 683,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-on-mypath",
+  "phase": "boost",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 752,
+  "showMs": 57,
+  "alive": true,
+  "a": {
+   "frames": 239,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-on-mypath-chip",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "My path during the maghrib boost: no chip read"
+ }
+]
