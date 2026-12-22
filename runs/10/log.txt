@@ -1,0 +1,40 @@
+[   0s] android 33, WebView versionName=109.0.5414.123
+[   8s] origin https://localhost
+[  31s] flags after restart 1: 1|1|02010110000000|off
+[  76s] checks: moment:powerup,moment:fire7,moment:row5,moment:row10,moment:row-warm5,moment:row-warm10
+[  78s] promise-end: clock {"t":171958,"held":true}
+[  91s] promise-end: ready after 12506 ms: Stage.actor Stage.sparks Stage.parts Moment.img Moment.img Moment.img Moment.img Moment.img Moment.img Moment.img Stage.parts Stage.parts Stage.track Moment.img Moment.stat Moment.play Stage.parts
+[  96s] promise-end: frame 0 at 171958.0
+[ 157s] promise-end: frame 20 at 172291.3
+[ 206s] promise-end: frame 40 at 172624.7
+[ 256s] promise-end: frame 60 at 172958.0
+[ 307s] promise-end: frame 80 at 173291.3
+[ 362s] promise-end: frame 100 at 173624.7
+[ 418s] promise-end: frame 120 at 173958.0
+[ 473s] promise-end: frame 140 at 174291.3
+[ 527s] promise-end: frame 160 at 174624.7
+[ 581s] promise-end: frame 180 at 174958.0
+[ 633s] promise-end: frame 200 at 175291.3
+[ 689s] promise-end: frame 220 at 175624.7
+[ 746s] promise-end: frame 240 at 175958.0
+[ 803s] promise-end: frame 260 at 176291.3
+[ 860s] promise-end: frame 280 at 176624.7
+[ 914s] promise-end: 300 frames, clock moved 4983.3 ms
+[ 935s] prof 1 promise-end: 10ms s draw-CH2GXQI7.js:2 | 9ms elementFromPoint :0 | 8ms removeEventListener :0 | 8ms (anon) :322 | 7ms dx prod-DQlNTPZT.js:495 | 7ms a pngEncode-CcB8zAoW.js:3 | 6ms (anon) :346 | 5ms re stageActor-qiDGVZyt.js:2 | 5ms B shellBar-0_fasYem.js:1 | 4ms append :0 | 4ms (anon) stageActor-qiDGVZyt.js:2 | 4ms tap moment-C7aw8lRY.js:2
+[ 935s] prof 1 promise-end: program 570ms, gc 56ms
+[ 936s] live 1 promise-end: {"stage":{"frames":44,"slow":42,"worst":400,"ms":8634},"moment":{"frames":14,"slow":14,"worst":400,"ms":3233},"playAt":4105,"leapAt":4709,"calls":"S.actor@1627 S.sparks@1627 S.track@1643 M.img@2378 M.img@2387 M.img@2390 M.img@3560 M.img@3560 M.img@3562 M.stat@4105 M.play@4105 S.hide@4701 S.show@4708 S.show@4708 S.act@4709 M.img@4945 M.img@4956 S.move@5090 S.barOff@5092 S.stat@7578 M.stat@7580","longTasks":[[904869,63]],"longest":63}
+[ 936s] calls 1 promise-end: S.actor@1627 S.sparks@1627 S.track@1643 M.img@2378 M.img@2387 M.img@2390 M.img@3560 M.img@3560 M.img@3562 M.stat@4105 M.play@4105 S.hide@4701 S.show@4708 S.show@4708 S.act@4709 M.img@4945 M.img@4956 S.move@5090 S.barOff@5092 S.stat@7578 M.stat@7580
+[ 955s] prof 6 promise-end: 54ms B shellBar-0_fasYem.js:1 | 45ms (anon) :346 | 43ms querySelectorAll :0 | 34ms (anon) :322 | 26ms elementFromPoint :0 | 24ms re stageActor-qiDGVZyt.js:2 | 23ms me nativeUi-CdLUc0Kt.js:2 | 17ms s draw-CH2GXQI7.js:2 | 15ms I moment-C7aw8lRY.js:2 | 14ms postMessage :0 | 13ms (anon) prod-DQlNTPZT.js:495 | 13ms G moment-C7aw8lRY.js:2
+[ 955s] prof 6 promise-end: program 721ms, gc 33ms
+[ 957s] live 6 promise-end: {"stage":{"frames":41,"slow":41,"worst":433,"ms":9034},"moment":{"frames":12,"slow":12,"worst":433,"ms":3283},"playAt":4366,"leapAt":4824,"calls":"S.actor@1866 S.sparks@1874 S.track@1963 M.img@3080 M.img@3087 M.img@3087 M.stat@4359 M.play@4366 M.img@4791 M.img@4793 M.img@4794 S.hide@4822 S.show@4823 S.show@4823 S.act@4824 M.img@5129 S.move@5233 S.barOff@5249 M.img@6045 S.stat@7525 M.stat@7525","longTasks":[[925577,169]],"longest":169}
+[ 957s] calls 6 promise-end: S.actor@1866 S.sparks@1874 S.track@1963 M.img@3080 M.img@3087 M.img@3087 M.stat@4359 M.play@4366 M.img@4791 M.img@4793 M.img@4794 S.hide@4822 S.show@4823 S.show@4823 S.act@4824 M.img@5129 S.move@5233 S.barOff@5249 M.img@6045 S.stat@7525 M.stat@7525
+[ 976s] prof 12 promise-end: 71ms (anon) :346 | 63ms me nativeUi-CdLUc0Kt.js:2 | 47ms (anon) :322 | 35ms setTimeout :0 | 33ms querySelectorAll :0 | 29ms set prototype :0 | 23ms u draw-CH2GXQI7.js:2 | 22ms G moment-C7aw8lRY.js:2 | 22ms B shellBar-0_fasYem.js:1 | 16ms getContext :0 | 16ms contains :0 | 10ms removeEventListener :0
+[ 976s] prof 12 promise-end: program 1010ms, gc 240ms
+[ 978s] live 12 promise-end: {"stage":{"frames":40,"slow":39,"worst":500,"ms":9083},"moment":{"frames":11,"slow":11,"worst":500,"ms":2917},"playAt":4593,"leapAt":5235,"calls":"S.actor@2050 S.sparks@2051 M.img@3298 M.img@3299 M.img@3299 M.stat@4577 M.play@4593 S.hide@5216 S.show@5235 S.show@5235 S.act@5235 S.move@5627 M.img@5725 S.barOff@5727 M.img@5727 M.img@5745 M.img@6358 M.img@7324 S.stat@7996 M.stat@7997","longTasks":[[949126,61]],"longest":61}
+[ 978s] calls 12 promise-end: S.actor@2050 S.sparks@2051 M.img@3298 M.img@3299 M.img@3299 M.stat@4577 M.play@4593 S.hide@5216 S.show@5235 S.show@5235 S.act@5235 S.move@5627 M.img@5725 S.barOff@5727 M.img@5727 M.img@5745 M.img@6358 M.img@7324 S.stat@7996 M.stat@7997
+[1000s] flags after restart 1: 1|1|02010110000000|on
+[1040s] prof lite promise-end: 731ms scale :0 | 262ms getImageData :0 | 96ms save :0 | 74ms createImageBitmap :0 | 40ms P folkDraw-Avk9JDqh.js:1 | 39ms k folkDraw-Avk9JDqh.js:1 | 35ms elementFromPoint :0 | 33ms Path2D :0 | 32ms appendChild :0 | 24ms s draw-CH2GXQI7.js:2 | 21ms B shellBar-0_fasYem.js:1 | 17ms Mn figure-gDIywmYn.js:1
+[1040s] prof lite promise-end: program 2194ms, gc 125ms
+[1041s] live lite promise-end: {"stage":{"frames":47,"slow":44,"worst":450,"ms":10083},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":null,"leapAt":null,"calls":"S.actor@3331 S.sparks@3332 S.barCheck@4145 S.stat@8836 M.stat@8840","longTasks":[[40083,872],[41015,248],[41291,158],[41472,177],[45722,55]],"longest":872}
+[1041s] calls lite promise-end: S.actor@3331 S.sparks@3332 S.barCheck@4145 S.stat@8836 M.stat@8840
+[1045s] done
