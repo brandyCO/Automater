@@ -74,6 +74,7 @@ Object.assign(CHECKS, {
   // The app's own language switch (Me → ⚙ → Language calls this: uiLang + a page reload).
   'qa:lang-ar': () => import('./i18n').then((m) => m.setLang('ar' as any)),
   'qa:lang-en': () => import('./i18n').then((m) => m.setLang('en' as any)),
+  'qa:lang': () => import('./i18n').then((m) => m.setLang((window as any).__lang)),
   // Boost hours (next-update 1868b2b0, data/prayerClock.ts): today's Maghrib (or Fajr, window.__boostKind) kept 5 min ago,
   // under the prayer settings' own signature so the app keeps it; takes effect on the next app start. qa:boost-off drops it.
   'qa:boost-now': () => Promise.all([import('./data/readLog'), import('./data/prayer')]).then(([r, p]) => {

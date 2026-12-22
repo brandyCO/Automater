@@ -885,7 +885,14 @@ if (ONLY.includes('finish') && ONLY.includes('finboost') && !over()) {
   await run(`window.__boostKind = 'maghrib'; globalThis.__check.run('qa:boost-now')`); await sleep(2500); log(`finboost: ${JSON.stringify(await run('window.__boostSet'))}`);
   await sleep(9000); await start(rate, 9000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500);
 }
-if (ONLY.includes('finish') && !over()) { phase = 'finish'; await step('fin-open', 'route', route(await lessonHash()), { wait: 5000 }); await clearPopups('fin-clear'); await lessonRun('fin'); phase = 'lesson'; }
+if (ONLY.includes('finish') && !over()) { phase = 'finish'; await step('fin-open', 'route', route(await lessonHash()), { wait: 5000 }); await clearPopups('fin-clear'); await lessonRun('fin');
+  // Lesson complete (3ba1bf62): inside a boost XP 30 (50 if Perfect) and a gold "2× Maghrib boost" pill; outside 15, no pill.
+  try {
+    const lc = fs.readdirSync(`${OUT}/ocr`).filter((f) => /^fin-\d+\.txt$/.test(f)).map((f) => fs.readFileSync(`${OUT}/ocr/${f}`, 'utf8').split('\n').map((l) => l.split('\t')[0]).join(' ')).filter((t) => /Lesson complete/i.test(t));
+    const t = lc.join(' | '); log(`fin: Lesson complete screens (${lc.length}): ${t.slice(0, 400)}`);
+    if (lc.length) check(ONLY.includes('finboost') ? 'fin-boost-pill' : 'fin-no-boost-pill', ONLY.includes('finboost') ? /Maghrib\s*boost/i.test(t) : !/boost/i.test(t), `Lesson complete: ${lc[0].slice(0, 200)}`);
+  } catch (e) { log(`fin: Lesson complete read failed ${e}`); }
+  phase = 'lesson'; }
 
 // 8. Notes (the one pop-up that replaced toasts): call to first frame, a long one, Continue.
 phase = 'notes';
@@ -2054,7 +2061,7 @@ if (ONLY.includes('boost') && !over()) { phase = 'boost';
   const lg = await scrollFind('bo-lg', ['goal', 'هدف'], { swipes: 3 });
   shot('bo-league-goal');
   const lw = text(ocr('bo-league-goal-read'));
-  if (en) check('bo-league-goal-card', !!lg && /\d[\d,]*\s*\/\s*[\d,]+\s*XP/i.test(lw), `League goal card ${lg ? 'found' : 'not found'}; ${(/League goal.{0,200}/i.exec(lw) || [lw.slice(0, 200)])[0]}`);
+  if (en) check('bo-league-goal-card', !!lg && /[\d.,]+k?\s*\/\s*[\d.,]+k?\s*XP/i.test(lw), `League goal card ${lg ? 'found' : 'not found'}; ${(/League goal.{0,200}/i.exec(lw) || [lw.slice(0, 200)])[0]}`);
   await step('bo-ranks-top-again', 'tap', tab('goals'), { wait: 2500 }); await step('bo-ranks-fps-open', 'tap', tab('ranks'), { wait: 3500 }); await momentAway('bo-ranks-fps');
   await scroll('bo-ranks-scroll');
   await step('bo-goals', 'tap', tab('goals'), { wait: 4500 });
@@ -2147,6 +2154,31 @@ if (ONLY.includes('hadlevel') && !over()) { phase = 'hadlevel';
     await step('hl-back', 'key', key('KEYCODE_BACK'), { wait: 3000 });
     log(`hl: after back ${await run('location.hash')}`);
   }
+}
+// Hijri month names (3ba1bf62, 22 Dec: WebView 109 named Rajab "July" in English): News "Won the Rajab badge" and the
+// Stats shelf tile, in English, Turkish (Recep) and Arabic (رجب, judged by shots and ara OCR).
+if (ONLY.includes('monthname') && !over()) { phase = 'monthname';
+  const text = (w) => w.map((z) => z.t).join(' ');
+  await start(rate, 9000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups('mn-clear');
+  for (const [lang, want] of [['en', /Rajab/], ['tr', /Recep/], ['ar', /رجب/]]) {
+    if (over()) break;
+    if (lang !== 'en' || (await run("localStorage.getItem('uiLang')")) !== 'en') {
+      void run(`window.__lang = '${lang}'; globalThis.__check.run('qa:lang')`); try { ws && ws.close(); } catch { /* gone */ } ws = null; await sleep(12000); await attach(rate); await run(HOOK); await clearPopups(`mn-clear-${lang}`);
+    }
+    const prev = globalThis.OCR_LANG; if (lang === 'ar') globalThis.OCR_LANG = 'ara+eng';
+    try {
+      log(`mn ${lang}: uiLang ${await run("localStorage.getItem('uiLang')")}`);
+      let news = '', stats = '';
+      await step(`mn-${lang}-news`, 'route', route('#/news'), { wait: 5500 });
+      for (let i = 0; i < 7; i++) { const t = text(ocr(`mn-${lang}-news-${i}`)); news += ' ' + t; if (want.test(t)) { shot(`mn-${lang}-news-month`); break; } swipe(540, 1800, 540, 1100, 500); await sleep(1500); }
+      await step(`mn-${lang}-stats`, 'route', route('#/me/stats'), { wait: 5000 });
+      for (let i = 0; i < 9; i++) { const t = text(ocr(`mn-${lang}-stats-${i}`)); stats += ' ' + t; if (want.test(t) && i > 0) { shot(`mn-${lang}-stats-month`); break; } swipe(540, 1800, 540, 1000, 500); await sleep(1500); }
+      const bad = /\b(July|Temmuz)\b|يوليو/;
+      check(`mn-${lang}-news`, want.test(news) && !bad.test(news), `News: ${(new RegExp('.{0,40}(' + want.source + '|July|Temmuz|يوليو).{0,20}').exec(news) || ['(month not read)'])[0]}`);
+      check(`mn-${lang}-stats`, want.test(stats) && !bad.test(stats), `Stats: ${(new RegExp('.{0,40}(' + want.source + '|July|Temmuz|يوليو).{0,20}').exec(stats) || ['(month not read)'])[0]}`);
+    } finally { globalThis.OCR_LANG = prev; }
+  }
+  void run(`window.__lang = 'en'; globalThis.__check.run('qa:lang')`); await sleep(9000);
 }
 if (ONLY.includes('gapless') && !over()) { phase = 'gapless';
   const B = { prev: [120, 2032], next: [395, 2032], more: [820, 2032], who: [560, 2062] };
