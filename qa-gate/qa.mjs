@@ -2139,6 +2139,9 @@ if (ONLY.includes('hadlevel') && !over()) { phase = 'hadlevel';
   await run(`(() => { const d = 864e5, now = Date.now(); localStorage.setItem('courseDone', JSON.stringify({ 'arbain:h1': 29, 'arbain:h2': 29, 'arbain:h3': 9, 'arbain:h4': 1 })); localStorage.setItem('hadithCards', JSON.stringify({ 1: { e: now - d }, 2: { e: now - 2 * d, s: now } })); return 1; })()`);
   await sleep(9000); await relaunch(2);
   const got = await meDown('hl-some');
+  // Run 383: the card was found at the screen's foot (its second tile row hidden): bring it up first.
+  if (got.at && got.at[1] > 1300) { swipe(540, 1700, 540, 1100, 600); await sleep(2000); got.at = find(ocr('hl-some-card-up'), '42', { ymin: 300, ymax: 2150 }) || got.at; }
+  shot('hl-some-card-full');
   const cw = got.at ? text(ocr('hl-some-card-read')) : '';
   log(`hl: card page ${got.page}, at ${JSON.stringify(got.at)}: ${cw.slice(0, 300)}`);
   check('hl-card-shows', !!got.at, `"42" ${got.at ? `found on page ${got.page}` : 'not found'} (shots hl-some-*)`);
@@ -2170,7 +2173,8 @@ if (ONLY.includes('monthname') && !over()) { phase = 'monthname';
       log(`mn ${lang}: uiLang ${await run("localStorage.getItem('uiLang')")}`);
       let news = '', stats = '';
       await step(`mn-${lang}-news`, 'route', route('#/news'), { wait: 5500 });
-      for (let i = 0; i < 7; i++) { const t = text(ocr(`mn-${lang}-news-${i}`)); news += ' ' + t; if (want.test(t)) { shot(`mn-${lang}-news-month`); break; } swipe(540, 1800, 540, 1100, 500); await sleep(1500); }
+      // Run 380: "Friends' news" sits under the friends list (6 friends): up to 12 pages.
+      for (let i = 0; i < 12; i++) { const t = text(ocr(`mn-${lang}-news-${i}`)); news += ' ' + t; if (want.test(t)) { shot(`mn-${lang}-news-month`); break; } swipe(540, 1900, 540, 900, 500); await sleep(1500); }
       await step(`mn-${lang}-stats`, 'route', route('#/me/stats'), { wait: 5000 });
       for (let i = 0; i < 9; i++) { const t = text(ocr(`mn-${lang}-stats-${i}`)); stats += ' ' + t; if (want.test(t) && i > 0) { shot(`mn-${lang}-stats-month`); break; } swipe(540, 1800, 540, 1000, 500); await sleep(1500); }
       const bad = /\b(July|Temmuz)\b|يوليو/;
