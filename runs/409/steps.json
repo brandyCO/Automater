@@ -1,0 +1,149 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "hm-ranks",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 855,
+  "showMs": 85,
+  "alive": true,
+  "a": {
+   "frames": 345,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1867,
+   "settleMs": 2267
+  }
+ },
+ {
+  "name": "hm-ranks2-moment-0",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-ranks2-moment-1",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-ranks2-moment-2",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-goals-landed",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/ranks\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me scr (bar-probe.txt, shots/probe-hm-goals.jpg)"
+ },
+ {
+  "name": "hm-goals",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2688,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 448,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hm-pace-tap-chooses",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "a tap on the Steady option sets a pace"
+ },
+ {
+  "name": "hm-ranks2",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 768,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 191,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hm-goals2",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1334,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 293,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hm-month-no-raw-plural",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": true,
+  "note": "days-left line: 18 days left"
+ },
+ {
+  "name": "hm-goals-month-card",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": true,
+  "note": "month card found; MONTHLY CHALLENGE Meet 30 goals in Rajab 0/30 18 days left This week's Duel ends days \u00bb rival 2\u00b0 Yusuf You Abdullah-Rahman @ 24N @ 266 \u00a9 @ 6:38 VA0 @ 0 0 @ 5/5 Devoted n\u00ae More goals (3) Every goal today 0/6 "
+ }
+]
