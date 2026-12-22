@@ -1,0 +1,115 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "hl-none-me",
+  "phase": "hadlevel",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 624,
+  "showMs": 53,
+  "alive": true,
+  "a": {
+   "frames": 386,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 3167
+  }
+ },
+ {
+  "name": "hl-no-card-without-progress",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "no Arba'in progress: no \"42\"; no hadith level words"
+ },
+ {
+  "name": "hl-some-me",
+  "phase": "hadlevel",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 723,
+  "showMs": 90,
+  "alive": true,
+  "a": {
+   "frames": 364,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2433,
+   "settleMs": 3500
+  }
+ },
+ {
+  "name": "hl-card-shows",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "\"42\" found on page 1 (shots hl-some-*)"
+ },
+ {
+  "name": "hl-card-title",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "MAKE YOUR CHARACTER HADITH LEVEL of the Forty Hadith (42) 4 3 2 1 Understoo Met By"
+ },
+ {
+  "name": "hl-card-tiles",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": false,
+  "note": "tiles: HADITH LEVEL of the Forty Hadith (42) 4 3 2 1 Understoo Met By heart Lived d EDIT PROFILE 6 \u00a9 @ VA0 055 0\u00b0 SS SS Badr 9 Followers Following 700 XP to the next l"
+ },
+ {
+  "name": "hl-tap",
+  "phase": "hadlevel",
+  "kind": "tap",
+  "rate": 6,
+  "x": 952,
+  "y": 1777,
+  "uiMs": 1949,
+  "showMs": 849,
+  "alive": true,
+  "a": {
+   "frames": 156,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 600,
+   "blank": "8 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "hl-tap-opens-cards",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "tap on the card -> #/learn/cards"
+ },
+ {
+  "name": "hl-back",
+  "phase": "hadlevel",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 722,
+  "showMs": 167,
+  "alive": true,
+  "a": {
+   "frames": 184,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ }
+]

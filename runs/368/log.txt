@@ -1,0 +1,26 @@
+[0:02] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:16] origin https://localhost
+[0:37] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:29] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:29] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:50] pop-up flags set to shown (week gifts today, season teaser)
+[1:50] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:17] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:21] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:21] PASS console console-no-page-errors: 0 lines
+[2:21] native lines ([nbar], goals slow, card times): 2 (native-lines.txt)
+[2:40] hl: before: courseDone null; hadithCards null
+[3:13] (reader bars hidden before the me tab: page tap to show them)
+[3:27] hadlevel hl-none-me: ui 624 ms, show 53 ms
+[9:22] PASS hadlevel hl-no-card-without-progress: no Arba'in progress: no "42"; no hadith level words
+[10:04] (reader bars hidden before the me tab: page tap to show them)
+[10:17] hadlevel hl-some-me: ui 723 ms, show 90 ms
+[13:44] hl: card page 1, at [951.5,1696.5]: 9:19 & 6° 655 GR a 1° = Badr 7 Followers Following 700 XP to the next level ® 2,900 ® 340 @12 XP in all This week Flame streak 22 140 300 Minutes Trophies Pages this week listened MAKE YOUR CHARACTER HADITH LEVEL of the Forty Hadith (42) 4 3 2 1 Understoo Met By heart Lived d EDIT PROFILE 6 © @ VA0 
+[13:44] PASS hadlevel hl-card-shows: "42" found on page 1 (shots hl-some-*)
+[13:44] PASS hadlevel hl-card-title: MAKE YOUR CHARACTER HADITH LEVEL of the Forty Hadith (42) 4 3 2 1 Understoo Met By
+[13:44] FAIL hadlevel hl-card-tiles: tiles: HADITH LEVEL of the Forty Hadith (42) 4 3 2 1 Understoo Met By heart Lived d EDIT PROFILE 6 © @ VA0 055 0° SS SS Badr 9 Followers Following 700 XP to the next l
+[13:54] hadlevel hl-tap: ui 1949 ms, show 849 ms
+[13:54] PASS hadlevel hl-tap-opens-cards: tap on the card -> #/learn/cards
+[14:03] hadlevel hl-back: ui 722 ms, show 167 ms
+[14:03] hl: after back #/me
+[14:03] done
