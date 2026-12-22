@@ -2048,7 +2048,7 @@ if (ONLY.includes('boost') && !over()) { phase = 'boost';
   const pill = find(w, '340', { ymax: 1300 }) || (ar ? [100, 358] : [980, 358]);
   if (pill) {
     await step('bo-how', 'tap', tap(...pill), { wait: 3500 });
-    const hw = []; for (let i = 0; i < 5; i++) { hw.push(text(ocr(`bo-how-${i}`))); swipe(540, 1900, 540, 1100, 500); await sleep(1500); }
+    const hw = []; for (let i = 0; i < 12; i++) { const t = text(ocr(`bo-how-${i}`)); hw.push(t); if (/whole league works/i.test(hw.join(' ')) && /Boost hours/i.test(hw.join(' '))) break; swipe(540, 1900, 540, 900, 500); await sleep(1500); }
     if (en) {
       check('bo-how-boost-block', /Boost hours/i.test(hw.join(' ')) && /after Fajr/i.test(hw.join(' ')), `How sheet: ${(/Boost hours.{0,160}/i.exec(hw.join(' ')) || ['(not read)'])[0]}`);
       check('bo-how-goal-block', /whole league works/i.test(hw.join(' ')), `How sheet: ${(/Each week your whole.{0,160}/i.exec(hw.join(' ')) || ['(not read)'])[0]}`);
@@ -2065,7 +2065,7 @@ if (ONLY.includes('boost') && !over()) { phase = 'boost';
   await step('bo-ranks-top-again', 'tap', tab('goals'), { wait: 2500 }); await step('bo-ranks-fps-open', 'tap', tab('ranks'), { wait: 3500 }); await momentAway('bo-ranks-fps');
   await scroll('bo-ranks-scroll');
   await step('bo-goals', 'tap', tab('goals'), { wait: 4500 });
-  const pc = await scrollFind('bo-pace', ['Steady', 'ثابت'], { swipes: 3 });
+  const pc = await scrollFind('bo-pace', ['Steady', 'ثابت'], { swipes: 4, ymin: 300, ymax: 1800 });
   if (pc) { log('bo: Goals asks for a pace (no month card until one is picked): Steady'); await step('bo-pace-steady', 'tap', tap(...pc), { wait: 5000 }); await step('bo-goals-again', 'tap', tab('ranks'), { wait: 2500 }); await step('bo-goals-2', 'tap', tab('goals'), { wait: 5000 }); }
   const mc = await scrollFind('bo-month', ['Monthly', 'Rajab', 'رجب'], { swipes: 5 });
   shot('bo-goals-month'); const mw = text(ocr('bo-goals-month-read'));
