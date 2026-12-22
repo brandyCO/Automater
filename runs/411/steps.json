@@ -1,0 +1,149 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "hm-ranks",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 856,
+  "showMs": 176,
+  "alive": true,
+  "a": {
+   "frames": 366,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2200,
+   "settleMs": 2200
+  }
+ },
+ {
+  "name": "hm-ranks2-moment-0",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-ranks2-moment-1",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-ranks2-moment-2",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-goals-landed",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/ranks\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"span.tab-av\",\"path\",\"rect\",\"path\",\"path\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me scr (bar-probe.txt, shots/probe-hm-goals.jpg)"
+ },
+ {
+  "name": "hm-goals",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1740,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 428,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hm-pace-tap-chooses",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "a tap on the Steady option sets a pace"
+ },
+ {
+  "name": "hm-ranks2",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 5170,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 324,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hm-goals2",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1122,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 292,
+   "finger": true,
+   "reactMs": 2467,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hm-month-no-raw-plural",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": true,
+  "note": "days-left line: (not read)"
+ },
+ {
+  "name": "hm-goals-month-card-ar",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "month card (ar):  \u0623\u062e\u0631\u0649 (3) \u0643\u0644 \u0623\u0647\u062f\u0627\u0641 \u0627\u0644\u064a\u0648\u0645 6/0 204 ~ \u00a9 5\u0661 90 + \u0647\u062f\u0642 \u0627\u0644\u062e\u0627\u0635 \u062a\u062d\u062f\u0649 \u0627\u0644\u0634\u0647\u0631 \u062d\u0642\u0642 30 \u0647\u062f\u0641\u0627 9 \u0631\u062c\u0628 30/0 log: \u0628\u0642\u0649\u200e \u0645\u0646\u0627\u0642\u0633 \u0647\u0630\u0627 \u0627\u0644\u0623\u0633\u0628\u0648\u0639 8 Yusuf Abdullah-Rahman 3408 365 \u00a9 \u00a9\u200f \u0647\u0647 \u061f 7:50 4 \u0647 0 556 \u062f' )8 \u0623\u0647\u062f\u0627\u0641 \u0623\u062e\u0631\u0649 )3( \u0643\u0644 \u0623\u0647\u062f\u0627"
+ }
+]
