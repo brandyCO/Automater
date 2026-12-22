@@ -1,0 +1,290 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "bo-ranks",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1246,
+  "showMs": 108,
+  "alive": true,
+  "a": {
+   "frames": 462,
+   "finger": true,
+   "reactMs": 133,
+   "switchMs": 767,
+   "settleMs": 4600
+  }
+ },
+ {
+  "name": "bo-ranks-next-line",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "hero: "
+ },
+ {
+  "name": "bo-league-goal-card",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "League goal card found; 9:10 & LAST WEEK'S LEAGUE 410 of 15, XP You moved up to Badr Top three move up. A new league starts today \u00a9 Amina Test 9:10 & VA0 A Ai . LAST WEEK'S LEAGUE #2 410 XP of 15, You moved up to Badr Top th"
+ },
+ {
+  "name": "bo-ranks-top-again-landed",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/ranks\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me scr (bar-probe.txt, shots/probe-bo-ranks-top-again.jpg)"
+ },
+ {
+  "name": "bo-ranks-top-again",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 7904,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 702,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-ranks-fps-open",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 4074,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 358,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-ranks-scroll",
+  "phase": "boost",
+  "kind": "swipe",
+  "rate": 6,
+  "swipes": 4,
+  "uiMs": 7196,
+  "showMs": 0,
+  "alive": true,
+  "frames": 39,
+  "fps": 3,
+  "jankPct": 100,
+  "p50": 650,
+  "p90": 1050,
+  "p99": 1200,
+  "over50": 39,
+  "a": {
+   "frames": 425,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4267
+  }
+ },
+ {
+  "name": "bo-goals",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2453,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 356,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 867
+  }
+ },
+ {
+  "name": "bo-goals-month-card",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "month card not found; 9:27 & 61 0 655 0\u201d Choose your pace Start small and steady. You can change any goal later. Gentle Read 1 page - 33 dhikr Steady Read 2 pages - Memorise 1 ayah - 100 dhikr - Morning & evening adhkar De"
+ },
+ {
+  "name": "bo-goals-top",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1619,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 253,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-goals-fps-open",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2163,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 311,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-goals-scroll",
+  "phase": "boost",
+  "kind": "swipe",
+  "rate": 6,
+  "swipes": 4,
+  "uiMs": 20847,
+  "showMs": 0,
+  "alive": true,
+  "frames": 90,
+  "fps": 3.5,
+  "jankPct": 100,
+  "p50": 600,
+  "p90": 850,
+  "p99": 1000,
+  "over50": 90,
+  "a": {
+   "frames": 834,
+   "reactMs": 0,
+   "switchMs": 600,
+   "settleMs": 4400
+  }
+ },
+ {
+  "name": "bo-stats",
+  "phase": "boost",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/stats",
+  "uiMs": 5061,
+  "showMs": 4042,
+  "alive": true,
+  "a": {
+   "frames": 359,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3467,
+   "blank": "79 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "bo-stats-hijri-shelf",
+  "phase": "boost",
+  "kind": "check",
+  "ok": true,
+  "note": "shelf found; Hijri month badges 6 \u00a9 @ 9:32 VA0 < Stats & badges 0 min 141 ON Surahs finish... Listened Al-Faatiha A page counts after 1% min on screen, never by swiping past. Counted on this device. Share my week Your "
+ },
+ {
+  "name": "bo-news",
+  "phase": "boost",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1656,
+  "showMs": 748,
+  "alive": true,
+  "a": {
+   "frames": 310,
+   "reactMs": 0,
+   "switchMs": 1000,
+   "settleMs": 2700
+  }
+ },
+ {
+  "name": "bo-news-unit-row",
+  "phase": "boost",
+  "kind": "check",
+  "ok": true,
+  "note": "Finished unit 3 of Understand MashaAllah the Quran - 1h VA0 < News vA Challenge Maryam @ 7 da"
+ },
+ {
+  "name": "bo-news-month-row",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "Won the MashaAllah @ a badge - VA0 < News WS Ar today vA Challenge "
+ },
+ {
+  "name": "bo-path-off",
+  "phase": "boost",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 2301,
+  "showMs": 184,
+  "alive": true,
+  "a": {
+   "frames": 286,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-no-chip-outside",
+  "phase": "boost",
+  "kind": "check",
+  "ok": true,
+  "note": "course path outside a boost: no chip"
+ },
+ {
+  "name": "bo-on-ranks-pill",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "hero during the maghrib boost: "
+ },
+ {
+  "name": "bo-on-course-chip",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "course path during the maghrib boost: no chip read"
+ },
+ {
+  "name": "bo-on-mypath-chip",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "My path during the maghrib boost: no chip read"
+ }
+]
