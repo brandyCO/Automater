@@ -2096,6 +2096,52 @@ if (ONLY.includes('boost') && !over()) { phase = 'boost';
   check('bo-on-mypath-chip', chipRe.test(cw), `My path during the ${kind} boost: ${(new RegExp('.{0,20}' + chipRe.source + '.{0,20}', 'i').exec(cw) || ['no chip read'])[0]}`);
   await run(`localStorage.setItem('courseNow', ${JSON.stringify(course0 ?? 'arbain')}); globalThis.__check.run('qa:boost-off')`); await sleep(9000);
 }
+// Hadith level card on your own profile (next-update 8f1c79f4, 22 Dec): Me, bottom, "Hadith level · of the Forty Hadith
+// (42)" with Met / Understood / By heart / Lived; a tap opens #/learn/cards; no card without Arba'in progress.
+// Flags: hllight (light mode), hlar (Arabic: judged by shots, the card found by its "42").
+if (ONLY.includes('hadlevel') && !over()) { phase = 'hadlevel';
+  const light = ONLY.includes('hllight'), ar = ONLY.includes('hlar'), en = !ar;
+  const text = (w) => w.map((z) => z.t).join(' ');
+  const relaunch = async (n) => { await start(rate, 9000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups(`hl-clear-${n}`); };
+  const meDown = async (n) => { // Me from the top, page by page to the bottom: the words of each page, and where "42" sits
+    await step(`${n}-me`, 'tap', tab('me'), { wait: 5000 }); await sleep(3000);
+    let all = '', at = null, page = -1;
+    for (let i = 0; i < 9; i++) {
+      const w = ocr(`${n}-${i}`); all += ' ' + text(w);
+      const f = find(w, '42', { ymin: 300, ymax: 2150 });
+      if (f && !at) { at = f; page = i; shot(`${n}-card`); break; }
+      swipe(540, 1800, 540, 1000, 500); await sleep(1500);
+    }
+    return { all, at, page };
+  };
+  await relaunch(0);
+  if (ar) { void run(`globalThis.__check.run('qa:lang-ar')`); try { ws && ws.close(); } catch { /* gone */ } ws = null; await sleep(12000); await attach(rate); await run(HOOK); await clearPopups('hl-clear-ar'); }
+  if (light) { void run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: 'light', hash: location.hash })`); await sleep(6000); await attach(rate); await run(HOOK); }
+  log(`hl: before: courseDone ${await run("localStorage.getItem('courseDone')")}; hadithCards ${await run("localStorage.getItem('hadithCards')")}`);
+  // 1. No Arba'in progress: no card.
+  await run(`localStorage.setItem('courseDone', '{}'); localStorage.setItem('hadithCards', '{}')`); await sleep(9000); await relaunch(1);
+  const none = await meDown('hl-none');
+  check('hl-no-card-without-progress', !none.at && !/Forty Hadith|Hadith level/i.test(none.all), `no Arba'in progress: ${none.at ? `"42" on page ${none.page}` : 'no "42"'}; ${(/.{0,40}(Forty Hadith|Hadith level).{0,40}/i.exec(none.all) || ['no hadith level words'])[0]}`);
+  // 2. The thread's example progress: 4 met, 3 understood, 2 by heart, 1 lived.
+  await run(`(() => { const d = 864e5, now = Date.now(); localStorage.setItem('courseDone', JSON.stringify({ 'arbain:h1': 29, 'arbain:h2': 29, 'arbain:h3': 9, 'arbain:h4': 1 })); localStorage.setItem('hadithCards', JSON.stringify({ 1: { e: now - d }, 2: { e: now - 2 * d, s: now } })); return 1; })()`);
+  await sleep(9000); await relaunch(2);
+  const got = await meDown('hl-some');
+  const cw = got.at ? text(ocr('hl-some-card-read')) : '';
+  log(`hl: card page ${got.page}, at ${JSON.stringify(got.at)}: ${cw.slice(0, 300)}`);
+  check('hl-card-shows', !!got.at, `"42" ${got.at ? `found on page ${got.page}` : 'not found'} (shots hl-some-*)`);
+  if (en && got.at) {
+    const tail = (/Hadith level.*/is.exec(cw) || [cw])[0];
+    check('hl-card-title', /Hadith level/i.test(cw) && /of the Forty Hadith\s*\(42\)/i.test(cw), (/.{0,20}Hadith level.{0,50}/i.exec(cw) || [cw.slice(0, 120)])[0]);
+    check('hl-card-tiles', /\b4\b[^]*\b3\b[^]*\b2\b[^]*\b1\b/.test(tail) && /Met[^]*Understood[^]*By\s*heart[^]*Lived/i.test(tail), `tiles: ${tail.slice(0, 160)}`);
+  }
+  if (got.at) {
+    await step('hl-tap', 'tap', tap(got.at[0], got.at[1] + 80), { wait: 4000 });
+    const h = await run('location.hash');
+    check('hl-tap-opens-cards', h === '#/learn/cards', `tap on the card -> ${h}`);
+    await step('hl-back', 'key', key('KEYCODE_BACK'), { wait: 3000 });
+    log(`hl: after back ${await run('location.hash')}`);
+  }
+}
 if (ONLY.includes('gapless') && !over()) { phase = 'gapless';
   const B = { prev: [120, 2032], next: [395, 2032], more: [820, 2032], who: [560, 2062] };
   const pos = async () => { try { return JSON.parse(await run(`JSON.stringify(window.__pl && window.__pl.position())`)); } catch { return null; } };
