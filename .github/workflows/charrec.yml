@@ -1,0 +1,111 @@
+# Character moments, recorded frame by frame from the REAL native scene on an Android emulator.
+# The app's stage and moments run on a clock the recorder holds and moves on 1/60 s at a time (Stage.clock, debuggable
+# builds only), so every frame is exactly what a phone plays live, even though the emulator's software GPU is slow.
+# Started by a push of charrec/trigger.env (REF = app branch or full sha, MOMENTS = QA hook names without "moment:",
+# FRAMES = frames per moment, FIG = character code) or by hand. Results: branch char-videos, runs/<run>/.
+name: Character moment recordings
+
+on:
+  push:
+    branches: ['claude/project-thread-9hapu0']
+    paths: ['charrec/trigger.env']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: rig
+      - name: Read the trigger
+        id: t
+        run: |
+          set -a; . rig/charrec/trigger.env; set +a
+          echo "ref=${REF:-claude/char-moments}" >> "$GITHUB_OUTPUT"
+          echo "moments=${MOMENTS:-row5,row10}" >> "$GITHUB_OUTPUT"
+          echo "frames=${FRAMES:-100}" >> "$GITHUB_OUTPUT"
+          echo "fig=${FIG:-02010110000000}" >> "$GITHUB_OUTPUT"
+          echo "persona=${PERSONA:-cheerful}" >> "$GITHUB_OUTPUT"
+          echo "route=${ROUTE:-#/learn}" >> "$GITHUB_OUTPUT"
+          echo "live=${LIVE:-}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: brandyCO/ayah-studio
+          ref: ${{ steps.t.outputs.ref }}
+          path: app
+      - id: c
+        run: echo "sha=$(git -C app rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+          cache-dependency-path: |
+            app/android/**/*.gradle*
+            app/android/gradle/wrapper/gradle-wrapper.properties
+      - name: Tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q pillow
+      - run: npm ci
+        working-directory: app
+      - run: npm run build && rm -rf dist/data/words && npx cap sync android
+        working-directory: app
+      - name: Build the debug APK (retries, Maven Central sometimes answers 429)
+        working-directory: app/android
+        run: |
+          for i in 1 2 3 4; do ./gradlew assembleDebug --no-daemon && cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/app.apk" && exit 0; echo "gradle failed, retry $i"; sleep 30; done; exit 1
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Record on the emulator
+        timeout-minutes: 60
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          MOMENTS: ${{ steps.t.outputs.moments }}
+          FRAMES: ${{ steps.t.outputs.frames }}
+          FIG: ${{ steps.t.outputs.fig }}
+          PERSONA: ${{ steps.t.outputs.persona }}
+          ROUTE: ${{ steps.t.outputs.route }}
+          LIVE: ${{ steps.t.outputs.live }}
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          ram-size: 4096M
+          heap-size: 512M
+          cores: 4
+          emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash rig/charrec/run.sh app.apk out
+      - name: Videos
+        if: always()
+        run: bash rig/charrec/encode.sh out
+      - name: Publish
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d out ] || exit 0
+          R=https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}
+          cd /tmp
+          if ! git clone -q --depth 1 --branch char-videos "$R" res 2>/dev/null; then
+            rm -rf res; mkdir res; cd res; git init -q; git checkout -q --orphan char-videos; git remote add origin "$R"; cd ..
+          fi
+          cd res; D=runs/${{ github.run_number }}; mkdir -p "$D"
+          cp "$GITHUB_WORKSPACE"/out/*.mp4 "$GITHUB_WORKSPACE"/out/*.jpg "$GITHUB_WORKSPACE"/out/*.txt "$GITHUB_WORKSPACE"/out/*.json "$D/" 2>/dev/null || true
+          echo "app ${{ steps.c.outputs.sha }}" > "$D/APP_COMMIT"
+          git config user.name "charrec"; git config user.email "charrec@users.noreply.github.com"
+          git add -A && git commit -qm "Character moments run ${{ github.run_number }} (app ${{ steps.c.outputs.sha }})"
+          for i in 1 2 3 4; do git push -q origin HEAD:char-videos && break; git pull -q --rebase origin char-videos; sleep 3; done
