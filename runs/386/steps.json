@@ -1,0 +1,752 @@
+[
+ {
+  "name": "fin-open",
+  "phase": "finish",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/c/arbain/h1/0",
+  "uiMs": 0,
+  "showMs": 5230,
+  "alive": true,
+  "a": {
+   "frames": 416,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fin-1-intro-continue",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 493,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 467,
+   "settleMs": 567
+  }
+ },
+ {
+  "name": "fin-2-option",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 281,
+  "y": 1734,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 519,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fin-3-green-button",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 513,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 400
+  }
+ },
+ {
+  "name": "fin-4-option",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 308,
+  "y": 1946,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 502,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fin-5-green-button",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 125,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 333
+  }
+ },
+ {
+  "name": "fin-6-option",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 124,
+  "y": 1276,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "fin-7-green-button",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 110,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 533
+  }
+ },
+ {
+  "name": "fin-8-scroll-hadith",
+  "phase": "finish",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 90,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fin-8-hadith-scrolls-alone",
+  "phase": "finish",
+  "kind": "check",
+  "ok": false,
+  "note": "swipe in the hadith: question/bar moved ? px, hadith moved ? px, options moved ? px"
+ },
+ {
+  "name": "fin-8-scroll-options",
+  "phase": "finish",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "fin-8-options-scroll-alone",
+  "phase": "finish",
+  "kind": "check",
+  "ok": false,
+  "note": "swipe in the options: question/bar moved ? px, hadith moved ? px"
+ },
+ {
+  "name": "fin-9-option",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 307,
+  "y": 1509,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 99,
+   "finger": false,
+   "reactMs": 1233,
+   "switchMs": null,
+   "settleMs": 1233
+  }
+ },
+ {
+  "name": "fin-10-green-button",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 1805,
+  "alive": true,
+  "a": {
+   "frames": 175,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 100,
+   "settleMs": 400
+  }
+ },
+ {
+  "name": "fin-11-sheet-continue",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2207,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 132,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 233
+  }
+ },
+ {
+  "name": "fin-12-intro-continue",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 112,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fin-13-option",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 1212,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 98,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fin-14-green-button",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 122,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 100
+  }
+ },
+ {
+  "name": "fin-15-option",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 304,
+  "y": 1216,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "fin-16-green-button",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2207,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 107,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 333
+  }
+ },
+ {
+  "name": "fin-17-intro-continue",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 99,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fin-18-option",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 1600,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 97,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fin-19-green-button",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 476,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 300
+  }
+ },
+ {
+  "name": "fin-answers-stay",
+  "phase": "finish",
+  "kind": "check",
+  "ok": false,
+  "note": "options above the \"Excellent!\" sheet moved ? px"
+ },
+ {
+  "name": "fin-20-sheet-continue",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2207,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 115,
+   "finger": false,
+   "reactMs": 667,
+   "switchMs": null,
+   "settleMs": 667,
+   "blank": "5 frames, first at +1133 ms"
+  }
+ },
+ {
+  "name": "fin-21-intro-continue",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 100,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 333,
+   "blank": "3 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "fin-22-any-green",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 102,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 233
+  }
+ },
+ {
+  "name": "fin-23-intro-continue",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 146,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fin-25-option",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 458,
+  "y": 1787,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 100,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1200
+  }
+ },
+ {
+  "name": "fin-26-green-button",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 93,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fin-27-option",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 431,
+  "y": 2015,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "fin-28-green-button",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2207,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 348,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "6 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "fin-29-any-green",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 100,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 567
+  }
+ },
+ {
+  "name": "fin-30-option",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 307,
+  "y": 1509,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 95,
+   "finger": false,
+   "reactMs": 1300,
+   "switchMs": null,
+   "settleMs": 1300
+  }
+ },
+ {
+  "name": "fin-31-green-button",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 1155,
+  "alive": true,
+  "a": {
+   "frames": 174,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 233,
+   "settleMs": 500
+  }
+ },
+ {
+  "name": "fin-32-sheet-continue",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2207,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 532,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 600
+  }
+ },
+ {
+  "name": "fin-33-option",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 366,
+  "y": 1579,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 508,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fin-34-green-button",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 124,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fin-35-option",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 468,
+  "y": 1138,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "fin-36-green-button",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 94,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fin-37-option",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 842,
+  "y": 1390,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "fin-38-green-button",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 0,
+  "showMs": 2678,
+  "alive": true,
+  "a": {
+   "frames": 481,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 4233,
+   "settleMs": 4233,
+   "blank": "54 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "fin-39-intro-continue",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 539,
+  "y": 2164,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 134,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 333
+  }
+ },
+ {
+  "name": "fin-40-intro-continue",
+  "phase": "finish",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2213,
+  "uiMs": 2658,
+  "showMs": 867,
+  "alive": true,
+  "a": {
+   "frames": 202,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fin-boost-pill",
+  "phase": "finish",
+  "kind": "check",
+  "ok": true,
+  "note": "Lesson complete: 10:56 Lesson complete! Hadith 1 2x Maghrib boost +5 Light VA0 Lesson complete! Hadith 1 2x Maghrib boost +5 Light"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]

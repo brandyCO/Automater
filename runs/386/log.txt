@@ -1,0 +1,67 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:09] origin https://localhost
+[0:33] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:26] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:26] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:49] pop-up flags set to shown (week gifts today, season teaser)
+[1:49] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[3:02] lesson: 4 path tips still up after the taps; rig marks them seen
+[3:13] finboost: {"sig":"","k":"2026-12-22","kind":"maghrib","start":1797935524045}
+[3:43] first lesson page: #/learn/c/arbain/h1/0
+[3:59] finish fin-open: ui - ms, show 5230 ms
+[4:25] finish fin-1-intro-continue: ui - ms, show - ms
+[5:30] finish fin-2-option: ui - ms, show - ms
+[6:41] finish fin-3-green-button: ui - ms, show - ms
+[9:09] finish fin-4-option: ui - ms, show - ms
+[11:36] finish fin-5-green-button: ui - ms, show - ms
+[11:46] finish fin-6-option: ui - ms, show - ms
+[12:00] finish fin-7-green-button: ui - ms, show - ms
+[12:13] finish fin-8-scroll-hadith: ui - ms, show - ms
+[12:16] FAIL finish fin-8-hadith-scrolls-alone: swipe in the hadith: question/bar moved ? px, hadith moved ? px, options moved ? px
+[12:25] finish fin-8-scroll-options: ui - ms, show - ms
+[12:28] FAIL finish fin-8-options-scroll-alone: swipe in the options: question/bar moved ? px, hadith moved ? px
+[12:41] finish fin-9-option: ui - ms, show - ms
+[12:57] finish fin-10-green-button: ui - ms, show 1805 ms
+[13:13] finish fin-11-sheet-continue: ui - ms, show - ms
+[13:26] finish fin-12-intro-continue: ui - ms, show - ms
+[13:29] lesson 13: right answer "and each person will be rewarded accordi"
+[13:38] finish fin-13-option: ui - ms, show - ms
+[13:53] finish fin-14-green-button: ui - ms, show - ms
+[13:57] lesson 15: right answer "and each person will be rewarded accordi"
+[14:05] finish fin-15-option: ui - ms, show - ms
+[14:20] finish fin-16-green-button: ui - ms, show - ms
+[14:33] finish fin-17-intro-continue: ui - ms, show - ms
+[14:34] lesson 18: right answer "Myth"
+[14:43] finish fin-18-option: ui - ms, show - ms
+[15:05] finish fin-19-green-button: ui - ms, show - ms
+[16:24] FAIL finish fin-answers-stay: options above the "Excellent!" sheet moved ? px
+[16:36] finish fin-20-sheet-continue: ui - ms, show - ms
+[16:48] finish fin-21-intro-continue: ui - ms, show - ms
+[16:50] lesson 22: nothing to tap
+[17:00] finish fin-22-any-green: ui - ms, show - ms
+[17:13] finish fin-23-intro-continue: ui - ms, show - ms
+[17:15] fin 24: order card moved on by the rig
+[17:30] finish fin-25-option: ui - ms, show - ms
+[17:42] finish fin-26-green-button: ui - ms, show - ms
+[17:55] finish fin-27-option: ui - ms, show - ms
+[18:09] finish fin-28-green-button: ui - ms, show - ms
+[18:10] lesson 29: nothing to tap
+[18:21] finish fin-29-any-green: ui - ms, show - ms
+[18:34] finish fin-30-option: ui - ms, show - ms
+[18:50] finish fin-31-green-button: ui - ms, show 1155 ms
+[19:17] finish fin-32-sheet-continue: ui - ms, show - ms
+[20:51] finish fin-33-option: ui - ms, show - ms
+[22:07] finish fin-34-green-button: ui - ms, show - ms
+[22:16] finish fin-35-option: ui - ms, show - ms
+[22:28] finish fin-36-green-button: ui - ms, show - ms
+[22:38] finish fin-37-option: ui - ms, show - ms
+[23:01] finish fin-38-green-button: ui - ms, show 2678 ms
+[23:57] finish fin-39-intro-continue: ui - ms, show - ms
+[24:10] finish fin-40-intro-continue: ui 2658 ms, show 867 ms
+[24:11] fin: the lesson page left at step 41 -> #/learn
+[25:32] fin: Lesson complete screens (2): 10:56 Lesson complete! Hadith 1 2x Maghrib boost +5 Light VA0 Lesson complete! Hadith 1 2x Maghrib boost +5 Light | 10:56 Lesson complete! Hadith 1 2x Maghrib boost +5 Light VA0 Lesson complete! Hadith 1 2x Maghrib boost +5 Light
+[25:32] PASS finish fin-boost-pill: Lesson complete: 10:56 Lesson complete! Hadith 1 2x Maghrib boost +5 Light VA0 Lesson complete! Hadith 1 2x Maghrib boost +5 Light
+[25:32] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[25:33] PASS console console-no-page-errors: 0 lines
+[25:33] native lines ([nbar], goals slow, card times): 21 (native-lines.txt)
+[25:34] done
