@@ -1,0 +1,140 @@
+[
+ {
+  "name": "co-path",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 746,
+  "showMs": 123,
+  "alive": true,
+  "a": {
+   "frames": 356,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1767,
+   "settleMs": 2133
+  }
+ },
+ {
+  "name": "co-start-bubble",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 739,
+  "uiMs": 0,
+  "showMs": 724,
+  "alive": true,
+  "a": {
+   "frames": 449,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "co-popover-opens",
+  "phase": "coins",
+  "kind": "check",
+  "ok": true,
+  "note": "START bubble at 540,738.5: #/learn -> #/learn; \"Lesson\" line START button"
+ },
+ {
+  "name": "co-back-closes-popover",
+  "phase": "coins",
+  "kind": "check",
+  "ok": true,
+  "note": "after back: #/learn, focus mCurrentFocus=Window{6092526 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}"
+ },
+ {
+  "name": "co-start-bubble-2",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 739,
+  "uiMs": 0,
+  "showMs": 174,
+  "alive": true,
+  "a": {
+   "frames": 473,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 67
+  }
+ },
+ {
+  "name": "co-popover-start",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 6,
+  "x": 240,
+  "y": 1827,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 432,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 767
+  }
+ },
+ {
+  "name": "co-popover-start-opens-lesson",
+  "phase": "coins",
+  "kind": "check",
+  "ok": false,
+  "note": "hash #/learn"
+ },
+ {
+  "name": "co-goals",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1455,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 198,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "co-live",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1392,
+  "showMs": 74,
+  "alive": true,
+  "a": {
+   "frames": 339,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 733,
+   "blank": "6 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]

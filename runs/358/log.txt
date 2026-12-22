@@ -1,0 +1,24 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:06] origin https://localhost
+[0:28] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:20] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:20] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:39] pop-up flags set to shown (week gifts today, season teaser)
+[1:39] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:00] (reader bars hidden before the learn tab: page tap to show them)
+[2:12] coins co-path: ui 746 ms, show 123 ms
+[3:13] coins co-start-bubble: ui - ms, show 724 ms
+[3:31] PASS coins co-popover-opens: START bubble at 540,738.5: #/learn -> #/learn; "Lesson" line START button
+[3:45] PASS coins co-back-closes-popover: after back: #/learn, focus mCurrentFocus=Window{6092526 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}
+[4:04] coins co-start-bubble-2: ui - ms, show 174 ms
+[4:36] coins co-popover-start: ui - ms, show - ms
+[4:51] FAIL coins co-popover-start-opens-lesson: hash #/learn
+[4:52] coins: live moment set: h1 rounds 8 seen 7
+[5:02] coins co-goals: ui 1455 ms, show 1 ms
+[5:20] coins co-live: ui 1392 ms, show 74 ms
+[5:21] coins: after the moment cpSeen = {"r":{"h1":8,"h2":0,"h3":0,"h4":0},"o":["h1"]}
+[7:53] lesson: coin tap at 102.5,1624 -> #/learn
+[7:54] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[7:54] PASS console console-no-page-errors: 0 lines
+[7:54] native lines ([nbar], goals slow, card times): 3 (native-lines.txt)
+[7:54] done
