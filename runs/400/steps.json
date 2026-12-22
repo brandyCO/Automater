@@ -1,0 +1,323 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "bo-ranks",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 12,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2293,
+  "showMs": 1170,
+  "alive": true,
+  "a": {
+   "frames": 519,
+   "finger": true,
+   "reactMs": 967,
+   "switchMs": 1067,
+   "settleMs": 4967,
+   "blank": "33 frames, first at +3467 ms"
+  }
+ },
+ {
+  "name": "bo-ranks-next-line",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "hero: 1:22 e n\u00ae @1 0 @ 5/5 League Friends Global 340 = \u2018atima A 600 555 510 You Abdullah-Rahman \u00ae 340 \u00a9 @ 365 @ y Read 50 pages this week _ 25 XP to pass Yusuf ( Abdullah-Rahman about 3 pages League goal 4.9k / 2.8k XP tot Your league reached its goal! 6 (%) @"
+ },
+ {
+  "name": "bo-ranks-2-moment-0",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 12,
+  "x": 541,
+  "y": 1906,
+  "uiMs": 10817,
+  "showMs": 0,
+  "alive": true,
+  "frames": 58,
+  "fps": 3.7,
+  "jankPct": 96.55,
+  "p50": 600,
+  "p90": 950,
+  "p99": 1200,
+  "over50": 58,
+  "text": "Continue",
+  "a": {
+   "frames": 541,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 533,
+   "settleMs": 767
+  }
+ },
+ {
+  "name": "bo-how",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 12,
+  "x": 860,
+  "y": 576,
+  "uiMs": 1468,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 227,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-how-boost-block",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet: (not read)"
+ },
+ {
+  "name": "bo-how-goal-block",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet: (not read)"
+ },
+ {
+  "name": "bo-how-close",
+  "phase": "boost",
+  "kind": "key",
+  "rate": 12,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 910,
+  "alive": true,
+  "a": {
+   "frames": 415,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 4867
+  }
+ },
+ {
+  "name": "bo-ranks-again",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 12,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 862,
+  "showMs": 125,
+  "alive": true,
+  "a": {
+   "frames": 306,
+   "finger": true,
+   "reactMs": 400,
+   "switchMs": 1833,
+   "settleMs": 1967
+  }
+ },
+ {
+  "name": "bo-league-goal-card",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "League goal card not found; 2:00 e @1 0 @ 5/5 fald League Friends Global Amina Test You \u00ae 340 25 XP to pass Yusuf Abdullah-Rahman - ... \u00ae 330 10 Bilal \u00ae 285 11 Aisha \u00ae 240 v BOTTOM 3 MOVE DOWN v 12 @ Salman Ws @ 195 \u00ae 150 13 @ R"
+ },
+ {
+  "name": "bo-ranks-top-again",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 12,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1599,
+  "showMs": 75,
+  "alive": true,
+  "a": {
+   "frames": 236,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2133
+  }
+ },
+ {
+  "name": "bo-ranks-fps-open",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 12,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1634,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 280,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-ranks-scroll",
+  "phase": "boost",
+  "kind": "swipe",
+  "rate": 12,
+  "swipes": 4,
+  "uiMs": 5066,
+  "showMs": 0,
+  "alive": true,
+  "frames": 48,
+  "fps": 5.1,
+  "jankPct": 100,
+  "p50": 400,
+  "p90": 600,
+  "p99": 700,
+  "over50": 48,
+  "a": {
+   "frames": 330,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1433
+  }
+ },
+ {
+  "name": "bo-goals",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 12,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1428,
+  "showMs": 70,
+  "alive": true,
+  "a": {
+   "frames": 292,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-pace-steady",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 12,
+  "x": 434,
+  "y": 1163,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 703,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-goals-again",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 12,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1410,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 262,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-goals-2",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 12,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2056,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 319,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-goals-month-card",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "month card not found; "
+ },
+ {
+  "name": "bo-stats-hijri-shelf",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "shelf not found; "
+ },
+ {
+  "name": "bo-news-unit-row",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "(no \"Finished unit\" row read)"
+ },
+ {
+  "name": "bo-news-month-row",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "(no \"Won the\" row read)"
+ },
+ {
+  "name": "bo-no-chip-outside",
+  "phase": "boost",
+  "kind": "check",
+  "ok": true,
+  "note": "course path outside a boost: no chip"
+ },
+ {
+  "name": "bo-on-ranks-pill",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "hero during the maghrib boost: "
+ },
+ {
+  "name": "bo-on-course-chip",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "course path during the maghrib boost: no chip read"
+ },
+ {
+  "name": "bo-on-mypath-chip",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "My path during the maghrib boost: no chip read"
+ }
+]

@@ -1,0 +1,43 @@
+[0:02] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:11] origin https://localhost
+[0:36] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:33] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:33] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:56] pop-up flags set to shown (week gifts today, season teaser)
+[1:56] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 12x
+[4:50] lesson: 4 path tips still up after the taps; rig marks them seen
+[5:06] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[5:06] PASS console console-no-page-errors: 0 lines
+[5:06] native lines ([nbar], goals slow, card times): 15 (native-lines.txt)
+[6:21] bo: clock Tue Dec 22 2026 13:21:51 GMT+0000 (Coordinated Universal Time); uiLang en; courseNow arbain; maghribAt {"sig":"","at":{}}; light false
+[6:24] (reader bars hidden before the ranks tab: page tap to show them)
+[6:42] boost bo-ranks: ui 2293 ms, show 1170 ms
+[9:39] FAIL boost bo-ranks-next-line: hero: 1:22 e n® @1 0 @ 5/5 League Friends Global 340 = ‘atima A 600 555 510 You Abdullah-Rahman ® 340 © @ 365 @ y Read 50 pages this week _ 25 XP to pass Yusuf ( Abdullah-Rahman about 3 pages League goal 4.9k / 2.8k XP tot Your league reached its goal! 6 (%) @
+[9:40] bo bo-ranks-2: a moment is up (["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]), closing it
+[10:51] boost bo-ranks-2-moment-0: ui 10817 ms, show - ms, 3.7 fps (58 frames, jank 96.55%, p90 950 p99 1200 ms, 58 over 50 ms)
+[11:03] boost bo-how: ui 1468 ms, show - ms
+[37:01] FAIL boost bo-how-boost-block: How sheet: (not read)
+[37:01] FAIL boost bo-how-goal-block: How sheet: (not read)
+[37:18] boost bo-how-close: ui - ms, show 910 ms
+[37:20] (reader bars hidden before the ranks tab: page tap to show them)
+[37:31] boost bo-ranks-again: ui 862 ms, show 125 ms
+[46:48] FAIL boost bo-league-goal-card: League goal card not found; 2:00 e @1 0 @ 5/5 fald League Friends Global Amina Test You ® 340 25 XP to pass Yusuf Abdullah-Rahman - ... ® 330 10 Bilal ® 285 11 Aisha ® 240 v BOTTOM 3 MOVE DOWN v 12 @ Salman Ws @ 195 ® 150 13 @ R
+[46:59] boost bo-ranks-top-again: ui 1599 ms, show 75 ms
+[47:12] boost bo-ranks-fps-open: ui 1634 ms, show 1 ms
+[47:27] boost bo-ranks-scroll: ui 5066 ms, show - ms, 5.1 fps (48 frames, jank 100%, p90 600 p99 700 ms, 48 over 50 ms)
+[47:42] boost bo-goals: ui 1428 ms, show 70 ms
+[55:59] bo: Goals asks for a pace (no month card until one is picked): Steady
+[56:27] boost bo-pace-steady: ui - ms, show - ms
+[56:39] boost bo-goals-again: ui 1410 ms, show 1 ms
+[56:53] boost bo-goals-2: ui 2056 ms, show 1 ms
+[61:20] FAIL boost bo-goals-month-card: month card not found; 
+[61:40] FAIL boost bo-stats-hijri-shelf: shelf not found; 
+[61:59] FAIL boost bo-news-unit-row: (no "Finished unit" row read)
+[61:59] FAIL boost bo-news-month-row: (no "Won the" row read)
+[62:01] PASS boost bo-no-chip-outside: course path outside a boost: no chip
+[62:04] bo: boost set {"sig":"","k":"2026-12-22","kind":"maghrib","start":1797948752022}
+[62:15] bo: after the restart maghribAt {"sig":"","at":{"2026-12-22":1797948752022},"fj":{"2026-12-22":1797927452022}}
+[62:19] FAIL boost bo-on-ranks-pill: hero during the maghrib boost: 
+[62:21] FAIL boost bo-on-course-chip: course path during the maghrib boost: no chip read
+[62:34] FAIL boost bo-on-mypath-chip: My path during the maghrib boost: no chip read
+[62:44] done
