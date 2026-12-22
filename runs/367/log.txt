@@ -1,0 +1,70 @@
+[0:02] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:17] origin https://localhost
+[0:41] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:38] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:38] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:01] pop-up flags set to shown (week gifts today, season teaser)
+[2:01] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:20] cold-start-1: first screen 4854 ms (app's own clock), first frame 1907 ms (Android Displayed), CDP attach 2706 ms
+[2:41] cold-start-2: first screen 4470 ms (app's own clock), first frame 2262 ms (Android Displayed), CDP attach 3797 ms
+[2:44] (reader bars hidden before the goals tab: page tap to show them)
+[2:54] cold cold-tab-goals: ui 830 ms, show 215 ms
+[3:07] cold cold-tab-learn: ui 1694 ms, show 1 ms
+[3:20] cold cold-tab-ranks: ui 1634 ms, show 2 ms
+[3:34] cold cold-tab-me: ui 2396 ms, show 1 ms
+[3:48] cold cold-tab-read: ui - ms, show 308 ms
+[3:50] (reader bars hidden before the goals tab: page tap to show them)
+[4:02] cold warm-tab-goals: ui 698 ms, show 85 ms
+[4:14] cold warm-tab-learn: ui 1907 ms, show 1 ms
+[4:27] cold warm-tab-ranks: ui 1904 ms, show 102 ms
+[4:40] cold warm-tab-me: ui 2186 ms, show 38 ms
+[4:53] cold warm-tab-read: ui - ms, show 331 ms
+[5:18] lesson: 4 path tips still up after the taps; rig marks them seen
+[5:45] (reader bars hidden before the goals tab: page tap to show them)
+[6:03] x12 x12-tab-goals: ui 2350 ms, show 1434 ms
+[6:18] x12 x12-tab-learn: ui 2366 ms, show 86 ms
+[6:31] x12 x12-tab-ranks: ui 2029 ms, show 295 ms
+[6:44] x12 x12-tab-me: ui 1934 ms, show 1 ms
+[6:57] x12 x12-tab-read: ui - ms, show 489 ms
+[7:07] x12 x12-shop: ui 3058 ms, show 1810 ms
+[7:18] x12 x12-shop-back: ui - ms, show - ms
+[7:48] (reader bars hidden before the goals tab: page tap to show them)
+[8:00] lite lite-tab-goals: ui 849 ms, show 196 ms
+[8:14] lite lite-tab-learn: ui 3864 ms, show 422 ms
+[8:27] lite lite-tab-ranks: ui 1545 ms, show 1 ms
+[8:40] lite lite-tab-me: ui 1535 ms, show 23 ms
+[8:53] lite lite-tab-read: ui - ms, show 386 ms
+[8:55] (reader bars hidden before the learn tab: page tap to show them)
+[9:06] lite lite-path: ui 1974 ms, show 108 ms
+[9:43] lite lite-path-scroll: ui - ms, show - ms
+[10:16] lite lite-chest: ui - ms, show 1955 ms, 3.3 fps (90 frames, jank 98.89%, p90 950 p99 1200 ms, 90 over 50 ms)
+[10:47] lite lite-chest-tap: ui - ms, show - ms, 3.2 fps (81 frames, jank 100%, p90 800 p99 1150 ms, 81 over 50 ms)
+[11:48] arabic ar-goals: ui 386 ms, show 136 ms
+[12:00] arabic ar-learn: ui 2032 ms, show 158 ms
+[12:11] arabic ar-ranks: ui 2637 ms, show 172 ms
+[12:23] arabic ar-me: ui 1496 ms, show 181 ms
+[12:32] arabic ar-news: ui 1376 ms, show 592 ms
+[12:41] arabic ar-notifications: ui 2795 ms, show 1976 ms
+[12:52] arabic ar-read: ui - ms, show 1983 ms
+[12:59] arabic ar-room: ui 668 ms, show 328 ms
+[13:06] arabic ar-wardrobe: ui 1000 ms, show 418 ms
+[13:15] arabic ar-streak: ui 986 ms, show 422 ms, 4.2 fps (18 frames, jank 100%, p90 700 p99 750 ms, 18 over 50 ms)
+[13:25] arabic ar-stats: ui 2176 ms, show 1599 ms
+[13:32] arabic ar-level: ui 1257 ms, show 472 ms
+[13:39] arabic ar-badges: ui 755 ms, show 281 ms
+[13:48] arabic ar-path: ui 1271 ms, show 168 ms
+[14:03] arabic ar-shop: ui 4337 ms, show 1016 ms
+[15:06] arabic ar-note: ui - ms, show - ms
+[15:17] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[15:17] PASS console console-no-page-errors: 0 lines
+[15:17] native lines ([nbar], goals slow, card times): 35 (native-lines.txt)
+[15:17] FAIL budget start:first-screen: 4854 vs 3748
+[15:17] budget screen:cold-tab-goals: 215 (no baseline yet: this run sets it)
+[15:17] PASS budget screen:cold-tab-learn: 1 vs 80
+[15:17] PASS budget screen:cold-tab-ranks: 2 vs 80
+[15:17] PASS budget screen:cold-tab-me: 1 vs 80
+[15:17] PASS budget screen:warm-tab-goals: 85 vs 154
+[15:17] PASS budget screen:warm-tab-learn: 1 vs 80
+[15:17] PASS budget screen:warm-tab-ranks: 102 vs 80
+[15:17] PASS budget screen:warm-tab-me: 38 vs 80
+[15:18] done
