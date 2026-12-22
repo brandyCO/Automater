@@ -1,0 +1,53 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:07] origin https://localhost
+[0:27] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:19] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:19] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:39] pop-up flags set to shown (week gifts today, season teaser)
+[1:39] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 12x
+[2:26] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:39] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:39] PASS console console-no-page-errors: 0 lines
+[2:39] native lines ([nbar], goals slow, card times): 10 (native-lines.txt)
+[3:30] bo: clock Tue Dec 22 2026 09:00:50 GMT+0000 (Coordinated Universal Time); uiLang en; courseNow arbain; maghribAt {"sig":"","at":{}}; light false
+[3:34] (reader bars hidden before the ranks tab: page tap to show them)
+[3:49] boost bo-ranks: ui 4385 ms, show 3838 ms
+[4:33] FAIL boost bo-ranks-next-line: hero: 9:01 e e 0 0 @ 5/5 fald League Friends Global Badr league Top 3 move up - Ends in 3d9h ) a ©) Fatima Az-Zahra Khadija Bint Khuwaylid You Yusuf @ ® 340 © Abdullah-Rahman @Q@ @ 365° Read 50 pages this week 25 XP to pass Yusuf @ Abdullah-Rahman - about 3 pages Fa
+[4:47] boost bo-how: ui 4368 ms, show - ms
+[7:57] FAIL boost bo-how-boost-block: How sheet: (not read)
+[7:57] FAIL boost bo-how-goal-block: How sheet: (not read)
+[8:09] boost bo-how-close: ui - ms, show 436 ms
+[8:11] (reader bars hidden before the ranks tab: page tap to show them)
+[8:21] boost bo-ranks-again: ui 1381 ms, show 263 ms
+[9:22] FAIL boost bo-league-goal-card: League goal card found; 9:06 e @ 0 0 @ 5/5 fald League Friends Global _ Amina Test 8 You ® 340 25 XP to pass Yusuf Abdullah-Rahman - ... ® 330 10 Bilal ® 285 11 Aisha ® 240 v BOTTOM 3 MOVE DOWN v 12 @ Salman Ws @ 195 ® 150 1
+[9:33] boost bo-ranks-top-again: ui 1247 ms, show 95 ms
+[9:44] boost bo-ranks-fps-open: ui 1326 ms, show 1 ms
+[9:57] boost bo-ranks-scroll: ui 4780 ms, show - ms, 7.2 fps (63 frames, jank 100%, p90 350 p99 500 ms, 63 over 50 ms)
+[10:10] boost bo-goals: ui 1585 ms, show 75 ms
+[14:25] FAIL boost bo-goals-month-card: month card not found; 9:11 & 6 0 65/5 @ Devoted a o° 2° Yusuf You Abdullah-Rahman @ 340 @ 365 E> Yusuf Abdullah-Rahman leads by 25 NEXT UP Light today’s flame @ Read one page and it catches nes Start a journey (Khatm, Juz 
+[14:36] boost bo-goals-top: ui 1675 ms, show 137 ms
+[14:47] boost bo-goals-fps-open: ui 1062 ms, show 1 ms
+[15:11] boost bo-goals-scroll: ui - ms, show - ms, 6.7 fps (130 frames, jank 99.23%, p90 450 p99 500 ms, 130 over 50 ms)
+[15:21] boost bo-stats: ui 1804 ms, show 1387 ms
+[16:56] FAIL boost bo-stats-hijri-shelf: shelf not found; 
+[17:06] boost bo-news: ui 1060 ms, show 678 ms
+[17:30] FAIL boost bo-news-unit-row: (no "Finished unit" row read)
+[17:30] FAIL boost bo-news-month-row: (no "Won the" row read)
+[17:41] boost bo-path-off: ui 1426 ms, show 265 ms
+[18:42] boost bo-path-off-cancel-0: ui 2322 ms, show - ms
+[19:16] PASS boost bo-no-chip-outside: course path outside a boost: no chip
+[19:19] bo: boost set {"sig":"","k":"2026-12-22","kind":"maghrib","start":1797930696555}
+[19:49] bo: after the restart maghribAt {"sig":"","at":{"2026-12-22":1797930696555},"fj":{"2026-12-22":1797909396555}}
+[19:51] (reader bars hidden before the ranks tab: page tap to show them)
+[20:05] boost bo-on-ranks: ui 1480 ms, show 984 ms
+[21:06] FAIL boost bo-on-ranks-pill: hero during the maghrib boost: 9:17 & e 0 0 @ 5/5 fald League Friends Global Badr league Top 3 move up - Ends in 3d8h ) = = J Fatima Az-Zahra Khadija Bint Khuwaylid You Yusuf @ ® 340 © Abdullah-Rahman @Q@ @ 365° Read 50 pages this 
+[21:18] boost bo-on-ranks-idle: ui 693 ms, show - ms, 5.7 fps (40 frames, jank 100%, p90 450 p99 550 ms, 40 over 50 ms)
+[21:33] boost bo-on-ranks-scroll: ui 5020 ms, show - ms, 6 fps (53 frames, jank 98.11%, p90 500 p99 550 ms, 53 over 50 ms)
+[21:46] boost bo-on-goals: ui 1383 ms, show 66 ms
+[21:59] boost bo-on-goals-scroll: ui 4801 ms, show - ms, 6.5 fps (55 frames, jank 98.18%, p90 450 p99 500 ms, 55 over 50 ms)
+[22:12] boost bo-on-path: ui 1893 ms, show 217 ms
+[22:45] FAIL boost bo-on-course-chip: course path during the maghrib boost: no chip read
+[23:06] boost bo-on-path-idle: ui - ms, show - ms, 6.9 fps (118 frames, jank 97.46%, p90 400 p99 450 ms, 118 over 50 ms)
+[23:54] boost bo-on-mypath: ui 1335 ms, show 224 ms
+[24:34] FAIL boost bo-on-mypath-chip: My path during the maghrib boost: no chip read
+[24:44] done
