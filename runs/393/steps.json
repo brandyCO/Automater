@@ -1,0 +1,152 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "mn-en-news",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 2830,
+  "showMs": 2131,
+  "alive": true,
+  "a": {
+   "frames": 323,
+   "reactMs": 0,
+   "switchMs": 4733,
+   "settleMs": 4733
+  }
+ },
+ {
+  "name": "mn-en-stats",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/stats",
+  "uiMs": 2582,
+  "showMs": 2091,
+  "alive": true,
+  "a": {
+   "frames": 305,
+   "reactMs": 0,
+   "switchMs": 2933,
+   "settleMs": 3100,
+   "blank": "34 frames, first at +1800 ms"
+  }
+ },
+ {
+  "name": "mn-en-news",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": true,
+  "note": "News: ja Bint ... Friend Won the MashaAllah @ Rajab badge- 4h Ibrahim F"
+ },
+ {
+  "name": "mn-en-stats",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": true,
+  "note": "Stats: through a Hijri month to win its badge. Rajab 0/30 Badges Bronze "
+ },
+ {
+  "name": "mn-tr-news",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 2579,
+  "showMs": 1126,
+  "alive": true,
+  "a": {
+   "frames": 336,
+   "reactMs": 0,
+   "switchMs": 1067,
+   "settleMs": 3967,
+   "blank": "22 frames, first at +1533 ms"
+  }
+ },
+ {
+  "name": "mn-tr-stats",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/stats",
+  "uiMs": 2417,
+  "showMs": 1639,
+  "alive": true,
+  "a": {
+   "frames": 157,
+   "reactMs": 0,
+   "switchMs": 1400,
+   "settleMs": 1667,
+   "blank": "29 frames, first at +267 ms"
+  }
+ },
+ {
+  "name": "mn-tr-news",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": false,
+  "note": "News: (month not read)"
+ },
+ {
+  "name": "mn-tr-stats",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": false,
+  "note": "Stats: (month not read)"
+ },
+ {
+  "name": "mn-ar-news",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 3409,
+  "showMs": 1666,
+  "alive": true,
+  "a": {
+   "frames": 363,
+   "reactMs": 0,
+   "switchMs": 3500,
+   "settleMs": 3500,
+   "blank": "31 frames, first at +1633 ms"
+  }
+ },
+ {
+  "name": "mn-ar-stats",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/stats",
+  "uiMs": 1850,
+  "showMs": 644,
+  "alive": true,
+  "a": {
+   "frames": 333,
+   "reactMs": 0,
+   "switchMs": 1400,
+   "settleMs": 1900,
+   "blank": "15 frames, first at +1400 ms"
+  }
+ },
+ {
+  "name": "mn-ar-news",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": true,
+  "note": "News: Khadija Bint Kh \u0645\u0627 \u0634\u0627\u0621 \u0627\u0644\u0644\u0647 \u00a9 \u0642\u0627\u0632 plug\u200f \u0631\u062c\u0628"
+ },
+ {
+  "name": "mn-ar-stats",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": false,
+  "note": "Stats: (month not read)"
+ }
+]
