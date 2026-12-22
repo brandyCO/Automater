@@ -2018,8 +2018,9 @@ if (ONLY.includes('boost') && !over()) { phase = 'boost';
   // The course path's coach tips and the coin's "Level 1 · Beginner" sheet hide the boost chip (coursePath.ts: !tip && !ask).
   const pathClear = async (n) => {
     for (let i = 0; i < 3; i++) {
-      if (await pathCoach(`${n}-coach-${i}`)) continue;
-      const w = ocr(`${n}-sheet-${i}`), c = find(w, 'CANCEL', { ymin: 1200 }) || find(w, 'إلغاء', { ymin: 1200 });
+      const w = ocr(`${n}-sheet-${i}`);
+      if (w.filter((z) => /glowing|coin|guidebook|grouped|download|internet|topics?|shows/i.test(z.t)).length >= 2) { if (await pathCoach(`${n}-coach-${i}`)) continue; }
+      const c = find(w, 'CANCEL', { ymin: 1200 }) || find(w, 'إلغاء', { ymin: 1200 });
       if (c) { await step(`${n}-cancel-${i}`, 'tap', tap(...c), { wait: 2000 }); continue; }
       return;
     }
@@ -2036,7 +2037,8 @@ if (ONLY.includes('boost') && !over()) { phase = 'boost';
   await step('bo-ranks', 'tap', tab('ranks'), { wait: 4500 }); await momentAway('bo-ranks');
   let w = ocr('bo-ranks-top');
   if (en) check('bo-ranks-next-line', /Next\s*\S{0,3}\s*XP/i.test(text(w)) && /after\s*(Maghrib|Fajr)/i.test(text(w)), `hero: ${text(w).slice(0, 260)}`);
-  const pill = find(w, '340', { ymax: 1300 });
+  await momentAway('bo-ranks-2');
+  const pill = find(w, '340', { ymax: 1300 }) || (ar ? [100, 358] : [980, 358]);
   if (pill) {
     await step('bo-how', 'tap', tap(...pill), { wait: 3500 });
     const hw = []; for (let i = 0; i < 5; i++) { hw.push(text(ocr(`bo-how-${i}`))); swipe(540, 1900, 540, 1100, 500); await sleep(1500); }
@@ -2047,13 +2049,17 @@ if (ONLY.includes('boost') && !over()) { phase = 'boost';
     await step('bo-how-close', 'key', key('KEYCODE_BACK'), { wait: 2500 });
     if (!/ranks/.test(await run('location.hash') ?? '')) await step('bo-ranks-again', 'tap', tab('ranks'), { wait: 3000 });
   } else log(`?? bo: no "340" week pill on the Ranks hero (ocr/bo-ranks-top.txt)`);
-  const lg = await scrollFind('bo-lg', ['League', 'هدف'], { swipes: 4 });
+  await momentAway('bo-lg-pre');
+  swipe(540, 1700, 540, 1150, 600); await sleep(2000); await momentAway('bo-lg-pre2');
+  const lg = await scrollFind('bo-lg', ['goal', 'هدف'], { swipes: 3 });
   shot('bo-league-goal');
   const lw = text(ocr('bo-league-goal-read'));
   if (en) check('bo-league-goal-card', !!lg && /\d[\d,]*\s*\/\s*[\d,]+\s*XP/i.test(lw), `League goal card ${lg ? 'found' : 'not found'}; ${(/League goal.{0,200}/i.exec(lw) || [lw.slice(0, 200)])[0]}`);
   await step('bo-ranks-top-again', 'tap', tab('goals'), { wait: 2500 }); await step('bo-ranks-fps-open', 'tap', tab('ranks'), { wait: 3500 }); await momentAway('bo-ranks-fps');
   await scroll('bo-ranks-scroll');
   await step('bo-goals', 'tap', tab('goals'), { wait: 4500 });
+  const pc = await scrollFind('bo-pace', ['Steady', 'ثابت'], { swipes: 3 });
+  if (pc) { log('bo: Goals asks for a pace (no month card until one is picked): Steady'); await step('bo-pace-steady', 'tap', tap(...pc), { wait: 5000 }); await step('bo-goals-again', 'tap', tab('ranks'), { wait: 2500 }); await step('bo-goals-2', 'tap', tab('goals'), { wait: 5000 }); }
   const mc = await scrollFind('bo-month', ['Monthly', 'Rajab', 'رجب'], { swipes: 5 });
   shot('bo-goals-month'); const mw = text(ocr('bo-goals-month-read'));
   if (en) check('bo-goals-month-card', !!mc && /Meet\s*\d+\s*goals\s*in\s*Rajab/i.test(mw) && /days? left/i.test(mw), `month card ${mc ? 'found' : 'not found'}; ${(/(Monthly|Rajab).{0,200}/i.exec(mw) || [mw.slice(0, 200)])[0]}`);
@@ -2078,7 +2084,7 @@ if (ONLY.includes('boost') && !over()) { phase = 'boost';
   log(`bo: boost set ${JSON.stringify(await run('window.__boostSet'))}`);
   await sleep(9000); await relaunch(2);
   log(`bo: after the restart maghribAt ${await run("localStorage.getItem('maghribAt')")}`);
-  await step('bo-on-ranks', 'tap', tab('ranks'), { wait: 4500 }); await momentAway('bo-on-ranks');
+  await step('bo-on-ranks', 'tap', tab('ranks'), { wait: 8000 }); await momentAway('bo-on-ranks'); await sleep(3000); await momentAway('bo-on-ranks-2');
   w = ocr('bo-on-ranks-top');
   if (en) check('bo-on-ranks-pill', chipRe.test(text(w)) && /min/i.test(text(w)), `hero during the ${kind} boost: ${(new RegExp('.{0,30}' + chipRe.source + '.{0,20}', 'i').exec(text(w)) || [text(w).slice(0, 200)])[0]}`);
   await step('bo-on-ranks-idle', 'hook', () => ({ idle: 1 }), { gfx: true, wait: 5000 });
