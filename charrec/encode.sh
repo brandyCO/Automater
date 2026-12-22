@@ -11,7 +11,7 @@ for d in "$OUT"/frames/*/; do
 import sys, glob
 from PIL import Image
 fs = sorted(glob.glob(sys.argv[1] + '/f*.png'))
-sel = fs[::4][:40]
+sel = fs[::max(4, -(-len(fs) // 40))][:40]
 if sel:
     ims = [Image.open(f).convert('RGB').resize((216, 480)) for f in sel]
     cols = 10; rows = (len(ims) + cols - 1) // cols

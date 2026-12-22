@@ -8,8 +8,11 @@ import fs from 'node:fs';
 
 const OUT = process.argv[2] ?? 'out';
 const PKG = 'com.brandyco.ayahstudio';
-const MOMENTS = (process.env.MOMENTS || 'row5,row10').split(',').map((s) => s.trim()).filter(Boolean);
+// MOMENTS: hook names without "moment:", each optionally with its own frame count ("fire7:240")
+const SPEC = (process.env.MOMENTS || 'row5,row10').split(',').map((s) => s.trim()).filter(Boolean);
 const FRAMES = Number(process.env.FRAMES || 100);
+const MOMENTS = SPEC.map((s) => s.split(':')[0]);
+const FRAMES_OF = Object.fromEntries(SPEC.map((s) => [s.split(':')[0], Number(s.split(':')[1]) || FRAMES]));
 const FIG = process.env.FIG || '02010110000000';
 const PERSONA = process.env.PERSONA || 'cheerful';
 const ROUTE = process.env.ROUTE || '#/learn';
@@ -139,7 +142,7 @@ await sleep(35000); // the first start after install: everything made once
 await run(`location.hash = ${JSON.stringify(ROUTE)}`);
 await sleep(9000);
 shot(`${OUT}/screen-before.png`);
-log(`checks: ${await run(`globalThis.__check ? globalThis.__check.names.filter((n) => n.startsWith('moment:row')).join(',') : 'NO __check'`)}`);
+log(`checks: ${await run(`globalThis.__check ? globalThis.__check.names.filter((n) => /^moment:(row|fire|power)/.test(n)).join(',') : 'NO __check'`)}`);
 
 // —— frame by frame ——
 await run(VT);
@@ -161,16 +164,20 @@ for (const m of MOMENTS) {
   log(`${m}: ready after ${Date.now() - t0} ms: ${calls.slice(0, 400)}`);
   await sleep(2500); // pictures decoded off the main thread
   let lastT = 0;
-  for (let i = 0; i < FRAMES; i++) {
+  const NF = FRAMES_OF[m];
+  for (let i = 0; i < NF; i++) {
     const t = await run(`window.Capacitor.Plugins.Stage.clock({ step: ${i ? STEP : 0} }).then((x) => (window.__vt.advance(${i ? STEP : 0}), x.t))`, 30000);
     if (typeof t !== 'number') { log(`!! ${m}: step ${i} got no answer`); break; }
     if (!shot(`${dir}/f${String(i).padStart(4, '0')}.png`)) log(`!! ${m}: no picture at frame ${i}`);
     lastT = t;
     if (i % 20 === 0) log(`${m}: frame ${i} at ${t.toFixed(1)}`);
   }
-  log(`${m}: ${FRAMES} frames, clock moved ${(lastT - held.t).toFixed(1)} ms`);
+  log(`${m}: ${NF} frames, clock moved ${(lastT - held.t).toFixed(1)} ms`);
   await run(`window.Capacitor.Plugins.Stage.clock({ hold: false }).then(() => window.__vt.stop())`);
-  await sleep(4000);
+  await sleep(1500);
+  // a moment that waits for Continue (the fire day) is closed as Escape closes it
+  await run(`(document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })), 1)`);
+  await sleep(2500);
 }
 
 // —— live: each moment played for real at each CPU rate ——
@@ -182,7 +189,7 @@ for (const r of LIVE) {
   await send('Emulation.setCPUThrottlingRate', { rate });
   for (const m of MOMENTS) {
     const n = m.replace(/\D/g, '');
-    await run(`globalThis.__check.run('moment:row-warm${n}')`); // a lesson makes it ready at 3 (or 8) in a row
+    if (m.startsWith('row')) await run(`globalThis.__check.run('moment:row-warm${n}')`); // a lesson makes it ready at 3 (or 8) in a row
     await sleep(6000);
     await run(`Promise.all([window.Capacitor.Plugins.Stage.stat({}), window.Capacitor.Plugins.Moment.stat({})])`);
     await run(LT); await run(`(window.__calls.length = 0, window.__t0 = performance.now(), 1)`);
@@ -196,6 +203,7 @@ for (const r of LIVE) {
     live.push({ rate: r, moment: m, ...res });
     log(`live ${r} ${m}: ${moved(res)}`);
     shot(`${OUT}/live-${r}-${m}.png`);
+    await run(`(document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })), 1)`);
     await sleep(2500);
   }
 }
