@@ -1,0 +1,73 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "hl-none-me-landed",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/s/1/1\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"div.mushaf-page.opening\",\"div.mushaf-page.opening\",\"div.mushaf-page.opening\",\"div.mushaf-page.opening\",\"div.mushaf-page.opening\"], (bar-probe.txt, shots/probe-hl-none-me.jpg)"
+ },
+ {
+  "name": "hl-none-me",
+  "phase": "hadlevel",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2113,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 415,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 100
+  }
+ },
+ {
+  "name": "hl-no-card-without-progress",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "no Arba'in progress: no \"42\"; no hadith level words"
+ },
+ {
+  "name": "hl-some-me-landed",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/s/1/1\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"div.mushaf-page.opening\",\"div.mushaf-page.opening\",\"div.mushaf-page.opening\",\"div.mushaf-page.opening\",\"div.mushaf-page.opening\"], (bar-probe.txt, shots/probe-hl-some-me.jpg)"
+ },
+ {
+  "name": "hl-some-me",
+  "phase": "hadlevel",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2113,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 961,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 267,
+   "settleMs": 133
+  }
+ },
+ {
+  "name": "hl-card-shows",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": false,
+  "note": "\"42\" not found (shots hl-some-*)"
+ }
+]
