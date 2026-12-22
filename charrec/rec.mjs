@@ -112,6 +112,16 @@ async function ready(ms = 60000) {
   for (let i = 0; i < ms / 250; i++) { const v = await run(`location.protocol.startsWith('http') && document.readyState === 'complete' ? location.origin : ''`); if (v) return v; await sleep(250); }
   return '';
 }
+// The emulator's launcher sometimes stops answering behind the app (run 4: "Pixel Launcher isn't responding" over every
+// frame): no error dialogs at all, and one that shows anyway is closed and its app stopped (never ours).
+const noAnr = () => {
+  const f = shq('adb shell dumpsys window | grep -E "mCurrentFocus|Not Responding"');
+  if (!/not responding/i.test(f)) return;
+  const pkg = /Not Responding: ([\w.]+)/i.exec(f)?.[1];
+  log(`ANR dialog over the screen: ${pkg ?? f.slice(0, 120)}`);
+  shq('adb shell input keyevent KEYCODE_BACK');
+  if (pkg && pkg !== PKG) shq(`adb shell am force-stop ${pkg}`);
+};
 const shot = (f) => { try { fs.writeFileSync(f, execSync('adb exec-out screencap -p', { maxBuffer: 64 << 20, timeout: 30000 })); return true; } catch { return false; } };
 
 const FLAGS = { onboarded: '1', guideSeen: '1', tourSeen: '1', seasonTeaser: '1', seasonTeaserYear: '9999', mushafAsked: '1', mushafHint: '1', welcomed: '1',
@@ -134,6 +144,8 @@ async function boot(extra = {}, rate = 1) {
 
 const moved = (o) => JSON.stringify(o);
 log(`android ${shq('adb shell getprop ro.build.version.sdk')}, WebView ${shq('adb shell dumpsys package com.google.android.webview | grep -m1 versionName')}`);
+shq('adb shell settings put global hide_error_dialogs 1');
+shq('adb shell settings put global anr_show_background 0');
 await start(1);
 log(`origin ${await ready()}`);
 await sleep(3000);
@@ -148,6 +160,7 @@ log(`checks: ${await run(`globalThis.__check ? globalThis.__check.names.filter((
 await run(VT);
 for (const m of MOMENTS) {
   const dir = `${OUT}/frames/${m}`; fs.mkdirSync(dir, { recursive: true });
+  noAnr();
   const held = await run(`window.Capacitor.Plugins.Stage.clock({ hold: true }).then((x) => (window.__vt.start(), x))`);
   log(`${m}: clock ${moved(held)}`);
   if (!held || !held.held) { log(`!! ${m}: the clock did not hold`); continue; }
@@ -171,6 +184,7 @@ for (const m of MOMENTS) {
     if (!shot(`${dir}/f${String(i).padStart(4, '0')}.png`)) log(`!! ${m}: no picture at frame ${i}`);
     lastT = t;
     if (i % 20 === 0) log(`${m}: frame ${i} at ${t.toFixed(1)}`);
+    if (i % 10 === 9) noAnr();
   }
   log(`${m}: ${NF} frames, clock moved ${(lastT - held.t).toFixed(1)} ms`);
   await run(`window.Capacitor.Plugins.Stage.clock({ hold: false }).then(() => window.__vt.stop())`);
@@ -189,6 +203,7 @@ for (const r of LIVE) {
   await send('Emulation.setCPUThrottlingRate', { rate });
   for (const m of MOMENTS) {
     const n = m.replace(/\D/g, '');
+    noAnr();
     if (m.startsWith('row')) await run(`globalThis.__check.run('moment:row-warm${n}')`); // a lesson makes it ready at 3 (or 8) in a row
     await sleep(6000);
     await run(`Promise.all([window.Capacitor.Plugins.Stage.stat({}), window.Capacitor.Plugins.Moment.stat({})])`);
@@ -211,7 +226,7 @@ for (const r of LIVE) {
     const res = await run(`Promise.all([window.Capacitor.Plugins.Stage.stat({}), window.Capacitor.Plugins.Moment.stat({})]).then(([s, mo]) => {
       const c = window.__calls, t0 = window.__t0, at = (p, mm) => { const x = c.find((y) => y[0] === p && y[1] === mm); return x ? Math.round(x[2] - t0) : null; };
       const lt = window.__lt.filter((x) => typeof x !== 'object' || x[0] >= t0 - 50);
-      return { stage: s, moment: mo, playAt: at('Moment', 'play'), leapAt: at('Stage', 'act'), calls: c.slice(0, 60).map((y) => `${String(y[0])[0]}.${y[1]}@${Math.round(y[2] - t0)}`).join(' '), longTasks: lt, longest: Math.max(0, ...lt.filter((x) => typeof x === 'object').map((x) => x[1])) };
+      return { stage: s, moment: mo, playAt: at('Moment', 'play'), leapAt: at('Stage', 'act'), calls: c.slice(0, 60).map((y) => String(y[0])[0] + '.' + y[1] + '@' + Math.round(y[2] - t0)).join(' '), longTasks: lt, longest: Math.max(0, ...lt.filter((x) => typeof x === 'object').map((x) => x[1])) };
     })`);
     live.push({ rate: r, moment: m, ...res });
     log(`live ${r} ${m}: ${moved(res)}`);
