@@ -193,8 +193,21 @@ for (const r of LIVE) {
     await sleep(6000);
     await run(`Promise.all([window.Capacitor.Plugins.Stage.stat({}), window.Capacitor.Plugins.Moment.stat({})])`);
     await run(LT); await run(`(window.__calls.length = 0, window.__t0 = performance.now(), 1)`);
+    await send('Profiler.enable'); await send('Profiler.setSamplingInterval', { interval: 1000 }); await send('Profiler.start');
     await run(`globalThis.__check.run('moment:${m}')`);
     await sleep(5000);
+    // where the page's time went while the moment started (the long tasks): busiest functions by their own time
+    const prof = (await send('Profiler.stop'))?.result?.profile;
+    if (prof) {
+      fs.writeFileSync(`${OUT}/prof-${r}-${m}.cpuprofile`, JSON.stringify(prof));
+      const byId = new Map(prof.nodes.map((n) => [n.id, n])), self = new Map();
+      prof.samples.forEach((sid, i) => { const n = byId.get(sid); const f = n?.callFrame; if (!f) return;
+        const k = `${f.functionName || '(anon)'} ${String(f.url).split('/').pop()}:${f.lineNumber + 1}`; self.set(k, (self.get(k) ?? 0) + (prof.timeDeltas[i] ?? 0)); });
+      const top = [...self].filter(([k]) => !/^\((idle|program|garbage collector)\)/.test(k)).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, v]) => `${Math.round(v / 1000)}ms ${k}`);
+      log(`prof ${r} ${m}: ${top.join(' | ')}`);
+      const gc = self.get('(garbage collector) :0') ?? 0, pg = self.get('(program) :0') ?? 0;
+      log(`prof ${r} ${m}: program ${Math.round(pg / 1000)}ms, gc ${Math.round(gc / 1000)}ms`);
+    }
     const res = await run(`Promise.all([window.Capacitor.Plugins.Stage.stat({}), window.Capacitor.Plugins.Moment.stat({})]).then(([s, mo]) => {
       const c = window.__calls, t0 = window.__t0, at = (p, mm) => { const x = c.find((y) => y[0] === p && y[1] === mm); return x ? Math.round(x[2] - t0) : null; };
       const lt = window.__lt.filter((x) => typeof x !== 'object' || x[0] >= t0 - 50);
