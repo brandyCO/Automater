@@ -131,9 +131,10 @@ All of it runs on Android 13 at 6x slower CPU, and some phases at 12x and in lit
 | 70 | Notifications not opening their own screen; hadith in the adhan notification | 26 Nov, 30 Nov | ⛔ real push notifications |
 | 71 | Error on older phones' WebView (Chromium before 105): `dialog:modal` "is not a valid selector" from the shell bar (Sentry AYAH-STUDIO-F, 22 events) | 8 Dec (#417) | ✅ console-no-page-errors (any uncaught page error or bad selector in the whole run fails it). ⛔ the emulator's WebView is newer, so the old one can't throw here; the app's own CI check (check-selectors) refuses a bare :modal |
 | 72 | App closed by itself on Android 13 when a lesson asked whether the phone can listen to recitation (`SpeechRecognizer.checkRecognitionSupport` NullPointerException, Sentry AYAH-STUDIO-18; found by the gate in run 165) | 13-14 Dec (#422, #424) | ✅ rc-1/rc-2-no-recogniser-crash (phase recog, also inside regress): fresh start, open a lesson, the app must still be up 12 s later with no crash line. Android 13 skips the probe now; a QA_API=34 run checks the real probe. The app's own CI check (check-native-guards) guards it too |
+| 73 | News failed with "Cannot read properties of undefined (reading 'replace')" when the feed held a milestone kind the build didn't know (`unit` and `month`, since the league_goal_boost migration) (Sentry AYAH-STUDIO-1W; found by the gate 22 Dec) | 22 Dec (#442, main 735cdda5) | ✅ the rig's fake feed (qaFake.ts rank_feats_feed) always holds a friend's unit and month milestone; News must show them with their labels: mn-<lang>-news (phase monthname, 4 languages) and bo-news-unit-row / bo-news-month-row (phase boost), plus console-no-page-errors. Nothing may go to Sentry with sid=news. The app's own static guard is scripts/check-feed-kinds.mjs |
 
 ## Summary
-- **Checked by itself:** 49 of the 72 (38 already, 10 added 8 Dec, 1 added 14 Dec).
+- **Checked by itself:** 50 of the 73 (38 already, 10 added 8 Dec, 1 added 14 Dec, 1 added 22 Dec).
 - **Reviewed by picture each run:** 11.
 - **The rig can't test at all:** 12.
 - **Can't be tested here:**
