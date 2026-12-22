@@ -2128,12 +2128,12 @@ if (ONLY.includes('howmonth') && !over()) { phase = 'howmonth';
     if (!(await tapText(`${n}-moment-${i}`, ['Continue', 'CONTINUE', 'Claim', 'CLAIM', 'Collect', 'COLLECT'], { ymin: 1200 }))) { const g = greenBtn(`${n}-btn-${i}`, 1300, 2300, 'green'); if (g) await step(`${n}-btn-${i}`, 'tap', tap(...g), { wait: 2500 }); else await sleep(4000); } } };
   await step('hm-ranks', 'tap', tab('ranks'), { wait: 5000 }); await away('hm-ranks'); await sleep(3000); await away('hm-ranks2');
   if (!ocr('hm-ranks-top').length) log('?? hm: OCR read no words on Ranks (tesseract trouble on this runner)');
-  await step('hm-how', 'tap', tap(980, 358), { wait: 4000 });
+  for (let i = 0; i < 3; i++) { await step(`hm-how${i ? i : ''}`, 'tap', tap(980, 358), { wait: 4000 }); if (/How Ranks work/i.test(text(ocr(`hm-how-open-${i}`)))) break; log(`hm: How sheet not up after tap ${i + 1}`); await away(`hm-how-m${i}`); }
   const pages = []; let same = 0;
-  for (let i = 0; i < 16 && same < 3; i++) {
+  for (let i = 0; i < 12 && same < 2; i++) {
     const t = text(ocr(`hm-how-${i}`)).replace(/^\S*\d+:\d+\s*/, '');
     if (pages.length && t === pages[pages.length - 1]) same++; else same = 0;
-    pages.push(t); swipe(540, 1700, 540, 1000, 700); await sleep(2500);
+    pages.push(t); if (/fair/i.test(t)) break; swipe(540, 1900, 540, 800, 700); await sleep(2500);
   }
   const all = pages.join(' ');
   log(`hm: How sheet ${pages.length} pages, stopped moving: ${same >= 3}; last page: ${pages[pages.length - 1].slice(0, 300)}`);
@@ -2144,7 +2144,9 @@ if (ONLY.includes('howmonth') && !over()) { phase = 'howmonth';
   await step('hm-how-close', 'key', key('KEYCODE_BACK'), { wait: 2500 });
   await step('hm-goals', 'tap', tab('goals'), { wait: 5000 });
   log(`hm: goals stored before: ${await run("localStorage.getItem('goals') !== null")}`);
-  const pc = await scrollFind('hm-pace', ['Steady'], { swipes: 4, ymin: 300, ymax: 1700 });
+  // The pace card's own text says "Start small and steady": tap the Steady option by its "Memorise 1 ayah" line instead.
+  let pc = await scrollFind('hm-pace', ['ayah'], { swipes: 4, ymin: 300, ymax: 1900 });
+  if (pc) { await sleep(2500); pc = find(ocr('hm-pace-settled'), 'ayah', { ymin: 300, ymax: 1900 }) || pc; log(`hm: Steady option line at ${pc}`); }
   if (pc) { await step('hm-pace-steady', 'tap', tap(...pc), { wait: 5000 });
     if (await run("localStorage.getItem('goals') === null")) { log(`hm: the Steady tap at ${pc} chose nothing; tapping the card's lower line`); await step('hm-pace-steady2', 'tap', tap(pc[0] + 200, pc[1] + 60), { wait: 5000 }); } }
   log(`hm: pace chosen: ${await run("localStorage.getItem('goals') !== null")}`);
