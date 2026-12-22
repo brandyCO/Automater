@@ -1,0 +1,37 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:15] origin https://localhost
+[0:36] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:28] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:28] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:48] pop-up flags set to shown (week gifts today, season teaser)
+[1:48] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:23] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:32] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:32] PASS console console-no-page-errors: 0 lines
+[2:32] native lines ([nbar], goals slow, card times): 5 (native-lines.txt)
+[3:24] bo: clock Tue Dec 22 2026 14:01:40 GMT+0000 (Coordinated Universal Time); uiLang en; courseNow arbain; maghribAt {"sig":"","at":{}}; light false
+[3:26] (reader bars hidden before the ranks tab: page tap to show them)
+[3:38] boost bo-ranks: ui 627 ms, show 87 ms
+[6:40] FAIL boost bo-ranks-next-line: hero: 
+[6:42] bo bo-ranks-2: a moment is up (["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]), closing it
+[9:07] boost bo-ranks-2-moment-0: ui 10538 ms, show - ms, 5.3 fps (78 frames, jank 97.44%, p90 600 p99 850 ms, 78 over 50 ms)
+[9:19] boost bo-how: ui 2683 ms, show 315 ms
+[49:03] FAIL boost bo-how-boost-block: How sheet: (not read)
+[49:03] FAIL boost bo-how-goal-block: How sheet: (not read)
+[50:22] !! bo-how-close: the app is not running (crash?)
+[52:28] boost bo-how-close: ui - ms, show - ms CRASH
+[53:14] (reader bars hidden before the ranks tab: page tap to show them)
+[56:24] !! bo-ranks-again: the ranks tap landed on #/s/1/1: tab bar probe
+[56:54] boost bo-ranks-again: ui - ms, show 12546 ms
+[57:21] FAIL boost bo-league-goal-card: League goal card not found; 
+[57:54] FAIL boost bo-goals-month-card: month card not found; 
+[58:19] FAIL boost bo-stats-hijri-shelf: shelf not found; 
+[58:45] FAIL boost bo-news-unit-row: (no "Finished unit" row read)
+[58:45] FAIL boost bo-news-month-row: (no "Won the" row read)
+[58:51] PASS boost bo-no-chip-outside: course path outside a boost: no chip
+[58:54] bo: boost set {"sig":"","k":"2026-12-22","kind":"maghrib","start":1797951128771}
+[59:05] bo: after the restart maghribAt {"sig":"","at":{"2026-12-22":1797951128771},"fj":{"2026-12-22":1797929828771}}
+[59:09] FAIL boost bo-on-ranks-pill: hero during the maghrib boost: 
+[59:15] FAIL boost bo-on-course-chip: course path during the maghrib boost: no chip read
+[59:32] FAIL boost bo-on-mypath-chip: My path during the maghrib boost: no chip read
+[59:47] done

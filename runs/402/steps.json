@@ -1,0 +1,196 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "bo-ranks",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 627,
+  "showMs": 87,
+  "alive": true,
+  "a": {
+   "frames": 313,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2167,
+   "settleMs": 2167
+  }
+ },
+ {
+  "name": "bo-ranks-next-line",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "hero: "
+ },
+ {
+  "name": "bo-ranks-2-moment-0",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 1906,
+  "uiMs": 10538,
+  "showMs": 0,
+  "alive": true,
+  "frames": 78,
+  "fps": 5.3,
+  "jankPct": 97.44,
+  "p50": 400,
+  "p90": 600,
+  "p99": 850,
+  "over50": 78,
+  "text": "Continue",
+  "a": {
+   "frames": 507,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-how",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 980,
+  "y": 358,
+  "uiMs": 2683,
+  "showMs": 315,
+  "alive": true,
+  "a": {
+   "frames": 245,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1367
+  }
+ },
+ {
+  "name": "bo-how-boost-block",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet: (not read)"
+ },
+ {
+  "name": "bo-how-goal-block",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet: (not read)"
+ },
+ {
+  "name": "bo-how-close",
+  "phase": "boost",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": false,
+  "a": {
+   "frames": 759,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-ranks-again-landed",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/s/1/1\",\"html\":\"\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"div.done-row\",\"a.chip\",\"button.primary.brand-btn\",\"button.primary.brand-btn\",\"button.primary.brand-btn\"],\"w\":360,\"h\":734,\"cel\":0,\"body (bar-probe.txt, shots/probe-bo-ranks-again.jpg)"
+ },
+ {
+  "name": "bo-ranks-again",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 12546,
+  "alive": true,
+  "a": {
+   "frames": 1670,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-league-goal-card",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "League goal card not found; "
+ },
+ {
+  "name": "bo-goals-month-card",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "month card not found; "
+ },
+ {
+  "name": "bo-stats-hijri-shelf",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "shelf not found; "
+ },
+ {
+  "name": "bo-news-unit-row",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "(no \"Finished unit\" row read)"
+ },
+ {
+  "name": "bo-news-month-row",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "(no \"Won the\" row read)"
+ },
+ {
+  "name": "bo-no-chip-outside",
+  "phase": "boost",
+  "kind": "check",
+  "ok": true,
+  "note": "course path outside a boost: no chip"
+ },
+ {
+  "name": "bo-on-ranks-pill",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "hero during the maghrib boost: "
+ },
+ {
+  "name": "bo-on-course-chip",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "course path during the maghrib boost: no chip read"
+ },
+ {
+  "name": "bo-on-mypath-chip",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "My path during the maghrib boost: no chip read"
+ }
+]
