@@ -1,0 +1,610 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "bo-ranks",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 807,
+  "showMs": 117,
+  "alive": true,
+  "a": {
+   "frames": 367,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 67,
+   "settleMs": 2500
+  }
+ },
+ {
+  "name": "bo-ranks-next-line",
+  "phase": "boost",
+  "kind": "check",
+  "ok": true,
+  "note": "hero: 12:16 e + @ 5/5 fald League Friends Global Badr league - Top 3 move up - Ends in 3d5h Next 2x XP: after Maghrib - 6:00 PM \u00a9 Fatima Az-Zahra Khadija Bint Khuwaylid Yusuf You \u00ae 340 Abdullah-Rahman \u00a9 @ 365\u00b0 Read 50 pages this week 25 XP to pass Yusuf \u20ac3 Abdullah-"
+ },
+ {
+  "name": "bo-ranks-2-moment-0",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 1906,
+  "uiMs": 11151,
+  "showMs": 0,
+  "alive": true,
+  "frames": 65,
+  "fps": 4.1,
+  "jankPct": 98.46,
+  "p50": 500,
+  "p90": 850,
+  "p99": 1100,
+  "over50": 65,
+  "text": "Continue",
+  "a": {
+   "frames": 533,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-how",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 860,
+  "y": 576,
+  "uiMs": 1463,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 236,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-how-boost-block",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet: (not read)"
+ },
+ {
+  "name": "bo-how-goal-block",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet: (not read)"
+ },
+ {
+  "name": "bo-how-close",
+  "phase": "boost",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 710,
+  "alive": true,
+  "a": {
+   "frames": 210,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1133,
+   "blank": "8 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "bo-ranks-again",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 915,
+  "showMs": 184,
+  "alive": true,
+  "a": {
+   "frames": 294,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1867,
+   "settleMs": 2200
+  }
+ },
+ {
+  "name": "bo-league-goal-card",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "League goal card not found; e @ 0 0 @ 5/5 fald League Friends Global _ Amina Test 8 You \u00ae 340 25 XP to pass Yusuf Abdullah-Rahman - ... \u00ae 330 10 Bilal \u00ae 285 11 Aisha \u00ae 240 v BOTTOM 3 MOVE DOWN v 12 @ Salman Ws @ 195 \u00ae 150 13 @ R"
+ },
+ {
+  "name": "bo-ranks-top-again",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 944,
+  "showMs": 15,
+  "alive": true,
+  "a": {
+   "frames": 231,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-ranks-fps-open",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1112,
+  "showMs": 28,
+  "alive": true,
+  "a": {
+   "frames": 237,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-ranks-scroll",
+  "phase": "boost",
+  "kind": "swipe",
+  "rate": 6,
+  "swipes": 4,
+  "uiMs": 5176,
+  "showMs": 0,
+  "alive": true,
+  "frames": 54,
+  "fps": 5.9,
+  "jankPct": 98.15,
+  "p50": 300,
+  "p90": 500,
+  "p99": 600,
+  "over50": 54,
+  "a": {
+   "frames": 322,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1500
+  }
+ },
+ {
+  "name": "bo-goals",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1907,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 300,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-pace-steady",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 434,
+  "y": 1610,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 630,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-goals-again",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2038,
+  "showMs": 55,
+  "alive": true,
+  "a": {
+   "frames": 242,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-goals-2",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1590,
+  "showMs": 31,
+  "alive": true,
+  "a": {
+   "frames": 296,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-goals-month-card",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "month card not found; 6 0 65/5 @ Devoted a o\u00b0 Y> \u2014--9- \u00a9 rival &. Yusuf You Abdullah-Rahman @ 340 @ 365 E> Yusuf Abdullah-Rahman leads by 25 NEXT UP Light today\u2019s flame @ Read one page and it catches Start a journey (Khatm"
+ },
+ {
+  "name": "bo-goals-top",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1486,
+  "showMs": 57,
+  "alive": true,
+  "a": {
+   "frames": 234,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-goals-fps-open",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1402,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 272,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-goals-scroll",
+  "phase": "boost",
+  "kind": "swipe",
+  "rate": 6,
+  "swipes": 4,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 116,
+  "fps": 5.1,
+  "jankPct": 99.14,
+  "p50": 400,
+  "p90": 600,
+  "p99": 650,
+  "over50": 116,
+  "a": {
+   "frames": 728,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3367
+  }
+ },
+ {
+  "name": "bo-stats",
+  "phase": "boost",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/stats",
+  "uiMs": 2204,
+  "showMs": 1373,
+  "alive": true,
+  "a": {
+   "frames": 245,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1633,
+   "blank": "30 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "bo-stats-hijri-shelf",
+  "phase": "boost",
+  "kind": "check",
+  "ok": true,
+  "note": "shelf found; Hijri month badges Meet your goals through a Hijri month to win its 6 \u00a9 @ < Stats & badges This week This month All time 0 0 min Pages read Listened A page counts after 1% min on screen, never by swiping p"
+ },
+ {
+  "name": "bo-news",
+  "phase": "boost",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1267,
+  "showMs": 464,
+  "alive": true,
+  "a": {
+   "frames": 232,
+   "reactMs": 0,
+   "switchMs": 933,
+   "settleMs": 1300
+  }
+ },
+ {
+  "name": "bo-news-unit-row",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "Finished unit 3 of MashaAllah \u00a5 Understand thn 12:44 VA0 < News Waiting for Ibrahim today vA "
+ },
+ {
+  "name": "bo-news-month-row",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "Won the MashaAllah \\ @ Rajab badge- 5h 12:44 VA0 6 < News fa @ 7 da"
+ },
+ {
+  "name": "bo-path-off",
+  "phase": "boost",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 765,
+  "showMs": 132,
+  "alive": true,
+  "a": {
+   "frames": 240,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-path-off-cancel-0",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 2012,
+  "uiMs": 1556,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 160,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-no-chip-outside",
+  "phase": "boost",
+  "kind": "check",
+  "ok": true,
+  "note": "course path outside a boost: no chip"
+ },
+ {
+  "name": "bo-on-ranks",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 508,
+  "showMs": 167,
+  "alive": true,
+  "a": {
+   "frames": 432,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 67,
+   "settleMs": 2533
+  }
+ },
+ {
+  "name": "bo-on-ranks-pill",
+  "phase": "boost",
+  "kind": "check",
+  "ok": true,
+  "note": "hero during the maghrib boost: eague Friends Global = 340 2x XP - Maghrib - 55 min \u2018atima A 6"
+ },
+ {
+  "name": "bo-on-ranks-idle",
+  "phase": "boost",
+  "kind": "hook",
+  "rate": 6,
+  "idle": 1,
+  "uiMs": 10021,
+  "showMs": 0,
+  "alive": true,
+  "frames": 77,
+  "fps": 4.6,
+  "jankPct": 100,
+  "p50": 450,
+  "p90": 700,
+  "p99": 800,
+  "over50": 77,
+  "a": {
+   "frames": 550,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-on-ranks-scroll",
+  "phase": "boost",
+  "kind": "swipe",
+  "rate": 6,
+  "swipes": 4,
+  "uiMs": 11560,
+  "showMs": 0,
+  "alive": true,
+  "frames": 75,
+  "fps": 4.7,
+  "jankPct": 98.67,
+  "p50": 450,
+  "p90": 700,
+  "p99": 800,
+  "over50": 75,
+  "a": {
+   "frames": 520,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3600
+  }
+ },
+ {
+  "name": "bo-on-goals",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1890,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 311,
+   "finger": true,
+   "reactMs": 300,
+   "switchMs": null,
+   "settleMs": 300
+  }
+ },
+ {
+  "name": "bo-on-goals-scroll",
+  "phase": "boost",
+  "kind": "swipe",
+  "rate": 6,
+  "swipes": 4,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 115,
+  "fps": 5,
+  "jankPct": 99.13,
+  "p50": 450,
+  "p90": 600,
+  "p99": 700,
+  "over50": 115,
+  "a": {
+   "frames": 744,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3700
+  }
+ },
+ {
+  "name": "bo-on-path",
+  "phase": "boost",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 1304,
+  "showMs": 103,
+  "alive": true,
+  "a": {
+   "frames": 276,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-on-course-chip",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "course path during the maghrib boost: no chip read"
+ },
+ {
+  "name": "bo-on-path-idle",
+  "phase": "boost",
+  "kind": "hook",
+  "rate": 6,
+  "idle": 1,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 105,
+  "fps": 5.1,
+  "jankPct": 98.1,
+  "p50": 400,
+  "p90": 600,
+  "p99": 650,
+  "over50": 105,
+  "a": {
+   "frames": 675,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-on-mypath",
+  "phase": "boost",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 1211,
+  "showMs": 142,
+  "alive": true,
+  "a": {
+   "frames": 263,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-on-mypath-chip",
+  "phase": "boost",
+  "kind": "check",
+  "ok": true,
+  "note": "My path during the maghrib boost: w some? START an 2x XP - Maghrib - 51 min GOAL 6 (4)"
+ }
+]
