@@ -882,6 +882,25 @@ if (ONLY.includes('coins') && !over()) {
   shot('co-live-after');
   const seen = await run(`localStorage.getItem('cpSeen:arbain')`);
   log(`coins: after the moment cpSeen = ${String(seen).slice(0, 200)}`);
+  // 22 Dec pm (path-coins 198d625a): the kit's own accessibility nodes on the path (TalkBack now reaches it), the pinned
+  // unit card changing as the path scrolls (colour blends, title slides; both ways), and a unit opened by the lesson: the
+  // path opens on the coin just passed, glides, the new unit's colour washes down from its divider, its card slides in,
+  // today's coin pops into colour, the character hops on and the Start popover opens.
+  const ax = shq('adb shell uiautomator dump /sdcard/a.xml >/dev/null 2>&1; adb shell cat /sdcard/a.xml');
+  fs.writeFileSync(`${OUT}/a11y-path.xml`, ax);
+  const named = (ax.match(/content-desc="[^"]+"/g) || []).length + (ax.match(/ text="[^"]+"/g) || []).length, clk = (ax.match(/clickable="true"/g) || []).length;
+  check('co-a11y-nodes', named >= 10, `${named} named nodes, ${clk} clickable (a11y-path.xml)`);
+  for (const [n, y1, y2] of [['co-scroll-down', 1650, 650], ['co-scroll-down-2', 1650, 650], ['co-scroll-up', 650, 1650], ['co-scroll-up-2', 650, 1650]]) await step(n, 'swipe', () => swipe(540, y1, 540, y2, 650), { wait: 1500, gfx: true });
+  const set2 = await run(`(() => { const c = 'arbain', k = 'cpSeen:' + c; const s = JSON.parse(localStorage.getItem(k) || 'null') || { r: {}, o: [] }; const d = JSON.parse(localStorage.getItem('courseDone') || '{}');
+    const ids = Object.keys(s.r); const u = ids.find((x) => (d[c + ':' + x] ?? 0) <= 28) || ids.at(-1) || 'h1'; const nx = s.o.find((x, i) => s.o[i - 1] === u) || null;
+    d[c + ':' + u] = 29; localStorage.setItem('courseDone', JSON.stringify(d)); s.r[u] = 28; s.o = s.o.filter((x) => x !== nx); s.g = 1; localStorage.setItem(k, JSON.stringify(s)); return u + ' passed, next ' + nx; })()`);
+  log(`coins: new unit moment set: ${set2}`);
+  await step('co-goals-2', 'tap', tab('goals'), { wait: 2000 });
+  await step('co-newunit', 'tap', tab('learn'), { wait: 6000, gfx: true });
+  shot('co-newunit-after');
+  const tipUp = find(ocr('co-newunit-tip'), 'START', { ymin: 300, ymax: 1900 });
+  check('co-newunit-popover', !!tipUp, tipUp ? `Start popover at ${tipUp[0]},${tipUp[1]}` : 'no START read after the moment');
+  shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1500);
   if (ONLY.includes('coinslite')) { await run(`localStorage.setItem('liteMode', 'off')`); await sleep(9000); }
 }
 
