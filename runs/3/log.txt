@@ -1,0 +1,51 @@
+[   0s] android 33, WebView versionName=109.0.5414.123
+[   6s] origin https://localhost
+[  28s] flags after restart 1: 1|1|02010110000000|off
+[  74s] checks: moment:powerup,moment:fire7,moment:row5,moment:row10,moment:row-warm5,moment:row-warm10
+[  75s] row5: clock {"t":152848,"held":true}
+[ 114s] row5: ready after 38446 ms: Stage.actor Stage.sparks Stage.parts Moment.img Moment.img Moment.img Moment.img Moment.img Moment.img Stage.parts Stage.act Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts
+[ 119s] row5: frame 0 at 152848.0
+[ 156s] row5: frame 20 at 153181.3
+[ 198s] row5: frame 40 at 153514.7
+[ 245s] row5: frame 60 at 153848.0
+[ 291s] row5: frame 80 at 154181.3
+[ 327s] row5: 96 frames, clock moved 1583.3 ms
+[ 333s] row10: clock {"t":410962,"held":true}
+[ 340s] row10: ready after 6992 ms: Stage.actor Stage.sparks Stage.act Moment.img Moment.img Moment.img Moment.img Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.track Moment.stat Moment.play Stage.hide Stage.act Stage.show Stage.move
+[ 345s] row10: frame 0 at 410962.0
+[ 386s] row10: frame 20 at 411295.3
+[ 427s] row10: frame 40 at 411628.7
+[ 479s] row10: frame 60 at 411962.0
+[ 532s] row10: frame 80 at 412295.3
+[ 582s] row10: frame 100 at 412628.7
+[ 589s] row10: 104 frames, clock moved 1716.7 ms
+[ 594s] fire7: clock {"t":672270,"held":true}
+[ 644s] fire7: ready after 49228 ms: Stage.sparks Stage.actor Stage.show Stage.act Stage.move Stage.act Moment.img Moment.img Moment.img Stage.parts Moment.img Moment.img Moment.img Moment.img Moment.img Moment.img Moment.img Moment.img Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.pa
+[ 648s] fire7: frame 0 at 672270.0
+[ 693s] fire7: frame 20 at 672603.3
+[ 739s] fire7: frame 40 at 672936.7
+[ 785s] fire7: frame 60 at 673270.0
+[ 832s] fire7: frame 80 at 673603.3
+[ 879s] fire7: frame 100 at 673936.7
+[ 938s] fire7: frame 120 at 674270.0
+[ 993s] fire7: frame 140 at 674603.3
+[1045s] fire7: frame 160 at 674936.7
+[1095s] fire7: frame 180 at 675270.0
+[1148s] fire7: frame 200 at 675603.3
+[1204s] fire7: frame 220 at 675936.7
+[1259s] fire7: frame 240 at 676270.0
+[1286s] fire7: 250 frames, clock moved 4150.0 ms
+[1305s] live 1 row5: {"stage":{"frames":42,"slow":42,"worst":276,"ms":6129},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":996,"leapAt":1153,"longTasks":[],"longest":0}
+[1321s] live 1 row10: {"stage":{"frames":40,"slow":40,"worst":338,"ms":6032},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":962,"leapAt":1048,"longTasks":[],"longest":0}
+[1338s] live 1 fire7: {"stage":{"frames":43,"slow":43,"worst":274,"ms":6334},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":null,"leapAt":776,"longTasks":[[1310406,463],[1310876,1180],[1312670,1416],[1314087,51],[1314842,739]],"longest":1416}
+[1357s] live 6 row5: {"stage":{"frames":28,"slow":28,"worst":600,"ms":7733},"moment":{"frames":6,"slow":6,"worst":367,"ms":1550},"playAt":1270,"leapAt":1774,"longTasks":[],"longest":0}
+[1375s] live 6 row10: {"stage":{"frames":36,"slow":35,"worst":483,"ms":6298},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":929,"leapAt":1197,"longTasks":[],"longest":0}
+[1392s] live 6 fire7: {"stage":{"frames":36,"slow":36,"worst":417,"ms":6367},"moment":{"frames":7,"slow":7,"worst":417,"ms":1500},"playAt":3812,"leapAt":1353,"longTasks":[[1364445,973],[1366975,55],[1368853,121]],"longest":973}
+[1411s] live 12 row5: {"stage":{"frames":38,"slow":37,"worst":276,"ms":6554},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1134,"leapAt":1307,"longTasks":[[1383207,54]],"longest":54}
+[1428s] live 12 row10: {"stage":{"frames":40,"slow":39,"worst":382,"ms":6434},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":null,"leapAt":null,"longTasks":[[1401283,792],[1402276,1465]],"longest":1465}
+[1445s] live 12 fire7: {"stage":{"frames":36,"slow":35,"worst":350,"ms":6684},"moment":{"frames":9,"slow":9,"worst":350,"ms":2017},"playAt":3558,"leapAt":987,"longTasks":[[1417310,622],[1420421,88],[1420881,86],[1422880,58]],"longest":622}
+[1468s] flags after restart 1: 1|1|02010110000000|on
+[1506s] live lite row5: {"stage":{"frames":45,"slow":44,"worst":367,"ms":7784},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":null,"leapAt":null,"longTasks":[[37626,58],[42542,120]],"longest":120}
+[1524s] live lite row10: {"stage":{"frames":34,"slow":34,"worst":372,"ms":6133},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":976,"leapAt":1315,"longTasks":[[55711,56]],"longest":56}
+[1546s] live lite fire7: {"stage":{"frames":47,"slow":47,"worst":317,"ms":8050},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":null,"leapAt":7061,"longTasks":[[73141,6577]],"longest":6577}
+[1550s] done
