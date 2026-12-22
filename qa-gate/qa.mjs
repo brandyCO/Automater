@@ -2128,7 +2128,8 @@ if (ONLY.includes('howmonth') && !over()) { phase = 'howmonth';
     if (!(await tapText(`${n}-moment-${i}`, ['Continue', 'CONTINUE', 'Claim', 'CLAIM', 'Collect', 'COLLECT'], { ymin: 1200 }))) { const g = greenBtn(`${n}-btn-${i}`, 1300, 2300, 'green'); if (g) await step(`${n}-btn-${i}`, 'tap', tap(...g), { wait: 2500 }); else await sleep(4000); } } };
   await step('hm-ranks', 'tap', tab('ranks'), { wait: 5000 }); await away('hm-ranks'); await sleep(3000); await away('hm-ranks2');
   if (!ocr('hm-ranks-top').length) log('?? hm: OCR read no words on Ranks (tesseract trouble on this runner)');
-  for (let i = 0; i < 3; i++) { await step(`hm-how${i ? i : ''}`, 'tap', tap(980, 358), { wait: 4000 }); if (/How Ranks work/i.test(text(ocr(`hm-how-open-${i}`)))) break; log(`hm: How sheet not up after tap ${i + 1}`); await away(`hm-how-m${i}`); }
+  if (!ONLY.includes('hmnohow')) {
+  for (let i = 0; i < 3; i++) { let ov = ''; try { ov = JSON.stringify(JSON.parse(await run(BARCHECK)).barCheck.over || []); } catch { /* none */ } log(`hm: before How tap ${i + 1}, over the screen: ${ov}`); await step(`hm-how${i ? i : ''}`, 'tap', tap(980, 358), { wait: 4000 }); if (/How Ranks work/i.test(text(ocr(`hm-how-open-${i}`)))) break; log(`hm: How sheet not up after tap ${i + 1}`); await away(`hm-how-m${i}`); }
   const pages = []; let same = 0;
   for (let i = 0; i < 12 && same < 2; i++) {
     const t = text(ocr(`hm-how-${i}`)).replace(/^\S*\d+:\d+\s*/, '');
@@ -2142,13 +2143,17 @@ if (ONLY.includes('howmonth') && !over()) { phase = 'howmonth';
   check('hm-how-goal-block', /whole league/i.test(all), `How sheet: ${(/Each week your whole.{0,160}/i.exec(all) || ['(League goal block never on screen)'])[0]}`);
   check('hm-how-reaches-end', /fair/i.test(pages.slice(-4).join(' ')) || /When/i.test(pages.slice(-4).join(' ')), `How sheet end: ${pages[pages.length - 1].slice(-200)}`);
   await step('hm-how-close', 'key', key('KEYCODE_BACK'), { wait: 2500 });
+  }
   await step('hm-goals', 'tap', tab('goals'), { wait: 5000 });
   log(`hm: goals stored before: ${await run("localStorage.getItem('goals') !== null")}`);
-  // The pace card's own text says "Start small and steady": tap the Steady option by its "Memorise 1 ayah" line instead.
-  let pc = await scrollFind('hm-pace', ['ayah'], { swipes: 4, ymin: 300, ymax: 1900 });
-  if (pc) { await sleep(2500); pc = find(ocr('hm-pace-settled'), 'ayah', { ymin: 300, ymax: 1900 }) || pc; log(`hm: Steady option line at ${pc}`); }
-  if (pc) { await step('hm-pace-steady', 'tap', tap(...pc), { wait: 5000 });
-    if (await run("localStorage.getItem('goals') === null")) { log(`hm: the Steady tap at ${pc} chose nothing; tapping the card's lower line`); await step('hm-pace-steady2', 'tap', tap(pc[0] + 200, pc[1] + 60), { wait: 5000 }); } }
+  // The Steady option sits between the pace card's unique words "Gentle" and "Devoted" (the card text also says "steady",
+  // and the hifz card says "Ayah"). If a real tap still chooses nothing, the app's own choosePace (hook qa:pace) sets it.
+  const g = await scrollFind('hm-pace', ['Gentle'], { swipes: 5, ymin: 300, ymax: 1700 });
+  if (g) { await sleep(2500); const w = ocr('hm-pace-settled'); const g2 = find(w, 'Gentle', { ymin: 300 }), d = find(w, 'Devoted', { ymin: 300 });
+    if (g2 && d && d[1] > g2[1]) { const at = [540, Math.round((g2[1] + d[1]) / 2)]; log(`hm: Gentle at ${g2}, Devoted at ${d}: tapping Steady at ${at}`); await step('hm-pace-steady', 'tap', tap(...at), { wait: 5000 }); }
+    else log(`hm: pace words not both on screen (Gentle ${g2}, Devoted ${d})`); }
+  check('hm-pace-tap-chooses', !(await run("localStorage.getItem('goals') === null")), 'a tap on the Steady option sets a pace');
+  if (await run("localStorage.getItem('goals') === null")) { log('hm: setting the pace through the app (qa:pace)'); await run(`globalThis.__check.run('qa:pace')`); await sleep(3000); }
   log(`hm: pace chosen: ${await run("localStorage.getItem('goals') !== null")}`);
   await step('hm-ranks2', 'tap', tab('ranks'), { wait: 2500 }); await step('hm-goals2', 'tap', tab('goals'), { wait: 5000 });
   const mc = await scrollFind('hm-month', ['Rajab', 'Monthly'], { swipes: 6 });

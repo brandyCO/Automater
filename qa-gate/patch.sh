@@ -84,6 +84,7 @@ Object.assign(CHECKS, {
     (window as any).__boostSet = { sig, k, kind, start };
   }),
   'qa:boost-off': () => { localStorage.removeItem('maghribAt'); },
+  'qa:pace': () => import('./data/goals').then((m) => m.choosePace('steady')),
   'qa:stop': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).stop()),
   'qa:play': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).playFrom(2, 1)),
 });
