@@ -1,0 +1,139 @@
+[
+ {
+  "name": "co-path",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 12,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 9367,
+  "showMs": 6571,
+  "alive": true,
+  "a": {
+   "frames": 655,
+   "finger": true,
+   "reactMs": 4400,
+   "switchMs": 10067,
+   "settleMs": 4400,
+   "blank": "170 frames, first at +4400 ms"
+  }
+ },
+ {
+  "name": "co-start-bubble",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 12,
+  "x": 540,
+  "y": 741,
+  "uiMs": 0,
+  "showMs": 413,
+  "alive": true,
+  "a": {
+   "frames": 777,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "co-popover-opens",
+  "phase": "coins",
+  "kind": "check",
+  "ok": true,
+  "note": "START bubble at 540,740.5: #/learn -> #/learn; \"Lesson\" line START button"
+ },
+ {
+  "name": "co-back-closes-popover",
+  "phase": "coins",
+  "kind": "check",
+  "ok": true,
+  "note": "after back: #/learn, focus mCurrentFocus=Window{a684335 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}"
+ },
+ {
+  "name": "co-start-bubble-2",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 12,
+  "x": 540,
+  "y": 741,
+  "uiMs": 0,
+  "showMs": 564,
+  "alive": true,
+  "a": {
+   "frames": 682,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "co-popover-start",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 12,
+  "x": 240,
+  "y": 1827,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 643,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1100
+  }
+ },
+ {
+  "name": "co-popover-start-opens-lesson",
+  "phase": "coins",
+  "kind": "check",
+  "ok": false,
+  "note": "hash #/learn"
+ },
+ {
+  "name": "co-goals",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 12,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1885,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 232,
+   "finger": true,
+   "reactMs": 1000,
+   "switchMs": 1000,
+   "settleMs": 1000
+  }
+ },
+ {
+  "name": "co-live",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 12,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2678,
+  "showMs": 33,
+  "alive": true,
+  "a": {
+   "frames": 386,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1833
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
