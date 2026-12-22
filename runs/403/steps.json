@@ -1,0 +1,227 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "hm-ranks",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 751,
+  "showMs": 150,
+  "alive": true,
+  "a": {
+   "frames": 366,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1967,
+   "settleMs": 2400
+  }
+ },
+ {
+  "name": "hm-ranks2-moment-0",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-ranks2-moment-1",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-ranks2-moment-2",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-how",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 980,
+  "y": 358,
+  "uiMs": 8174,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 439,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 967
+  }
+ },
+ {
+  "name": "hm-how-leagues-block",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet Leagues block read to its end"
+ },
+ {
+  "name": "hm-how-boost-block",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet: (Boost hours block never on screen)"
+ },
+ {
+  "name": "hm-how-goal-block",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet: (League goal block never on screen)"
+ },
+ {
+  "name": "hm-how-reaches-end",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": true,
+  "note": "How sheet end:  330 \u00ae 285 10 Bilal \u00ae 240 11 @ Aisha v BOTTOM 3 MOVE DOWN Ws vy @\u00ae195 12 Salman Ws vy \u00ae150 13 Ruqayya 14 Anas vy \u00ae105 When the week ends, the top 3 move up a tier and the bottom 3 move down. aa GC a @"
+ },
+ {
+  "name": "hm-how-close",
+  "phase": "howmonth",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 263,
+  "alive": true,
+  "a": {
+   "frames": 172,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 867
+  }
+ },
+ {
+  "name": "hm-goals",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 591,
+  "showMs": 79,
+  "alive": true,
+  "a": {
+   "frames": 349,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2033,
+   "settleMs": 2533
+  }
+ },
+ {
+  "name": "hm-pace-steady",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 434,
+  "y": 1136,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 672,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hm-pace-steady2",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 634,
+  "y": 1196,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 682,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hm-ranks2",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1626,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 217,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hm-goals2",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 932,
+  "showMs": 40,
+  "alive": true,
+  "a": {
+   "frames": 288,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hm-goals-month-card",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "month card not found; "
+ }
+]
