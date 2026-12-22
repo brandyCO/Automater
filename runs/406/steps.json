@@ -1,0 +1,191 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "hm-ranks",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2730,
+  "showMs": 1699,
+  "alive": true,
+  "a": {
+   "frames": 421,
+   "finger": true,
+   "reactMs": 367,
+   "switchMs": 3533,
+   "settleMs": 4200,
+   "blank": "40 frames, first at +2200 ms"
+  }
+ },
+ {
+  "name": "hm-ranks2-moment-0",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-ranks2-moment-1",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-ranks2-moment-2",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-how",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 980,
+  "y": 358,
+  "uiMs": 5357,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 365,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hm-how1",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 980,
+  "y": 358,
+  "uiMs": 7311,
+  "showMs": 381,
+  "alive": true,
+  "a": {
+   "frames": 414,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3700
+  }
+ },
+ {
+  "name": "hm-how2",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 980,
+  "y": 358,
+  "uiMs": 8712,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 270,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hm-how-leagues-block",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet Leagues block read to its end"
+ },
+ {
+  "name": "hm-how-boost-block",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet: (Boost hours block never on screen)"
+ },
+ {
+  "name": "hm-how-goal-block",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet: (League goal block never on screen)"
+ },
+ {
+  "name": "hm-how-reaches-end",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet end: "
+ },
+ {
+  "name": "hm-how-close",
+  "phase": "howmonth",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 9569,
+  "showMs": 582,
+  "alive": true,
+  "a": {
+   "frames": 130,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hm-goals",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 7754,
+  "showMs": 57,
+  "alive": true,
+  "a": {
+   "frames": 646,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1000
+  }
+ },
+ {
+  "name": "hm-goals-month-card",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "month card not found; "
+ }
+]
