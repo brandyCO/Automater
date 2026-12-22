@@ -1,0 +1,120 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "hm-ranks",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1134,
+  "showMs": 169,
+  "alive": true,
+  "a": {
+   "frames": 445,
+   "finger": true,
+   "reactMs": 167,
+   "switchMs": 867,
+   "settleMs": 4133,
+   "blank": "23 frames, first at +3367 ms"
+  }
+ },
+ {
+  "name": "hm-ranks2-moment-0",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-ranks2-moment-1",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-ranks2-moment-2",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-how",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 980,
+  "y": 358,
+  "uiMs": 2473,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 267,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 933
+  }
+ },
+ {
+  "name": "hm-how-leagues-block",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet Leagues block read to its end"
+ },
+ {
+  "name": "hm-how-boost-block",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet: (Boost hours block never on screen)"
+ },
+ {
+  "name": "hm-how-goal-block",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet: (League goal block never on screen)"
+ },
+ {
+  "name": "hm-how-reaches-end",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet end: "
+ },
+ {
+  "name": "hm-goals-month-card",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "month card not found; "
+ }
+]
