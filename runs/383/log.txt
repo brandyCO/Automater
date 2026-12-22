@@ -1,0 +1,26 @@
+[0:02] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:19] origin https://localhost
+[0:42] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:36] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:36] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:00] pop-up flags set to shown (week gifts today, season teaser)
+[2:01] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[3:20] lesson: 4 path tips still up after the taps; rig marks them seen
+[3:46] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[3:46] PASS console console-no-page-errors: 0 lines
+[3:46] native lines ([nbar], goals slow, card times): 14 (native-lines.txt)
+[4:12] hl: before: courseDone null; hadithCards null
+[4:54] (reader bars hidden before the me tab: page tap to show them)
+[5:08] hadlevel hl-none-me: ui 1249 ms, show 244 ms
+[17:36] PASS hadlevel hl-no-card-without-progress: no Arba'in progress: no "42"; no hadith level words
+[18:13] (reader bars hidden before the me tab: page tap to show them)
+[18:31] hadlevel hl-some-me: ui 2364 ms, show 1255 ms
+[22:42] hl: card page 1, at [951.5,1967.5]: 10:53 laud @1 655 Amina Test - You 7 9 Followers Following 700 XP to the next level ® 2,900 340 @12 XP in all This week Flame streak 140 300 22 Trophies Pages this Minutes week listened MAKE YOUR CHARACTER HADITH LEVEL of the Forty Hadith (42) 4 3 6 © @ 10:53 4 e laud A) 1 > 0 @ 5/5 (@ Devoted SA Am
+[22:42] PASS hadlevel hl-card-shows: "42" found on page 1 (shots hl-some-*)
+[22:42] PASS hadlevel hl-card-title: MAKE YOUR CHARACTER HADITH LEVEL of the Forty Hadith (42) 4 3 6 © @ 10:53 4 e laud
+[22:42] FAIL hadlevel hl-card-tiles: tiles: HADITH LEVEL of the Forty Hadith (42) 4 3 6 © @ 10:53 4 e laud A) 1 > 0 @ 5/5 (@ Devoted SA Amina Test - You Badr 7 9 Followers Following Level 6 700 XP to the 
+[22:53] hadlevel hl-tap: ui 2584 ms, show 1606 ms
+[22:53] PASS hadlevel hl-tap-opens-cards: tap on the card -> #/learn/cards
+[23:03] hadlevel hl-back: ui 828 ms, show 215 ms
+[23:03] hl: after back #/me
+[23:04] done

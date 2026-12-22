@@ -1,0 +1,116 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "hl-none-me",
+  "phase": "hadlevel",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1249,
+  "showMs": 244,
+  "alive": true,
+  "a": {
+   "frames": 384,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 3433
+  }
+ },
+ {
+  "name": "hl-no-card-without-progress",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "no Arba'in progress: no \"42\"; no hadith level words"
+ },
+ {
+  "name": "hl-some-me",
+  "phase": "hadlevel",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 2364,
+  "showMs": 1255,
+  "alive": true,
+  "a": {
+   "frames": 488,
+   "finger": true,
+   "reactMs": 667,
+   "switchMs": 1400,
+   "settleMs": 4767,
+   "blank": "39 frames, first at +3400 ms"
+  }
+ },
+ {
+  "name": "hl-card-shows",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "\"42\" found on page 1 (shots hl-some-*)"
+ },
+ {
+  "name": "hl-card-title",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "MAKE YOUR CHARACTER HADITH LEVEL of the Forty Hadith (42) 4 3 6 \u00a9 @ 10:53 4 e laud"
+ },
+ {
+  "name": "hl-card-tiles",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": false,
+  "note": "tiles: HADITH LEVEL of the Forty Hadith (42) 4 3 6 \u00a9 @ 10:53 4 e laud A) 1 > 0 @ 5/5 (@ Devoted SA Amina Test - You Badr 7 9 Followers Following Level 6 700 XP to the "
+ },
+ {
+  "name": "hl-tap",
+  "phase": "hadlevel",
+  "kind": "tap",
+  "rate": 6,
+  "x": 952,
+  "y": 2048,
+  "uiMs": 2584,
+  "showMs": 1606,
+  "alive": true,
+  "a": {
+   "frames": 179,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 933,
+   "blank": "11 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "hl-tap-opens-cards",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "tap on the card -> #/learn/cards"
+ },
+ {
+  "name": "hl-back",
+  "phase": "hadlevel",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 828,
+  "showMs": 215,
+  "alive": true,
+  "a": {
+   "frames": 178,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ }
+]
