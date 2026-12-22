@@ -1,0 +1,294 @@
+[
+ {
+  "name": "co-path",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 5625,
+  "showMs": 2388,
+  "alive": true,
+  "a": {
+   "frames": 493,
+   "finger": true,
+   "reactMs": 2300,
+   "switchMs": 7967,
+   "settleMs": 5567,
+   "blank": "53 frames, first at +6200 ms"
+  }
+ },
+ {
+  "name": "co-start-bubble",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 741,
+  "uiMs": 0,
+  "showMs": 404,
+  "alive": true,
+  "a": {
+   "frames": 660,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "co-popover-opens",
+  "phase": "coins",
+  "kind": "check",
+  "ok": true,
+  "note": "START bubble at 540,740.5: #/learn -> #/learn; \"Lesson\" line START button"
+ },
+ {
+  "name": "co-back-closes-popover",
+  "phase": "coins",
+  "kind": "check",
+  "ok": true,
+  "note": "after back: #/learn, focus mCurrentFocus=Window{c59668c u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}"
+ },
+ {
+  "name": "co-start-bubble-2",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 741,
+  "uiMs": 0,
+  "showMs": 449,
+  "alive": true,
+  "a": {
+   "frames": 702,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "co-popover-start",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 6,
+  "x": 240,
+  "y": 1827,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 666,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1100
+  }
+ },
+ {
+  "name": "co-popover-start-opens-lesson",
+  "phase": "coins",
+  "kind": "check",
+  "ok": false,
+  "note": "hash #/learn"
+ },
+ {
+  "name": "co-goals",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1557,
+  "showMs": 268,
+  "alive": true,
+  "a": {
+   "frames": 227,
+   "finger": true,
+   "reactMs": 400,
+   "switchMs": 400,
+   "settleMs": 400
+  }
+ },
+ {
+  "name": "co-live",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1640,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 349,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4933
+  }
+ },
+ {
+  "name": "co-a11y-nodes",
+  "phase": "coins",
+  "kind": "check",
+  "ok": true,
+  "note": "22 named nodes, 19 clickable (a11y-path.xml)"
+ },
+ {
+  "name": "co-scroll-down",
+  "phase": "coins",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 86,
+  "fps": 3.7,
+  "jankPct": 98.84,
+  "p50": 550,
+  "p90": 800,
+  "p99": 1000,
+  "over50": 86,
+  "a": {
+   "frames": 763,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "co-scroll-down-2",
+  "phase": "coins",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 83,
+  "fps": 3.7,
+  "jankPct": 95.18,
+  "p50": 550,
+  "p90": 800,
+  "p99": 900,
+  "over50": 83,
+  "a": {
+   "frames": 743,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "co-scroll-up",
+  "phase": "coins",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 89,
+  "fps": 3.7,
+  "jankPct": 96.63,
+  "p50": 600,
+  "p90": 800,
+  "p99": 900,
+  "over50": 89,
+  "a": {
+   "frames": 781,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 67
+  }
+ },
+ {
+  "name": "co-scroll-up-2",
+  "phase": "coins",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 90,
+  "fps": 3.6,
+  "jankPct": 97.78,
+  "p50": 600,
+  "p90": 850,
+  "p99": 1000,
+  "over50": 90,
+  "a": {
+   "frames": 795,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 267
+  }
+ },
+ {
+  "name": "co-goals-2-landed",
+  "phase": "coins",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/learn\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me scr (bar-probe.txt, shots/probe-co-goals-2.jpg)"
+ },
+ {
+  "name": "co-goals-2",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 898,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1600
+  }
+ },
+ {
+  "name": "co-newunit",
+  "phase": "coins",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 112,
+  "fps": 3.7,
+  "jankPct": 98.21,
+  "p50": 500,
+  "p90": 800,
+  "p99": 1000,
+  "over50": 112,
+  "a": {
+   "frames": 951,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "co-newunit-popover",
+  "phase": "coins",
+  "kind": "check",
+  "ok": true,
+  "note": "Start popover at 750,946.5"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
