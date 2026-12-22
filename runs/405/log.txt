@@ -1,0 +1,41 @@
+[0:02] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:18] origin https://localhost
+[0:41] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:38] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:38] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:00] pop-up flags set to shown (week gifts today, season teaser)
+[2:00] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:50] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:54] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:54] PASS console console-no-page-errors: 0 lines
+[2:54] native lines ([nbar], goals slow, card times): 8 (native-lines.txt)
+[3:22] (reader bars hidden before the ranks tab: page tap to show them)
+[3:35] howmonth hm-ranks: ui 699 ms, show 109 ms
+[3:42] hm hm-ranks2: a moment is up, closing it
+[3:53] ?? howmonth hm-ranks2-moment-0: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/hm-ranks2-moment-0.txt)
+[4:01] hm hm-ranks2: a moment is up, closing it
+[4:14] ?? howmonth hm-ranks2-moment-1: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/hm-ranks2-moment-1.txt)
+[4:23] hm hm-ranks2: a moment is up, closing it
+[4:38] ?? howmonth hm-ranks2-moment-2: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/hm-ranks2-moment-2.txt)
+[5:33] howmonth hm-how: ui 3217 ms, show - ms
+[6:40] hm: How sheet not up after tap 1
+[6:57] howmonth hm-how1: ui 5956 ms, show 300 ms
+[31:25] hm: How sheet 12 pages, stopped moving: false; last page: & x2 Boost hours: 2x XP For an hour after Fajr and an hour after Maghrib, by your own prayer times, XP counts double. A lesson started inside the hour counts in full. Not on top of Friday's double XP. “> League goal Each week your whole league works toward one XP total (200 XP a player). When the le
+[31:25] FAIL howmonth hm-how-leagues-block: How sheet Leagues block read to its end
+[31:25] PASS howmonth hm-how-boost-block: How sheet: Boost hours: 2x XP For an hour after Fajr and an hour after Maghrib, by your own prayer times, XP counts double. A lesson started inside the hour counts in full. Not on to
+[31:25] PASS howmonth hm-how-goal-block: How sheet: Each week your whole league works toward one XP total (200 XP a player). When the league reaches it, everyone who earned XP that week opens 50 Light. 4:37 @ VA0 Sahaba's journey in
+[31:25] PASS howmonth hm-how-reaches-end: How sheet end: rd updates by itself. Numbers are checked on our server: they can only grow as fast as real time allows, and dhikr taps and Light are never ranked. XP measures effort in the app, not reward with Allah
+[31:44] howmonth hm-how-close: ui 9416 ms, show - ms
+[31:59] howmonth hm-goals: ui 1750 ms, show 192 ms
+[32:00] hm: goals stored before: false
+[34:08] hm: Steady option line at 586,1193.5
+[34:21] howmonth hm-pace-steady: ui 2838 ms, show 1704 ms
+[34:21] hm: the Steady tap at 586,1193.5 chose nothing; tapping the card's lower line
+[34:33] howmonth hm-pace-steady2: ui - ms, show - ms
+[34:33] hm: pace chosen: false
+[34:36] !! hm-ranks2: the ranks tap landed on #/learn/1: tab bar probe
+[34:41] howmonth hm-ranks2: ui 1352 ms, show - ms
+[34:45] !! hm-goals2: the goals tap landed on #/learn/1: tab bar probe
+[34:54] howmonth hm-goals2: ui 1329 ms, show - ms
+[35:28] FAIL howmonth hm-goals-month-card: month card not found; 4:57 & VA0 Al-Faatiha eco 1:1 Learn 1 new ayah - Listen Ca SS A 4 eG BA 39 ad | sat 22-4 2 Ey ie 1. In the name of Allah, the Entirely Merciful, the Especially Merciful Your turn | know it, practise 1
+[35:28] done

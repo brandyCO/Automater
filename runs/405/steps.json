@@ -1,0 +1,259 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "hm-ranks",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 699,
+  "showMs": 109,
+  "alive": true,
+  "a": {
+   "frames": 360,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 100,
+   "settleMs": 2500
+  }
+ },
+ {
+  "name": "hm-ranks2-moment-0",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-ranks2-moment-1",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-ranks2-moment-2",
+  "phase": "howmonth",
+  "kind": "missing",
+  "want": [
+   "Continue",
+   "CONTINUE",
+   "Claim",
+   "CLAIM",
+   "Collect",
+   "COLLECT"
+  ]
+ },
+ {
+  "name": "hm-how",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 980,
+  "y": 358,
+  "uiMs": 3217,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 274,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 800
+  }
+ },
+ {
+  "name": "hm-how1",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 980,
+  "y": 358,
+  "uiMs": 5956,
+  "showMs": 300,
+  "alive": true,
+  "a": {
+   "frames": 387,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2733
+  }
+ },
+ {
+  "name": "hm-how-leagues-block",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet Leagues block read to its end"
+ },
+ {
+  "name": "hm-how-boost-block",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": true,
+  "note": "How sheet: Boost hours: 2x XP For an hour after Fajr and an hour after Maghrib, by your own prayer times, XP counts double. A lesson started inside the hour counts in full. Not on to"
+ },
+ {
+  "name": "hm-how-goal-block",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": true,
+  "note": "How sheet: Each week your whole league works toward one XP total (200 XP a player). When the league reaches it, everyone who earned XP that week opens 50 Light. 4:37 @ VA0 Sahaba's journey in"
+ },
+ {
+  "name": "hm-how-reaches-end",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": true,
+  "note": "How sheet end: rd updates by itself. Numbers are checked on our server: they can only grow as fast as real time allows, and dhikr taps and Light are never ranked. XP measures effort in the app, not reward with Allah"
+ },
+ {
+  "name": "hm-how-close",
+  "phase": "howmonth",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 9416,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 453,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hm-goals",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1750,
+  "showMs": 192,
+  "alive": true,
+  "a": {
+   "frames": 311,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hm-pace-steady",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 586,
+  "y": 1194,
+  "uiMs": 2838,
+  "showMs": 1704,
+  "alive": true,
+  "a": {
+   "frames": 229,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1833,
+   "blank": "10 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "hm-pace-steady2",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 786,
+  "y": 1254,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 73,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 233
+  }
+ },
+ {
+  "name": "hm-ranks2-landed",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/learn/1\",\"html\":\"\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"div.screen.screen-learn.learn\",\"div.screen.screen-learn.learn\",\"div.screen.screen-learn.learn\",\"div.screen.screen-learn.learn\",\"div. (bar-probe.txt, shots/probe-hm-ranks2.jpg)"
+ },
+ {
+  "name": "hm-ranks2",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1352,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 112,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 200
+  }
+ },
+ {
+  "name": "hm-goals2-landed",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/learn/1\",\"html\":\"\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"div.screen.screen-learn.learn\",\"div.screen.screen-learn.learn\",\"div.screen.screen-learn.learn\",\"div.screen.screen-learn.learn\",\"div. (bar-probe.txt, shots/probe-hm-goals2.jpg)"
+ },
+ {
+  "name": "hm-goals2",
+  "phase": "howmonth",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1329,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 264,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hm-goals-month-card",
+  "phase": "howmonth",
+  "kind": "check",
+  "ok": false,
+  "note": "month card not found; 4:57 & VA0 Al-Faatiha eco 1:1 Learn 1 new ayah - Listen Ca SS A 4 eG BA 39 ad | sat 22-4 2 Ey ie 1. In the name of Allah, the Entirely Merciful, the Especially Merciful Your turn | know it, practise 1"
+ }
+]
