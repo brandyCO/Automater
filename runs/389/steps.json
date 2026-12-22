@@ -1,0 +1,237 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "bo-ranks",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 12,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 480,
+  "showMs": 96,
+  "alive": true,
+  "a": {
+   "frames": 329,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1633,
+   "settleMs": 2067
+  }
+ },
+ {
+  "name": "bo-ranks-next-line",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "hero: "
+ },
+ {
+  "name": "bo-ranks-2-moment-0",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 12,
+  "x": 541,
+  "y": 1906,
+  "uiMs": 7073,
+  "showMs": 0,
+  "alive": true,
+  "frames": 54,
+  "fps": 5.1,
+  "jankPct": 100,
+  "p50": 400,
+  "p90": 600,
+  "p99": 900,
+  "over50": 54,
+  "text": "Continue",
+  "a": {
+   "frames": 375,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 100
+  }
+ },
+ {
+  "name": "bo-how",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 12,
+  "x": 980,
+  "y": 358,
+  "uiMs": 2539,
+  "showMs": 363,
+  "alive": true,
+  "a": {
+   "frames": 252,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1800
+  }
+ },
+ {
+  "name": "bo-how-boost-block",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet: (not read)"
+ },
+ {
+  "name": "bo-how-goal-block",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "How sheet: (not read)"
+ },
+ {
+  "name": "bo-how-close",
+  "phase": "boost",
+  "kind": "key",
+  "rate": 12,
+  "key": "KEYCODE_BACK",
+  "uiMs": 14783,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "bo-league-goal-card",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "League goal card not found; "
+ },
+ {
+  "name": "bo-ranks-top-again",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 12,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 54595,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 517,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "bo-ranks-fps-open",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 12,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 31048,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "bo-ranks-scroll",
+  "phase": "boost",
+  "kind": "swipe",
+  "rate": 12,
+  "swipes": 4,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "bo-goals-landed",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page undefined (bar-probe.txt, shots/probe-bo-goals.jpg)"
+ },
+ {
+  "name": "bo-goals",
+  "phase": "boost",
+  "kind": "tap",
+  "rate": 12,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 20157,
+  "alive": false,
+  "a": {
+   "frames": 2039,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4567
+  }
+ },
+ {
+  "name": "bo-goals-month-card",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "month card not found; "
+ },
+ {
+  "name": "bo-stats-hijri-shelf",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "shelf not found; "
+ },
+ {
+  "name": "bo-news-unit-row",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "(no \"Finished unit\" row read)"
+ },
+ {
+  "name": "bo-news-month-row",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "(no \"Won the\" row read)"
+ },
+ {
+  "name": "bo-no-chip-outside",
+  "phase": "boost",
+  "kind": "check",
+  "ok": true,
+  "note": "course path outside a boost: no chip"
+ },
+ {
+  "name": "bo-on-ranks-pill",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "hero during the maghrib boost: "
+ },
+ {
+  "name": "bo-on-course-chip",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "course path during the maghrib boost: no chip read"
+ },
+ {
+  "name": "bo-on-mypath-chip",
+  "phase": "boost",
+  "kind": "check",
+  "ok": false,
+  "note": "My path during the maghrib boost: no chip read"
+ }
+]
