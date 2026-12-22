@@ -1,0 +1,101 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "hl-none-me",
+  "phase": "hadlevel",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 583,
+  "showMs": 97,
+  "alive": true,
+  "a": {
+   "frames": 338,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2033,
+   "settleMs": 5633
+  }
+ },
+ {
+  "name": "hl-no-card-without-progress",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "no Arba'in progress: no \"42\"; no hadith level words"
+ },
+ {
+  "name": "hl-some-me",
+  "phase": "hadlevel",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 776,
+  "showMs": 146,
+  "alive": true,
+  "a": {
+   "frames": 345,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1833,
+   "settleMs": 2933
+  }
+ },
+ {
+  "name": "hl-card-shows",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "\"42\" found on page 1 (shots hl-some-*)"
+ },
+ {
+  "name": "hl-tap",
+  "phase": "hadlevel",
+  "kind": "tap",
+  "rate": 6,
+  "x": 127,
+  "y": 1901,
+  "uiMs": 1920,
+  "showMs": 947,
+  "alive": true,
+  "a": {
+   "frames": 144,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 467,
+   "blank": "6 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "hl-tap-opens-cards",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "tap on the card -> #/learn/cards"
+ },
+ {
+  "name": "hl-back",
+  "phase": "hadlevel",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 617,
+  "showMs": 174,
+  "alive": true,
+  "a": {
+   "frames": 178,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ }
+]

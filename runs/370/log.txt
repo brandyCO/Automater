@@ -1,0 +1,24 @@
+[0:02] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:07] origin https://localhost
+[0:28] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:18] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:18] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:38] pop-up flags set to shown (week gifts today, season teaser)
+[1:38] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:09] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:12] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:12] PASS console console-no-page-errors: 0 lines
+[2:12] native lines ([nbar], goals slow, card times): 7 (native-lines.txt)
+[2:44] hl: before: courseDone null; hadithCards null
+[3:12] (reader bars hidden before the me tab: page tap to show them)
+[3:24] hadlevel hl-none-me: ui 583 ms, show 97 ms
+[6:56] PASS hadlevel hl-no-card-without-progress: no Arba'in progress: no "42"; no hadith level words
+[7:38] (reader bars hidden before the me tab: page tap to show them)
+[7:51] hadlevel hl-some-me: ui 776 ms, show 146 ms
+[9:36] hl: card page 1, at [127,1821]: 9:15 & en 556 1% 06 >. Amina Test: cul JX 9 7 JWI 700 —= Ge) 12 6 340 & 2,900 Lio 140 300 lim 22 pol (42) yo 1 2 3 4 lg Jaci 6 © @ 9:15 & en 556 09 0 @ Amina Test - cul JX 9 7 Ul 700 Ges) 12 6 340 2,900 & lim Igls | 2? su. Ri I (42) yo 1 2 3 4 lg: Joci a 6 ? ©
+[9:36] PASS hadlevel hl-card-shows: "42" found on page 1 (shots hl-some-*)
+[9:46] hadlevel hl-tap: ui 1920 ms, show 947 ms
+[9:46] PASS hadlevel hl-tap-opens-cards: tap on the card -> #/learn/cards
+[9:54] hadlevel hl-back: ui 617 ms, show 174 ms
+[9:54] hl: after back #/me
+[9:55] done
