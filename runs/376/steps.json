@@ -1,0 +1,130 @@
+[
+ {
+  "name": "sr-goals",
+  "phase": "streakrec",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 1201,
+  "showMs": 174,
+  "alive": true,
+  "a": {
+   "frames": 192,
+   "reactMs": 0,
+   "switchMs": 1200,
+   "settleMs": 1200
+  }
+ },
+ {
+  "name": "sr-streak8",
+  "phase": "streakrec",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:streak",
+  "uiMs": 2444,
+  "showMs": 0,
+  "alive": true,
+  "frames": 44,
+  "fps": 3.5,
+  "jankPct": 100,
+  "p50": 600,
+  "p90": 900,
+  "p99": 1000,
+  "over50": 44,
+  "a": {
+   "frames": 448,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4933,
+   "blank": "62 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "sr-streak8-close",
+  "phase": "streakrec",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "sr-streak7",
+  "phase": "streakrec",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:streak7",
+  "uiMs": 0,
+  "showMs": 2691,
+  "alive": true,
+  "frames": 103,
+  "fps": 3.1,
+  "jankPct": 100,
+  "p50": 700,
+  "p90": 1100,
+  "p99": 1150,
+  "over50": 103,
+  "a": {
+   "frames": 1044,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5300
+  }
+ },
+ {
+  "name": "sr-streak7-close",
+  "phase": "streakrec",
+  "kind": "tap",
+  "rate": 6,
+  "x": 794,
+  "y": 2164,
+  "uiMs": 11039,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 478,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 500
+  }
+ },
+ {
+  "name": "sr-powerup",
+  "phase": "streakrec",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:powerup",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 115,
+  "fps": 4,
+  "jankPct": 100,
+  "p50": 500,
+  "p90": 750,
+  "p99": 850,
+  "over50": 115,
+  "a": {
+   "frames": 907,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "sr-powerup-close",
+  "phase": "streakrec",
+  "kind": "missing",
+  "want": [
+   "Continue"
+  ]
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
