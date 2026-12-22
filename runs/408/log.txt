@@ -1,0 +1,40 @@
+[0:02] android sdk 35, WebView versionName=124.0.6367.219, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:11] origin https://localhost
+[0:37] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:29] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:29] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:49] pop-up flags set to shown (week gifts today, season teaser)
+[1:49] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:08] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:12] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:12] PASS console console-no-page-errors: 0 lines
+[2:12] native lines ([nbar], goals slow, card times): 2 (native-lines.txt)
+[2:37] (reader bars hidden before the ranks tab: page tap to show them)
+[2:50] howmonth hm-ranks: ui 1297 ms, show 128 ms
+[2:56] hm hm-ranks2: a moment is up, closing it
+[3:10] ?? howmonth hm-ranks2-moment-0: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/hm-ranks2-moment-0.txt)
+[3:17] hm hm-ranks2: a moment is up, closing it
+[3:25] ?? howmonth hm-ranks2-moment-1: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/hm-ranks2-moment-1.txt)
+[3:34] hm hm-ranks2: a moment is up, closing it
+[3:49] ?? howmonth hm-ranks2-moment-2: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/hm-ranks2-moment-2.txt)
+[4:16] hm: before How tap 1, over the screen: ["MomentView@z60.0:0-2200","StageView@z61.0:0-2200"]
+[4:29] howmonth hm-how: ui 1934 ms, show - ms
+[5:03] hm: How sheet not up after tap 1
+[5:05] hm: before How tap 2, over the screen: []
+[5:27] howmonth hm-how1: ui 11224 ms, show 517 ms
+[26:36] hm: How sheet 12 pages, stopped moving: false; last page: UO x2 Boost hours: 2x XP For an hour after Fajr and an hour after Maghrib, by your own prayer times, XP counts double. A lesson started inside the hour counts in full. Not on top of Friday's double XP. “> League goal Each week your whole league works toward one XP total (200 XP a player). When the l
+[26:36] FAIL howmonth hm-how-leagues-block: How sheet Leagues block read to its end
+[26:36] PASS howmonth hm-how-boost-block: How sheet: Boost hours: 2x XP For an hour after Fajr and an hour after Maghrib, by your own prayer times, XP counts double. A lesson started inside the hour counts in full. Not on to
+[26:36] PASS howmonth hm-how-goal-block: How sheet: Each week your whole league works toward one XP total (200 XP a player). When the league reaches it, everyone who earned XP that week opens 50 Light. € When does my XP show? A few 
+[26:36] PASS howmonth hm-how-reaches-end: How sheet end: rd updates by itself. Numbers are checked on our server: they can only grow as fast as real time allows, and dhikr taps and Light are never ranked. XP measures effort in the app, not reward with Allah
+[26:48] howmonth hm-how-close: ui 4262 ms, show - ms
+[27:02] howmonth hm-goals: ui 1597 ms, show 1 ms
+[27:03] hm: goals stored before: false
+[31:33] hm: Gentle at 214.5,1470, Devoted at 233.5,1965.5: tapping Steady at 540,1718
+[31:48] howmonth hm-pace-steady: ui 3772 ms, show - ms
+[31:49] PASS howmonth hm-pace-tap-chooses: a tap on the Steady option sets a pace
+[31:49] hm: pace chosen: true
+[32:01] howmonth hm-ranks2: ui 1591 ms, show 1 ms
+[32:16] howmonth hm-goals2: ui 1504 ms, show 1 ms
+[35:08] PASS howmonth hm-goals-month-card: month card found; MONTHLY CHALLENGE Meet 30 goals in Rajab 0/30 {n, plural, one {# day left} other {# days left}} ®@ 6:06 6° 655 ag 0° Subhan Allah €& 0/100 +10 More goals (3) Every goal today 0/6 = Tasbih + My own goal MONTH
+[35:09] done
