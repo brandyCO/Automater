@@ -1489,6 +1489,15 @@ await step('streak-moment-2', 'hook', hook('moment:streak'), { wait: 4000 });
 await noteContinue('streak-close-2');
 
 
+// Streak recordings for the owner (22 Dec): the everyday streak moment with its fire, day 7 (milestone + Share) and the
+// fire-day power-up, each left to play out in full before Continue.
+if (ONLY.includes('streakrec') && !over()) { phase = 'streakrec';
+  await step('sr-goals', 'route', route('#/goals'), { wait: 3000 });
+  await step('sr-streak8', 'hook', hook('moment:streak'), { wait: 8000 }); await noteContinue('sr-streak8-close');
+  await step('sr-streak7', 'hook', hook('moment:streak7'), { wait: 9000 }); await noteContinue('sr-streak7-close');
+  await step('sr-powerup', 'hook', hook('moment:powerup'), { wait: 9000 }); await noteContinue('sr-powerup-close');
+}
+
 // 9a. Full pages with the player up (frame thread 8 Dec, Marwan's phone): the rival page opened from a scrolled Goals
 // (both characters inside their circles, never over the score), and no tab bar or player bar over any full page.
 // bars(name): the player bar's reciter line (OCR "Alaf..."/"Al-...") and the tab bar's lit tab (orange) at the bottom.
