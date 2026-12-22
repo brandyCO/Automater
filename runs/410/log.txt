@@ -1,0 +1,31 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:07] origin https://localhost
+[0:29] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:25] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:25] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:44] pop-up flags set to shown (week gifts today, season teaser)
+[1:44] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:31] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:36] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:36] PASS console console-no-page-errors: 0 lines
+[2:36] native lines ([nbar], goals slow, card times): 5 (native-lines.txt)
+[3:20] (reader bars hidden before the ranks tab: page tap to show them)
+[3:32] howmonth hm-ranks: ui 642 ms, show 74 ms
+[3:37] hm hm-ranks2: a moment is up, closing it
+[4:04] ?? howmonth hm-ranks2-moment-0: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/hm-ranks2-moment-0.txt)
+[4:11] hm hm-ranks2: a moment is up, closing it
+[4:34] ?? howmonth hm-ranks2-moment-1: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/hm-ranks2-moment-1.txt)
+[4:40] hm hm-ranks2: a moment is up, closing it
+[6:51] ?? howmonth hm-ranks2-moment-2: none of ["Continue","CONTINUE","Claim","CLAIM","Collect","COLLECT"] on screen (ocr/hm-ranks2-moment-2.txt)
+[9:41] !! hm-goals: the goals tap landed on #/ranks: tab bar probe
+[9:53] howmonth hm-goals: ui 2176 ms, show - ms
+[9:53] hm: goals stored before: false
+[28:55] FAIL howmonth hm-pace-tap-chooses: a tap on the Steady option sets a pace
+[28:57] hm: setting the pace through the app (qa:pace)
+[29:04] hm: pace chosen: true
+[29:54] howmonth hm-ranks2: ui 8070 ms, show - ms
+[30:50] howmonth hm-goals2: ui 11559 ms, show 4720 ms
+[31:17] hm: month card text: 
+[31:17] FAIL howmonth hm-month-no-raw-plural: days-left line: (not read)
+[31:17] FAIL howmonth hm-goals-month-card-ar: month card (ar): 
+[31:20] done
