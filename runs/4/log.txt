@@ -1,0 +1,75 @@
+[   1s] android 33, WebView versionName=109.0.5414.123
+[  11s] origin https://localhost
+[  38s] flags after restart 1: 1|1|02010110000000|off
+[  84s] checks: moment:powerup,moment:fire7,moment:row5,moment:row10,moment:row-warm5,moment:row-warm10
+[  86s] row5: clock {"t":174215,"held":true}
+[ 131s] row5: ready after 44909 ms: Stage.actor Stage.sparks Stage.parts Stage.parts Moment.img Moment.img Moment.img Stage.act Stage.parts Stage.parts Moment.img Moment.img Moment.img Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts
+[ 136s] row5: frame 0 at 174215.0
+[ 180s] row5: frame 20 at 174548.3
+[ 230s] row5: frame 40 at 174881.7
+[ 283s] row5: frame 60 at 175215.0
+[ 336s] row5: frame 80 at 175548.3
+[ 372s] row5: 96 frames, clock moved 1583.3 ms
+[ 379s] row10: clock {"t":467104,"held":true}
+[ 388s] row10: ready after 9241 ms: Stage.actor Stage.sparks Moment.img Moment.img Moment.img Stage.act Stage.parts Moment.img Stage.parts Stage.parts Stage.parts Stage.parts Stage.track Moment.stat Moment.play
+[ 393s] row10: frame 0 at 467104.0
+[ 439s] row10: frame 20 at 467437.3
+[ 487s] row10: frame 40 at 467770.7
+[ 543s] row10: frame 60 at 468104.0
+[ 598s] row10: frame 80 at 468437.3
+[ 652s] row10: frame 100 at 468770.7
+[ 659s] row10: 104 frames, clock moved 1716.7 ms
+[ 666s] fire7: clock {"t":753868,"held":true}
+[ 721s] fire7: ready after 54707 ms: Stage.sparks Stage.actor Stage.show Stage.act Stage.move Stage.act Moment.img Moment.img Moment.img Stage.parts Moment.img Moment.img Moment.img Moment.img Moment.img Moment.img Moment.img Stage.parts Moment.img Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.pa
+[ 725s] fire7: frame 0 at 753868.0
+[ 777s] fire7: frame 20 at 754201.3
+[ 830s] fire7: frame 40 at 754534.7
+[ 884s] fire7: frame 60 at 754868.0
+[ 936s] fire7: frame 80 at 755201.3
+[ 992s] fire7: frame 100 at 755534.7
+[1054s] fire7: frame 120 at 755868.0
+[1124s] fire7: frame 140 at 756201.3
+[1186s] fire7: frame 160 at 756534.7
+[1248s] fire7: frame 180 at 756868.0
+[1313s] fire7: frame 200 at 757201.3
+[1375s] fire7: frame 220 at 757534.7
+[1437s] fire7: frame 240 at 757868.0
+[1465s] fire7: 250 frames, clock moved 4150.0 ms
+[1486s] prof 1 row5: 42ms append :0 | 17ms (anon) :346 | 10ms R rowScene-Bh8zPAQ4.js:1 | 9ms (anon) :322 | 8ms B shellBar-D22EgoLH.js:1 | 8ms D shellBar-D22EgoLH.js:1 | 6ms getClientRects :0 | 5ms r devoted-Wlf4r3q4.js:1 | 3ms o moment-cgzE8lWo.js:2 | 3ms setTimeout :0 | 3ms now :0 | 2ms querySelector :0
+[1486s] prof 1 row5: program 351ms, gc 7ms
+[1487s] live 1 row5: {"stage":{"frames":43,"slow":43,"worst":400,"ms":8546},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2466,"leapAt":2582,"longTasks":[],"longest":0}
+[1505s] prof 1 row10: 13ms F shellBar-D22EgoLH.js:1 | 8ms elementFromPoint :0 | 8ms (anon) :346 | 6ms B shellBar-D22EgoLH.js:1 | 6ms (anon) :322 | 3ms add :0 | 1ms toggle :0 | 1ms append :0 | 1ms (anon) shellBar-D22EgoLH.js:1 | 0ms getClientRects :0
+[1505s] prof 1 row10: program 213ms, gc 0ms
+[1506s] live 1 row10: {"stage":{"frames":40,"slow":40,"worst":333,"ms":7923},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2223,"leapAt":2603,"longTasks":[],"longest":0}
+[1524s] prof 1 fire7: 582ms toDataURL :0 | 37ms F moment-cgzE8lWo.js:4 | 35ms (anon) powerScene-Bac9RnoQ.js:1 | 33ms B moment-cgzE8lWo.js:4 | 28ms getContext :0 | 22ms (anon) prod-DQlNTPZT.js:495 | 17ms postMessage :0 | 17ms Se.U.cue.fin powerScene-Bac9RnoQ.js:1 | 15ms B shellBar-D22EgoLH.js:1 | 12ms postToNative :844 | 11ms createImageBitmap :0 | 11ms requestAnimationFrame :0
+[1524s] prof 1 fire7: program 210ms, gc 66ms
+[1525s] live 1 fire7: {"stage":{"frames":42,"slow":41,"worst":483,"ms":8883},"moment":{"frames":9,"slow":9,"worst":483,"ms":2567},"playAt":4832,"leapAt":2370,"longTasks":[[1486787,800],[1491537,51]],"longest":800}
+[1545s] prof 6 row5: 62ms (anon) :322 | 48ms F shellBar-D22EgoLH.js:1 | 47ms querySelectorAll :0 | 39ms B shellBar-D22EgoLH.js:1 | 25ms elementFromPoint :0 | 23ms append :0 | 22ms querySelector :0 | 18ms O shellBar-D22EgoLH.js:1 | 13ms matchMedia :0 | 12ms getContext :0 | 10ms M.i moment-cgzE8lWo.js:4 | 9ms getComputedStyle :0
+[1545s] prof 6 row5: program 589ms, gc 17ms
+[1546s] live 6 row5: {"stage":{"frames":39,"slow":38,"worst":450,"ms":8500},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2749,"leapAt":3189,"longTasks":[],"longest":0}
+[1565s] prof 6 row10: 738ms getImageData :0 | 467ms convertToBlob :0 | 51ms (anon) :346 | 48ms (anon) :322 | 45ms B shellBar-D22EgoLH.js:1 | 41ms F shellBar-D22EgoLH.js:1 | 26ms elementFromPoint :0 | 26ms getClientRects :0 | 18ms querySelectorAll :0 | 14ms drawImage :0 | 14ms append :0 | 13ms B moment-cgzE8lWo.js:4
+[1565s] prof 6 row10: program 669ms, gc 89ms
+[1566s] live 6 row10: {"stage":{"frames":39,"slow":39,"worst":395,"ms":9443},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":3227,"leapAt":3723,"longTasks":[[1528014,1268],[1529811,54],[1533366,1158]],"longest":1268}
+[1586s] prof 6 fire7: 1062ms toDataURL :0 | 487ms getImageData :0 | 424ms convertToBlob :0 | 117ms te figure-gDIywmYn.js:1 | 58ms F shellBar-D22EgoLH.js:1 | 54ms z moment-cgzE8lWo.js:4 | 48ms getClientRects :0 | 46ms h figure-gDIywmYn.js:1 | 38ms createImageBitmap :0 | 34ms (anon) :322 | 30ms C figure-gDIywmYn.js:1 | 23ms p figure-gDIywmYn.js:1
+[1586s] prof 6 fire7: program 576ms, gc 223ms
+[1589s] live 6 fire7: {"stage":{"frames":40,"slow":39,"worst":593,"ms":9283},"moment":{"frames":8,"slow":8,"worst":600,"ms":2133},"playAt":5652,"leapAt":3201,"longTasks":[[1548797,1284],[1550158,1333]],"longest":1333}
+[1610s] prof 12 row5: 528ms convertToBlob :0 | 333ms getImageData :0 | 82ms querySelectorAll :0 | 79ms (anon) :346 | 62ms F shellBar-D22EgoLH.js:1 | 40ms (anon) prod-DQlNTPZT.js:495 | 38ms te figure-gDIywmYn.js:1 | 36ms (anon) :322 | 34ms t stageBuild-CU_fdzN1.js:1 | 27ms put :0 | 25ms h figure-gDIywmYn.js:1 | 25ms B shellBar-D22EgoLH.js:1
+[1610s] prof 12 row5: program 1266ms, gc 144ms
+[1613s] live 12 row5: {"stage":{"frames":49,"slow":49,"worst":484,"ms":11249},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":4069,"leapAt":4609,"longTasks":[[1572715,971],[1577103,101],[1579070,1568]],"longest":1568}
+[1633s] prof 12 row10: 114ms querySelectorAll :0 | 75ms (anon) :346 | 54ms (anon) :322 | 37ms F shellBar-D22EgoLH.js:1 | 21ms append :0 | 21ms add :0 | 20ms querySelector :0 | 19ms B shellBar-D22EgoLH.js:1 | 18ms remove :0 | 16ms elementFromPoint :0 | 12ms postMessage :0 | 12ms getClientRects :0
+[1633s] prof 12 row10: program 909ms, gc 18ms
+[1633s] live 12 row10: {"stage":{"frames":38,"slow":37,"worst":550,"ms":8833},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2777,"leapAt":3070,"longTasks":[[1596552,50],[1599014,82],[1601428,52]],"longest":82}
+[1653s] prof 12 fire7: 589ms toDataURL :0 | 75ms Se powerScene-Bac9RnoQ.js:1 | 64ms F shellBar-D22EgoLH.js:1 | 61ms (anon) :346 | 57ms B shellBar-D22EgoLH.js:1 | 49ms querySelectorAll :0 | 45ms (anon) :322 | 41ms B moment-cgzE8lWo.js:4 | 35ms vr figure-gDIywmYn.js:1 | 28ms removeEventListener :0 | 26ms getClientRects :0 | 23ms T shellBar-D22EgoLH.js:1
+[1653s] prof 12 fire7: program 1183ms, gc 145ms
+[1654s] live 12 fire7: {"stage":{"frames":40,"slow":40,"worst":508,"ms":9583},"moment":{"frames":7,"slow":7,"worst":517,"ms":1983},"playAt":5565,"leapAt":3058,"longTasks":[[1614694,114],[1615864,895],[1618400,52],[1619072,54],[1619441,149],[1620500,54]],"longest":895}
+[1677s] flags after restart 1: 1|1|02010110000000|on
+[1721s] prof lite row5: 2316ms convertToBlob :0 | 321ms json :0 | 46ms (anon) :346 | 43ms me nativeUi-CGw-15Mg.js:2 | 33ms B shellBar-D22EgoLH.js:1 | 26ms elementFromPoint :0 | 24ms removeEventListener :0 | 19ms (anon) :322 | 19ms setTimeout :0 | 17ms A shellBar-D22EgoLH.js:1 | 15ms postToNative :844 | 14ms arrayBuffer :0
+[1721s] prof lite row5: program 1627ms, gc 27ms
+[1722s] live lite row5: {"stage":{"frames":57,"slow":57,"worst":395,"ms":13145},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":9909,"leapAt":2927,"longTasks":[[45083,64]],"longest":64}
+[1742s] prof lite row10: 45ms (anon) :322 | 37ms elementFromPoint :0 | 28ms (anon) :346 | 25ms B shellBar-D22EgoLH.js:1 | 24ms me nativeUi-CGw-15Mg.js:2 | 19ms querySelectorAll :0 | 16ms setTimeout :0 | 11ms getClientRects :0 | 11ms createElement :0 | 10ms URL :0 | 10ms createImageBitmap :0 | 7ms C.nativePromise :2
+[1742s] prof lite row10: program 784ms, gc 16ms
+[1743s] live lite row10: {"stage":{"frames":39,"slow":38,"worst":463,"ms":8676},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2616,"leapAt":2873,"longTasks":[],"longest":0}
+[1766s] prof lite fire7: 8861ms toDataURL :0 | 74ms B moment-cgzE8lWo.js:4 | 32ms getContext :0 | 32ms g stage-0Hb4Y78O.js:1 | 31ms cue moment-cgzE8lWo.js:4 | 31ms Se powerScene-Bac9RnoQ.js:1 | 28ms appendChild :0 | 24ms (anon) preload-helper-BaNbYf_w.js:1 | 15ms anim moment-cgzE8lWo.js:4 | 14ms measureText :0 | 14ms s folkPlay-t51aP-2g.js:1 | 13ms URL :0
+[1766s] prof lite fire7: program 326ms, gc 107ms
+[1771s] live lite fire7: {"stage":{"frames":77,"slow":76,"worst":467,"ms":17450},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":null,"leapAt":11360,"longTasks":[[85346,9367],[94887,722],[95613,501],[96114,1103],[97218,826],[98045,555],[98603,633],[99236,367]],"longest":9367}
+[1779s] done
