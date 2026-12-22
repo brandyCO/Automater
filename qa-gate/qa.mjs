@@ -2163,12 +2163,12 @@ if (ONLY.includes('hadlevel') && !over()) { phase = 'hadlevel';
 if (ONLY.includes('monthname') && !over()) { phase = 'monthname';
   const text = (w) => w.map((z) => z.t).join(' ');
   await start(rate, 9000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups('mn-clear');
-  for (const [lang, want] of [['en', /Rajab/], ['tr', /Recep/], ['ar', /رجب/]]) {
+  for (const [lang, want] of [['en', /Rajab/], ['tr', /Recep/], ['ar', /رجب/], ['ru', /Раджаб/]]) {
     if (over()) break;
     if (lang !== 'en' || (await run("localStorage.getItem('uiLang')")) !== 'en') {
       void run(`window.__lang = '${lang}'; globalThis.__check.run('qa:lang')`); try { ws && ws.close(); } catch { /* gone */ } ws = null; await sleep(12000); await attach(rate); await run(HOOK); await clearPopups(`mn-clear-${lang}`);
     }
-    const prev = globalThis.OCR_LANG; if (lang === 'ar') globalThis.OCR_LANG = 'ara+eng';
+    const prev = globalThis.OCR_LANG; if (lang === 'ar') globalThis.OCR_LANG = 'ara+eng'; if (lang === 'ru') globalThis.OCR_LANG = 'rus+eng';
     try {
       log(`mn ${lang}: uiLang ${await run("localStorage.getItem('uiLang')")}`);
       let news = '', stats = '';
@@ -2177,7 +2177,7 @@ if (ONLY.includes('monthname') && !over()) { phase = 'monthname';
       for (let i = 0; i < 12; i++) { const t = text(ocr(`mn-${lang}-news-${i}`)); news += ' ' + t; if (want.test(t)) { shot(`mn-${lang}-news-month`); break; } swipe(540, 1900, 540, 900, 500); await sleep(1500); }
       await step(`mn-${lang}-stats`, 'route', route('#/me/stats'), { wait: 5000 });
       for (let i = 0; i < 9; i++) { const t = text(ocr(`mn-${lang}-stats-${i}`)); stats += ' ' + t; if (want.test(t) && i > 0) { shot(`mn-${lang}-stats-month`); break; } swipe(540, 1800, 540, 1000, 500); await sleep(1500); }
-      const bad = /\b(July|Temmuz)\b|يوليو/;
+      const bad = /\b(July|Temmuz)\b|يوليو|Июль|июль/;
       check(`mn-${lang}-news`, want.test(news) && !bad.test(news), `News: ${(new RegExp('.{0,40}(' + want.source + '|July|Temmuz|يوليو).{0,20}').exec(news) || ['(month not read)'])[0]}`);
       check(`mn-${lang}-stats`, want.test(stats) && !bad.test(stats), `Stats: ${(new RegExp('.{0,40}(' + want.source + '|July|Temmuz|يوليو).{0,20}').exec(stats) || ['(month not read)'])[0]}`);
     } finally { globalThis.OCR_LANG = prev; }
