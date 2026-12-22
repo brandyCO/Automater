@@ -1,0 +1,24 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:08] origin https://localhost
+[0:31] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:23] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:23] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:42] pop-up flags set to shown (week gifts today, season teaser)
+[1:43] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:26] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:36] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:36] PASS console console-no-page-errors: 0 lines
+[2:36] native lines ([nbar], goals slow, card times): 5 (native-lines.txt)
+[3:34] hl: before: courseDone null; hadithCards null
+[4:23] (reader bars hidden before the me tab: page tap to show them)
+[4:36] hadlevel hl-none-me: ui 958 ms, show 130 ms
+[16:15] PASS hadlevel hl-no-card-without-progress: no Arba'in progress: no "42"; no hadith level words
+[16:58] (reader bars hidden before the me tab: page tap to show them)
+[17:12] hadlevel hl-some-me: ui 693 ms, show 101 ms
+[22:03] hl: card page 1, at [127,1938]: 10:52 556 1% 06 Amina eo cul Jw 9 7 als —= 12 6 340 2,900 Lio IglS 300 140 2” lam G5 (42) yo 4 lade ® 10:52 VA0 556 Amina Test - cul JX 9 7 JWI 700 Ges) 12 6 340 2,900 & lio Igls 2? | Ri I (42) yo 3 4 ? ©
+[22:03] PASS hadlevel hl-card-shows: "42" found on page 1 (shots hl-some-*)
+[22:14] hadlevel hl-tap: ui 2273 ms, show 823 ms
+[22:14] PASS hadlevel hl-tap-opens-cards: tap on the card -> #/learn/cards
+[22:23] hadlevel hl-back: ui 367 ms, show 142 ms
+[22:23] hl: after back #/me
+[22:24] done
