@@ -2045,7 +2045,7 @@ if (ONLY.includes('boost') && !over()) { phase = 'boost';
   let w = ocr('bo-ranks-top');
   if (en) check('bo-ranks-next-line', /Next\s*\S{0,3}\s*XP/i.test(text(w)) && /after\s*(Maghrib|Fajr)/i.test(text(w)), `hero: ${text(w).slice(0, 260)}`);
   await momentAway('bo-ranks-2');
-  const pill = find(w, '340', { ymax: 1300 }) || (ar ? [100, 358] : [980, 358]);
+  const pill = ar ? [100, 358] : [980, 358]; // the top-right "i" opens How Ranks work (the 340 pill does not)
   if (pill) {
     await step('bo-how', 'tap', tap(...pill), { wait: 3500 });
     const hw = []; for (let i = 0; i < 12; i++) { const t = text(ocr(`bo-how-${i}`)); hw.push(t); if (/whole league works/i.test(hw.join(' ')) && /Boost hours/i.test(hw.join(' '))) break; swipe(540, 1900, 540, 900, 500); await sleep(1500); }
@@ -2066,7 +2066,13 @@ if (ONLY.includes('boost') && !over()) { phase = 'boost';
   await scroll('bo-ranks-scroll');
   await step('bo-goals', 'tap', tab('goals'), { wait: 4500 });
   const pc = await scrollFind('bo-pace', ['Steady', 'ثابت'], { swipes: 4, ymin: 300, ymax: 1800 });
-  if (pc) { log('bo: Goals asks for a pace (no month card until one is picked): Steady'); await step('bo-pace-steady', 'tap', tap(...pc), { wait: 5000 }); await step('bo-goals-again', 'tap', tab('ranks'), { wait: 2500 }); await step('bo-goals-2', 'tap', tab('goals'), { wait: 5000 }); }
+  if (pc) {
+    log(`bo: Goals asks for a pace (no month card until one is picked): Steady at ${pc}`);
+    let at = pc;
+    if (pc[1] > 1500) { swipe(540, 1700, 540, 1000, 600); await sleep(2000); at = find(ocr('bo-pace-up'), 'Steady', { ymin: 300, ymax: 1700 }) || find(ocr('bo-pace-up2'), 'ثابت', { ymin: 300, ymax: 1700 }) || pc; }
+    await step('bo-pace-steady', 'tap', tap(...at), { wait: 5000 });
+    if (await run("localStorage.getItem('goals') === null")) { log(`bo: pace tap at ${at} did not choose a pace; tapping the card's lower line`); await step('bo-pace-steady2', 'tap', tap(at[0] + 200, at[1] + 60), { wait: 5000 }); }
+    log(`bo: pace chosen: ${await run("localStorage.getItem('goals') !== null")}`); await step('bo-goals-again', 'tap', tab('ranks'), { wait: 2500 }); await step('bo-goals-2', 'tap', tab('goals'), { wait: 5000 }); }
   const mc = await scrollFind('bo-month', ['Monthly', 'Rajab', 'رجب'], { swipes: 5 });
   shot('bo-goals-month'); const mw = text(ocr('bo-goals-month-read'));
   if (en) check('bo-goals-month-card', !!mc && /Meet\s*\d+\s*goals\s*in\s*Rajab/i.test(mw) && /days? left/i.test(mw), `month card ${mc ? 'found' : 'not found'}; ${(/(Monthly|Rajab).{0,200}/i.exec(mw) || [mw.slice(0, 200)])[0]}`);
