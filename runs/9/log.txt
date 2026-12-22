@@ -1,0 +1,70 @@
+[   0s] android 33, WebView versionName=109.0.5414.123
+[   9s] origin https://localhost
+[  35s] flags after restart 1: 1|1|02010110000000|off
+[  81s] checks: moment:powerup,moment:fire7,moment:row5,moment:row10,moment:row-warm5,moment:row-warm10
+[  82s] ANR dialog over the screen: com.google.android.apps.nexuslauncher
+[  84s] gift100: clock {"t":177279,"held":true}
+[ 118s] gift100: ready after 33567 ms: Stage.actor Stage.sparks Stage.act Stage.parts Moment.img Moment.img Moment.img Moment.img Moment.img Moment.img Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Moment.img Moment.img Moment.img Stage.parts Stage.track Moment.img Moment.stat Moment.play
+[ 124s] gift100: frame 0 at 177279.0
+[ 183s] gift100: frame 20 at 177612.3
+[ 239s] gift100: frame 40 at 177945.7
+[ 291s] gift100: frame 60 at 178279.0
+[ 345s] gift100: frame 80 at 178612.3
+[ 399s] gift100: frame 100 at 178945.7
+[ 450s] gift100: frame 120 at 179279.0
+[ 506s] gift100: frame 140 at 179612.3
+[ 566s] gift100: frame 160 at 179945.7
+[ 625s] gift100: frame 180 at 180279.0
+[ 690s] gift100: frame 200 at 180612.3
+[ 762s] gift100: frame 220 at 180945.7
+[ 829s] gift100: frame 240 at 181279.0
+[ 896s] gift100: frame 260 at 181612.3
+[ 927s] gift100: 270 frames, clock moved 4483.3 ms
+[ 934s] promise7: clock {"t":1027950,"held":true}
+[ 942s] promise7: ready after 7158 ms: Stage.actor Stage.sparks Moment.img Moment.img Moment.img Stage.act Stage.parts Moment.img Moment.img Moment.img Moment.img Moment.img Stage.parts Stage.parts Stage.track Moment.stat Moment.play Stage.parts
+[ 946s] promise7: frame 0 at 1027950.0
+[ 995s] promise7: frame 20 at 1028283.3
+[1043s] promise7: frame 40 at 1028616.7
+[1095s] promise7: frame 60 at 1028950.0
+[1148s] promise7: frame 80 at 1029283.3
+[1206s] promise7: frame 100 at 1029616.7
+[1267s] promise7: frame 120 at 1029950.0
+[1338s] promise7: frame 140 at 1030283.3
+[1409s] promise7: frame 160 at 1030616.7
+[1476s] promise7: frame 180 at 1030950.0
+[1543s] promise7: frame 200 at 1031283.3
+[1607s] promise7: 220 frames, clock moved 3650.0 ms
+[1627s] prof 1 gift100: 36ms (anon) :346 | 26ms F shellBar-B4YmF1l1.js:1 | 21ms (anon) streakGiftScene-OP9R8bcz.js:1 | 18ms (anon) :322 | 17ms postToNative :844 | 17ms (anon) moment-C7aw8lRY.js:2 | 15ms a moment-C7aw8lRY.js:2 | 15ms at streakGiftScene-OP9R8bcz.js:1 | 14ms append :0 | 13ms drawImage :0 | 12ms createImageBitmap :0 | 12ms remove :0
+[1627s] prof 1 gift100: program 721ms, gc 7ms
+[1628s] live 1 gift100: {"stage":{"frames":44,"slow":43,"worst":409,"ms":8284},"moment":{"frames":12,"slow":11,"worst":417,"ms":3000},"playAt":4516,"leapAt":4964,"calls":"S.actor@2025 S.sparks@2026 S.track@2051 M.img@3236 M.img@3244 M.img@3245 M.stat@4515 M.play@4516 S.hide@4960 S.show@4961 S.show@4961 S.act@4964 M.img@5100 M.img@5101 M.img@5102 S.move@5341 M.img@5540 S.barOff@5566 S.sparksDo@7019 S.stat@7558 M.stat@7559 M.img@7753 M.img@7764 M.img@7769 S.sparksDo@7979","longTasks":[[1595761,102]],"longest":102}
+[1628s] calls 1 gift100: S.actor@2025 S.sparks@2026 S.track@2051 M.img@3236 M.img@3244 M.img@3245 M.stat@4515 M.play@4516 S.hide@4960 S.show@4961 S.show@4961 S.act@4964 M.img@5100 M.img@5101 M.img@5102 S.move@5341 M.img@5540 S.barOff@5566 S.sparksDo@7019 S.stat@7558 M.stat@7559 M.img@7753 M.img@7764 M.img@7769 S.sparksDo@7979
+[1647s] prof 1 promise7: 40ms getContext :0 | 36ms getBoundingClientRect :0 | 25ms removeEventListener :0 | 21ms (anon) :346 | 19ms postMessage :0 | 19ms (anon) :322 | 17ms hap moment-C7aw8lRY.js:2 | 16ms F moment-C7aw8lRY.js:2 | 13ms append :0 | 11ms postToNative :844 | 11ms (anon) shellBar-B4YmF1l1.js:1 | 10ms elementFromPoint :0
+[1647s] prof 1 promise7: program 185ms, gc 115ms
+[1648s] live 1 promise7: {"stage":{"frames":41,"slow":40,"worst":401,"ms":7966},"moment":{"frames":12,"slow":12,"worst":400,"ms":2817},"playAt":3908,"leapAt":4692,"calls":"S.actor@1437 S.sparks@1467 S.track@1507 M.img@2853 M.img@2859 M.img@2863 M.stat@3905 M.play@3908 M.img@4586 M.img@4595 M.img@4607 S.hide@4687 S.show@4689 S.show@4689 S.act@4692 S.barOff@5053 S.move@5072 S.sparksDo@5779 S.sparksDo@6041 S.sparksDo@6388 S.sparksDo@6388 S.sparksDo@6424 S.sparksDo@6861 S.sparksDo@6863 S.stat@7355 M.stat@7361","longTasks":[[1614987,180]],"longest":180}
+[1648s] calls 1 promise7: S.actor@1437 S.sparks@1467 S.track@1507 M.img@2853 M.img@2859 M.img@2863 M.stat@3905 M.play@3908 M.img@4586 M.img@4595 M.img@4607 S.hide@4687 S.show@4689 S.show@4689 S.act@4692 S.barOff@5053 S.move@5072 S.sparksDo@5779 S.sparksDo@6041 S.sparksDo@6388 S.sparksDo@6388 S.sparksDo@6424 S.sparksDo@6861 S.sparksDo@6863 S.stat@7355 M.stat@7361
+[1668s] prof 6 gift100: 128ms querySelectorAll :0 | 100ms (anon) :322 | 96ms F shellBar-B4YmF1l1.js:1 | 83ms removeEventListener :0 | 61ms elementFromPoint :0 | 59ms getClientRects :0 | 46ms (anon) prod-DQlNTPZT.js:495 | 43ms (anon) :346 | 41ms append :0 | 32ms I moment-C7aw8lRY.js:2 | 31ms T shellBar-B4YmF1l1.js:1 | 29ms B shellBar-B4YmF1l1.js:1
+[1668s] prof 6 gift100: program 1379ms, gc 66ms
+[1669s] live 6 gift100: {"stage":{"frames":43,"slow":43,"worst":433,"ms":9550},"moment":{"frames":13,"slow":13,"worst":433,"ms":3667},"playAt":4505,"leapAt":5101,"calls":"S.actor@1977 S.sparks@1977 S.track@1993 M.img@3384 M.img@3397 M.img@3417 M.stat@4497 M.play@4505 S.hide@5087 S.show@5100 S.show@5100 S.act@5101 S.move@5474 S.barOff@5742 M.img@6331 M.img@6343 M.img@6344 S.sparksDo@7115 S.sparksDo@8107 S.stat@8222 M.stat@8223 S.sparksDo@8223 M.img@8654 M.img@8666 M.img@8669","longTasks":[[1635770,117],[1636101,84],[1636290,64],[1636876,63],[1637191,61],[1637516,103],[1638119,165],[1638377,55],[1638772,65],[1638884,62],[1639124,79]],"longest":165}
+[1669s] calls 6 gift100: S.actor@1977 S.sparks@1977 S.track@1993 M.img@3384 M.img@3397 M.img@3417 M.stat@4497 M.play@4505 S.hide@5087 S.show@5100 S.show@5100 S.act@5101 S.move@5474 S.barOff@5742 M.img@6331 M.img@6343 M.img@6344 S.sparksDo@7115 S.sparksDo@8107 S.stat@8222 M.stat@8223 S.sparksDo@8223 M.img@8654 M.img@8666 M.img@8669
+[1690s] prof 6 promise7: 125ms querySelectorAll :0 | 76ms drawImage :0 | 60ms get matches scheme-CufvrB1Z.js:1 | 44ms removeEventListener :0 | 41ms G moment-C7aw8lRY.js:2 | 41ms (anon) :322 | 38ms F shellBar-B4YmF1l1.js:1 | 33ms F moment-C7aw8lRY.js:2 | 29ms B shellBar-B4YmF1l1.js:1 | 29ms u draw-CH2GXQI7.js:2 | 24ms follow stageActor-BSjIY0SG.js:2 | 17ms (anon) shellBar-B4YmF1l1.js:1
+[1690s] prof 6 promise7: program 959ms, gc 240ms
+[1691s] live 6 promise7: {"stage":{"frames":44,"slow":44,"worst":447,"ms":9300},"moment":{"frames":12,"slow":12,"worst":450,"ms":3100},"playAt":4659,"leapAt":5266,"calls":"S.actor@2116 S.sparks@2120 M.img@4004 M.img@4007 M.img@4007 M.stat@4659 M.play@4659 S.hide@5264 S.show@5265 S.show@5265 S.act@5266 S.move@5676 S.barOff@5707 S.sparksDo@6506 S.sparksDo@6506 S.sparksDo@7024 S.sparksDo@7029 S.sparksDo@7034 S.sparksDo@7437 S.sparksDo@7438 S.stat@7991 M.stat@8026 M.img@8046 M.img@8073 M.img@8073","longTasks":[[1657581,222],[1657804,97],[1657914,57],[1659912,56],[1660225,101],[1660327,89]],"longest":222}
+[1691s] calls 6 promise7: S.actor@2116 S.sparks@2120 M.img@4004 M.img@4007 M.img@4007 M.stat@4659 M.play@4659 S.hide@5264 S.show@5265 S.show@5265 S.act@5266 S.move@5676 S.barOff@5707 S.sparksDo@6506 S.sparksDo@6506 S.sparksDo@7024 S.sparksDo@7029 S.sparksDo@7034 S.sparksDo@7437 S.sparksDo@7438 S.stat@7991 M.stat@8026 M.img@8046 M.img@8073 M.img@8073
+[1711s] prof 12 gift100: 119ms (anon) :322 | 112ms drawImage :0 | 86ms B shellBar-B4YmF1l1.js:1 | 82ms removeEventListener :0 | 64ms querySelectorAll :0 | 61ms getClientRects :0 | 49ms (anon) :346 | 49ms elementFromPoint :0 | 43ms u draw-CH2GXQI7.js:2 | 43ms F shellBar-B4YmF1l1.js:1 | 42ms win.androidBridge.onmessage :929 | 41ms D shellBar-B4YmF1l1.js:1
+[1711s] prof 12 gift100: program 1920ms, gc 315ms
+[1712s] live 12 gift100: {"stage":{"frames":44,"slow":44,"worst":517,"ms":9594},"moment":{"frames":10,"slow":10,"worst":517,"ms":2833},"playAt":5301,"leapAt":5921,"calls":"S.barCheck@2161 S.actor@2871 S.sparks@2872 M.img@4197 M.img@4232 M.img@4248 M.stat@5278 M.play@5301 S.hide@5885 S.show@5885 S.show@5886 S.act@5921 S.barOff@6347 S.move@6347 M.img@7813 M.img@7814 M.img@7815 S.stat@8317 M.stat@8342 S.sparksDo@8382","longTasks":[[1678955,69],[1679273,136],[1679415,388],[1679941,73],[1680606,60],[1681043,52],[1681321,220],[1681838,73],[1682106,82],[1682473,75],[1682997,71],[1683146,65],[1683380,66],[1685260,75]],"longest":388}
+[1712s] calls 12 gift100: S.barCheck@2161 S.actor@2871 S.sparks@2872 M.img@4197 M.img@4232 M.img@4248 M.stat@5278 M.play@5301 S.hide@5885 S.show@5885 S.show@5886 S.act@5921 S.barOff@6347 S.move@6347 M.img@7813 M.img@7814 M.img@7815 S.stat@8317 M.stat@8342 S.sparksDo@8382
+[1732s] prof 12 promise7: 167ms (anon) :322 | 104ms F shellBar-B4YmF1l1.js:1 | 79ms elementFromPoint :0 | 78ms I moment-C7aw8lRY.js:2 | 71ms drawImage :0 | 60ms (anon) prod-DQlNTPZT.js:495 | 60ms getClientRects :0 | 49ms querySelectorAll :0 | 45ms anim moment-C7aw8lRY.js:2 | 40ms F moment-C7aw8lRY.js:2 | 39ms URL :0 | 35ms (anon) :346
+[1732s] prof 12 promise7: program 1835ms, gc 137ms
+[1733s] live 12 promise7: {"stage":{"frames":44,"slow":43,"worst":424,"ms":9403},"moment":{"frames":12,"slow":12,"worst":433,"ms":3033},"playAt":4705,"leapAt":5348,"calls":"S.actor@2380 S.sparks@2392 S.track@2542 M.img@3862 M.img@3907 M.img@3925 M.stat@4704 M.play@4705 S.hide@5335 S.show@5336 S.show@5336 S.act@5348 S.barOff@5740 S.move@5742 S.sparksDo@6380 S.sparksDo@6777 S.sparksDo@6777 S.sparksDo@7169 S.sparksDo@7170 S.sparksDo@7171 M.img@7339 M.img@7340 M.img@7347 S.sparksDo@7632 S.stat@8161 M.stat@8173","longTasks":[[1698232,65],[1698525,59],[1700063,594],[1700679,113],[1700796,71],[1700883,132],[1701024,53],[1701183,51],[1701235,76],[1701641,53],[1701694,79],[1701863,104],[1702228,65],[1702295,58],[1702354,95],[1703548,172]],"longest":594}
+[1733s] calls 12 promise7: S.actor@2380 S.sparks@2392 S.track@2542 M.img@3862 M.img@3907 M.img@3925 M.stat@4704 M.play@4705 S.hide@5335 S.show@5336 S.show@5336 S.act@5348 S.barOff@5740 S.move@5742 S.sparksDo@6380 S.sparksDo@6777 S.sparksDo@6777 S.sparksDo@7169 S.sparksDo@7170 S.sparksDo@7171 M.img@7339 M.img@7340 M.img@7347 S.sparksDo@7632 S.stat@8161 M.stat@8173
+[1758s] flags after restart 1: 1|1|02010110000000|on
+[1797s] prof lite gift100: 443ms scale :0 | 218ms getImageData :0 | 171ms k folkDraw-Avk9JDqh.js:1 | 160ms save :0 | 120ms createImageBitmap :0 | 61ms re stageActor-BSjIY0SG.js:2 | 54ms OffscreenCanvas :0 | 45ms appendChild :0 | 45ms d streakGiftScene-OP9R8bcz.js:1 | 44ms (anon) streakGiftScene-OP9R8bcz.js:1 | 39ms querySelectorAll :0 | 34ms kn figure-gDIywmYn.js:1
+[1797s] prof lite gift100: program 2142ms, gc 83ms
+[1797s] live lite gift100: {"stage":{"frames":48,"slow":48,"worst":383,"ms":9550},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":null,"leapAt":null,"calls":"S.actor@3178 S.sparks@3179 S.stat@8423 M.stat@8423","longTasks":[[40042,906],[40986,53],[41042,243],[41289,50],[41340,276],[41627,234],[41861,98],[42404,70],[42727,54],[43457,51],[45418,84]],"longest":906}
+[1797s] calls lite gift100: S.actor@3178 S.sparks@3179 S.stat@8423 M.stat@8423
+[1817s] prof lite promise7: 145ms querySelectorAll :0 | 142ms getImageData :0 | 102ms save :0 | 85ms k folkDraw-Avk9JDqh.js:1 | 72ms elementFromPoint :0 | 68ms me nativeUi-CUxjbSh4.js:2 | 65ms createImageBitmap :0 | 65ms B shellBar-B4YmF1l1.js:1 | 64ms a folkDraw-Avk9JDqh.js:1 | 62ms append :0 | 41ms a nightCalm-UZcYrhMa.js:2 | 33ms getBoundingClientRect :0
+[1817s] prof lite promise7: program 1373ms, gc 143ms
+[1818s] live lite promise7: {"stage":{"frames":44,"slow":42,"worst":383,"ms":9284},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":null,"leapAt":3959,"calls":"S.actor@2008 S.sparks@2021 S.act@3959 S.stat@7736 M.stat@7743","longTasks":[[58940,54],[59837,182],[60030,290],[60331,154],[60497,129],[60626,60],[61370,73],[61456,65],[61623,82],[62570,71],[62649,60],[63332,88],[65145,145],[65886,70]],"longest":290}
+[1818s] calls lite promise7: S.actor@2008 S.sparks@2021 S.act@3959 S.stat@7736 M.stat@7743
+[1822s] done
