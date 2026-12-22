@@ -1,0 +1,116 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "hl-none-me",
+  "phase": "hadlevel",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 941,
+   "finger": true,
+   "reactMs": 833,
+   "switchMs": 20533,
+   "settleMs": 0,
+   "blank": "409 frames, first at +6900 ms"
+  }
+ },
+ {
+  "name": "hl-no-card-without-progress",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "no Arba'in progress: no \"42\"; no hadith level words"
+ },
+ {
+  "name": "hl-some-me",
+  "phase": "hadlevel",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 789,
+  "showMs": 27,
+  "alive": true,
+  "a": {
+   "frames": 406,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3533
+  }
+ },
+ {
+  "name": "hl-card-shows",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "\"42\" found on page 1 (shots hl-some-*)"
+ },
+ {
+  "name": "hl-card-title",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "MAKE YOUR CHARACTER HADITH LEVEL of the Forty Hadith (42) 4 3 Met Understood 2 1 B"
+ },
+ {
+  "name": "hl-card-tiles",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "tiles: HADITH LEVEL of the Forty Hadith (42) 4 3 Met Understood 2 1 By heart Lived \u201ca: ? @ 10:53 Ww 05 ED a tuw Badr 7 Followers Following Level 6 700 XP to the next l"
+ },
+ {
+  "name": "hl-tap",
+  "phase": "hadlevel",
+  "kind": "tap",
+  "rate": 6,
+  "x": 952,
+  "y": 1800,
+  "uiMs": 2564,
+  "showMs": 1322,
+  "alive": true,
+  "a": {
+   "frames": 192,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1633,
+   "blank": "24 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "hl-tap-opens-cards",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "tap on the card -> #/learn/cards"
+ },
+ {
+  "name": "hl-back",
+  "phase": "hadlevel",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 827,
+  "showMs": 308,
+  "alive": true,
+  "a": {
+   "frames": 177,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ }
+]
