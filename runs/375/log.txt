@@ -1,0 +1,33 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:08] origin https://localhost
+[0:29] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:23] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:23] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:42] pop-up flags set to shown (week gifts today, season teaser)
+[1:42] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:04] (reader bars hidden before the learn tab: page tap to show them)
+[2:16] coins co-path: ui 1778 ms, show 109 ms
+[5:20] coins co-start-bubble: ui - ms, show 556 ms
+[6:17] PASS coins co-popover-opens: START bubble at 540,743.5: #/learn -> #/learn; "Lesson" line START button
+[7:41] PASS coins co-back-closes-popover: after back: #/learn, focus mCurrentFocus=Window{2b6347f u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}
+[8:02] coins co-start-bubble-2: ui - ms, show 281 ms
+[9:11] coins co-popover-start: ui - ms, show - ms
+[9:26] FAIL coins co-popover-start-opens-lesson: hash #/learn
+[9:28] coins: live moment set: h1 rounds 8 seen 7
+[9:38] coins co-goals: ui 1172 ms, show 1 ms
+[9:51] coins co-live: ui 1219 ms, show 79 ms
+[9:52] coins: after the moment cpSeen = {"r":{"h1":8,"h2":0,"h3":0,"h4":0},"o":["h1"],"g":1}
+[9:59] PASS coins co-a11y-nodes: 29 named nodes, 23 clickable (a11y-path.xml)
+[10:21] coins co-scroll-down: ui - ms, show - ms, 5.6 fps (94 frames, jank 98.94%, p90 550 p99 650 ms, 94 over 50 ms)
+[10:43] coins co-scroll-down-2: ui - ms, show - ms, 5.5 fps (94 frames, jank 98.94%, p90 550 p99 600 ms, 94 over 50 ms)
+[11:04] coins co-scroll-up: ui - ms, show - ms, 5.5 fps (88 frames, jank 98.86%, p90 550 p99 650 ms, 88 over 50 ms)
+[11:27] coins co-scroll-up-2: ui - ms, show - ms, 5.5 fps (94 frames, jank 100%, p90 550 p99 650 ms, 94 over 50 ms)
+[11:27] coins: new unit moment set: h1 passed, next null
+[11:45] !! co-goals-2: the goals tap landed on #/learn: tab bar probe
+[11:53] coins co-goals-2: ui - ms, show - ms
+[12:20] coins co-newunit: ui - ms, show - ms, 5.5 fps (120 frames, jank 99.17%, p90 550 p99 600 ms, 120 over 50 ms)
+[13:21] PASS coins co-newunit-popover: Start popover at 750,946.5
+[14:15] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[14:15] PASS console console-no-page-errors: 0 lines
+[14:15] native lines ([nbar], goals slow, card times): 4 (native-lines.txt)
+[14:15] done
