@@ -1,0 +1,115 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "hl-none-me",
+  "phase": "hadlevel",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1288,
+  "showMs": 120,
+  "alive": true,
+  "a": {
+   "frames": 361,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 100,
+   "settleMs": 3467
+  }
+ },
+ {
+  "name": "hl-no-card-without-progress",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "no Arba'in progress: no \"42\"; no hadith level words"
+ },
+ {
+  "name": "hl-some-me",
+  "phase": "hadlevel",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 614,
+  "showMs": 73,
+  "alive": true,
+  "a": {
+   "frames": 356,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 100,
+   "settleMs": 3333
+  }
+ },
+ {
+  "name": "hl-card-shows",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "\"42\" found on page 1 (shots hl-some-*)"
+ },
+ {
+  "name": "hl-card-title",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "MAKE YOUR CHARACTER HADITH LEVEL of the Forty Hadith (42) 4 3 Met Understood 2 1 B"
+ },
+ {
+  "name": "hl-card-tiles",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "tiles: HADITH LEVEL of the Forty Hadith (42) 4 3 Met Understood 2 1 By heart Lived EDIT PROFILE F Add your flag Choose what your profile shows to people in your league"
+ },
+ {
+  "name": "hl-tap",
+  "phase": "hadlevel",
+  "kind": "tap",
+  "rate": 6,
+  "x": 952,
+  "y": 1333,
+  "uiMs": 2515,
+  "showMs": 1013,
+  "alive": true,
+  "a": {
+   "frames": 156,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 800,
+   "blank": "15 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "hl-tap-opens-cards",
+  "phase": "hadlevel",
+  "kind": "check",
+  "ok": true,
+  "note": "tap on the card -> #/learn/cards"
+ },
+ {
+  "name": "hl-back",
+  "phase": "hadlevel",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 403,
+  "showMs": 160,
+  "alive": true,
+  "a": {
+   "frames": 166,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ }
+]
