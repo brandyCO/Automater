@@ -74,6 +74,15 @@ Object.assign(CHECKS, {
   // The app's own language switch (Me → ⚙ → Language calls this: uiLang + a page reload).
   'qa:lang-ar': () => import('./i18n').then((m) => m.setLang('ar' as any)),
   'qa:lang-en': () => import('./i18n').then((m) => m.setLang('en' as any)),
+  // Boost hours (next-update 1868b2b0, data/prayerClock.ts): today's Maghrib (or Fajr, window.__boostKind) kept 5 min ago,
+  // under the prayer settings' own signature so the app keeps it; takes effect on the next app start. qa:boost-off drops it.
+  'qa:boost-now': () => Promise.all([import('./data/readLog'), import('./data/prayer')]).then(([r, p]) => {
+    const s = p.prayerSettings() as any, sig = s.lat == null ? '' : `${s.lat},${s.lng},${s.method}`, k = r.dayKey(new Date());
+    const kind = (window as any).__boostKind || 'maghrib', now = Date.now(), start = now - 5 * 60000;
+    localStorage.setItem('maghribAt', JSON.stringify({ sig, at: { [k]: kind === 'maghrib' ? start : now + 6 * 3600e3 }, fj: { [k]: kind === 'fajr' ? start : now - 6 * 3600e3 } }));
+    (window as any).__boostSet = { sig, k, kind, start };
+  }),
+  'qa:boost-off': () => { localStorage.removeItem('maghribAt'); },
   'qa:stop': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).stop()),
   'qa:play': () => Promise.all([import('./data/quran'), import('./ui/playerHub')]).then(async ([q, h]) => (await h.loadPlayer(await q.loadMeta())).playFrom(2, 1)),
 });

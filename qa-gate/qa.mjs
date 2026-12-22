@@ -880,6 +880,11 @@ if (ONLY.includes('coldlesson') && !over()) { phase = 'coldlesson';
   }
   phase = 'lesson'; }
 // A whole lesson to its end (named only): the last card's move into the reward (native thread 12 Dec, c7856fef).
+if (ONLY.includes('finish') && ONLY.includes('finboost') && !over()) {
+  // finboost: the lesson inside a Maghrib boost (qa:boost-now, then a fresh start): Lesson complete should say "Maghrib boost", XP doubled.
+  await run(`window.__boostKind = 'maghrib'; globalThis.__check.run('qa:boost-now')`); await sleep(2500); log(`finboost: ${JSON.stringify(await run('window.__boostSet'))}`);
+  await sleep(9000); await start(rate, 9000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500);
+}
 if (ONLY.includes('finish') && !over()) { phase = 'finish'; await step('fin-open', 'route', route(await lessonHash()), { wait: 5000 }); await clearPopups('fin-clear'); await lessonRun('fin'); phase = 'lesson'; }
 
 // 8. Notes (the one pop-up that replaced toasts): call to first frame, a long one, Continue.
@@ -1991,6 +1996,106 @@ if (ONLY.includes('unittitle') && !over()) { phase = 'unittitle';
 // across Al-Fatiha and on into Al-Baqara, then pause/resume, next/previous ayah (bar), repeat ayah (⋯), a switch to
 // Maher Al-Muaiqly mid-surah from the reciter sheet; then a Quran.com (Alafasy) and an mp3quran (Nufais) reciter
 // must play and light words. The emulator has no sound card: judged on the audio clock and the player's position.
+// Boost hours, League goal, Hijri month badges and friends' wins (next-update 1868b2b0, 22 Dec). Flags: boostlight (light
+// mode), boostar (Arabic), boostfajr (the Fajr window instead of Maghrib). With QA_RATE 12: the x12 frame rate on Ranks
+// and Goals (gfx steps; judge against a same-time run on the old sha). Text checks are English only (Arabic: shots).
+if (ONLY.includes('boost') && !over()) { phase = 'boost';
+  const light = ONLY.includes('boostlight'), ar = ONLY.includes('boostar'), kind = ONLY.includes('boostfajr') ? 'fajr' : 'maghrib';
+  const text = (w) => w.map((z) => z.t).join(' ');
+  const en = !ar;
+  const relaunch = async (n) => { await start(rate, 9000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups(`bo-clear-${n}`); };
+  // A reward moment (the weekly league's rays on Ranks) eats taps: close it by its button first.
+  const momentAway = async (n) => {
+    for (let i = 0; i < 3; i++) {
+      let o = ''; try { o = JSON.stringify(JSON.parse(await run(BARCHECK)).barCheck.over || []); } catch { /* none */ }
+      if (!/MomentView/.test(o)) return;
+      log(`bo ${n}: a moment is up (${o}), closing it`);
+      if (!(await tapText(`${n}-moment-${i}`, ['Continue', 'CONTINUE', 'Claim', 'CLAIM', 'Collect', 'COLLECT', 'Alhamdulillah', 'متابعة'], { ymin: 1200 }))) {
+        const g = greenBtn(`${n}-moment-btn-${i}`, 1300, 2300, 'green'); if (g) await step(`${n}-moment-btn-${i}`, 'tap', tap(...g), { wait: 2500 }); else await sleep(4000);
+      }
+    }
+  };
+  // The course path's coach tips and the coin's "Level 1 · Beginner" sheet hide the boost chip (coursePath.ts: !tip && !ask).
+  const pathClear = async (n) => {
+    for (let i = 0; i < 3; i++) {
+      if (await pathCoach(`${n}-coach-${i}`)) continue;
+      const w = ocr(`${n}-sheet-${i}`), c = find(w, 'CANCEL', { ymin: 1200 }) || find(w, 'إلغاء', { ymin: 1200 });
+      if (c) { await step(`${n}-cancel-${i}`, 'tap', tap(...c), { wait: 2000 }); continue; }
+      return;
+    }
+  };
+  const scroll = (n, k = 2) => step(n, 'swipe', () => { for (let i = 0; i < k; i++) swipe(540, 1800, 540, 900, 700); for (let i = 0; i < k; i++) swipe(540, 900, 540, 1800, 700); return { swipes: k * 2 }; }, { gfx: true, wait: 2500 });
+  const chipRe = /XP\s*\S{0,2}\s*(Maghrib|Fajr)\b/i;
+  await relaunch(0);
+  await run(`globalThis.__check.run('qa:boost-off')`); await sleep(9000); await relaunch(1);
+  if (ar) { void run(`globalThis.__check.run('qa:lang-ar')`); try { ws && ws.close(); } catch { /* gone */ } ws = null; await sleep(12000); await attach(rate); await run(HOOK); await clearPopups('bo-clear-ar'); }
+  if (light) { void run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: 'light', hash: location.hash })`); await sleep(6000); await attach(rate); await run(HOOK); }
+  const course0 = await run("localStorage.getItem('courseNow')");
+  log(`bo: clock ${await run('new Date().toString()')}; uiLang ${await run("localStorage.getItem('uiLang')")}; courseNow ${course0}; maghribAt ${await run("localStorage.getItem('maghribAt')")}; light ${light}`);
+  // A. Outside a boost.
+  await step('bo-ranks', 'tap', tab('ranks'), { wait: 4500 }); await momentAway('bo-ranks');
+  let w = ocr('bo-ranks-top');
+  if (en) check('bo-ranks-next-line', /Next\s*\S{0,3}\s*XP/i.test(text(w)) && /after\s*(Maghrib|Fajr)/i.test(text(w)), `hero: ${text(w).slice(0, 260)}`);
+  const pill = find(w, '340', { ymax: 1300 });
+  if (pill) {
+    await step('bo-how', 'tap', tap(...pill), { wait: 3500 });
+    const hw = []; for (let i = 0; i < 5; i++) { hw.push(text(ocr(`bo-how-${i}`))); swipe(540, 1900, 540, 1100, 500); await sleep(1500); }
+    if (en) {
+      check('bo-how-boost-block', /Boost hours/i.test(hw.join(' ')) && /after Fajr/i.test(hw.join(' ')), `How sheet: ${(/Boost hours.{0,160}/i.exec(hw.join(' ')) || ['(not read)'])[0]}`);
+      check('bo-how-goal-block', /whole league works/i.test(hw.join(' ')), `How sheet: ${(/Each week your whole.{0,160}/i.exec(hw.join(' ')) || ['(not read)'])[0]}`);
+    }
+    await step('bo-how-close', 'key', key('KEYCODE_BACK'), { wait: 2500 });
+    if (!/ranks/.test(await run('location.hash') ?? '')) await step('bo-ranks-again', 'tap', tab('ranks'), { wait: 3000 });
+  } else log(`?? bo: no "340" week pill on the Ranks hero (ocr/bo-ranks-top.txt)`);
+  const lg = await scrollFind('bo-lg', ['League', 'هدف'], { swipes: 4 });
+  shot('bo-league-goal');
+  const lw = text(ocr('bo-league-goal-read'));
+  if (en) check('bo-league-goal-card', !!lg && /\d[\d,]*\s*\/\s*[\d,]+\s*XP/i.test(lw), `League goal card ${lg ? 'found' : 'not found'}; ${(/League goal.{0,200}/i.exec(lw) || [lw.slice(0, 200)])[0]}`);
+  await step('bo-ranks-top-again', 'tap', tab('goals'), { wait: 2500 }); await step('bo-ranks-fps-open', 'tap', tab('ranks'), { wait: 3500 }); await momentAway('bo-ranks-fps');
+  await scroll('bo-ranks-scroll');
+  await step('bo-goals', 'tap', tab('goals'), { wait: 4500 });
+  const mc = await scrollFind('bo-month', ['Monthly', 'Rajab', 'رجب'], { swipes: 5 });
+  shot('bo-goals-month'); const mw = text(ocr('bo-goals-month-read'));
+  if (en) check('bo-goals-month-card', !!mc && /Meet\s*\d+\s*goals\s*in\s*Rajab/i.test(mw) && /days? left/i.test(mw), `month card ${mc ? 'found' : 'not found'}; ${(/(Monthly|Rajab).{0,200}/i.exec(mw) || [mw.slice(0, 200)])[0]}`);
+  await step('bo-goals-top', 'tap', tab('ranks'), { wait: 2500 }); await step('bo-goals-fps-open', 'tap', tab('goals'), { wait: 4000 });
+  await scroll('bo-goals-scroll');
+  await step('bo-stats', 'route', route('#/me/stats'), { wait: 4500 });
+  const hm = await scrollFind('bo-hijri', ['Hijri', 'الهجرية', 'هجرية'], { swipes: 7 });
+  shot('bo-stats-hijri'); const hw2 = text(ocr('bo-stats-hijri-read'));
+  if (en) check('bo-stats-hijri-shelf', !!hm && /Hijri month badges/i.test(hw2), `shelf ${hm ? 'found' : 'not found'}; ${(/Hijri.{0,200}/i.exec(hw2) || [''])[0]}`);
+  await step('bo-news', 'route', route('#/news'), { wait: 5500 });
+  const nf = await scrollFind('bo-feats', ['Finished', 'Won', 'أنهى', 'فاز'], { swipes: 6 });
+  shot('bo-news-feats'); let nw = text(ocr('bo-news-feats-read')); swipe(540, 1700, 540, 1200, 500); await sleep(1500); nw += ' ' + text(ocr('bo-news-feats-read2'));
+  if (en) {
+    check('bo-news-unit-row', /Finished unit 3 of Understand/i.test(nw), `${(/Finished unit.{0,80}/i.exec(nw) || ['(no "Finished unit" row read)'])[0]}`);
+    check('bo-news-month-row', /Won the Rajab badge/i.test(nw), `${(/Won the.{0,60}/i.exec(nw) || ['(no "Won the" row read)'])[0]}`);
+  }
+  await step('bo-path-off', 'route', route('#/learn'), { wait: 5000 }); await pathClear('bo-path-off');
+  shot('bo-path-off-clear'); const pw = text(ocr('bo-path-off-read'));
+  check('bo-no-chip-outside', !chipRe.test(pw), `course path outside a boost: ${(chipRe.exec(pw) || ['no chip'])[0]}`);
+  // B. Inside a boost: today's ${kind} kept 5 minutes ago (qa:boost-now), then a fresh start.
+  await run(`window.__boostKind = '${kind}'; globalThis.__check.run('qa:boost-now')`); await sleep(2500);
+  log(`bo: boost set ${JSON.stringify(await run('window.__boostSet'))}`);
+  await sleep(9000); await relaunch(2);
+  log(`bo: after the restart maghribAt ${await run("localStorage.getItem('maghribAt')")}`);
+  await step('bo-on-ranks', 'tap', tab('ranks'), { wait: 4500 }); await momentAway('bo-on-ranks');
+  w = ocr('bo-on-ranks-top');
+  if (en) check('bo-on-ranks-pill', chipRe.test(text(w)) && /min/i.test(text(w)), `hero during the ${kind} boost: ${(new RegExp('.{0,30}' + chipRe.source + '.{0,20}', 'i').exec(text(w)) || [text(w).slice(0, 200)])[0]}`);
+  await step('bo-on-ranks-idle', 'hook', () => ({ idle: 1 }), { gfx: true, wait: 5000 });
+  await scroll('bo-on-ranks-scroll');
+  await step('bo-on-goals', 'tap', tab('goals'), { wait: 4500 });
+  await scroll('bo-on-goals-scroll');
+  await step('bo-on-path', 'route', route('#/learn'), { wait: 5000 }); await pathClear('bo-on-path');
+  shot('bo-on-path-clear'); let cw = text(ocr('bo-on-path-read'));
+  check('bo-on-course-chip', chipRe.test(cw), `course path during the ${kind} boost: ${(new RegExp('.{0,20}' + chipRe.source + '.{0,20}', 'i').exec(cw) || ['no chip read'])[0]}`);
+  await step('bo-on-path-idle', 'hook', () => ({ idle: 1 }), { gfx: true, wait: 5000 });
+  // My path (the hifz path, learnPath.ts) = course "memorise".
+  await run(`localStorage.setItem('courseNow', 'memorise')`); await sleep(9000); await relaunch(3);
+  await step('bo-on-mypath', 'route', route('#/learn'), { wait: 5000 }); await pathClear('bo-on-mypath');
+  shot('bo-on-mypath-clear'); cw = text(ocr('bo-on-mypath-read'));
+  check('bo-on-mypath-chip', chipRe.test(cw), `My path during the ${kind} boost: ${(new RegExp('.{0,20}' + chipRe.source + '.{0,20}', 'i').exec(cw) || ['no chip read'])[0]}`);
+  await run(`localStorage.setItem('courseNow', ${JSON.stringify(course0 ?? 'arbain')}); globalThis.__check.run('qa:boost-off')`); await sleep(9000);
+}
 if (ONLY.includes('gapless') && !over()) { phase = 'gapless';
   const B = { prev: [120, 2032], next: [395, 2032], more: [820, 2032], who: [560, 2062] };
   const pos = async () => { try { return JSON.parse(await run(`JSON.stringify(window.__pl && window.__pl.position())`)); } catch { return null; } };

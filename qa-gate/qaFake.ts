@@ -29,9 +29,14 @@ try {
       { id: 'c1', code: null, start: null, end: null, waiting: true, expired: false, day: null, over: false, claimed: false, me: null, them: null, friend: rows[2], kind: 'pages', asked: true, incoming: false },
       { id: 'c2', code: null, start: ago(4), end: null, waiting: true, expired: true, day: null, over: false, claimed: false, me: null, them: null, friend: rows[4], kind: 'listen', asked: true, incoming: false },
     ];
+    // Friends' wins for News (next-update 1868b2b0): unit n of a course (n = (course index + 1) * 1000 + unit) and a Hijri
+    // month badge (n = year * 100 + month: 144807 = Rajab 1448), beside an older streak row.
+    const feat = (r: any, f: any) => ({ ...r, score: undefined, ...f, cheers: 1, cheered: false });
+    const feats = { friends: [feat(rows[1], { id: 901, kind: 'unit', n: 1003, at: ago(0.05) }), feat(rows[2], { id: 902, kind: 'month', n: 144807, at: ago(0.2) }),
+      feat(rows[3], { id: 903, kind: 'unit', n: 3002, at: ago(0.6) }), feat(rows[4], { id: 904, kind: 'streak', n: 30, at: ago(1.2) })], mine: [] };
     const boards = [{ id: 'b1', name: 'Fath Makkah learners circle of the masjid', code: 'FATH12', mine: true, members: rows.length }];
     const answers: Record<string, unknown> = { rank_league: { tier: 2, players: rows }, rank_status: status, rank_my_duel: duel, rank_profile: profile,
-      rank_global: rows, rank_board: rows, rank_my_boards: boards, rank_my_friends: friends, rank_my_challenges: challenges };
+      rank_global: rows, rank_board: rows, rank_my_boards: boards, rank_my_friends: friends, rank_my_challenges: challenges, rank_feats_feed: feats };
     const real = window.fetch.bind(window);
     const json = (o: unknown) => new Response(JSON.stringify(o), { status: 200, headers: { 'content-type': 'application/json' } });
     window.fetch = (async (input: any, init?: any) => {
