@@ -1,0 +1,197 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "mn-en-news",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1006,
+  "showMs": 641,
+  "alive": true,
+  "a": {
+   "frames": 263,
+   "reactMs": 0,
+   "switchMs": 700,
+   "settleMs": 700
+  }
+ },
+ {
+  "name": "mn-en-stats",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/stats",
+  "uiMs": 2544,
+  "showMs": 2198,
+  "alive": true,
+  "a": {
+   "frames": 277,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 3033,
+   "blank": "53 frames, first at +900 ms"
+  }
+ },
+ {
+  "name": "mn-en-news",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": true,
+  "note": "News: dija Bint ... Friend Won the MashaAllah Rajab badge- 4h Ibrahim F"
+ },
+ {
+  "name": "mn-en-stats",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": true,
+  "note": "Stats: through a Hijri month to win its badge. Rajab 0/30 Badges Gold Le"
+ },
+ {
+  "name": "mn-tr-news",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1142,
+  "showMs": 632,
+  "alive": true,
+  "a": {
+   "frames": 285,
+   "reactMs": 0,
+   "switchMs": 1033,
+   "settleMs": 1867
+  }
+ },
+ {
+  "name": "mn-tr-stats",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/stats",
+  "uiMs": 1605,
+  "showMs": 975,
+  "alive": true,
+  "a": {
+   "frames": 124,
+   "reactMs": 0,
+   "switchMs": 1800,
+   "settleMs": 1900,
+   "blank": "17 frames, first at +1233 ms"
+  }
+ },
+ {
+  "name": "mn-tr-news",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": true,
+  "note": "News: @. Unitesini bitirdi Khadija Bint Kh... Recep rozetini Masgallah "
+ },
+ {
+  "name": "mn-tr-stats",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": true,
+  "note": "Stats: flerine ulasarak o ayin rozetini kazan. Recep 0/30 Rozetler Cikil"
+ },
+ {
+  "name": "mn-ar-news",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1649,
+  "showMs": 822,
+  "alive": true,
+  "a": {
+   "frames": 294,
+   "reactMs": 0,
+   "switchMs": 2433,
+   "settleMs": 2433
+  }
+ },
+ {
+  "name": "mn-ar-stats",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/stats",
+  "uiMs": 2112,
+  "showMs": 1204,
+  "alive": true,
+  "a": {
+   "frames": 136,
+   "reactMs": 0,
+   "switchMs": 1067,
+   "settleMs": 2367,
+   "blank": "29 frames, first at +1300 ms"
+  }
+ },
+ {
+  "name": "mn-ar-news",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": true,
+  "note": "News: Khadija Bint Kh \u0645\u0627 \u0634\u0627\u0621 \u0627\u0644\u0644\u0647 \u00a9 \u0642\u0627\u0632 plug\u200f \u0631\u062c\u0628"
+ },
+ {
+  "name": "mn-ar-stats",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": true,
+  "note": "Stats: \u062d\u0642\u0651\u0642 \u0623\u0647\u062f\u0627\u0641\u0643 \u0637\u0648\u0627\u0644 \u0634\u0647\u0631 \u0647\u062c\u0631\u064a \u0644\u062a\u0641\u0648\u0632 \u0628\u0648\u0633\u0627\u0645\u0647. \u0631\u062c\u0628 30/0 \u0645\u0627\u0646\u0627\u0633"
+ },
+ {
+  "name": "mn-ru-news",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1652,
+  "showMs": 635,
+  "alive": true,
+  "a": {
+   "frames": 307,
+   "reactMs": 0,
+   "switchMs": 1033,
+   "settleMs": 2567
+  }
+ },
+ {
+  "name": "mn-ru-stats",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/stats",
+  "uiMs": 1368,
+  "showMs": 513,
+  "alive": true,
+  "a": {
+   "frames": 126,
+   "reactMs": 0,
+   "switchMs": 1500,
+   "settleMs": 1733,
+   "blank": "11 frames, first at +1000 ms"
+  }
+ },
+ {
+  "name": "mn-ru-news",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": true,
+  "note": "News:  \u041f\u043e\u043b\u0443\u0447\u0438\u043b(\u0430) \u0437\u043d\u0430\u0447\u043e\u043a \u041c\u0430\u0448\u0430\u0410\u043b\u043b\u0430\u0445 @ \u00a9 \u043c\u0435\u0441\u044f\u0446\u0430 \u0420\u0430\u0434\u0436\u0430\u0431 - 4 y Ibrahim pyr \u0417"
+ },
+ {
+  "name": "mn-ru-stats",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": true,
+  "note": "Stats: \u0435\u0441\u044f\u0446 \u0445\u0438\u0434\u0436\u0440\u044b, \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u043b\u0443\u0447\u0438\u0442\u044c \u0435\u0433\u043e \u0437\u043d\u0430\u0447\u043e\u043a. \u0420\u0430\u0434\u0436\u0430\u0431 0/30 \u00a9 (\u00a9 12:29 $ 9"
+ }
+]
