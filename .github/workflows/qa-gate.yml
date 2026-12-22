@@ -27,6 +27,7 @@ jobs:
         id: t
         run: |
           set -a; . qa/qa-gate/trigger.env; set +a
+          grep "^QA_FAT" qa/qa-gate/trigger.env >> "$GITHUB_ENV" || true
           echo "ref=${REF:-claude/native-stage}" >> "$GITHUB_OUTPUT"
           echo "only=${QA_ONLY:-}" >> "$GITHUB_OUTPUT"
           echo "rate=${QA_RATE:-6}" >> "$GITHUB_OUTPUT"

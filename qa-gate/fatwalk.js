@@ -12,7 +12,7 @@ window.__walk = function (wrong) {
       if (c.speak) { r.continueRead(); return 'speak'; }
       r.continueRead(); return 'read:' + c.key;
     case 'choice': {
-      if (r.pick < 0) { let k = c.right; if (wrong) k = (c.right + 1) % c.opts.length; if (c.use !== undefined || c.reflect) k = 0; r.choose(k); return 'pick'; }
+      if (r.pick < 0) { let k = c.right; if (wrong) k = (c.right + 1) % c.opts.length; if (c.use !== undefined || c.reflect) k = 0; if (c.chatOut) k = (c.chatOut.good || [0])[0]; r.choose(k); return 'pick'; }
       r.check(); return 'check:' + c.key;
     }
     case 'order': {

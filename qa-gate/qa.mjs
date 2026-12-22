@@ -765,10 +765,11 @@ if (ONLY.includes('pathup') && !over()) {
 // card by card through the running lesson (__courseRun), one recording per lesson, a picture of every new card.
 if (ONLY.includes('fatiha') && !over()) { phase = 'fatiha';
   const WALK = fs.readFileSync(new URL('./fatwalk.js', import.meta.url), 'utf8');
-  await run(`localStorage.setItem('courseNow', 'understand'); dispatchEvent(new Event('course-changed')); 0`); await sleep(9000);
+  const FC = process.env.QA_FAT_C || 'understand', FU = process.env.QA_FAT_U || 'u1';
+  await run(`localStorage.setItem('courseNow', '${FC}'); dispatchEvent(new Event('course-changed')); 0`); await sleep(9000);
   for (const w of (process.env.QA_FAT || '0,4,8,12,16,20,24,28').split(',')) { if (over()) break;
-    await run(`location.hash = '#/learn/c/understand/u1/${w}'`);
-    let ok = false; for (let j = 0; j < 15 && !ok; j++) { await sleep(1000); ok = !!(await run('!!globalThis.__courseRun && location.hash.includes("/u1/")')); }
+    await run(`location.hash = '#/learn/c/${FC}/${FU}/${w}'`);
+    let ok = false; for (let j = 0; j < 15 && !ok; j++) { await sleep(1000); ok = !!(await run(`!!globalThis.__courseRun && location.hash.includes("/${FU}/")`)); }
     if (!ok) { log(`fatiha ${w}: the lesson did not open -> ${await run('location.hash')}`); shot(`fat-${w}-noopen`); continue; }
     await sleep(2500); await run(`${WALK}; 0`);
     const rec = { p: spawn('adb', ['shell', 'screenrecord', '--size', '576x1280', '--bit-rate', '4000000', '--time-limit', '175', `/sdcard/qa-fat-${w}.mp4`]), file: `/sdcard/qa-fat-${w}.mp4`, name: `fat-${w}` };
