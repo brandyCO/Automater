@@ -211,10 +211,11 @@ for (const r of LIVE) {
     const res = await run(`Promise.all([window.Capacitor.Plugins.Stage.stat({}), window.Capacitor.Plugins.Moment.stat({})]).then(([s, mo]) => {
       const c = window.__calls, t0 = window.__t0, at = (p, mm) => { const x = c.find((y) => y[0] === p && y[1] === mm); return x ? Math.round(x[2] - t0) : null; };
       const lt = window.__lt.filter((x) => typeof x !== 'object' || x[0] >= t0 - 50);
-      return { stage: s, moment: mo, playAt: at('Moment', 'play'), leapAt: at('Stage', 'act'), longTasks: lt, longest: Math.max(0, ...lt.filter((x) => typeof x === 'object').map((x) => x[1])) };
+      return { stage: s, moment: mo, playAt: at('Moment', 'play'), leapAt: at('Stage', 'act'), calls: c.slice(0, 60).map((y) => `${String(y[0])[0]}.${y[1]}@${Math.round(y[2] - t0)}`).join(' '), longTasks: lt, longest: Math.max(0, ...lt.filter((x) => typeof x === 'object').map((x) => x[1])) };
     })`);
     live.push({ rate: r, moment: m, ...res });
     log(`live ${r} ${m}: ${moved(res)}`);
+    log(`calls ${r} ${m}: ${res?.calls ?? ""}`);
     shot(`${OUT}/live-${r}-${m}.png`);
     await run(`(document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })), 1)`);
     await sleep(2500);
