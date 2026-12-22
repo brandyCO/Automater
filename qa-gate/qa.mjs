@@ -2118,6 +2118,42 @@ if (ONLY.includes('boost') && !over()) { phase = 'boost';
 // Hadith level card on your own profile (next-update 8f1c79f4, 22 Dec): Me, bottom, "Hadith level · of the Forty Hadith
 // (42)" with Met / Understood / By heart / Lived; a tap opens #/learn/cards; no card without Arba'in progress.
 // Flags: hllight (light mode), hlar (Arabic: judged by shots, the card found by its "42").
+// howmonth: a short pass on the two things the long boost phase reaches last: does the How Ranks work sheet scroll to its
+// end (Leagues, Boost hours, League goal, When blocks), and does the Goals Hijri month card show once a pace is picked.
+if (ONLY.includes('howmonth') && !over()) { phase = 'howmonth';
+  const text = (w) => w.map((z) => z.t).join(' ');
+  await start(rate, 9000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups('hm-clear-0');
+  const away = async (n) => { for (let i = 0; i < 3; i++) { let o = ''; try { o = JSON.stringify(JSON.parse(await run(BARCHECK)).barCheck.over || []); } catch { /* none */ }
+    if (!/MomentView/.test(o)) return; log(`hm ${n}: a moment is up, closing it`);
+    if (!(await tapText(`${n}-moment-${i}`, ['Continue', 'CONTINUE', 'Claim', 'CLAIM', 'Collect', 'COLLECT'], { ymin: 1200 }))) { const g = greenBtn(`${n}-btn-${i}`, 1300, 2300, 'green'); if (g) await step(`${n}-btn-${i}`, 'tap', tap(...g), { wait: 2500 }); else await sleep(4000); } } };
+  await step('hm-ranks', 'tap', tab('ranks'), { wait: 5000 }); await away('hm-ranks'); await sleep(3000); await away('hm-ranks2');
+  if (!ocr('hm-ranks-top').length) log('?? hm: OCR read no words on Ranks (tesseract trouble on this runner)');
+  await step('hm-how', 'tap', tap(980, 358), { wait: 4000 });
+  const pages = []; let same = 0;
+  for (let i = 0; i < 16 && same < 3; i++) {
+    const t = text(ocr(`hm-how-${i}`)).replace(/^\S*\d+:\d+\s*/, '');
+    if (pages.length && t === pages[pages.length - 1]) same++; else same = 0;
+    pages.push(t); swipe(540, 1700, 540, 1000, 700); await sleep(2500);
+  }
+  const all = pages.join(' ');
+  log(`hm: How sheet ${pages.length} pages, stopped moving: ${same >= 3}; last page: ${pages[pages.length - 1].slice(0, 300)}`);
+  check('hm-how-leagues-block', /Each week you play with up to/i.test(all) && /move up/i.test(all.split(/Each week you play/i)[1] || ''), 'How sheet Leagues block read to its end');
+  check('hm-how-boost-block', /Boost hours/i.test(all), `How sheet: ${(/Boost hours.{0,160}/i.exec(all) || ['(Boost hours block never on screen)'])[0]}`);
+  check('hm-how-goal-block', /whole league/i.test(all), `How sheet: ${(/Each week your whole.{0,160}/i.exec(all) || ['(League goal block never on screen)'])[0]}`);
+  check('hm-how-reaches-end', /fair/i.test(pages.slice(-4).join(' ')) || /When/i.test(pages.slice(-4).join(' ')), `How sheet end: ${pages[pages.length - 1].slice(-200)}`);
+  await step('hm-how-close', 'key', key('KEYCODE_BACK'), { wait: 2500 });
+  await step('hm-goals', 'tap', tab('goals'), { wait: 5000 });
+  log(`hm: goals stored before: ${await run("localStorage.getItem('goals') !== null")}`);
+  const pc = await scrollFind('hm-pace', ['Steady'], { swipes: 4, ymin: 300, ymax: 1700 });
+  if (pc) { await step('hm-pace-steady', 'tap', tap(...pc), { wait: 5000 });
+    if (await run("localStorage.getItem('goals') === null")) { log(`hm: the Steady tap at ${pc} chose nothing; tapping the card's lower line`); await step('hm-pace-steady2', 'tap', tap(pc[0] + 200, pc[1] + 60), { wait: 5000 }); } }
+  log(`hm: pace chosen: ${await run("localStorage.getItem('goals') !== null")}`);
+  await step('hm-ranks2', 'tap', tab('ranks'), { wait: 2500 }); await step('hm-goals2', 'tap', tab('goals'), { wait: 5000 });
+  const mc = await scrollFind('hm-month', ['Rajab', 'Monthly'], { swipes: 6 });
+  if (mc && mc[1] > 1500) { swipe(540, 1700, 540, 1000, 700); await sleep(2500); }
+  const mw = text(ocr('hm-month-read'));
+  check('hm-goals-month-card', !!mc && /Meet\s*\d+\s*goals\s*in\s*Rajab/i.test(mw) && /days?\s*left/i.test(mw), `month card ${mc ? 'found' : 'not found'}; ${(/(Monthly|Rajab|Meet).{0,200}/i.exec(mw) || [mw.slice(0, 200)])[0]}`);
+}
 if (ONLY.includes('hadlevel') && !over()) { phase = 'hadlevel';
   const light = ONLY.includes('hllight'), ar = ONLY.includes('hlar'), en = !ar;
   const text = (w) => w.map((z) => z.t).join(' ');
