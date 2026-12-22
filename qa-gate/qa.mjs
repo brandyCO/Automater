@@ -840,6 +840,51 @@ if (ONLY.includes('pathup') && !over()) {
   shot('pu-goals-focus-lit'); await sleep(4000); shot('pu-goals-focus-after');
 }
 
+// 22 Dec (path coins like Duolingo's, ayah-studio claude/path-coins), named only: START opens the coin's popover (title,
+// "Lesson n of 7", START +15), Android back closes it on the path, the popover's START opens the lesson, and the live
+// moment after a round (the ring fills, the coin bursts into gold, the trail lights, today's coin springs in). `coinslite`
+// runs it in old-phone mode.
+phase = 'coins';
+if (ONLY.includes('coins') && !over()) {
+  if (ONLY.includes('coinslite')) { await run(`localStorage.setItem('liteMode', 'on')`); await sleep(9000); await start(rate, 6000); }
+  await run(`localStorage.setItem('courseNow', 'arbain'); localStorage.setItem('courseTips', '4'); dispatchEvent(new Event('course-changed'))`);
+  await step('co-path', 'tap', tab('learn'), { wait: 3500 });
+  for (let i = 0; i < 3; i++) if (!(await pathCoach(`co-coach-${i}`))) break;
+  shot('co-path');
+  const w = ocr('co-find'), b = find(w, 'START', { ymin: 300, ymax: 1700 });
+  if (b) {
+    const h0 = await run('location.hash');
+    await step('co-start-bubble', 'tap', tap(b[0], b[1]), { wait: 1500 });
+    const w2 = ocr('co-popover'), h1 = await run('location.hash');
+    const ln = find(w2, 'Lesson', { ymin: b[1] }), go = find(w2, 'START', { ymin: b[1] + 120 });
+    check('co-popover-opens', h1 === h0 && !!(ln || go), `START bubble at ${b[0]},${b[1]}: ${h0} -> ${h1}; ${ln ? '"Lesson" line ' : ''}${go ? 'START button' : ''}${ln || go ? '' : 'no popover read'}`);
+    shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1800);
+    const w3 = ocr('co-popover-back'), h2 = await run('location.hash'), f = shq('adb shell dumpsys window | grep mCurrentFocus');
+    check('co-back-closes-popover', /ayahstudio/.test(f) && h2 === h0 && !find(w3, 'Lesson', { ymin: b[1] }), `after back: ${h2}, focus ${f.trim()}`);
+    await step('co-start-bubble-2', 'tap', tap(b[0], b[1]), { wait: 1500 });
+    const g = find(ocr('co-popover-2'), 'START', { ymin: b[1] + 120 });
+    if (g) {
+      await step('co-popover-start', 'tap', tap(g[0], g[1]), { wait: 1000 });
+      let ok = false; for (let i = 0; i < 12 && !ok; i++) { ok = /learn\/c\/[^/]+\/[^/]+\/\d/.test((await run('location.hash')) ?? ''); if (!ok) await sleep(1000); }
+      check('co-popover-start-opens-lesson', ok, `hash ${await run('location.hash')}`);
+      shot('co-lesson');
+      if (ok) { shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1500); await tapText('co-lesson-leave', ['Quit', 'Leave', 'End', 'QUIT', 'LEAVE', 'END'], { ymin: 1000 }); await sleep(3000); }
+    } else steps.push({ name: 'co-popover-start', phase, kind: 'missing', want: ['START'] });
+  } else steps.push({ name: 'co-start-bubble', phase, kind: 'missing', want: ['START'] });
+  // The live moment: the path last seen just before a coin was passed (the current unit's rounds), then back on it.
+  const set = await run(`(() => { const c = 'arbain', k = 'cpSeen:' + c; const s = JSON.parse(localStorage.getItem(k) || 'null') || { r: {}, o: [] }; const d = JSON.parse(localStorage.getItem('courseDone') || '{}');
+    let u = Object.keys(s.r).find((x) => (d[c + ':' + x] ?? 0) >= 4 && (d[c + ':' + x] ?? 0) < 28) || null;
+    if (!u) { u = s.o[0] || 'h1'; d[c + ':' + u] = Math.max(d[c + ':' + u] ?? 0, 8); localStorage.setItem('courseDone', JSON.stringify(d)); }
+    const now = d[c + ':' + u]; s.r[u] = 4 * Math.floor(now / 4) - 1; if (!s.o.includes(u)) s.o.push(u); localStorage.setItem(k, JSON.stringify(s)); return u + ' rounds ' + now + ' seen ' + s.r[u]; })()`);
+  log(`coins: live moment set: ${set}`);
+  await step('co-goals', 'tap', tab('goals'), { wait: 2000 });
+  await step('co-live', 'tap', tab('learn'), { wait: 6000 });
+  shot('co-live-after');
+  const seen = await run(`localStorage.getItem('cpSeen:arbain')`);
+  log(`coins: after the moment cpSeen = ${String(seen).slice(0, 200)}`);
+  if (ONLY.includes('coinslite')) { await run(`localStorage.setItem('liteMode', 'off')`); await sleep(9000); }
+}
+
 phase = 'lesson';
 await step('player-start', 'hook', hook('qa:play'), { wait: 6000 });
 await clearPopups('lesson-clear0');
