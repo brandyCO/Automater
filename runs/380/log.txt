@@ -1,0 +1,27 @@
+[0:02] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:09] origin https://localhost
+[0:34] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:32] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:32] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:54] pop-up flags set to shown (week gifts today, season teaser)
+[1:55] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[3:09] lesson: 4 path tips still up after the taps; rig marks them seen
+[3:15] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[3:15] PASS console console-no-page-errors: 0 lines
+[3:15] native lines ([nbar], goals slow, card times): 3 (native-lines.txt)
+[3:41] mn en: uiLang en
+[3:53] monthname mn-en-news: ui 1769 ms, show 896 ms
+[4:43] monthname mn-en-stats: ui 2742 ms, show 2395 ms
+[5:41] FAIL monthname mn-en-news: News: (month not read)
+[5:41] PASS monthname mn-en-stats: Stats: through a Hijri month to win its badge. Rajab 0/30 Badges 6 © @ 1
+[6:48] mn tr: uiLang tr
+[7:00] monthname mn-tr-news: ui 2582 ms, show 1472 ms
+[7:48] monthname mn-tr-stats: ui 1498 ms, show 617 ms
+[10:28] FAIL monthname mn-tr-news: News: (month not read)
+[10:28] FAIL monthname mn-tr-stats: Stats: (month not read)
+[11:10] mn ar: uiLang ar
+[11:22] monthname mn-ar-news: ui 2717 ms, show 1826 ms
+[12:18] monthname mn-ar-stats: ui 883 ms, show 339 ms
+[13:30] FAIL monthname mn-ar-news: News: (month not read)
+[13:30] PASS monthname mn-ar-stats: Stats: حقّق أهدافك طوال شهر هجري لتفوز بوسامه. رجب 20/0 @ © أن همه 8 1
+[13:40] done

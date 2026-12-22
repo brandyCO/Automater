@@ -1,0 +1,150 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "mn-en-news",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1769,
+  "showMs": 896,
+  "alive": true,
+  "a": {
+   "frames": 298,
+   "reactMs": 0,
+   "switchMs": 1833,
+   "settleMs": 1833
+  }
+ },
+ {
+  "name": "mn-en-stats",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/stats",
+  "uiMs": 2742,
+  "showMs": 2395,
+  "alive": true,
+  "a": {
+   "frames": 314,
+   "reactMs": 0,
+   "switchMs": 2333,
+   "settleMs": 3133,
+   "blank": "30 frames, first at +1333 ms"
+  }
+ },
+ {
+  "name": "mn-en-news",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": false,
+  "note": "News: (month not read)"
+ },
+ {
+  "name": "mn-en-stats",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": true,
+  "note": "Stats: through a Hijri month to win its badge. Rajab 0/30 Badges 6 \u00a9 @ 1"
+ },
+ {
+  "name": "mn-tr-news",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 2582,
+  "showMs": 1472,
+  "alive": true,
+  "a": {
+   "frames": 324,
+   "reactMs": 0,
+   "switchMs": 967,
+   "settleMs": 3700,
+   "blank": "17 frames, first at +1267 ms"
+  }
+ },
+ {
+  "name": "mn-tr-stats",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/stats",
+  "uiMs": 1498,
+  "showMs": 617,
+  "alive": true,
+  "a": {
+   "frames": 137,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "mn-tr-news",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": false,
+  "note": "News: (month not read)"
+ },
+ {
+  "name": "mn-tr-stats",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": false,
+  "note": "Stats: (month not read)"
+ },
+ {
+  "name": "mn-ar-news",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 2717,
+  "showMs": 1826,
+  "alive": true,
+  "a": {
+   "frames": 309,
+   "reactMs": 0,
+   "switchMs": 3267,
+   "settleMs": 3267,
+   "blank": "20 frames, first at +1400 ms"
+  }
+ },
+ {
+  "name": "mn-ar-stats",
+  "phase": "monthname",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/stats",
+  "uiMs": 883,
+  "showMs": 339,
+  "alive": true,
+  "a": {
+   "frames": 125,
+   "reactMs": 0,
+   "switchMs": 767,
+   "settleMs": 1200
+  }
+ },
+ {
+  "name": "mn-ar-news",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": false,
+  "note": "News: (month not read)"
+ },
+ {
+  "name": "mn-ar-stats",
+  "phase": "monthname",
+  "kind": "check",
+  "ok": true,
+  "note": "Stats: \u062d\u0642\u0651\u0642 \u0623\u0647\u062f\u0627\u0641\u0643 \u0637\u0648\u0627\u0644 \u0634\u0647\u0631 \u0647\u062c\u0631\u064a \u0644\u062a\u0641\u0648\u0632 \u0628\u0648\u0633\u0627\u0645\u0647. \u0631\u062c\u0628 20/0 @ \u00a9 \u0623\u0646 \u0647\u0645\u0647 8 1"
+ }
+]
