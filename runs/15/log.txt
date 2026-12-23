@@ -1,0 +1,83 @@
+[   0s] android 33, WebView versionName=109.0.5414.123
+[   7s] origin https://localhost
+[  34s] flags after restart 1: 1|1|02010110000000|off
+[  81s] checks: moment:powerup,moment:fire7,moment:row5,moment:row10,moment:row-warm5,moment:row-warm10,moment:row5-salto,moment:row5-salto-l,moment:row-warm5-salto,moment:row-warm5-salto-l,moment:row10-salto,moment:row10-salto-l,moment:row-warm10-salto,moment:row-warm10-salto-l,moment:row5-pirouette,moment:row5-pirouette-l,moment:row-warm5-pirouette,moment:row-warm5-pirouette-l,moment:row10-pirouette,moment:row10-pirouette-l,moment:row-warm10-pirouette,moment:row-warm10-pirouette-l,moment:row5-star,moment:row5-star-l,moment:row-warm5-star,moment:row-warm5-star-l,moment:row10-star,moment:row10-star-l,moment:row-warm10-star,moment:row-warm10-star-l,moment:row5-cartwheel,moment:row5-cartwheel-l,moment:row-warm5-cartwheel,moment:row-warm5-cartwheel-l,moment:row10-cartwheel,moment:row10-cartwheel-l,moment:row-warm10-cartwheel,moment:row-warm10-cartwheel-l,moment:row5-dive,moment:row5-dive-l,moment:row-warm5-dive,moment:row-warm5-dive-l,moment:row10-dive,moment:row10-dive-l,moment:row-warm10-dive,moment:row-warm10-dive-l,moment:row5-clap,moment:row5-clap-l,moment:row-warm5-clap,moment:row-warm5-clap-l,moment:row10-clap,moment:row10-clap-l,moment:row-warm10-clap,moment:row-warm10-clap-l,moment:row5-uppercut,moment:row5-uppercut-l,moment:row-warm5-uppercut,moment:row-warm5-uppercut-l,moment:row10-uppercut,moment:row10-uppercut-l,moment:row-warm10-uppercut,moment:row-warm10-uppercut-l,moment:row5-oops,moment:row5-oops-l,moment:row-warm5-oops,moment:row-warm5-oops-l,moment:row10-oops,moment:row10-oops-l,moment:row-warm10-oops,moment:row-warm10-oops-l,moment:row5-toss,moment:row5-toss-l,moment:row-warm5-toss,moment:row-warm5-toss-l,moment:row10-toss,moment:row10-toss-l,moment:row-warm10-toss,moment:row-warm10-toss-l,moment:row5-hug,moment:row5-hug-l,moment:row-warm5-hug,moment:row-warm5-hug-l,moment:row10-hug,moment:row10-hug-l,moment:row-warm10-hug,moment:row-warm10-hug-l
+[  82s] act-twirl: clock {"t":184851,"held":true}
+[ 153s] act-twirl: ready after 70830 ms: Stage.actor Stage.parts Moment.img Moment.img Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.
+[ 158s] act-twirl: frame 0 at 184851.0
+[ 203s] act-twirl: frame 20 at 185184.3
+[ 252s] act-twirl: frame 40 at 185517.7
+[ 303s] act-twirl: frame 60 at 185851.0
+[ 357s] act-twirl: frame 80 at 186184.3
+[ 411s] act-twirl: frame 100 at 186517.7
+[ 458s] act-twirl: 120 frames, clock moved 1983.3 ms
+[ 464s] act-backflip: clock {"t":567230,"held":true}
+[ 525s] act-backflip: ready after 60357 ms: Stage.actor Moment.img Moment.img Stage.act Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.track
+[ 530s] act-backflip: frame 0 at 567230.0
+[ 575s] act-backflip: frame 20 at 567563.3
+[ 624s] act-backflip: frame 40 at 567896.7
+[ 670s] act-backflip: frame 60 at 568230.0
+[ 719s] act-backflip: frame 80 at 568563.3
+[ 767s] act-backflip: frame 100 at 568896.7
+[ 814s] act-backflip: frame 120 at 569230.0
+[ 846s] act-backflip: 135 frames, clock moved 2233.3 ms
+[ 852s] act-boing: clock {"t":955023,"held":true}
+[ 913s] act-boing: ready after 60548 ms: Stage.actor Stage.track Moment.img Moment.img
+[ 917s] act-boing: frame 0 at 955023.0
+[ 964s] act-boing: frame 20 at 955356.3
+[1014s] act-boing: frame 40 at 955689.7
+[1067s] act-boing: frame 60 at 956023.0
+[1122s] act-boing: frame 80 at 956356.3
+[1171s] act-boing: frame 100 at 956689.7
+[1222s] act-boing: frame 120 at 957023.0
+[1250s] act-boing: 132 frames, clock moved 2183.3 ms
+[1270s] prof 1 act-twirl: 23ms querySelectorAll :0 | 16ms setTimeout :0 | 10ms append :0 | 4ms ve stageActor-BJyCiuAY.js:2 | 3ms getClientRects :0 | 3ms B shellBar-CXsH7c26.js:1 | 2ms (anon) :346 | 2ms me nativeUi-CH_EOWd4.js:2 | 2ms (anon) prod-DQlNTPZT.js:495 | 2ms querySelector :0 | 2ms (anon) :322 | 1ms getBoundingClientRect :0
+[1270s] prof 1 act-twirl: program 433ms, gc 1ms
+[1270s] live 1 act-twirl: {"stage":{"frames":46,"slow":46,"worst":283,"ms":8237},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1786,"leapAt":1978,"calls":"S.actor@1664 M.stat@1785 M.play@1786 S.hide@1976 S.show@1977 S.act@1978 S.move@2057 S.hide@4260 M.end@4260 M.stat@4876 S.actor@4876 S.show@4877 S.move@4959 S.stat@7349 M.stat@7349","longTasks":[],"longest":0}
+[1270s] calls 1 act-twirl: S.actor@1664 M.stat@1785 M.play@1786 S.hide@1976 S.show@1977 S.act@1978 S.move@2057 S.hide@4260 M.end@4260 M.stat@4876 S.actor@4876 S.show@4877 S.move@4959 S.stat@7349 M.stat@7349
+[1288s] prof 1 act-backflip: 51ms setItem :0 | 17ms B shellBar-CXsH7c26.js:1 | 17ms (anon) :346 | 7ms me nativeUi-CH_EOWd4.js:2 | 7ms getContext :0 | 5ms (anon) :322 | 3ms p actScene-BrEK_4WA.js:1 | 3ms measureText :0 | 2ms setTimeout :0 | 2ms getClientRects :0 | 1ms querySelectorAll :0 | 1ms elementFromPoint :0
+[1288s] prof 1 act-backflip: program 260ms, gc 0ms
+[1289s] live 1 act-backflip: {"stage":{"frames":43,"slow":43,"worst":262,"ms":7708},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1515,"leapAt":1925,"calls":"S.actor@1393 M.stat@1515 M.play@1515 S.hide@1873 S.show@1924 S.act@1925 S.move@1954 S.hide@4200 M.end@4200 M.stat@5078 S.actor@5079 S.show@5079 S.move@5159 S.stat@6986 M.stat@6987","longTasks":[[1256450,66],[1258001,52],[1259673,72]],"longest":72}
+[1289s] calls 1 act-backflip: S.actor@1393 M.stat@1515 M.play@1515 S.hide@1873 S.show@1924 S.act@1925 S.move@1954 S.hide@4200 M.end@4200 M.stat@5078 S.actor@5079 S.show@5079 S.move@5159 S.stat@6986 M.stat@6987
+[1307s] prof 1 act-boing: 36ms (anon) :322 | 17ms me nativeUi-CH_EOWd4.js:2 | 11ms B shellBar-CXsH7c26.js:1 | 7ms (anon) :346 | 5ms elementFromPoint :0 | 2ms A shellBar-CXsH7c26.js:1 | 1ms resolve :0 | 1ms append :0 | 1ms s draw-CH2GXQI7.js:2 | 1ms p actScene-BrEK_4WA.js:1 | 1ms (anon) :1004 | 0ms (anon) prod-DQlNTPZT.js:495
+[1307s] prof 1 act-boing: program 99ms, gc 0ms
+[1308s] live 1 act-boing: {"stage":{"frames":42,"slow":41,"worst":371,"ms":7634},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1408,"leapAt":1698,"calls":"S.actor@1284 M.stat@1408 M.play@1408 S.hide@1697 S.show@1698 S.act@1698 S.move@1779 S.hide@4015 M.end@4016 M.stat@5076 S.actor@5077 S.show@5078 S.move@5159 S.stat@6778 M.stat@6778","longTasks":[],"longest":0}
+[1308s] calls 1 act-boing: S.actor@1284 M.stat@1408 M.play@1408 S.hide@1697 S.show@1698 S.act@1698 S.move@1779 S.hide@4015 M.end@4016 M.stat@5076 S.actor@5077 S.show@5078 S.move@5159 S.stat@6778 M.stat@6778
+[1327s] prof 6 act-twirl: 45ms me nativeUi-CH_EOWd4.js:2 | 32ms (anon) :322 | 30ms B shellBar-CXsH7c26.js:1 | 29ms append :0 | 26ms elementFromPoint :0 | 24ms (anon) :346 | 19ms (anon) prod-DQlNTPZT.js:495 | 17ms querySelectorAll :0 | 15ms getBoundingClientRect :0 | 10ms setItem :0 | 7ms getClientRects :0 | 7ms (anon) figure-gDIywmYn.js:1
+[1327s] prof 6 act-twirl: program 663ms, gc 11ms
+[1327s] live 6 act-twirl: {"stage":{"frames":41,"slow":41,"worst":400,"ms":8386},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2030,"leapAt":2448,"calls":"S.barCheck@1567 S.actor@1899 M.stat@2026 M.play@2030 S.hide@2431 S.show@2443 S.act@2448 S.move@2514 S.hide@4363 M.end@4370 M.stat@5445 S.actor@5446 S.show@5446 S.move@5527 S.stat@7675 M.stat@7682","longTasks":[],"longest":0}
+[1327s] calls 6 act-twirl: S.barCheck@1567 S.actor@1899 M.stat@2026 M.play@2030 S.hide@2431 S.show@2443 S.act@2448 S.move@2514 S.hide@4363 M.end@4370 M.stat@5445 S.actor@5446 S.show@5446 S.move@5527 S.stat@7675 M.stat@7682
+[1347s] prof 6 act-backflip: 27ms B shellBar-CXsH7c26.js:1 | 27ms (anon) :322 | 24ms elementFromPoint :0 | 21ms clr :8 | 17ms append :0 | 15ms me nativeUi-CH_EOWd4.js:2 | 14ms D shellBar-CXsH7c26.js:1 | 14ms getBoundingClientRect :0 | 13ms querySelectorAll :0 | 11ms contains :0 | 11ms setItem :0 | 11ms (anon) prod-DQlNTPZT.js:495
+[1347s] prof 6 act-backflip: program 779ms, gc 10ms
+[1347s] live 6 act-backflip: {"stage":{"frames":42,"slow":41,"worst":350,"ms":8653},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2117,"leapAt":2491,"calls":"S.actor@1989 M.stat@2116 M.play@2117 S.hide@2481 S.show@2490 S.act@2491 S.move@2566 S.hide@4832 M.end@4832 M.stat@5455 S.actor@5456 S.show@5456 S.move@5542 S.stat@7857 M.stat@7858","longTasks":[],"longest":0}
+[1347s] calls 6 act-backflip: S.actor@1989 M.stat@2116 M.play@2117 S.hide@2481 S.show@2490 S.act@2491 S.move@2566 S.hide@4832 M.end@4832 M.stat@5455 S.actor@5456 S.show@5456 S.move@5542 S.stat@7857 M.stat@7858
+[1366s] prof 6 act-boing: 41ms append :0 | 40ms me nativeUi-CH_EOWd4.js:2 | 35ms (anon) :346 | 29ms B shellBar-CXsH7c26.js:1 | 25ms elementFromPoint :0 | 23ms (anon) :322 | 21ms querySelector :0 | 19ms setTimeout :0 | 12ms closest :0 | 11ms i prod-DQlNTPZT.js:495 | 11ms querySelectorAll :0 | 10ms A shellBar-CXsH7c26.js:1
+[1366s] prof 6 act-boing: program 664ms, gc 11ms
+[1367s] live 6 act-boing: {"stage":{"frames":41,"slow":40,"worst":397,"ms":8399},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1930,"leapAt":2362,"calls":"S.actor@1802 M.stat@1929 M.play@1930 S.hide@2347 S.show@2362 S.act@2362 S.move@2442 S.hide@4719 M.end@4720 M.stat@5504 S.actor@5507 S.show@5507 S.move@5585 S.stat@7426 M.stat@7431","longTasks":[[1340158,52]],"longest":52}
+[1367s] calls 6 act-boing: S.actor@1802 M.stat@1929 M.play@1930 S.hide@2347 S.show@2362 S.act@2362 S.move@2442 S.hide@4719 M.end@4720 M.stat@5504 S.actor@5507 S.show@5507 S.move@5585 S.stat@7426 M.stat@7431
+[1387s] prof 12 act-twirl: 73ms querySelectorAll :0 | 37ms me nativeUi-CH_EOWd4.js:2 | 34ms (anon) :322 | 34ms B shellBar-CXsH7c26.js:1 | 29ms (anon) :346 | 28ms remove :0 | 27ms (anon) shellBar-CXsH7c26.js:1 | 24ms append :0 | 23ms F shellBar-CXsH7c26.js:1 | 18ms D shellBar-CXsH7c26.js:1 | 18ms T shellBar-CXsH7c26.js:1 | 10ms setTimeout :0
+[1387s] prof 12 act-twirl: program 1409ms, gc 0ms
+[1388s] live 12 act-twirl: {"stage":{"frames":41,"slow":41,"worst":402,"ms":8789},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2395,"leapAt":2782,"calls":"S.barCheck@1885 S.actor@2204 M.stat@2395 M.play@2395 S.hide@2781 S.show@2782 S.act@2782 S.move@2868 S.hide@4916 M.end@4916 M.stat@5785 S.actor@5786 S.show@5786 S.move@5869 S.stat@7719 M.stat@7725","longTasks":[],"longest":0}
+[1388s] calls 12 act-twirl: S.barCheck@1885 S.actor@2204 M.stat@2395 M.play@2395 S.hide@2781 S.show@2782 S.act@2782 S.move@2868 S.hide@4916 M.end@4916 M.stat@5785 S.actor@5786 S.show@5786 S.move@5869 S.stat@7719 M.stat@7725
+[1407s] prof 12 act-backflip: 64ms elementFromPoint :0 | 62ms B shellBar-CXsH7c26.js:1 | 59ms (anon) :346 | 41ms (anon) :322 | 36ms querySelectorAll :0 | 35ms querySelector :0 | 25ms getBoundingClientRect :0 | 22ms append :0 | 18ms me nativeUi-CH_EOWd4.js:2 | 17ms getContext :0 | 14ms (anon) shellBar-CXsH7c26.js:1 | 13ms T shellBar-CXsH7c26.js:1
+[1407s] prof 12 act-backflip: program 1016ms, gc 1ms
+[1408s] live 12 act-backflip: {"stage":{"frames":42,"slow":40,"worst":533,"ms":8934},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2372,"leapAt":2730,"calls":"S.barCheck@1808 S.actor@2235 M.stat@2362 M.play@2372 S.hide@2723 S.show@2729 S.act@2730 S.move@2826 S.hide@4953 M.end@4965 M.stat@5608 S.actor@5609 S.show@5609 S.move@5702 S.stat@7884 M.stat@7890","longTasks":[[1376150,54],[1380453,76]],"longest":76}
+[1408s] calls 12 act-backflip: S.barCheck@1808 S.actor@2235 M.stat@2362 M.play@2372 S.hide@2723 S.show@2729 S.act@2730 S.move@2826 S.hide@4953 M.end@4965 M.stat@5608 S.actor@5609 S.show@5609 S.move@5702 S.stat@7884 M.stat@7890
+[1427s] prof 12 act-boing: 119ms B shellBar-CXsH7c26.js:1 | 62ms (anon) :346 | 51ms me nativeUi-CH_EOWd4.js:2 | 44ms querySelectorAll :0 | 43ms A shellBar-CXsH7c26.js:1 | 37ms (anon) prod-DQlNTPZT.js:495 | 34ms elementFromPoint :0 | 32ms O shellBar-CXsH7c26.js:1 | 32ms getBoundingClientRect :0 | 21ms getItem :0 | 14ms getClientRects :0 | 14ms D shellBar-CXsH7c26.js:1
+[1427s] prof 12 act-boing: program 1019ms, gc 26ms
+[1427s] live 12 act-boing: {"stage":{"frames":40,"slow":40,"worst":466,"ms":8466},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1899,"leapAt":2151,"calls":"S.actor@1742 M.stat@1895 M.play@1899 S.hide@2145 S.show@2148 S.act@2151 S.move@2229 S.hide@4497 M.end@4497 M.stat@5480 S.actor@5512 S.show@5512 S.move@5566 S.stat@7428 M.stat@7435","longTasks":[[1398263,56],[1398666,65]],"longest":65}
+[1427s] calls 12 act-boing: S.actor@1742 M.stat@1895 M.play@1899 S.hide@2145 S.show@2148 S.act@2151 S.move@2229 S.hide@4497 M.end@4497 M.stat@5480 S.actor@5512 S.show@5512 S.move@5566 S.stat@7428 M.stat@7435
+[1450s] flags after restart 1: 1|1|02010110000000|on
+[1490s] prof lite act-twirl: 473ms scale :0 | 434ms getImageData :0 | 181ms createImageBitmap :0 | 148ms save :0 | 104ms k folkDraw-Bwhe_pQc.js:1 | 100ms createElement :0 | 57ms a folkDraw-Bwhe_pQc.js:1 | 28ms getContext :0 | 26ms elementFromPoint :0 | 25ms querySelectorAll :0 | 24ms appendChild :0 | 20ms append :0
+[1490s] prof lite act-twirl: program 1999ms, gc 171ms
+[1490s] live lite act-twirl: {"stage":{"frames":49,"slow":49,"worst":360,"ms":10250},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":null,"leapAt":null,"calls":"S.actor@3620 S.parts@7569 S.stat@8742 M.stat@8760","longTasks":[[39988,580],[40617,397],[41034,478],[41512,155],[41668,98],[45149,59]],"longest":580}
+[1490s] calls lite act-twirl: S.actor@3620 S.parts@7569 S.stat@8742 M.stat@8760
+[1510s] prof lite act-backflip: 263ms save :0 | 122ms getImageData :0 | 108ms postMessage :0 | 52ms elementFromPoint :0 | 51ms querySelectorAll :0 | 49ms me nativeUi-CH_EOWd4.js:2 | 44ms (anon) :322 | 36ms (anon) :346 | 33ms A shellBar-CXsH7c26.js:1 | 30ms setTimeout :0 | 25ms B shellBar-CXsH7c26.js:1 | 24ms URL :0
+[1510s] prof lite act-backflip: program 726ms, gc 60ms
+[1511s] live lite act-backflip: {"stage":{"frames":39,"slow":38,"worst":450,"ms":8445},"moment":{"frames":12,"slow":11,"worst":450,"ms":2750},"playAt":4380,"leapAt":1247,"calls":"S.act@1247 S.actor@1411 M.img@3335 M.img@3348 S.parts@4377 S.track@4379 M.stat@4379 M.play@4380 S.parts@4433 S.parts@4433 S.parts@4434 S.parts@4438 S.parts@4463 S.parts@4473 S.parts@4473 S.track@4474 S.hide@4875 S.show@4878 S.act@4888 S.move@4963 S.hide@7164 M.end@7164 S.stat@7363 M.stat@7371","longTasks":[[59772,97],[59928,422]],"longest":422}
+[1511s] calls lite act-backflip: S.act@1247 S.actor@1411 M.img@3335 M.img@3348 S.parts@4377 S.track@4379 M.stat@4379 M.play@4380 S.parts@4433 S.parts@4433 S.parts@4434 S.parts@4438 S.parts@4463 S.parts@4473 S.parts@4473 S.track@4474 S.hide@4875 S.show@4878 S.act@4888 S.move@4963 S.hide@7164 M.end@7164 S.stat@7363 M.stat@7371
+[1530s] prof lite act-boing: 34ms (anon) :346 | 33ms me nativeUi-CH_EOWd4.js:2 | 32ms B shellBar-CXsH7c26.js:1 | 29ms setTimeout :0 | 26ms append :0 | 23ms (anon) :322 | 21ms elementFromPoint :0 | 18ms createImageBitmap :0 | 12ms add :0 | 12ms querySelector :0 | 12ms querySelectorAll :0 | 11ms s moment-C7aw8lRY.js:2
+[1530s] prof lite act-boing: program 766ms, gc 12ms
+[1531s] live lite act-boing: {"stage":{"frames":40,"slow":40,"worst":350,"ms":8951},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2802,"leapAt":3071,"calls":"S.actor@2095 S.track@2120 M.stat@2791 M.play@2802 S.hide@3070 S.show@3071 S.act@3071 S.move@3154 M.img@3402 M.img@3416 S.hide@5428 M.end@5428 M.stat@6300 S.actor@6312 S.show@6313 S.move@6383 S.stat@7841 M.stat@7841","longTasks":[[79860,64],[85535,60]],"longest":64}
+[1531s] calls lite act-boing: S.actor@2095 S.track@2120 M.stat@2791 M.play@2802 S.hide@3070 S.show@3071 S.act@3071 S.move@3154 M.img@3402 M.img@3416 S.hide@5428 M.end@5428 M.stat@6300 S.actor@6312 S.show@6313 S.move@6383 S.stat@7841 M.stat@7841
+[1535s] done
