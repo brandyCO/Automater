@@ -1,0 +1,83 @@
+[   0s] android 33, WebView versionName=109.0.5414.123
+[   7s] origin https://localhost
+[  28s] flags after restart 1: 1|1|02010110000000|off
+[  75s] checks: moment:powerup,moment:fire7,moment:row5,moment:row10,moment:row-warm5,moment:row-warm10,moment:row5-salto,moment:row5-salto-l,moment:row-warm5-salto,moment:row-warm5-salto-l,moment:row10-salto,moment:row10-salto-l,moment:row-warm10-salto,moment:row-warm10-salto-l,moment:row5-pirouette,moment:row5-pirouette-l,moment:row-warm5-pirouette,moment:row-warm5-pirouette-l,moment:row10-pirouette,moment:row10-pirouette-l,moment:row-warm10-pirouette,moment:row-warm10-pirouette-l,moment:row5-star,moment:row5-star-l,moment:row-warm5-star,moment:row-warm5-star-l,moment:row10-star,moment:row10-star-l,moment:row-warm10-star,moment:row-warm10-star-l,moment:row5-cartwheel,moment:row5-cartwheel-l,moment:row-warm5-cartwheel,moment:row-warm5-cartwheel-l,moment:row10-cartwheel,moment:row10-cartwheel-l,moment:row-warm10-cartwheel,moment:row-warm10-cartwheel-l,moment:row5-dive,moment:row5-dive-l,moment:row-warm5-dive,moment:row-warm5-dive-l,moment:row10-dive,moment:row10-dive-l,moment:row-warm10-dive,moment:row-warm10-dive-l,moment:row5-clap,moment:row5-clap-l,moment:row-warm5-clap,moment:row-warm5-clap-l,moment:row10-clap,moment:row10-clap-l,moment:row-warm10-clap,moment:row-warm10-clap-l,moment:row5-uppercut,moment:row5-uppercut-l,moment:row-warm5-uppercut,moment:row-warm5-uppercut-l,moment:row10-uppercut,moment:row10-uppercut-l,moment:row-warm10-uppercut,moment:row-warm10-uppercut-l,moment:row5-oops,moment:row5-oops-l,moment:row-warm5-oops,moment:row-warm5-oops-l,moment:row10-oops,moment:row10-oops-l,moment:row-warm10-oops,moment:row-warm10-oops-l,moment:row5-toss,moment:row5-toss-l,moment:row-warm5-toss,moment:row-warm5-toss-l,moment:row10-toss,moment:row10-toss-l,moment:row-warm10-toss,moment:row-warm10-toss-l,moment:row5-hug,moment:row5-hug-l,moment:row-warm5-hug,moment:row-warm5-hug-l,moment:row10-hug,moment:row10-hug-l,moment:row-warm10-hug,moment:row-warm10-hug-l
+[  77s] act-drumroll: clock {"t":153350,"held":true}
+[ 147s] act-drumroll: ready after 69557 ms: Stage.actor Stage.parts Moment.img Moment.img Stage.parts Stage.parts Stage.parts Stage.track Stage.parts
+[ 151s] act-drumroll: frame 0 at 153350.0
+[ 197s] act-drumroll: frame 20 at 153683.3
+[ 245s] act-drumroll: frame 40 at 154016.7
+[ 295s] act-drumroll: frame 60 at 154350.0
+[ 345s] act-drumroll: frame 80 at 154683.3
+[ 400s] act-drumroll: frame 100 at 155016.7
+[ 452s] act-drumroll: frame 120 at 155350.0
+[ 486s] act-drumroll: 135 frames, clock moved 2233.3 ms
+[ 492s] act-joy: clock {"t":568815,"held":true}
+[ 553s] act-joy: ready after 60678 ms: Stage.actor Stage.track Moment.img Moment.img Stage.act
+[ 558s] act-joy: frame 0 at 568815.0
+[ 605s] act-joy: frame 20 at 569148.3
+[ 654s] act-joy: frame 40 at 569481.7
+[ 705s] act-joy: frame 60 at 569815.0
+[ 756s] act-joy: frame 80 at 570148.3
+[ 806s] act-joy: frame 100 at 570481.7
+[ 851s] act-joy: 120 frames, clock moved 1983.3 ms
+[ 858s] act-wobble-l: clock {"t":934856,"held":true}
+[ 920s] act-wobble-l: ready after 62102 ms: Stage.actor Stage.track Moment.img Moment.img Stage.act
+[ 925s] act-wobble-l: frame 0 at 934856.0
+[ 972s] act-wobble-l: frame 20 at 935189.3
+[1022s] act-wobble-l: frame 40 at 935522.7
+[1071s] act-wobble-l: frame 60 at 935856.0
+[1120s] act-wobble-l: frame 80 at 936189.3
+[1168s] act-wobble-l: frame 100 at 936522.7
+[1214s] act-wobble-l: frame 120 at 936856.0
+[1253s] act-wobble-l: 138 frames, clock moved 2283.3 ms
+[1273s] prof 1 act-drumroll: 55ms i dialogNative-D8JgrkdP.js:1 | 9ms F shellBar-D70SFDFR.js:1 | 8ms (anon) :322 | 8ms (anon) :346 | 6ms querySelectorAll :0 | 5ms q moment-C7aw8lRY.js:2 | 4ms elementFromPoint :0 | 4ms setTimeout :0 | 3ms B shellBar-D70SFDFR.js:1 | 3ms (anon) prod-DQlNTPZT.js:495 | 3ms append :0 | 1ms dispatchEvent :0
+[1273s] prof 1 act-drumroll: program 445ms, gc 4ms
+[1273s] live 1 act-drumroll: {"stage":{"frames":44,"slow":44,"worst":350,"ms":7710},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1672,"leapAt":1948,"calls":"S.actor@1551 M.stat@1672 M.play@1672 S.hide@1946 S.show@1947 S.act@1948 S.move@2027 S.hide@4348 M.end@4349 M.stat@5303 S.actor@5310 S.show@5311 S.move@5383 S.stat@7139 M.stat@7139","longTasks":[[1249567,55]],"longest":55}
+[1273s] calls 1 act-drumroll: S.actor@1551 M.stat@1672 M.play@1672 S.hide@1946 S.show@1947 S.act@1948 S.move@2027 S.hide@4348 M.end@4349 M.stat@5303 S.actor@5310 S.show@5311 S.move@5383 S.stat@7139 M.stat@7139
+[1291s] prof 1 act-joy: 22ms B shellBar-D70SFDFR.js:1 | 17ms get name :0 | 13ms remove :0 | 9ms returnResult :939 | 7ms add :0 | 7ms F shellBar-D70SFDFR.js:1 | 5ms removeEventListener :0 | 4ms elementFromPoint :0 | 3ms T shellBar-D70SFDFR.js:1 | 2ms (anon) :322 | 2ms getBoundingClientRect :0 | 1ms D shellBar-D70SFDFR.js:1
+[1291s] prof 1 act-joy: program 123ms, gc 0ms
+[1292s] live 1 act-joy: {"stage":{"frames":44,"slow":44,"worst":350,"ms":7725},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1427,"leapAt":1626,"calls":"S.actor@1305 M.stat@1427 M.play@1427 S.hide@1623 S.show@1624 S.act@1626 S.move@1704 S.hide@3697 M.end@3698 M.stat@4339 S.actor@4340 S.show@4340 S.move@4421 S.stat@6934 M.stat@6935","longTasks":[],"longest":0}
+[1292s] calls 1 act-joy: S.actor@1305 M.stat@1427 M.play@1427 S.hide@1623 S.show@1624 S.act@1626 S.move@1704 S.hide@3697 M.end@3698 M.stat@4339 S.actor@4340 S.show@4340 S.move@4421 S.stat@6934 M.stat@6935
+[1309s] prof 1 act-wobble-l: 13ms B shellBar-D70SFDFR.js:1 | 8ms URL :0 | 7ms H actor-BVp0SPJD.js:2 | 6ms (anon) shellBar-D70SFDFR.js:1 | 5ms append :0 | 4ms (anon) prod-DQlNTPZT.js:495 | 4ms querySelectorAll :0 | 4ms (anon) :346 | 4ms F shellBar-D70SFDFR.js:1 | 3ms (anon) :322 | 3ms setTimeout :0 | 2ms get matches scheme-CufvrB1Z.js:1
+[1309s] prof 1 act-wobble-l: program 294ms, gc 31ms
+[1310s] live 1 act-wobble-l: {"stage":{"frames":42,"slow":42,"worst":353,"ms":7518},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1349,"leapAt":1739,"calls":"S.actor@1227 M.stat@1348 M.play@1349 S.hide@1738 S.show@1738 S.act@1739 S.move@1818 S.hide@4320 M.end@4320 M.stat@4945 S.actor@4945 S.show@4945 S.move@5025 S.stat@6797 M.stat@6797","longTasks":[],"longest":0}
+[1310s] calls 1 act-wobble-l: S.actor@1227 M.stat@1348 M.play@1349 S.hide@1738 S.show@1738 S.act@1739 S.move@1818 S.hide@4320 M.end@4320 M.stat@4945 S.actor@4945 S.show@4945 S.move@5025 S.stat@6797 M.stat@6797
+[1329s] prof 6 act-drumroll: 35ms F shellBar-D70SFDFR.js:1 | 21ms querySelectorAll :0 | 18ms elementFromPoint :0 | 18ms (anon) prod-DQlNTPZT.js:495 | 18ms getClientRects :0 | 13ms (anon) shellBar-D70SFDFR.js:1 | 11ms i prod-DQlNTPZT.js:495 | 11ms B shellBar-D70SFDFR.js:1 | 9ms T shellBar-D70SFDFR.js:1 | 8ms (anon) :322 | 8ms (anon) :346 | 8ms closest :0
+[1329s] prof 6 act-drumroll: program 702ms, gc 7ms
+[1330s] live 6 act-drumroll: {"stage":{"frames":42,"slow":41,"worst":384,"ms":8579},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1798,"leapAt":2010,"calls":"S.actor@1663 M.stat@1798 M.play@1798 S.hide@2009 S.show@2009 S.act@2010 S.move@2094 S.hide@4330 M.end@4331 M.stat@5034 S.actor@5034 S.show@5035 S.move@5119 S.stat@7712 M.stat@7712","longTasks":[],"longest":0}
+[1330s] calls 6 act-drumroll: S.actor@1663 M.stat@1798 M.play@1798 S.hide@2009 S.show@2009 S.act@2010 S.move@2094 S.hide@4330 M.end@4331 M.stat@5034 S.actor@5034 S.show@5035 S.move@5119 S.stat@7712 M.stat@7712
+[1349s] prof 6 act-joy: 56ms elementFromPoint :0 | 41ms (anon) :322 | 36ms querySelectorAll :0 | 34ms B shellBar-D70SFDFR.js:1 | 33ms (anon) :346 | 15ms getBoundingClientRect :0 | 13ms getItem :0 | 12ms i prod-DQlNTPZT.js:495 | 11ms (anon) :0 | 9ms F shellBar-D70SFDFR.js:1 | 9ms Ee stageActor-DtYIocqM.js:2 | 8ms D shellBar-D70SFDFR.js:1
+[1349s] prof 6 act-joy: program 584ms, gc 0ms
+[1350s] live 6 act-joy: {"stage":{"frames":42,"slow":42,"worst":416,"ms":8427},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1996,"leapAt":2343,"calls":"S.actor@1840 M.stat@1996 M.play@1996 S.hide@2342 S.show@2342 S.act@2343 S.move@2424 S.hide@4363 M.end@4366 M.stat@5210 S.actor@5210 S.show@5210 S.move@5292 S.stat@7564 M.stat@7569","longTasks":[],"longest":0}
+[1350s] calls 6 act-joy: S.actor@1840 M.stat@1996 M.play@1996 S.hide@2342 S.show@2342 S.act@2343 S.move@2424 S.hide@4363 M.end@4366 M.stat@5210 S.actor@5210 S.show@5210 S.move@5292 S.stat@7564 M.stat@7569
+[1368s] prof 6 act-wobble-l: 46ms B shellBar-D70SFDFR.js:1 | 28ms (anon) :322 | 24ms F shellBar-D70SFDFR.js:1 | 18ms p actScene-DD7Xt_1O.js:1 | 16ms elementFromPoint :0 | 12ms (anon) prod-DQlNTPZT.js:495 | 11ms setTimeout :0 | 11ms clearTimeout :0 | 10ms append :0 | 8ms removeEventListener :0 | 8ms (anon) devotedBoot-BOMBmjOB.js:2 | 8ms addEventListener :0
+[1368s] prof 6 act-wobble-l: program 699ms, gc 4ms
+[1369s] live 6 act-wobble-l: {"stage":{"frames":40,"slow":40,"worst":367,"ms":8179},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1940,"leapAt":2386,"calls":"S.actor@1811 M.stat@1940 M.play@1940 S.hide@2385 S.show@2386 S.act@2386 S.move@2470 S.hide@4867 M.end@4869 M.stat@5653 S.actor@5653 S.show@5661 S.move@5733 S.stat@7292 M.stat@7292","longTasks":[],"longest":0}
+[1369s] calls 6 act-wobble-l: S.actor@1811 M.stat@1940 M.play@1940 S.hide@2385 S.show@2386 S.act@2386 S.move@2470 S.hide@4867 M.end@4869 M.stat@5653 S.actor@5653 S.show@5661 S.move@5733 S.stat@7292 M.stat@7292
+[1389s] prof 12 act-drumroll: 61ms elementFromPoint :0 | 53ms querySelectorAll :0 | 52ms F shellBar-D70SFDFR.js:1 | 51ms (anon) :346 | 37ms (anon) :322 | 32ms removeEventListener :0 | 25ms getContext :0 | 21ms append :0 | 19ms setTimeout :0 | 16ms (anon) shellBar-D70SFDFR.js:1 | 16ms Ie prod-DQlNTPZT.js:5 | 13ms URL :0
+[1389s] prof 12 act-drumroll: program 1072ms, gc 19ms
+[1390s] live 12 act-drumroll: {"stage":{"frames":43,"slow":42,"worst":517,"ms":9026},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2365,"leapAt":2681,"calls":"S.barCheck@1730 S.bar@2175 S.actor@2231 M.stat@2364 M.play@2365 S.barState@2677 S.hide@2680 S.show@2681 S.act@2681 S.move@2771 S.hide@5338 M.end@5349 M.stat@6327 S.actor@6327 S.show@6340 S.move@6432 S.stat@8154 M.stat@8154","longTasks":[[1359094,54]],"longest":54}
+[1390s] calls 12 act-drumroll: S.barCheck@1730 S.bar@2175 S.actor@2231 M.stat@2364 M.play@2365 S.barState@2677 S.hide@2680 S.show@2681 S.act@2681 S.move@2771 S.hide@5338 M.end@5349 M.stat@6327 S.actor@6327 S.show@6340 S.move@6432 S.stat@8154 M.stat@8154
+[1409s] prof 12 act-joy: 150ms F shellBar-D70SFDFR.js:1 | 94ms B shellBar-D70SFDFR.js:1 | 70ms (anon) :346 | 46ms querySelector :0 | 46ms querySelectorAll :0 | 40ms append :0 | 22ms setTimeout :0 | 17ms (anon) :322 | 17ms getClientRects :0 | 15ms elementFromPoint :0 | 11ms (anon) figure-gDIywmYn.js:1 | 8ms s draw-CH2GXQI7.js:2
+[1409s] prof 12 act-joy: program 1052ms, gc 0ms
+[1409s] live 12 act-joy: {"stage":{"frames":41,"slow":41,"worst":483,"ms":8625},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2163,"leapAt":2435,"calls":"S.actor@2024 M.stat@2152 M.play@2163 S.hide@2434 S.show@2435 S.act@2435 S.move@2519 S.hide@4580 M.end@4591 M.stat@5940 S.actor@5940 S.show@5955 S.move@6025 S.stat@7706 M.stat@7706","longTasks":[[1384333,50]],"longest":50}
+[1409s] calls 12 act-joy: S.actor@2024 M.stat@2152 M.play@2163 S.hide@2434 S.show@2435 S.act@2435 S.move@2519 S.hide@4580 M.end@4591 M.stat@5940 S.actor@5940 S.show@5955 S.move@6025 S.stat@7706 M.stat@7706
+[1429s] prof 12 act-wobble-l: 128ms (anon) shellBar-D70SFDFR.js:1 | 88ms F shellBar-D70SFDFR.js:1 | 78ms (anon) :346 | 61ms append :0 | 50ms B shellBar-D70SFDFR.js:1 | 36ms querySelectorAll :0 | 23ms getClientRects :0 | 21ms (anon) :322 | 19ms elementFromPoint :0 | 17ms D shellBar-D70SFDFR.js:1 | 17ms T shellBar-D70SFDFR.js:1 | 15ms URL :0
+[1429s] prof 12 act-wobble-l: program 1133ms, gc 26ms
+[1430s] live 12 act-wobble-l: {"stage":{"frames":42,"slow":41,"worst":407,"ms":8958},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2293,"leapAt":2482,"calls":"S.barCheck@1796 S.actor@2142 M.stat@2275 M.play@2293 S.hide@2481 S.show@2481 S.act@2482 S.move@2572 S.hide@5008 M.end@5019 M.stat@5836 S.actor@5836 S.show@5850 S.move@5919 S.stat@8011 M.stat@8038","longTasks":[[1405785,75]],"longest":75}
+[1430s] calls 12 act-wobble-l: S.barCheck@1796 S.actor@2142 M.stat@2275 M.play@2293 S.hide@2481 S.show@2481 S.act@2482 S.move@2572 S.hide@5008 M.end@5019 M.stat@5836 S.actor@5836 S.show@5850 S.move@5919 S.stat@8011 M.stat@8038
+[1453s] flags after restart 1: 1|1|02010110000000|on
+[1493s] prof lite act-drumroll: 688ms getImageData :0 | 484ms scale :0 | 218ms save :0 | 81ms k folkDraw-Bwhe_pQc.js:1 | 60ms B shellBar-D70SFDFR.js:1 | 51ms W shellBar-D70SFDFR.js:1 | 43ms getContext :0 | 39ms setTimeout :0 | 33ms createImageBitmap :0 | 27ms a folkDraw-Bwhe_pQc.js:1 | 27ms i dialogNative-D8JgrkdP.js:1 | 26ms me nativeUi-DF0G4vaJ.js:2
+[1493s] prof lite act-drumroll: program 2931ms, gc 212ms
+[1494s] live lite act-drumroll: {"stage":{"frames":50,"slow":50,"worst":466,"ms":10233},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":null,"leapAt":7130,"calls":"S.actor@4117 S.barCheck@5565 S.act@7130 S.stat@9194 M.stat@9199","longTasks":[[40680,556],[41304,224],[41529,83],[41612,498],[42121,270],[42392,218],[43509,63]],"longest":556}
+[1494s] calls lite act-drumroll: S.actor@4117 S.barCheck@5565 S.act@7130 S.stat@9194 M.stat@9199
+[1513s] prof lite act-joy: 105ms (anon) :346 | 31ms (anon) :322 | 31ms B shellBar-D70SFDFR.js:1 | 29ms me nativeUi-DF0G4vaJ.js:2 | 27ms elementFromPoint :0 | 22ms resolve :0 | 20ms (anon) devotedBoot-BOMBmjOB.js:2 | 17ms querySelectorAll :0 | 15ms g dist-BUaBGHqH.js:1 | 15ms append :0 | 12ms A shellBar-D70SFDFR.js:1 | 10ms s draw-CH2GXQI7.js:2
+[1513s] prof lite act-joy: program 851ms, gc 1ms
+[1514s] live lite act-joy: {"stage":{"frames":42,"slow":42,"worst":333,"ms":8716},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2769,"leapAt":3092,"calls":"S.actor@2028 S.track@2058 M.stat@2736 M.play@2769 S.hide@3080 S.show@3081 S.act@3092 M.img@3095 M.img@3095 S.move@3165 S.hide@5039 M.end@5040 M.stat@5827 S.actor@5831 S.show@5832 S.move@5910 S.stat@7578 M.stat@7600","longTasks":[[60771,62],[60941,66],[61680,64]],"longest":66}
+[1514s] calls lite act-joy: S.actor@2028 S.track@2058 M.stat@2736 M.play@2769 S.hide@3080 S.show@3081 S.act@3092 M.img@3095 M.img@3095 S.move@3165 S.hide@5039 M.end@5040 M.stat@5827 S.actor@5831 S.show@5832 S.move@5910 S.stat@7578 M.stat@7600
+[1533s] prof lite act-wobble-l: 60ms (anon) :322 | 36ms B shellBar-D70SFDFR.js:1 | 35ms querySelectorAll :0 | 32ms (anon) :346 | 27ms removeEventListener :0 | 26ms me nativeUi-DF0G4vaJ.js:2 | 24ms dx prod-DQlNTPZT.js:495 | 18ms getBoundingClientRect :0 | 13ms querySelector :0 | 12ms append :0 | 12ms D shellBar-D70SFDFR.js:1 | 11ms remove :0
+[1533s] prof lite act-wobble-l: program 477ms, gc 14ms
+[1534s] live lite act-wobble-l: {"stage":{"frames":39,"slow":39,"worst":350,"ms":8463},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2320,"leapAt":2623,"calls":"S.actor@1606 S.track@1616 M.stat@2304 M.play@2320 S.hide@2622 S.show@2623 S.act@2623 S.move@2707 M.img@2754 M.img@2791 S.hide@5208 M.end@5208 M.stat@6038 S.actor@6038 S.show@6039 S.move@6118 S.stat@7401 M.stat@7402","longTasks":[],"longest":0}
+[1534s] calls lite act-wobble-l: S.actor@1606 S.track@1616 M.stat@2304 M.play@2320 S.hide@2622 S.show@2623 S.act@2623 S.move@2707 M.img@2754 M.img@2791 S.hide@5208 M.end@5208 M.stat@6038 S.actor@6038 S.show@6039 S.move@6118 S.stat@7401 M.stat@7402
+[1538s] done
