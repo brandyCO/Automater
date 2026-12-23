@@ -1,0 +1,86 @@
+[   0s] android 33, WebView versionName=109.0.5414.123
+[   7s] origin https://localhost
+[  29s] flags after restart 1: 1|1|02010110000000|off
+[  75s] checks: moment:powerup,moment:fire7,moment:row5,moment:row10,moment:row-warm5,moment:row-warm10,moment:row5-salto,moment:row5-salto-l,moment:row-warm5-salto,moment:row-warm5-salto-l,moment:row10-salto,moment:row10-salto-l,moment:row-warm10-salto,moment:row-warm10-salto-l,moment:row5-pirouette,moment:row5-pirouette-l,moment:row-warm5-pirouette,moment:row-warm5-pirouette-l,moment:row10-pirouette,moment:row10-pirouette-l,moment:row-warm10-pirouette,moment:row-warm10-pirouette-l,moment:row5-star,moment:row5-star-l,moment:row-warm5-star,moment:row-warm5-star-l,moment:row10-star,moment:row10-star-l,moment:row-warm10-star,moment:row-warm10-star-l,moment:row5-cartwheel,moment:row5-cartwheel-l,moment:row-warm5-cartwheel,moment:row-warm5-cartwheel-l,moment:row10-cartwheel,moment:row10-cartwheel-l,moment:row-warm10-cartwheel,moment:row-warm10-cartwheel-l,moment:row5-dive,moment:row5-dive-l,moment:row-warm5-dive,moment:row-warm5-dive-l,moment:row10-dive,moment:row10-dive-l,moment:row-warm10-dive,moment:row-warm10-dive-l,moment:row5-clap,moment:row5-clap-l,moment:row-warm5-clap,moment:row-warm5-clap-l,moment:row10-clap,moment:row10-clap-l,moment:row-warm10-clap,moment:row-warm10-clap-l,moment:row5-uppercut,moment:row5-uppercut-l,moment:row-warm5-uppercut,moment:row-warm5-uppercut-l,moment:row10-uppercut,moment:row10-uppercut-l,moment:row-warm10-uppercut,moment:row-warm10-uppercut-l,moment:row5-oops,moment:row5-oops-l,moment:row-warm5-oops,moment:row-warm5-oops-l,moment:row10-oops,moment:row10-oops-l,moment:row-warm10-oops,moment:row-warm10-oops-l,moment:row5-toss,moment:row5-toss-l,moment:row-warm5-toss,moment:row-warm5-toss-l,moment:row10-toss,moment:row10-toss-l,moment:row-warm10-toss,moment:row-warm10-toss-l,moment:row5-hug,moment:row5-hug-l,moment:row-warm5-hug,moment:row-warm5-hug-l,moment:row10-hug,moment:row10-hug-l,moment:row-warm10-hug,moment:row-warm10-hug-l
+[  76s] act-shakeoff: clock {"t":148880,"held":true}
+[ 138s] act-shakeoff: ready after 62103 ms: Stage.actor Stage.parts Moment.img Moment.img Stage.parts Stage.parts Stage.parts Stage.track Stage.parts Stage.parts Stage.parts NativeUi.gone NativeUi.gone NativeUi.gone
+[ 142s] act-shakeoff: frame 0 at 148880.0
+[ 180s] act-shakeoff: frame 20 at 149213.3
+[ 218s] act-shakeoff: frame 40 at 149546.7
+[ 255s] act-shakeoff: frame 60 at 149880.0
+[ 293s] act-shakeoff: frame 80 at 150213.3
+[ 329s] act-shakeoff: frame 100 at 150546.7
+[ 364s] act-shakeoff: 120 frames, clock moved 1983.3 ms
+[ 370s] act-stretch: clock {"t":442654,"held":true}
+[ 424s] act-stretch: ready after 53826 ms: Stage.actor Moment.img Moment.img Stage.parts Stage.track Stage.act
+[ 428s] act-stretch: frame 0 at 442654.0
+[ 464s] act-stretch: frame 20 at 442987.3
+[ 504s] act-stretch: frame 40 at 443320.7
+[ 542s] act-stretch: frame 60 at 443654.0
+[ 578s] act-stretch: frame 80 at 443987.3
+[ 616s] act-stretch: frame 100 at 444320.7
+[ 655s] act-stretch: frame 120 at 444654.0
+[ 692s] act-stretch: frame 140 at 444987.3
+[ 729s] act-stretch: frame 160 at 445320.7
+[ 742s] act-stretch: 168 frames, clock moved 2783.3 ms
+[ 748s] act-closer: clock {"t":820873,"held":true}
+[ 802s] act-closer: ready after 53890 ms: Stage.actor Moment.img Moment.img Stage.parts Stage.track Stage.act
+[ 806s] act-closer: frame 0 at 820873.0
+[ 839s] act-closer: frame 20 at 821206.3
+[ 873s] act-closer: frame 40 at 821539.7
+[ 907s] act-closer: frame 60 at 821873.0
+[ 940s] act-closer: frame 80 at 822206.3
+[ 977s] act-closer: frame 100 at 822539.7
+[1013s] act-closer: frame 120 at 822873.0
+[1049s] act-closer: frame 140 at 823206.3
+[1065s] act-closer: 150 frames, clock moved 2483.3 ms
+[1084s] prof 1 act-shakeoff: 80ms B shellBar-BYot0e28.js:1 | 33ms me nativeUi-pu8xFBeS.js:2 | 28ms getBoundingClientRect :0 | 21ms (anon) :322 | 12ms querySelectorAll :0 | 12ms s draw-CH2GXQI7.js:2 | 9ms elementFromPoint :0 | 8ms r preload-helper-BaNbYf_w.js:1 | 8ms remove :0 | 6ms append :0 | 4ms (anon) :346 | 3ms D shellBar-BYot0e28.js:1
+[1084s] prof 1 act-shakeoff: program 671ms, gc 2ms
+[1085s] live 1 act-shakeoff: {"stage":{"frames":55,"slow":55,"worst":250,"ms":7232},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1408,"leapAt":1644,"calls":"S.actor@1270 M.stat@1407 M.play@1408 S.hide@1643 S.show@1644 S.act@1644 S.move@1726 S.hide@3700 M.end@3701 M.stat@4287 S.actor@4289 S.show@4289 S.move@4377 S.stat@6735 M.stat@6736","longTasks":[[1058763,119]],"longest":119}
+[1085s] calls 1 act-shakeoff: S.actor@1270 M.stat@1407 M.play@1408 S.hide@1643 S.show@1644 S.act@1644 S.move@1726 S.hide@3700 M.end@3701 M.stat@4287 S.actor@4289 S.show@4289 S.move@4377 S.stat@6735 M.stat@6736
+[1101s] prof 1 act-stretch: 37ms B shellBar-BYot0e28.js:1 | 16ms (anon) :322 | 12ms (anon) :346 | 9ms querySelectorAll :0 | 8ms elementFromPoint :0 | 8ms getClientRects :0 | 8ms removeEventListener :0 | 7ms D shellBar-BYot0e28.js:1 | 7ms append :0 | 5ms me nativeUi-pu8xFBeS.js:2 | 2ms createElement :0 | 2ms p actScene-C1eeVQCO.js:1
+[1101s] prof 1 act-stretch: program 261ms, gc 38ms
+[1102s] live 1 act-stretch: {"stage":{"frames":51,"slow":51,"worst":234,"ms":6897},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":992,"leapAt":1208,"calls":"S.actor@857 M.stat@986 M.play@992 S.hide@1203 S.show@1204 S.act@1208 S.move@1285 S.hide@4141 M.end@4144 M.stat@4631 S.actor@4634 S.show@4634 S.move@4712 S.stat@6262 M.stat@6263","longTasks":[],"longest":0}
+[1102s] calls 1 act-stretch: S.actor@857 M.stat@986 M.play@992 S.hide@1203 S.show@1204 S.act@1208 S.move@1285 S.hide@4141 M.end@4144 M.stat@4631 S.actor@4634 S.show@4634 S.move@4712 S.stat@6262 M.stat@6263
+[1118s] prof 1 act-closer: 51ms querySelectorAll :0 | 26ms (anon) :346 | 22ms B shellBar-BYot0e28.js:1 | 17ms p actScene-C1eeVQCO.js:1 | 16ms append :0 | 12ms get matches scheme-CufvrB1Z.js:1 | 7ms (anon) :322 | 5ms setItem :0 | 4ms D shellBar-BYot0e28.js:1 | 3ms setTimeout :0 | 2ms me nativeUi-pu8xFBeS.js:2 | 2ms createElement :0
+[1118s] prof 1 act-closer: program 314ms, gc 8ms
+[1119s] live 1 act-closer: {"stage":{"frames":54,"slow":52,"worst":267,"ms":6766},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1102,"leapAt":1300,"calls":"S.actor@977 M.stat@1099 M.play@1102 S.hide@1280 S.show@1299 S.act@1300 S.move@1375 S.hide@3872 M.end@3873 M.stat@4519 S.actor@4519 S.show@4519 S.move@4600 S.stat@6394 M.stat@6395","longTasks":[],"longest":0}
+[1119s] calls 1 act-closer: S.actor@977 M.stat@1099 M.play@1102 S.hide@1280 S.show@1299 S.act@1300 S.move@1375 S.hide@3872 M.end@3873 M.stat@4519 S.actor@4519 S.show@4519 S.move@4600 S.stat@6394 M.stat@6395
+[1137s] prof 6 act-shakeoff: 156ms B shellBar-BYot0e28.js:1 | 140ms me nativeUi-pu8xFBeS.js:2 | 99ms querySelectorAll :0 | 62ms (anon) :346 | 55ms append :0 | 49ms (anon) prod-DQlNTPZT.js:495 | 44ms elementFromPoint :0 | 38ms i prod-DQlNTPZT.js:495 | 28ms (anon) :322 | 22ms querySelector :0 | 18ms getClientRects :0 | 15ms D shellBar-BYot0e28.js:1
+[1137s] prof 6 act-shakeoff: program 1215ms, gc 8ms
+[1137s] live 6 act-shakeoff: {"stage":{"frames":54,"slow":54,"worst":283,"ms":7840},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1501,"leapAt":1656,"calls":"S.actor@1324 M.stat@1494 M.play@1501 S.hide@1655 S.show@1656 S.act@1656 S.move@1748 S.hide@3789 M.end@3789 M.stat@4410 S.actor@4411 S.show@4411 S.move@4503 S.stat@6894 M.stat@6894","longTasks":[[1108353,52],[1109591,58],[1109803,53]],"longest":58}
+[1137s] calls 6 act-shakeoff: S.actor@1324 M.stat@1494 M.play@1501 S.hide@1655 S.show@1656 S.act@1656 S.move@1748 S.hide@3789 M.end@3789 M.stat@4410 S.actor@4411 S.show@4411 S.move@4503 S.stat@6894 M.stat@6894
+[1155s] prof 6 act-stretch: 145ms B shellBar-BYot0e28.js:1 | 88ms me nativeUi-pu8xFBeS.js:2 | 78ms elementFromPoint :0 | 55ms querySelectorAll :0 | 38ms (anon) :346 | 34ms append :0 | 23ms getClientRects :0 | 19ms getContext :0 | 17ms (anon) prod-DQlNTPZT.js:495 | 14ms querySelector :0 | 13ms (anon) :322 | 12ms C.nativePromise :2
+[1155s] prof 6 act-stretch: program 772ms, gc 30ms
+[1156s] live 6 act-stretch: {"stage":{"frames":50,"slow":49,"worst":367,"ms":7404},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1568,"leapAt":1875,"calls":"S.actor@1407 M.stat@1544 M.play@1568 S.hide@1874 S.show@1875 S.act@1875 S.move@1955 S.hide@4805 M.end@4806 M.stat@5500 S.actor@5500 S.show@5507 S.move@5582 S.stat@6801 M.stat@6802","longTasks":[[1126471,50],[1126644,51]],"longest":51}
+[1156s] calls 6 act-stretch: S.actor@1407 M.stat@1544 M.play@1568 S.hide@1874 S.show@1875 S.act@1875 S.move@1955 S.hide@4805 M.end@4806 M.stat@5500 S.actor@5500 S.show@5507 S.move@5582 S.stat@6801 M.stat@6802
+[1173s] prof 6 act-closer: 124ms B shellBar-BYot0e28.js:1 | 99ms querySelectorAll :0 | 85ms me nativeUi-pu8xFBeS.js:2 | 55ms (anon) :346 | 35ms (anon) :322 | 33ms setTimeout :0 | 26ms i dialogNative-B8F5HT9f.js:1 | 25ms elementFromPoint :0 | 25ms D shellBar-BYot0e28.js:1 | 25ms getBoundingClientRect :0 | 22ms add :0 | 22ms append :0
+[1173s] prof 6 act-closer: program 1073ms, gc 9ms
+[1174s] live 6 act-closer: {"stage":{"frames":55,"slow":55,"worst":234,"ms":7641},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1768,"leapAt":1991,"calls":"S.actor@1612 M.stat@1764 M.play@1768 S.hide@1963 S.show@1990 S.act@1991 S.move@2077 S.hide@4570 M.end@4578 M.stat@5066 S.actor@5067 S.show@5067 S.move@5148 S.stat@6985 M.stat@6985","longTasks":[[1144634,65],[1145473,65],[1145822,110],[1147417,56],[1150129,57]],"longest":110}
+[1174s] calls 6 act-closer: S.actor@1612 M.stat@1764 M.play@1768 S.hide@1963 S.show@1990 S.act@1991 S.move@2077 S.hide@4570 M.end@4578 M.stat@5066 S.actor@5067 S.show@5067 S.move@5148 S.stat@6985 M.stat@6985
+[1192s] prof 12 act-shakeoff: 242ms B shellBar-BYot0e28.js:1 | 189ms (anon) :346 | 154ms me nativeUi-pu8xFBeS.js:2 | 142ms elementFromPoint :0 | 122ms querySelectorAll :0 | 58ms D shellBar-BYot0e28.js:1 | 48ms querySelector :0 | 41ms (anon) shellBar-BYot0e28.js:1 | 36ms getBoundingClientRect :0 | 26ms URL :0 | 25ms (anon) :322 | 24ms append :0
+[1192s] prof 12 act-shakeoff: program 1740ms, gc 18ms
+[1192s] live 12 act-shakeoff: {"stage":{"frames":53,"slow":53,"worst":312,"ms":7895},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2202,"leapAt":2538,"calls":"S.barCheck@1747 S.actor@2010 M.stat@2159 M.play@2202 S.hide@2537 S.show@2537 S.act@2538 S.move@2663 S.hide@4648 M.end@4648 M.stat@5374 S.actor@5459 S.show@5549 S.move@5552 S.stat@7514 M.stat@7515","longTasks":[[1161718,51],[1161772,59],[1161959,59],[1162065,69],[1163303,70],[1163516,56],[1163678,194],[1164867,104],[1165021,52],[1165924,79],[1166659,56],[1166715,190],[1167285,76],[1167678,58],[1167934,89],[1168164,54],[1168337,104],[1168496,83]],"longest":194}
+[1192s] calls 12 act-shakeoff: S.barCheck@1747 S.actor@2010 M.stat@2159 M.play@2202 S.hide@2537 S.show@2537 S.act@2538 S.move@2663 S.hide@4648 M.end@4648 M.stat@5374 S.actor@5459 S.show@5549 S.move@5552 S.stat@7514 M.stat@7515
+[1211s] prof 12 act-stretch: 262ms B shellBar-BYot0e28.js:1 | 151ms querySelectorAll :0 | 141ms (anon) :322 | 92ms elementFromPoint :0 | 90ms me nativeUi-pu8xFBeS.js:2 | 89ms (anon) :346 | 42ms (anon) prod-DQlNTPZT.js:495 | 42ms setTimeout :0 | 29ms M base-nlVJu4zq.js:2 | 24ms getClientRects :0 | 20ms m stage-0Hb4Y78O.js:1 | 17ms resolve :0
+[1211s] prof 12 act-stretch: program 1462ms, gc 21ms
+[1211s] live 12 act-stretch: {"stage":{"frames":50,"slow":49,"worst":300,"ms":7768},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1861,"leapAt":2208,"calls":"S.actor@1674 M.stat@1814 M.play@1861 S.hide@2207 S.show@2208 S.act@2208 S.move@2337 S.hide@5106 M.end@5107 M.stat@5992 S.actor@5992 S.show@5993 S.move@6075 S.stat@7203 M.stat@7206","longTasks":[[1182652,61],[1183310,79],[1183420,82],[1183667,72],[1183894,51],[1183946,71],[1184236,52],[1184797,58],[1185437,66],[1186318,63],[1186410,90],[1187033,61],[1187094,77],[1187238,57],[1187495,96],[1187592,52]],"longest":96}
+[1211s] calls 12 act-stretch: S.actor@1674 M.stat@1814 M.play@1861 S.hide@2207 S.show@2208 S.act@2208 S.move@2337 S.hide@5106 M.end@5107 M.stat@5992 S.actor@5992 S.show@5993 S.move@6075 S.stat@7203 M.stat@7206
+[1229s] prof 12 act-closer: 206ms querySelectorAll :0 | 115ms B shellBar-BYot0e28.js:1 | 107ms me nativeUi-pu8xFBeS.js:2 | 97ms (anon) :346 | 87ms (anon) :322 | 57ms elementFromPoint :0 | 50ms (anon) shellBar-BYot0e28.js:1 | 34ms returnResult :939 | 34ms querySelector :0 | 33ms getClientRects :0 | 26ms i dialogNative-B8F5HT9f.js:1 | 24ms getComputedStyle :0
+[1229s] prof 12 act-closer: program 1440ms, gc 6ms
+[1230s] live 12 act-closer: {"stage":{"frames":56,"slow":54,"worst":300,"ms":8172},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2050,"leapAt":2670,"calls":"S.barCheck@1490 S.actor@1903 M.stat@2049 M.play@2050 S.hide@2648 S.show@2670 S.act@2670 S.move@2761 S.hide@5299 M.end@5332 M.stat@6050 S.actor@6097 S.show@6098 S.move@6135 S.stat@7511 M.stat@7512","longTasks":[[1201180,64],[1201345,111],[1201862,54],[1201919,69],[1203714,60],[1204502,83],[1204835,66],[1205401,64]],"longest":111}
+[1230s] calls 12 act-closer: S.barCheck@1490 S.actor@1903 M.stat@2049 M.play@2050 S.hide@2648 S.show@2670 S.act@2670 S.move@2761 S.hide@5299 M.end@5332 M.stat@6050 S.actor@6097 S.show@6098 S.move@6135 S.stat@7511 M.stat@7512
+[1252s] flags after restart 1: 1|1|02010110000000|on
+[1290s] prof lite act-shakeoff: 801ms getImageData :0 | 533ms scale :0 | 321ms save :0 | 262ms k folkDraw-Bwhe_pQc.js:1 | 125ms createImageBitmap :0 | 99ms querySelectorAll :0 | 92ms me nativeUi-pu8xFBeS.js:2 | 85ms getContext :0 | 56ms a folkDraw-Bwhe_pQc.js:1 | 47ms F shellBar-BYot0e28.js:1 | 31ms A folkDraw-Bwhe_pQc.js:1 | 31ms B shellBar-BYot0e28.js:1
+[1290s] prof lite act-shakeoff: program 2316ms, gc 208ms
+[1291s] live lite act-shakeoff: {"stage":{"frames":63,"slow":60,"worst":350,"ms":9217},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":null,"leapAt":null,"calls":"S.actor@3515 S.parts@5621 S.stat@8469 M.stat@8469","longTasks":[[36707,74],[36855,50],[39463,610],[40108,750],[40859,72],[40931,77],[41008,335],[41344,488],[41832,251],[43539,80],[44455,82],[44768,57],[44910,51]],"longest":750}
+[1291s] calls lite act-shakeoff: S.actor@3515 S.parts@5621 S.stat@8469 M.stat@8469
+[1309s] prof lite act-stretch: 150ms getImageData :0 | 126ms getBoundingClientRect :0 | 82ms querySelectorAll :0 | 77ms append :0 | 74ms B shellBar-BYot0e28.js:1 | 66ms (anon) :346 | 57ms (anon) :322 | 55ms removeEventListener :0 | 38ms me nativeUi-pu8xFBeS.js:2 | 38ms postMessage :0 | 33ms a folkDraw-Bwhe_pQc.js:1 | 30ms save :0
+[1309s] prof lite act-stretch: program 805ms, gc 103ms
+[1309s] live lite act-stretch: {"stage":{"frames":47,"slow":46,"worst":329,"ms":7683},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2985,"leapAt":3207,"calls":"S.actor@1660 M.img@2292 M.img@2302 S.parts@2894 S.track@2949 M.stat@2984 M.play@2985 S.hide@3196 S.show@3202 S.act@3207 S.move@3307 S.hide@6171 M.end@6171 M.stat@6767 S.actor@6767 S.show@6787 S.move@6857 S.stat@7042 M.stat@7044","longTasks":[[57713,61],[57825,56],[57920,263],[59069,94]],"longest":263}
+[1309s] calls lite act-stretch: S.actor@1660 M.img@2292 M.img@2302 S.parts@2894 S.track@2949 M.stat@2984 M.play@2985 S.hide@3196 S.show@3202 S.act@3207 S.move@3307 S.hide@6171 M.end@6171 M.stat@6767 S.actor@6767 S.show@6787 S.move@6857 S.stat@7042 M.stat@7044
+[1326s] prof lite act-closer: 143ms querySelectorAll :0 | 126ms getImageData :0 | 94ms B shellBar-BYot0e28.js:1 | 76ms me nativeUi-pu8xFBeS.js:2 | 66ms (anon) :322 | 63ms elementFromPoint :0 | 61ms setTimeout :0 | 55ms append :0 | 54ms measureText :0 | 45ms (anon) :346 | 35ms removeEventListener :0 | 27ms T shellBar-BYot0e28.js:1
+[1326s] prof lite act-closer: program 744ms, gc 92ms
+[1327s] live lite act-closer: {"stage":{"frames":52,"slow":50,"worst":267,"ms":7722},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":3147,"leapAt":3580,"calls":"S.actor@1298 M.img@2269 M.img@2299 S.parts@3119 S.track@3138 M.stat@3147 M.play@3147 S.hide@3572 S.show@3580 S.act@3580 S.move@3668 S.hide@6113 M.end@6141 M.stat@6725 S.actor@6726 S.show@6726 S.move@6812 S.stat@7017 M.stat@7018","longTasks":[[75118,64],[75184,181],[79792,83]],"longest":181}
+[1327s] calls lite act-closer: S.actor@1298 M.img@2269 M.img@2299 S.parts@3119 S.track@3138 M.stat@3147 M.play@3147 S.hide@3572 S.show@3580 S.act@3580 S.move@3668 S.hide@6113 M.end@6141 M.stat@6725 S.actor@6726 S.show@6726 S.move@6812 S.stat@7017 M.stat@7018
+[1331s] done
