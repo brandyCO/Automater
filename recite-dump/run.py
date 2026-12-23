@@ -3,7 +3,7 @@
 # the way Cloud Run does.  python run.py SERVER_DIR checks.jsonl VARIANT_DIR out.json
 import sys, json, os, time
 import numpy as np
-srv, dump, vdir, outf = sys.argv[1:5]
+srv, dump, vdir, outf = [os.path.abspath(x) for x in sys.argv[1:5]]
 sys.path.insert(0, srv)
 os.chdir(srv)
 import server as S
