@@ -204,7 +204,7 @@ for (const r of LIVE) {
   for (const m of MOMENTS) {
     const n = m.replace(/\D/g, '');
     noAnr();
-    if (m.startsWith('row')) await run(`globalThis.__check.run('moment:row-warm${n}')`); // a lesson makes it ready at 3 (or 8) in a row
+    if (m.startsWith('row')) await run(`globalThis.__check.run('moment:row-warm${m.slice(3)}')`); // a lesson makes it ready at 3 (or 8) in a row
     await sleep(6000);
     await run(`Promise.all([window.Capacitor.Plugins.Stage.stat({}), window.Capacitor.Plugins.Moment.stat({})])`);
     await run(LT); await run(`(window.__calls.length = 0, window.__t0 = performance.now(), 1)`);
