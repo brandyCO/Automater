@@ -1,0 +1,37 @@
+name: Recite ayah checks with Muaalem
+# Recite (Marwan 23 Dec: skipped words in Al-Fatiha never marked): the exact ayah checks the app sends, dumped by the
+# e2e harness, run through ayah-studio main's server (Muaalem int8 + ours), like Cloud Run. Free runner.
+# Start: push a change to recite-dump/trigger. Result: recite-dump/out.json committed to this branch.
+permissions:
+  contents: write
+on:
+  push:
+    branches: [claude/project-thread-da8gnw]
+    paths: [recite-dump/trigger]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q onnxruntime==1.29.0 numpy
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q 'transformers>=4.55,<5' quran-transcript==0.11.0 diff-match-patch sentencepiece rich huggingface_hub
+          pip install -q --no-deps quran-muaalem==0.4.6
+          git clone -q --depth 1 -b main https://github.com/brandyCO/ayah-studio /tmp/as
+          curl -sL -o /tmp/as/server/harakat/model.onnx https://github.com/brandyCO/Automater/releases/download/harakat-model-v1/model.onnx
+          python /tmp/as/server/harakat/build_mu.py /tmp/mu
+          cd recite-dump && mkdir -p /tmp/v
+          for t in f fs fu; do
+            u=$(python -c "import json;print(json.load(open('qdc_$t.json'))['audio_files'][0]['audio_url'])")
+            curl -sL -o /tmp/$t.mp3 "$u" && ffmpeg -v quiet -y -i /tmp/$t.mp3 -ac 1 -ar 16000 -f s16le /tmp/$t.pcm
+            OUT=/tmp/v python mk.py $t qdc_$t.json /tmp/$t.pcm
+          done
+          MU_PATH=/tmp/mu THREADS=2 MAX_SECONDS_DAY=10000000 python run.py /tmp/as/server/harakat checks.jsonl /tmp/v out.json
+      - run: |
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add recite-dump/out.json && git commit -qm "recite dump $GITHUB_RUN_ID" && git pull -q --rebase && git push -q
