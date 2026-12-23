@@ -8,6 +8,11 @@ sys.path.insert(0, srv)
 os.chdir(srv)
 import server as S
 print('muaalem on:', S.MU_ON, flush=True)
+_m, seen = S.mistakes, {}
+def _wrap(ours, mu, *a, **k):  # Muaalem's own errors kept beside the verdict (to tune the joins)
+    seen['mu'] = mu
+    return _m(ours, mu, *a, **k)
+S.mistakes = _wrap
 pcms, out = {}, []
 for line in open(dump):
     d = json.loads(line)
@@ -16,9 +21,11 @@ for line in open(dump):
     a = p[max(0, round(d['start'] * 16)):min(len(p), round(min(d['end'], d['start'] + 30000) * 16))]
     q = dict(d['req']); q.pop('audio', None)
     t = time.time()
+    seen.clear()
     r = S.ayah_check(S.louder(a).tobytes(), q)
     out.append({'run': d['run'], 'key': d['key'], 'start': d['start'], 'end': d['end'], 'words': q['words'], 'from': q.get('from'), 'of': q.get('of'),
                 'final': q.get('final'), 'cut': q.get('cut'), 'main': r.get('main'), 'mistakes': r.get('mistakes'), 'said': r.get('said'),
-                'skipped': r.get('skipped'), 'unclear': r.get('unclear'), 'wrong': r.get('wrong'), 'ms': round((time.time() - t) * 1000)})
+                'skipped': r.get('skipped'), 'unclear': r.get('unclear'), 'wrong': r.get('wrong'), 'ms': round((time.time() - t) * 1000), 'gaps': r.get('gaps'),
+                'pe': q.get('pe'), 'ns': q.get('ns'), 'mu': seen.get('mu')})
     print(d['run'], d['key'], r.get('main'), json.dumps(r.get('mistakes'), ensure_ascii=False), flush=True)
 json.dump(out, open(outf, 'w'), ensure_ascii=False)

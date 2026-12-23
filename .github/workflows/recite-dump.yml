@@ -12,6 +12,7 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env: { AS_BRANCH: claude/project-thread-da8gnw }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +23,7 @@ jobs:
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q 'transformers>=4.55,<5' quran-transcript==0.11.0 diff-match-patch sentencepiece rich huggingface_hub
           pip install -q --no-deps quran-muaalem==0.4.6
-          git clone -q --depth 1 -b main https://github.com/brandyCO/ayah-studio /tmp/as
+          git clone -q --depth 1 -b "${AS_BRANCH:-main}" https://github.com/brandyCO/ayah-studio /tmp/as
           curl -sL -o /tmp/as/server/harakat/model.onnx https://github.com/brandyCO/Automater/releases/download/harakat-model-v1/model.onnx
           python /tmp/as/server/harakat/build_mu.py /tmp/mu
           cd recite-dump && mkdir -p /tmp/v
