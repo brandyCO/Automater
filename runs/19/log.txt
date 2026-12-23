@@ -1,0 +1,57 @@
+[   0s] android 33, WebView versionName=109.0.5414.123
+[   7s] origin https://localhost
+[  29s] flags after restart 1: 1|1|02010110000000|off
+[  74s] checks: moment:powerup,moment:fire7,moment:row5,moment:row10,moment:row-warm5,moment:row-warm10,moment:row5-joy,moment:row-warm5-joy,moment:row5-joy-l,moment:row-warm5-joy-l,moment:row10-salto,moment:row10-salto-l,moment:row-warm10-salto,moment:row-warm10-salto-l,moment:row10-pirouette,moment:row10-pirouette-l,moment:row-warm10-pirouette,moment:row-warm10-pirouette-l,moment:row10-star,moment:row10-star-l,moment:row-warm10-star,moment:row-warm10-star-l,moment:row10-cartwheel,moment:row10-cartwheel-l,moment:row-warm10-cartwheel,moment:row-warm10-cartwheel-l,moment:row10-dive,moment:row10-dive-l,moment:row-warm10-dive,moment:row-warm10-dive-l,moment:row10-clap,moment:row10-clap-l,moment:row-warm10-clap,moment:row-warm10-clap-l,moment:row10-uppercut,moment:row10-uppercut-l,moment:row-warm10-uppercut,moment:row-warm10-uppercut-l,moment:row10-oops,moment:row10-oops-l,moment:row-warm10-oops,moment:row-warm10-oops-l,moment:row10-toss,moment:row10-toss-l,moment:row-warm10-toss,moment:row-warm10-toss-l,moment:row10-hug,moment:row10-hug-l,moment:row-warm10-hug,moment:row-warm10-hug-l
+[  75s] row5-joy: clock {"t":156503,"held":true}
+[  86s] row5-joy: ready after 9966 ms: Stage.actor Stage.sparks Stage.parts Moment.img Moment.img Moment.img Moment.img Moment.img Stage.parts Stage.parts Stage.parts Stage.parts Stage.parts Stage.track Moment.stat Moment.play
+[  90s] row5-joy: frame 0 at 156503.0
+[ 134s] row5-joy: frame 20 at 156836.3
+[ 180s] row5-joy: frame 40 at 157169.7
+[ 228s] row5-joy: frame 60 at 157503.0
+[ 275s] row5-joy: frame 80 at 157836.3
+[ 326s] row5-joy: frame 100 at 158169.7
+[ 374s] row5-joy: frame 120 at 158503.0
+[ 423s] row5-joy: frame 140 at 158836.3
+[ 463s] row5-joy: frame 160 at 159169.7
+[ 471s] row5-joy: 165 frames, clock moved 2733.3 ms
+[ 477s] row5-joy-l: clock {"t":558183,"held":true}
+[ 479s] row5-joy-l: ready after 1427 ms: Stage.actor Stage.sparks Stage.track Stage.act Moment.img Moment.img Moment.stat Moment.play Stage.hide Stage.act Stage.show Stage.move
+[ 483s] row5-joy-l: frame 0 at 558183.0
+[ 528s] row5-joy-l: frame 20 at 558516.3
+[ 575s] row5-joy-l: frame 40 at 558849.7
+[ 621s] row5-joy-l: frame 60 at 559183.0
+[ 665s] row5-joy-l: frame 80 at 559516.3
+[ 715s] row5-joy-l: frame 100 at 559849.7
+[ 762s] row5-joy-l: frame 120 at 560183.0
+[ 809s] row5-joy-l: frame 140 at 560516.3
+[ 849s] row5-joy-l: frame 160 at 560849.7
+[ 856s] row5-joy-l: 165 frames, clock moved 2733.3 ms
+[ 876s] prof 1 row5-joy: 20ms (anon) :346 | 11ms append :0 | 8ms (anon) prod-DQlNTPZT.js:495 | 7ms postMessage :0 | 6ms me nativeUi-bYDOupdi.js:2 | 5ms B shellBar-C7W7AhGf.js:1 | 5ms querySelectorAll :0 | 5ms (anon) :322 | 4ms now :0 | 4ms win.androidBridge.onmessage :929 | 3ms elementFromPoint :0 | 3ms Ue rowScene-jgrMziSq.js:1
+[ 876s] prof 1 row5-joy: program 509ms, gc 9ms
+[ 876s] live 1 row5-joy: {"stage":{"frames":49,"slow":49,"worst":382,"ms":7932},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2129,"leapAt":2345,"calls":"S.sparks@1638 M.img@1856 M.stat@2128 M.play@2129 S.hide@2344 S.act@2345 S.show@2345 S.move@2426 S.sparksDo@2546 S.sparksDo@3563 S.sparksDo@3564 S.sparksDo@4777 S.hide@4777 M.end@4777 M.forget@5465 M.stat@5466 S.actor@5466 S.show@5472 S.move@5546 S.stat@7075 M.stat@7075","longTasks":[],"longest":0}
+[ 876s] calls 1 row5-joy: S.sparks@1638 M.img@1856 M.stat@2128 M.play@2129 S.hide@2344 S.act@2345 S.show@2345 S.move@2426 S.sparksDo@2546 S.sparksDo@3563 S.sparksDo@3564 S.sparksDo@4777 S.hide@4777 M.end@4777 M.forget@5465 M.stat@5466 S.actor@5466 S.show@5472 S.move@5546 S.stat@7075 M.stat@7075
+[ 894s] prof 1 row5-joy-l: 18ms B shellBar-C7W7AhGf.js:1 | 14ms append :0 | 12ms getBoundingClientRect :0 | 11ms (anon) :346 | 9ms elementFromPoint :0 | 7ms Xe figure-TJD6Lk-D.js:1 | 7ms (anon) prod-DQlNTPZT.js:495 | 6ms V rowScene-jgrMziSq.js:1 | 6ms (anon) :322 | 5ms removeEventListener :0 | 5ms G moment-C7aw8lRY.js:2 | 4ms Ue rowScene-jgrMziSq.js:1
+[ 894s] prof 1 row5-joy-l: program 157ms, gc 6ms
+[ 894s] live 1 row5-joy-l: {"stage":{"frames":46,"slow":46,"worst":400,"ms":7263},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":1722,"leapAt":2090,"calls":"S.sparks@1235 M.img@1653 M.stat@1722 M.play@1722 S.hide@2090 S.act@2090 S.show@2091 S.move@2171 S.sparksDo@2276 S.sparksDo@3322 S.sparksDo@3325 S.sparksDo@4534 S.hide@4536 M.end@4536 M.forget@5206 M.stat@5208 S.actor@5209 S.show@5215 S.move@5289 S.stat@6754 M.stat@6754","longTasks":[],"longest":0}
+[ 894s] calls 1 row5-joy-l: S.sparks@1235 M.img@1653 M.stat@1722 M.play@1722 S.hide@2090 S.act@2090 S.show@2091 S.move@2171 S.sparksDo@2276 S.sparksDo@3322 S.sparksDo@3325 S.sparksDo@4534 S.hide@4536 M.end@4536 M.forget@5206 M.stat@5208 S.actor@5209 S.show@5215 S.move@5289 S.stat@6754 M.stat@6754
+[ 913s] prof 6 row5-joy: 63ms B shellBar-C7W7AhGf.js:1 | 47ms me nativeUi-bYDOupdi.js:2 | 46ms querySelectorAll :0 | 42ms V rowScene-jgrMziSq.js:1 | 32ms (anon) prod-DQlNTPZT.js:495 | 30ms removeEventListener :0 | 29ms (anon) :322 | 12ms M base-CsX7zOkT.js:2 | 12ms elementFromPoint :0 | 12ms (anon) :346 | 9ms getClientRects :0 | 9ms z folkPlay-DBlJp-Z2.js:1
+[ 913s] prof 6 row5-joy: program 626ms, gc 0ms
+[ 914s] live 6 row5-joy: {"stage":{"frames":46,"slow":46,"worst":317,"ms":8286},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2278,"leapAt":2520,"calls":"S.sparks@1828 M.img@2120 M.stat@2278 M.play@2278 S.hide@2519 S.act@2520 S.show@2520 S.sparksDo@2615 S.move@2615 S.sparksDo@3695 S.sparksDo@3890 S.sparksDo@5092 S.hide@5092 M.end@5093 M.forget@5963 M.stat@5986 S.actor@5995 S.show@5998 S.move@6073 S.stat@7480 M.stat@7490","longTasks":[[884786,66]],"longest":66}
+[ 914s] calls 6 row5-joy: S.sparks@1828 M.img@2120 M.stat@2278 M.play@2278 S.hide@2519 S.act@2520 S.show@2520 S.sparksDo@2615 S.move@2615 S.sparksDo@3695 S.sparksDo@3890 S.sparksDo@5092 S.hide@5092 M.end@5093 M.forget@5963 M.stat@5986 S.actor@5995 S.show@5998 S.move@6073 S.stat@7480 M.stat@7490
+[ 932s] prof 6 row5-joy-l: 58ms B shellBar-C7W7AhGf.js:1 | 42ms (anon) :346 | 33ms g dist-BUaBGHqH.js:1 | 21ms (anon) :322 | 20ms append :0 | 16ms querySelectorAll :0 | 14ms remove :0 | 14ms g stage-0Hb4Y78O.js:1 | 8ms me nativeUi-bYDOupdi.js:2 | 6ms elementFromPoint :0 | 5ms querySelector :0 | 5ms getBoundingClientRect :0
+[ 932s] prof 6 row5-joy-l: program 616ms, gc 11ms
+[ 933s] live 6 row5-joy-l: {"stage":{"frames":43,"slow":43,"worst":402,"ms":7903},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2217,"leapAt":2390,"calls":"S.sparks@1603 M.img@2170 M.stat@2215 M.play@2217 S.hide@2390 S.act@2390 S.show@2391 S.move@2472 S.sparksDo@2637 S.sparksDo@3581 S.sparksDo@3783 S.sparksDo@4933 S.hide@4933 M.end@4934 M.forget@5763 M.stat@5779 S.actor@5784 S.show@5791 S.move@5865 S.stat@7090 M.stat@7096","longTasks":[[903964,59]],"longest":59}
+[ 933s] calls 6 row5-joy-l: S.sparks@1603 M.img@2170 M.stat@2215 M.play@2217 S.hide@2390 S.act@2390 S.show@2391 S.move@2472 S.sparksDo@2637 S.sparksDo@3581 S.sparksDo@3783 S.sparksDo@4933 S.hide@4933 M.end@4934 M.forget@5763 M.stat@5779 S.actor@5784 S.show@5791 S.move@5865 S.stat@7090 M.stat@7096
+[ 952s] prof 12 row5-joy: 122ms B shellBar-C7W7AhGf.js:1 | 111ms querySelectorAll :0 | 77ms (anon) :346 | 73ms me nativeUi-bYDOupdi.js:2 | 67ms (anon) :322 | 35ms append :0 | 32ms removeEventListener :0 | 31ms elementFromPoint :0 | 30ms getBoundingClientRect :0 | 27ms (anon) prod-DQlNTPZT.js:495 | 25ms setTimeout :0 | 19ms contains :0
+[ 952s] prof 12 row5-joy: program 1049ms, gc 24ms
+[ 952s] live 12 row5-joy: {"stage":{"frames":45,"slow":44,"worst":358,"ms":8371},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":2408,"leapAt":2904,"calls":"S.sparks@1687 M.img@2175 M.stat@2396 M.play@2408 S.hide@2904 S.act@2904 S.show@2905 S.move@2992 S.sparksDo@3068 S.sparksDo@4258 S.sparksDo@4307 S.sparksDo@5458 S.hide@5467 M.end@5476 M.forget@6243 M.stat@6256 S.actor@6275 S.show@6276 S.move@6341 S.stat@7403 M.stat@7408","longTasks":[[921961,51],[923697,53],[926795,58]],"longest":58}
+[ 952s] calls 12 row5-joy: S.sparks@1687 M.img@2175 M.stat@2396 M.play@2408 S.hide@2904 S.act@2904 S.show@2905 S.move@2992 S.sparksDo@3068 S.sparksDo@4258 S.sparksDo@4307 S.sparksDo@5458 S.hide@5467 M.end@5476 M.forget@6243 M.stat@6256 S.actor@6275 S.show@6276 S.move@6341 S.stat@7403 M.stat@7408
+[ 972s] prof 12 row5-joy-l: 113ms querySelectorAll :0 | 80ms B shellBar-C7W7AhGf.js:1 | 71ms (anon) :322 | 51ms elementFromPoint :0 | 42ms append :0 | 40ms setTimeout :0 | 34ms (anon) prod-DQlNTPZT.js:495 | 32ms D shellBar-C7W7AhGf.js:1 | 27ms me nativeUi-bYDOupdi.js:2 | 21ms getClientRects :0 | 21ms (anon) :346 | 14ms createElement :0
+[ 972s] prof 12 row5-joy-l: program 1283ms, gc 0ms
+[ 972s] live 12 row5-joy-l: {"stage":{"frames":48,"slow":47,"worst":325,"ms":8695},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":3016,"leapAt":3192,"calls":"S.sparks@2286 M.img@2806 M.stat@3011 M.play@3016 S.hide@3192 S.act@3192 S.show@3193 S.move@3300 S.sparksDo@3347 S.sparksDo@4366 S.sparksDo@4367 S.sparksDo@5789 S.hide@5795 M.end@5799 M.forget@6530 M.stat@6543 S.actor@6543 S.show@6543 S.move@6634 S.stat@7867 M.stat@7868","longTasks":[[947328,63]],"longest":63}
+[ 972s] calls 12 row5-joy-l: S.sparks@2286 M.img@2806 M.stat@3011 M.play@3016 S.hide@3192 S.act@3192 S.show@3193 S.move@3300 S.sparksDo@3347 S.sparksDo@4366 S.sparksDo@4367 S.sparksDo@5789 S.hide@5795 M.end@5799 M.forget@6530 M.stat@6543 S.actor@6543 S.show@6543 S.move@6634 S.stat@7867 M.stat@7868
+[ 994s] flags after restart 1: 1|1|02010110000000|on
+[1038s] prof lite row5-joy: 95ms querySelectorAll :0 | 37ms me nativeUi-bYDOupdi.js:2 | 36ms dx prod-DQlNTPZT.js:495 | 33ms q stageActor-CVUyfldr.js:2 | 31ms getContext :0 | 27ms contains :0 | 25ms (anon) :346 | 24ms postToNative :844 | 22ms q moment-C7aw8lRY.js:2 | 22ms getClientRects :0 | 20ms append :0 | 18ms V rowScene-jgrMziSq.js:1
+[1038s] prof lite row5-joy: program 3541ms, gc 636ms
+[1039s] live lite row5-joy: {"stage":{"frames":39,"slow":39,"worst":750,"ms":13850},"moment":{"frames":0,"slow":0,"worst":0,"ms":0},"playAt":null,"leapAt":6729,"calls":"S.sparks@5732 S.parts@5803 S.act@6729 M.img@8202 M.img@8209 M.img@8225 S.stat@11677 M.stat@11677 M.img@11686 M.img@11794","longTasks":[[40675,50],[43951,52],[44164,125],[44703,74],[44789,76],[45216,72],[46922,53],[47533,87],[48030,58],[49614,95]],"longest":125}
+[1039s] calls lite row5-joy: S.sparks@5732 S.parts@5803 S.act@6729 M.img@8202 M.img@8209 M.img@8225 S.stat@11677 M.stat@11677 M.img@11686 M.img@11794
