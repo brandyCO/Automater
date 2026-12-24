@@ -1,0 +1,85 @@
+[
+ {
+  "name": "nf-home",
+  "phase": "nullfriends",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_HOME",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 168,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 133
+  }
+ },
+ {
+  "name": "nf-ranks-friends",
+  "phase": "nullfriends",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/ranks",
+  "uiMs": 432,
+  "showMs": 163,
+  "alive": true,
+  "a": {
+   "frames": 309,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 267
+  }
+ },
+ {
+  "name": "nf-news",
+  "phase": "nullfriends",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 3200,
+  "showMs": 2006,
+  "alive": true,
+  "a": {
+   "frames": 287,
+   "reactMs": 0,
+   "switchMs": 2633,
+   "settleMs": 4467
+  }
+ },
+ {
+  "name": "nf-ranks-friends-shows",
+  "phase": "nullfriends",
+  "kind": "check",
+  "ok": true,
+  "note": "Ranks on the Friends view with a null friends answer: 13 words read"
+ },
+ {
+  "name": "nf-news-shows",
+  "phase": "nullfriends",
+  "kind": "check",
+  "ok": true,
+  "note": "News with a null friends answer: 124 words read"
+ },
+ {
+  "name": "nf-no-friends-error",
+  "phase": "nullfriends",
+  "kind": "check",
+  "ok": true,
+  "note": "no page error or screen failure reading 'friends' over open, return, Ranks Friends and News"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "console-no-screen-failed",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no native screen failed"
+ }
+]
