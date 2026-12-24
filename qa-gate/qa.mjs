@@ -1953,7 +1953,10 @@ if (ONLY.includes(phase) && !over()) {
     for (const [name, words] of Object.entries(WANT)) {
       if (over()) break;
       const k = `dlist-${lang}-${name.slice(3)}`; cur = k; const r = recStart(k);
-      await run(`globalThis.__check && globalThis.__check.run(${JSON.stringify(name)})`); await sleep(3500);
+      const res = await run(`new Promise((ok) => { const C = globalThis.__check; if (!C) return ok('no __check'); if (!C.names.includes(${JSON.stringify(name)})) return ok('no hook ' + C.names.length);
+        const ce = console.error; console.error = (...a) => { console.error = ce; ok('error: ' + a.map((x) => (x && x.stack) || String(x)).join(' ').slice(0, 400)); ce(...a); };
+        C.run(${JSON.stringify(name)}); setTimeout(() => { console.error = ce; ok('ok'); }, 3000); })`);
+      log(`dlist ${k}: ${res}`); await sleep(500);
       const w = ocr(k, shot(k)); await recStop(r);
       steps.push({ name: k, phase, kind: 'hook', rate }); save();
       const want = lang === 'en' ? words[0] : words[1];
