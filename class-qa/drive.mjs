@@ -246,6 +246,36 @@ if (want('student') || want('recite') || want('record')) {
   }
   await step('37-bell', async () => { await go('#/notifications', 5000); shot(cur); });
 }
+// —— the notices with the app closed: offered, allowed, one that comes hours later, where it leads, off and on ——
+if (want('notice')) {
+  shq('adb shell input keyevent KEYCODE_HOME'); shq(`adb shell pm revoke ${PKG} android.permission.POST_NOTIFICATIONS`); shq(`adb shell pm clear-permission-flags ${PKG} android.permission.POST_NOTIFICATIONS user-set user-fixed`);
+  fresh(); got.length = 0; await start();
+  const by = AR ? 'الأستاذ بلال' : 'Ustadh Bilal', k = rpc(TEACHER, 'class_create', { p_name: AR ? 'حلقة السبت' : 'Saturday halaqah', p_by: by, p_adult: true }).teach[0];
+  const code = String(rpc(TEACHER, 'class_invite', { p_class: k.id }).teach[0].code).replace(/\D/g, ''); rpc(STUDENT, 'class_join', { p: code, p_name: 'Sara', p_age: '18+', p_eu: false, p_share: true });
+  const me = rpc(TEACHER, 'class_roster', { p_class: k.id }).people[0], give = (n, a, b) => rpc(TEACHER, 'class_apply', { p_class: k.id, p_ops: [{ t: 'portion', id: `nnnnnnnnnnn${n}`, who: me.who, kind: 'new', s: 108, a, b, due: null, at: Date.now() }] });
+  const phoneKey = async () => JSON.parse((await run(`window.Capacitor.nativePromise('ClassCheck', 'get', {}).then((x) => JSON.stringify(x))`)) || '{}').key ?? null;
+  await as('S');
+  await step('50-offer', async () => {
+    await go('#/class/study', 5000); shot(cur); await tap(T('cl.nt.tellPor'), { scroll: true, wait: 4000 }); shot(`${cur}-asks`); await tap('Allow', { wait: 5000 }); shot(`${cur}-after`);
+    check('the phone asked the server for its key', sent('class_notice_key').length === 1 && !!(await phoneKey())); check('not offered again', !hit(dump(cur), T('cl.nt.tellPor')));
+  });
+  await step('51-closed', async () => {
+    // tomorrow, noon on the phone: more than two hours later, and not at night
+    await run(`(() => { const t = new Date(Date.now() + 864e5); localStorage.setItem('weekGiftPopped', t.toDateString()); return 1; })()`);
+    shq('adb shell input keyevent KEYCODE_HOME'); await sleep(3000); shq(`adb shell am kill ${PKG}`); await sleep(3000); check('the app is closed', !shq(`adb shell pidof ${PKG}`)); ws = null;
+    give(1, 1, 3); const day = new Date(Date.now() + 864e5).toISOString().slice(0, 10); shq('adb shell settings put global auto_time 0'); shq(`adb shell date ${day.slice(5, 7)}${day.slice(8)}1200${day.slice(0, 4)}.00`); log(`  the phone's clock: ${shq('adb shell date')}`); await sleep(2000);
+    const job = [...shq(`adb shell dumpsys jobscheduler | grep "${PKG}/androidx.work"`).matchAll(/#u0a\d+\/(\d+)/g)].map((m) => m[1]); log(`  its jobs: ${[...new Set(job)].join(', ') || 'none'}`);
+    for (const j of new Set(job)) log(`  ${shq(`adb shell cmd jobscheduler run -f ${PKG} ${j}`)}`);
+    const title = T('cl.nt.portion', { teacher: by }), there = () => shq('adb shell dumpsys notification --noredact').includes(title); for (let i = 0; i < 20 && !there(); i++) await sleep(1500);
+    check('the phone asked with its key alone', sent('class_notice').length > 0, JSON.stringify(sent('class_notice').map((c) => Object.keys(c[1])))); check('a new portion is said with the app closed', there());
+    shq('adb shell cmd statusbar expand-notifications'); await sleep(2500); shot(cur); await tap(title, { wait: 12000 }); shq('adb shell cmd statusbar collapse'); await attach(RATE); await run(HOOK); await sleep(9000); shot(`${cur}-opened`);
+    check('the notice opens the class', /class\/study/.test(String(await run('location.hash'))), String(await run('location.hash'))); check('with the portion on it', !!(await see(T('cl.start'), { scroll: true, ms: 30000 }))); check('and the notice is gone', !there());
+  });
+  await step('52-switch', async () => {
+    await go('#/class/study'); await tap(AR ? 'الإعدادات' : 'Settings', { wait: 3000 }); shot(cur); await tap(T('cl.nt.on'), { part: true, wait: 4000 }); shot(`${cur}-off`); check('off: the key is thrown away', !(await phoneKey()) && sent('class_notice_off').length === 1);
+    await tap(T('cl.nt.on'), { part: true, wait: 5000 }); shot(`${cur}-on`); check('on again: a new key', !!(await phoneKey()) && sent('class_notice_key').length === 2); await back();
+  });
+}
 shq('adb shell cmd connectivity airplane-mode disable');
 // (Ranks' own calls are not answered here, and Capacitor's safe-area note comes before its page exists: neither is the class's)
 const errs = fs.existsSync(`${OUT}/errors.txt`) ? fs.readFileSync(`${OUT}/errors.txt`, 'utf8').trim().split('\n').filter((x) => x && !/reading 'friends'|safe area CSS/.test(x)) : [];

@@ -13,6 +13,9 @@ if (who && PEOPLE[who]) {
   const user = { id: uid, aud: 'authenticated', role: 'authenticated', email: 'qa@example.com', app_metadata: { provider: 'google' }, user_metadata: { full_name: name }, created_at: '2026-10-01T00:00:00Z' };
   if (!(localStorage.getItem(AUTH) ?? '').includes(uid)) localStorage.setItem(AUTH, JSON.stringify({ access_token: jwt, refresh_token: 'r', expires_at: 4102444800, expires_in: 99999999, token_type: 'bearer', user }));
   const calls: unknown[] = []; (window as any).__cls = { calls, who };
+  // the phone's own check with the app closed (ClassCheckPlugin) asks this server too
+  const cap = (window as any).Capacitor, np = cap?.nativePromise?.bind(cap);
+  if (np) cap.nativePromise = (p: string, m: string, o: any) => np(p, m, p === 'ClassCheck' && m === 'set' ? { ...o, url: `${QA}/class_notice` } : o);
   const real = window.fetch.bind(window);
   const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json' } });
   window.fetch = (async (input: any, init?: any) => {
