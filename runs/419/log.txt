@@ -1,0 +1,66 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:07] origin https://localhost
+[0:28] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:20] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:20] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:21] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[1:38] !! me-open-2: the me tap landed on #/goals: tab bar probe
+[1:49] shop me-open-2: ui 12109 ms, show 6682 ms
+[3:21] ?? shop shop-open: none of ["Shop","shop"] on screen (ocr/shop-open.txt)
+[3:41] shop shop-open-hook: ui 12426 ms, show 525 ms
+[4:05] shop shop-scroll: ui 14939 ms, show - ms
+[4:25] shop shop-back-button: ui 2153 ms, show 1263 ms
+[4:36] shop shop-open-again: ui 1549 ms, show 408 ms
+[4:57] shop shop-back-key: ui - ms, show - ms
+[5:06] news news-open: ui 1551 ms, show 744 ms
+[5:13] news notifications-open: ui 1509 ms, show 1231 ms
+[5:20] news notifications-back: ui 916 ms, show 160 ms
+[5:33] news notifications-cold: ui 730 ms, show 499 ms
+[5:40] news news-cold: ui 454 ms, show 292 ms
+[5:54] lesson: 4 path tips still up after the taps; rig marks them seen
+[6:00] (on #/news before the goals tab: back to the tabs first)
+[6:11] notes goals-for-notes: ui 887 ms, show - ms
+[6:31] notes note-short: ui - ms, show - ms
+[8:40] notes note-continue: ui 12276 ms, show - ms
+[9:01] notes note-long: ui - ms, show - ms
+[11:34] notes note-long-continue: ui - ms, show - ms
+[11:53] welcome welcome-goals: ui - ms, show - ms
+[14:15] welcome welcome-back: ui 29278 ms, show 1 ms
+[14:15] welcome timeline [{"i":0,"ms":3428,"welcome":false,"continueLit":false,"pulled":null},{"i":1,"ms":11220,"welcome":true,"continueLit":true,"pulled":6316},{"i":2,"ms":18526,"welcome":true,"continueLit":true,"pulled":6316},{"i":3,"ms":25602,"welcome":true,"continueLit":true,"pulled":6316}]
+[14:15] PASS welcome welcome-shows: the welcome is up 11220 ms after the sign-in round began
+[14:15] PASS welcome welcome-ready-after-pull: first pull done at 6316 ms; the push (8 s) started at 6355 ms (pull 2 x 3 s)
+[14:15] PASS welcome welcome-continue-dead-while-waiting: Continue was not lit while the pull ran
+[14:24] PASS welcome welcome-continue-unlocked: after the pull: Continue lit
+[14:41] welcome welcome-continue: ui 7095 ms, show - ms
+[14:43] PASS welcome welcome-continue-closes: Continue after the pull closes the welcome
+[15:15] decor room-open: ui 1018 ms, show 929 ms
+[16:04] decor room-place-wall: ui - ms, show - ms
+[16:14] decor room-place-wall-close: ui - ms, show 597 ms
+[18:08] builder builder-room: ui 2222 ms, show 2074 ms
+[18:23] builder builder-open: ui 2246 ms, show 1573 ms
+[20:14] builder builder-persona: ui 3037 ms, show - ms
+[21:50] builder persona-Calm: ui - ms, show - ms
+[21:56] PASS builder persona-Calm-no-dim: brightness before 75.3, after the tap 75.3
+[21:56] FAIL builder persona-Calm-scrolls: screen change after a swipe right after the tap: 0.5
+[23:02] builder persona-Cheerful: ui 2261 ms, show - ms
+[23:07] PASS builder persona-Cheerful-no-dim: brightness before 75.3, after the tap 76.5
+[23:07] PASS builder persona-Cheerful-scrolls: screen change after a swipe right after the tap: 21.8
+[24:25] builder persona-Thoughtful: ui 1769 ms, show - ms
+[24:31] PASS builder persona-Thoughtful-no-dim: brightness before 77.2, after the tap 76.6
+[24:32] PASS builder persona-Thoughtful-scrolls: screen change after a swipe right after the tap: 18.6
+[26:34] builder persona-Playful: ui 2787 ms, show - ms
+[26:40] PASS builder persona-Playful-no-dim: brightness before 76.3, after the tap 76.3
+[26:41] PASS builder persona-Playful-scrolls: screen change after a swipe right after the tap: 19.7
+[27:46] builder builder-close: ui - ms, show - ms
+[27:48] (on #/me/wardrobe before the learn tab: back to the tabs first)
+[27:50] (reader bars hidden before the learn tab: page tap to show them)
+[28:22] builder persona-path: ui 640 ms, show 90 ms
+[28:53] builder persona-room: ui 1193 ms, show 681 ms
+[28:54] (on #/me/room before the goals tab: back to the tabs first)
+[29:27] builder persona-goals: ui 1113 ms, show 1 ms
+[29:37] !! persona-me: the me tap landed on #/goals: tab bar probe
+[30:09] builder persona-me: ui 5512 ms, show - ms
+[30:10] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[30:10] PASS console console-no-page-errors: 0 lines
+[30:10] native lines ([nbar], goals slow, card times): 9 (native-lines.txt)
+[30:11] done
