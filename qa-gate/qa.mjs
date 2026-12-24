@@ -921,11 +921,12 @@ if (ONLY.includes('coursekeys') && !over()) { phase = 'coursekeys';
 // nullfriends (Sentry AYAH-STUDIO-22/23, PR 450): rank_my_friends answers null; friendMoments() read .friends on app open and
 // on return (unhandled rejection, ~45 events from the rig 24 Dec). Open, background + back, Ranks -> Friends, News.
 if (ONLY.includes('nullfriends') && !over()) { phase = 'nullfriends';
-  const friendErr = () => { let a = []; try { a = fs.readFileSync(`${OUT}/errors.txt`, 'utf8').split('\n').filter((l) => l.startsWith('nullfriends/') && /friends/.test(l) && /TypeError|Cannot read|exception|Uncaught/i.test(l)); } catch { /* none */ }
+  const friendErr = () => { let a = []; try { a = fs.readFileSync(`${OUT}/errors.txt`, 'utf8').split('\n').filter((l) => l.startsWith('nullfriends/') && /reading 'friends'|\.friends\b/.test(l.slice(l.indexOf(':') + 1))); } catch { /* none */ }
     const lc = shq(`adb logcat -d -v time | grep -F "reading 'friends'" | tail -8`).split('\n').filter(Boolean); return [...a, ...lc]; };
   // The flag is read when qaFake.ts loads: set it on a running page (run 462: set before any start, it never landed), then start again.
   await start(rate, 6000);
-  await run(`localStorage.setItem('qaNullFriends', '1'); if (!localStorage.getItem('rankFigure')) localStorage.setItem('rankFigure', '02011010001000')`); await sleep(800);
+  await run(`localStorage.setItem('qaNullFriends', '1'); if (!localStorage.getItem('rankFigure')) localStorage.setItem('rankFigure', '02011010001000')`);
+  await sleep(9000); // WebView writes localStorage to disk late: a force-stop 0.8 s after the write lost it (run 466)
   await start(rate, 9000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(8000); await clearPopups('nf-clear');
   log(`nf: rank_my_friends fake = ${await run("localStorage.getItem('qaNullFriends')")}; sent ${String(await run("(window.__qaSent || []).filter((p) => p.includes('rank_my_friends')).length"))} friends asks`);
   await step('nf-home', 'key', key('KEYCODE_HOME'), { wait: 6000 });
