@@ -1,0 +1,82 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:08] origin https://localhost
+[0:35] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:42] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:42] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:03] pop-up flags set to shown (week gifts today, season teaser)
+[2:04] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:48] lesson: 4 path tips still up after the taps; rig marks them seen
+[3:00] first lesson page: #/learn/c/arbain/h1/0
+[3:22] finish fin-open: ui - ms, show - ms
+[4:56] finish fin-1-intro-continue: ui - ms, show - ms
+[5:43] finish fin-2-scroll-hadith: ui - ms, show - ms
+[6:05] FAIL finish fin-2-hadith-scrolls-alone: swipe in the hadith: question/bar moved ? px, hadith moved ? px, options moved ? px
+[6:25] finish fin-2-scroll-options: ui - ms, show - ms
+[6:53] FAIL finish fin-2-options-scroll-alone: swipe in the options: question/bar moved ? px, hadith moved ? px
+[7:39] finish fin-3-option: ui - ms, show - ms
+[8:34] finish fin-4-green-button: ui - ms, show - ms
+[9:33] finish fin-5-sheet-continue: ui - ms, show - ms
+[10:33] finish fin-6-option: ui - ms, show - ms
+[11:39] finish fin-7-green-button: ui - ms, show - ms
+[12:39] finish fin-8-panel-continue: ui - ms, show - ms
+[12:51] finish fin-9-option: ui - ms, show - ms
+[13:04] finish fin-10-green-button: ui - ms, show - ms
+[13:15] finish fin-11-option: ui - ms, show - ms
+[13:29] finish fin-12-green-button: ui - ms, show - ms
+[13:41] finish fin-13-option: ui - ms, show - ms
+[13:55] finish fin-14-green-button: ui - ms, show - ms
+[14:08] finish fin-15-option: ui - ms, show - ms
+[14:21] finish fin-16-green-button: ui - ms, show - ms
+[14:33] finish fin-17-option: ui - ms, show - ms
+[14:47] finish fin-18-green-button: ui - ms, show - ms
+[15:00] finish fin-19-option: ui - ms, show - ms
+[15:23] finish fin-20-green-button: ui - ms, show - ms
+[16:31] finish fin-21-option: ui - ms, show - ms
+[18:03] finish fin-22-green-button: ui - ms, show - ms
+[19:08] lesson 23: right answer "The Hadīth urges us to be sincere, for A"
+[19:31] finish fin-23-option: ui - ms, show - ms
+[21:11] finish fin-24-green-button: ui - ms, show - ms
+[22:09] FAIL finish fin-answers-stay: options above the "Well done" sheet moved ? px
+[22:22] finish fin-25-sheet-continue: ui - ms, show - ms
+[22:24] lesson 26: nothing to tap
+[22:43] finish fin-26-any-green: ui - ms, show - ms
+[23:48] finish fin-27-option: ui - ms, show - ms
+[24:48] finish fin-28-green-button: ui - ms, show - ms
+[25:42] finish fin-29-option: ui - ms, show - ms
+[26:24] finish fin-30-option: ui - ms, show - ms
+[27:38] finish fin-31-green-button: ui - ms, show - ms
+[28:26] finish fin-32-option: ui - ms, show - ms
+[29:05] finish fin-33-green-button: ui - ms, show 1333 ms
+[29:54] finish fin-34-sheet-continue: ui - ms, show - ms
+[30:17] fin 35: order card moved on by the rig
+[30:43] fin 36: order card moved on by the rig
+[31:19] lesson 37: right answer "deeds, actions"
+[31:38] finish fin-37-option: ui - ms, show - ms
+[32:21] finish fin-38-green-button: ui - ms, show - ms
+[33:06] finish fin-39-panel-continue: ui - ms, show - ms
+[33:49] finish fin-40-option: ui - ms, show - ms
+[34:39] finish fin-41-green-button: ui - ms, show 863 ms
+[35:39] finish fin-42-sheet-continue: ui - ms, show - ms
+[36:00] fin 43: match card moved on by the rig
+[37:00] finish fin-44-option: ui - ms, show - ms
+[38:05] finish fin-45-green-button: ui - ms, show 1076 ms
+[39:03] finish fin-46-sheet-continue: ui - ms, show - ms
+[39:26] lesson 47: nothing to tap
+[39:49] finish fin-47-any-green: ui - ms, show - ms
+[40:39] finish fin-48-option: ui - ms, show - ms
+[41:28] finish fin-49-green-button: ui - ms, show 891 ms
+[42:20] finish fin-50-sheet-continue: ui - ms, show - ms
+[42:59] finish fin-51-option: ui - ms, show - ms
+[43:34] finish fin-52-green-button: ui - ms, show 865 ms
+[44:19] finish fin-53-sheet-continue: ui - ms, show - ms
+[44:31] finish fin-54-sheet-continue: ui 1636 ms, show 905 ms
+[44:31] fin: the lesson page left at step 55 -> #/learn
+[44:50] fin: Lesson complete screens (0): 
+[45:23] finish fin-path-after: ui - ms, show - ms
+[45:47] PASS finish fin-path-after-lesson: course path after the lesson: 23 words read; no course-path failure
+[45:48] fin: courseLessonLog null; courseSeen null
+[45:49] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[45:49] PASS console console-no-page-errors: 0 lines
+[45:50] PASS console console-no-screen-failed: none
+[45:50] native lines ([nbar], goals slow, card times): 9 (native-lines.txt)
+[45:51] done
