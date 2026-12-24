@@ -1,0 +1,69 @@
+[0:37] flags: 1|T|en|true
+[1:39] — as T|true —
+[1:45]   the class of ten drawn 485 ms after it was asked for
+[1:51]   the class of ten, with its students, 10869 ms after it was asked for
+[1:58]   scrolling the class: 2 frames/s, middle 200 ms, slowest tenth 500 ms (software graphics: slower than a phone)
+[2:13]   scrolling Goals, to compare: 2 frames/s, middle 121 ms, slowest tenth 250 ms (software graphics: slower than a phone)
+[2:35]   the class, the app just started drawn 78 ms after it was asked for
+[2:35]   the class, the app just started, with its students, 2310 ms after it was asked for
+[2:47]   11-student: tapped "Yusuf" → show class-kstudent000 sent 2602 ms, drawn 3040 ms
+[3:04]   12-good: tapped "Good" → update class-kstudent000 sent 1337 ms, drawn -45980 ms
+[3:30]   12-good: tapped "Masha’Allah, beautiful" → update class-kstudent000 sent 635 ms, drawn 1452 ms
+[3:33] PASS marked Good: {"t":"heard","id":"ivdulnzd6en6","who":"kstudent000","kind":"new","s":67,"a":6,"b":10,"good":true,"line":null,"rec":null,"por":"p4r000000000","at":1798134519758}
+[3:46]   13-next: tapped "Change" → show class-range-1 sent 630 ms, drawn 911 ms
+[3:52]   13-next: tapped "Set portion" → update class-kstudent000 sent 943 ms, drawn 1511 ms
+[3:54] PASS next portion set: {"t":"portion","id":"z186ut3xwgvm","who":"kstudent000","kind":"new","s":67,"a":11,"b":17,"due":"2026-12-31","at":1798134566263}
+[4:25]   14-surah: tapped "Heard something else" → show class-range-2 sent 369 ms, drawn 695 ms
+[4:58] FAIL 14-surah tap "Al-Kahf": not on the screen
+[5:04]   14-surah: tapped "Again" → update class-kstudent000 sent 1361 ms, drawn 2123 ms
+[5:05] FAIL marked Again: {"t":"heard","id":"f7l9hrg9sx2k","who":"kstudent000","kind":"review","s":3,"a":1,"b":5,"good":false,"line":null,"rec":null,"por":null,"at":1798134638752}
+[5:15]   15-again-row: tapped "Layla" → show class-kstudent003 sent 1718 ms, drawn 1987 ms
+[5:27]   15-again-row: tapped "Heard part of it" → show class-range-4 sent 346 ms, drawn 665 ms
+[5:49]   17-give: tapped "Give a portion" → show class-range-5 sent 2936 ms, drawn 3056 ms
+[5:57]   17-give: tapped "Give to " → update class sent 2062 ms, drawn 2611 ms
+[6:01] PASS no raw words on the screen
+[6:01] PASS one portion for several students at once: 5 portions
+[6:10]   18-look: tapped "Maryam" → show class-kstudent001 sent 1534 ms, drawn 1605 ms
+[6:16]   18-look: tapped "Change the name" → show kit-scrim-1 sent 253 ms, drawn 584 ms
+[6:23]   18-look: tapped "Change their character" → show kit-scrim-2 sent 666 ms, drawn 1003 ms
+[6:36]   16-settings: tapped "Settings" → show class-set-6 sent 1015 ms, drawn 1179 ms
+[6:51] FAIL 16-settings tap "Close this class": not on the screen
+[7:20] — as S|true —
+[7:59] PASS Goals shows the teacher's portion
+[8:07]   my class drawn 2116 ms after it was asked for
+[8:25]   33-lesson: tapped "Start" → show hifz-lesson sent 1713 ms, drawn 1894 ms
+[8:25] PASS the lesson opens on the portion: #/learn/108/m1-3
+[8:41]   34-recite: tapped "Recite it from memory" → show hifz-lesson sent 1199 ms, drawn 1326 ms
+[8:47]   34-recite: tapped "Show the text" → update hifz-lesson sent 696 ms, drawn 961 ms
+[9:00]   34-recite: tapped "I had it" → update hifz-lesson sent 696 ms, drawn 1949 ms
+[9:24]   34-recite: tapped "Back to my class" → show class-study sent 700 ms, drawn 921 ms
+[9:24] PASS back in the class: #/class/study
+[9:50]   35-ready-offline: tapped "I am ready to recite" → show course-path sent 673 ms, drawn 1036 ms
+[9:57] PASS "I am ready", said offline, reaches the teacher
+[10:06]   36-settings: tapped "Settings" → show kit-scrim-1 sent 973 ms, drawn 2204 ms
+[10:12]   36-settings: tapped "Leave the class" → show kit-scrim-2 sent 696 ms, drawn 1124 ms
+[10:32]   40-record: tapped "Record and send" → show class-rec-1 sent 1509 ms, drawn 1536 ms
+[10:38]   40-record: tapped "Start recording" → update class-rec-1 sent 2022 ms, drawn 2238 ms
+[10:45]   recording: 4 frames/s, middle 500 ms, slowest tenth 650 ms (software graphics: slower than a phone)
+[10:59] PASS Android's back while recording keeps the recitation
+[11:11] PASS and is asked before it is thrown away
+[11:29]   40-record: tapped "Send to Ustadh Bilal" → update class-rec-1 sent 392 ms, drawn 1014 ms
+[11:30] PASS a recording sent: {"p_path":"c3c3c3c3-0000-0000-0000-000000000003/eead915b-be94-4ca8-841e-f8a0e7730b3a/9bd77131e62f4cce88d85222b2e35fe1.webm","p_surah":112,"p_from":1,"p_to":4,"p_secs":10,"p_portion":"ppppppppppp2","bytes":[13210]}
+[11:41]   40-record: tapped "Done" → update class-study sent 210 ms, drawn 433 ms
+[11:49]   41-record-offline: tapped "Record again" → show class-rec-2 sent 611 ms, drawn 849 ms
+[11:57]   41-record-offline: tapped "Start recording" → update class-rec-2 sent 1385 ms, drawn 1456 ms
+[12:12]   41-record-offline: tapped "Send to Ustadh Bilal" → update class-rec-2 sent 412 ms, drawn 764 ms
+[12:18] PASS said to be kept
+[12:43] PASS a recording made offline goes out after the app was closed: 2 files, 2 on the class
+[12:43] PASS only the newer one waits for the teacher
+[13:07] — as T|true —
+[13:18]   42-listen: tapped "Sara" → show class-krcndvj3 sent 1468 ms, drawn 1731 ms
+[13:24]   42-listen: tapped "Play" → update class-krcndvj3 sent 669 ms, drawn 1025 ms
+[13:24] FAIL its sound came to the teacher's phone
+[13:35]   42-listen: tapped "Good" → update class-krcndvj3 sent 717 ms, drawn 850 ms
+[13:36] PASS marked with the recording: {"t":"heard","id":"ultqb45bsc8s","who":"krcndvj3","kind":"review","s":112,"a":1,"b":4,"good":true,"line":null,"rec":2,"por":"ppppppppppp2","at":1798135149196}
+[13:36] PASS nothing new to hear
+[14:01] — as S|true —
+[14:06] FAIL no page or screen errors:     at <anonymous>:2:28 |     at <anonymous>:2:28 |     at G (https://localhost/assets/ranks-DhtAVCCn.js:2:17539) |     at <anonymous>:2:28
+[14:06] class calls: 19
+[14:06] done: 5 failed

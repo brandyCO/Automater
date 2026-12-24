@@ -1,0 +1,55 @@
+[0:32] flags: 1|T|ar|true
+[1:22] — as T|true —
+[1:28]   the class of ten drawn 1007 ms after it was asked for
+[1:28]   the class of ten, with its students, 4257 ms after it was asked for
+[1:35]   scrolling the class: 5 frames/s, middle 200 ms, slowest tenth 350 ms (software graphics: slower than a phone)
+[1:52]   scrolling Goals, to compare: 5 frames/s, middle 500 ms, slowest tenth 600 ms (software graphics: slower than a phone)
+[2:06]   the class, the app just started drawn 697 ms after it was asked for
+[2:06]   the class, the app just started, with its students, 502 ms after it was asked for
+[2:15]   11-student: tapped "يوسف" → show class-kstudent000 sent 1467 ms, drawn 1640 ms
+[2:44]   12-good: tapped "متقن" → update class-kstudent000 sent 419 ms, drawn 1226 ms
+[3:02]   12-good: tapped "ما شاء الله، تلاوة جميلة" → update class-kstudent000 sent 533 ms, drawn 1332 ms
+[3:05] PASS marked Good: {"t":"heard","id":"z0qzet52fc8d","who":"kstudent000","kind":"new","s":67,"a":6,"b":10,"good":true,"line":null,"rec":null,"por":"p4r000000000","at":1798134509425}
+[3:16]   13-next: tapped "تغيير" → show class-range-1 sent 355 ms, drawn 947 ms
+[3:22]   13-next: tapped "تحديد المقرر" → update class-kstudent000 sent 773 ms, drawn 1210 ms
+[3:23] PASS next portion set: {"t":"portion","id":"wlxint9oaarn","who":"kstudent000","kind":"new","s":67,"a":11,"b":17,"due":"2026-12-31","at":1798134545456}
+[3:49]   14-surah: tapped "سمّع شيئًا آخر" → show class-range-2 sent 217 ms, drawn 514 ms
+[4:23] FAIL 14-surah tap "الكهف": not on the screen
+[4:29]   14-surah: tapped "يُعاد" → update class-kstudent000 sent 803 ms, drawn 1284 ms
+[4:30] FAIL marked Again: {"t":"heard","id":"y8s9kic94frf","who":"kstudent000","kind":"review","s":3,"a":1,"b":5,"good":false,"line":null,"rec":null,"por":null,"at":1798134613175}
+[4:39]   15-again-row: tapped "ليلى" → show class-kstudent003 sent 979 ms, drawn 1207 ms
+[4:50]   15-again-row: tapped "سمّع جزءًا منه" → show class-range-4 sent 335 ms, drawn 805 ms
+[5:08]   17-give: tapped "إعطاء مقرر" → show class-range-5 sent 1496 ms, drawn 1573 ms
+[5:15]   17-give: tapped "إعطاء لـ" → update kit-note sent 681 ms, drawn 1122 ms
+[5:18] PASS no raw words on the screen
+[5:18] PASS one portion for several students at once: 5 portions
+[5:26]   18-look: tapped "مريم" → nothing drawn
+[5:49] FAIL 18-look tap "تغيير الاسم": not on the screen
+[6:11] FAIL 18-look tap "تغيير الشخصية": not on the screen
+[6:22]   16-settings: tapped "الإعدادات" → show class-set-6 sent 728 ms, drawn 1098 ms
+[6:36] FAIL 16-settings tap "إغلاق هذه الحلقة": not on the screen
+[7:01] — as S|true —
+[7:09] PASS Settings offers to join
+[7:32]   30-join: tapped "18 أو أكثر" → update class-join sent 510 ms, drawn 836 ms
+[7:36]   30-join: tapped "انضم إلى الحلقة" → update class-join sent 528 ms, drawn 827 ms
+[7:37] PASS sharing is asked, not assumed
+[7:47]   30-join: tapped "نعم، أشاركه" → update class-join sent 518 ms, drawn 800 ms
+[7:54]   30-join: tapped "انضم إلى الحلقة" → update class-join sent 535 ms, drawn 972 ms
+[7:54] PASS joined: {"p":"788143","p_name":"Sara","p_age":"18+","p_eu":false,"p_share":true}
+[8:21] PASS Goals shows the teacher's portion
+[8:28]   my class drawn 335 ms after it was asked for
+[8:45]   33-lesson: tapped "ابدأ" → show hifz-lesson sent 1145 ms, drawn 1319 ms
+[8:45] PASS the lesson opens on the portion: #/learn/108/m1-3
+[9:01]   34-recite: tapped "التسميع من الحفظ" → show hifz-lesson sent 944 ms, drawn 1047 ms
+[9:07]   34-recite: tapped "أظهر النص" → update hifz-lesson sent 733 ms, drawn 1034 ms
+[9:19]   34-recite: tapped "أتقنته" → update hifz-lesson sent 634 ms, drawn 1139 ms
+[9:27] (the screen could not be read: ERROR: null root node returned by UiTestAutomationBridge.)
+[9:46]   34-recite: tapped "العودة إلى حلقتي" → show class-study sent 547 ms, drawn 683 ms
+[9:46] PASS back in the class: #/class/study
+[10:10]   35-ready-offline: tapped "أنا جاهز للتسميع" → update class-study sent 673 ms, drawn 1633 ms
+[10:16] PASS "I am ready", said offline, reaches the teacher
+[10:22]   36-settings: tapped "الإعدادات" → show kit-scrim-1 sent 481 ms, drawn 852 ms
+[10:27]   36-settings: tapped "مغادرة الحلقة" → show kit-scrim-2 sent 608 ms, drawn 1150 ms
+[10:36] FAIL no page or screen errors:     at G (https://localhost/assets/ranks-DhtAVCCn.js:2:17539) |     at G (https://localhost/assets/ranks-DhtAVCCn.js:2:17539) |     at G (https://localhost/assets/ranks-DhtAVCCn.js:2:17539) |     at G (https://localhost/assets/ranks-DhtAVCCn.js:2:17539)
+[10:36] class calls: 16
+[10:36] done: 6 failed
