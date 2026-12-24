@@ -1,0 +1,27 @@
+webkit none #0: shown 6 ms, long 0 (0 ms), worst frame 28, slow 2/41
+webkit none #1: shown 1 ms, long 0 (0 ms), worst frame 34, slow 1/48
+webkit none #2: shown 1 ms, long 0 (0 ms), worst frame 41, slow 6/47
+webkit none #3: shown 1 ms, long 0 (0 ms), worst frame 42, slow 2/48
+webkit worker #0: shown 4556 ms, long 0 (0 ms), worst frame 258, slow 26/280
+webkit worker #1: shown 2292 ms, long 0 (0 ms), worst frame 67, slow 13/182
+webkit worker #2: shown 1702 ms, long 0 (0 ms), worst frame 56, slow 8/148
+webkit worker #3: shown 1907 ms, long 0 (0 ms), worst frame 103, slow 16/150
+webkit worker1 #0: shown 1954 ms, long 0 (0 ms), worst frame 60, slow 9/161
+webkit worker1 #1: shown 1686 ms, long 0 (0 ms), worst frame 24, slow 4/149
+webkit worker1 #2: shown 1890 ms, long 0 (0 ms), worst frame 21, slow 1/162
+webkit worker1 #3: shown 1883 ms, long 0 (0 ms), worst frame 50, slow 8/157
+webkit worker+webp #0: shown 1691 ms, long 0 (0 ms), worst frame 51, slow 13/148, webp 17/17 in 1692 ms 232 KB
+webkit worker+webp #1: shown 1614 ms, long 0 (0 ms), worst frame 54, slow 8/143, webp 17/17 in 1615 ms 232 KB
+webkit worker+webp #2: shown 1766 ms, long 0 (0 ms), worst frame 64, slow 6/152, webp 17/17 in 1767 ms 232 KB
+webkit worker+webp #3: shown 1657 ms, long 0 (0 ms), worst frame 35, slow 8/147, webp 17/17 in 1658 ms 232 KB
+webkit slices #0: shown 4986 ms, long 0 (0 ms), worst frame 34, slow 11/344
+webkit slices #1: shown 3791 ms, long 0 (0 ms), worst frame 41, slow 13/271
+webkit slices #2: shown 4077 ms, long 0 (0 ms), worst frame 55, slow 11/288
+webkit slices #3: shown 4348 ms, long 0 (0 ms), worst frame 91, slow 10/304
+| engine | route | rounds | crashes / hangs | shown (median) | worst frame (max) | frames > 20 ms | webp |
+|---|---|---|---|---|---|---|---|
+| webkit | none | 4 | 0 | 1 ms | 42 ms | 6 % |  |
+| webkit | worker | 4 | 0 | 2292 ms | 258 ms | 8 % |  |
+| webkit | worker1 | 4 | 0 | 1890 ms | 60 ms | 3 % |  |
+| webkit | worker+webp | 4 | 0 | 1691 ms | 64 ms | 6 % | 17/17 17/17 17/17 17/17 |
+| webkit | slices | 4 | 0 | 4348 ms | 91 ms | 4 % |  |
