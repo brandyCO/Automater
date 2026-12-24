@@ -1,0 +1,110 @@
+# Family (13 and up) of the Monaya app on an Android emulator, before it goes into a test build: one copy of the app is
+# built with Family on (VITE_FAMILY=1) and a stand-in family server (family-qa/famFake.ts), then driven by real taps in
+# English and Arabic, at once. Started by a push of family-qa/trigger.env. Results: the run's artifacts.
+name: Family QA
+
+on:
+  push:
+    branches: ['claude/project-thread-crm7vn']
+    paths: ['family-qa/trigger.env']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: family-qa
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      lanes: ${{ steps.t.outputs.lanes }}
+      minutes: ${{ steps.t.outputs.minutes }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: qa }
+      - id: t
+        run: |
+          set -a; . qa/family-qa/trigger.env; set +a
+          echo "ref=$REF" >> "$GITHUB_OUTPUT"
+          echo "lanes=$LANES" >> "$GITHUB_OUTPUT"
+          echo "minutes=${QA_MINUTES:-40}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with: { repository: brandyCO/ayah-studio, ref: '${{ steps.t.outputs.ref }}', path: app }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: app/package-lock.json }
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+          cache-dependency-path: |
+            app/android/**/*.gradle*
+            app/android/gradle/wrapper/gradle-wrapper.properties
+      - run: bash qa/family-qa/patch.sh app
+      - run: npm ci
+        working-directory: app
+      - run: npm run build && rm -rf dist/data/words && npx cap sync android
+        working-directory: app
+        env: { VITE_FAMILY: '1' }
+      - name: Build the APK (the shipped release build, made debuggable so it can be driven)
+        working-directory: app/android
+        run: |
+          sed -i '/buildTypes {/,/^    }/ s/^\(\s*\)release {/&\n\1    debuggable true\n\1    signingConfig signingConfigs.debug/' app/build.gradle
+          for i in 1 2 3 4; do ./gradlew assembleRelease --no-daemon && cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/app.apk" && exit 0; echo "gradle failed (try $i), waiting"; sleep $((i * 45)); done; exit 1
+      - run: cp app/src/i18n/family.ts family.ts
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: "app.apk\nfamily.ts", retention-days: 3, compression-level: 0 }
+
+  drive:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ${{ fromJSON(needs.build.outputs.lanes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: qa }
+      - uses: actions/download-artifact@v4
+        with: { name: apk }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Drive the app
+        timeout-minutes: 55
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          QA_LANG: ${{ matrix.lane.lang }}
+          QA_DARK: ${{ matrix.lane.dark }}
+          QA_RATE: ${{ matrix.lane.rate }}
+          QA_LITE: ${{ matrix.lane.lite }}
+          QA_ONLY: ${{ matrix.lane.only }}
+          QA_MINUTES: ${{ needs.build.outputs.minutes }}
+          FAMILY_TS: family.ts
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          ram-size: 4096M
+          heap-size: 512M
+          cores: 4
+          emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash qa/family-qa/run.sh app.apk out
+      - name: Smaller pictures
+        if: always()
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          mkdir -p out/jpg; for f in out/shots/*.png; do [ -e "$f" ] && ffmpeg -loglevel error -y -i "$f" -q:v 3 "out/jpg/$(basename "${f%.png}").jpg"; done; rm -rf out/shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'family-${{ matrix.lane.name }}', path: out, retention-days: 14 }
