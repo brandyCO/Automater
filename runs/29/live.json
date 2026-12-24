@@ -1,0 +1,84 @@
+[
+ {
+  "rate": "6",
+  "moment": {
+   "frames": 0,
+   "slow": 0,
+   "worst": 0,
+   "ms": 0
+  },
+  "stage": {
+   "frames": 43,
+   "slow": 42,
+   "worst": 517,
+   "ms": 9969
+  },
+  "playAt": 3844,
+  "leapAt": 4315,
+  "calls": "S.barCheck@3120 S.sparks@3494 M.img@3612 M.stat@3844 M.play@3844 S.hide@4306 S.act@4315 S.show@4316 S.move@4396 S.sparksDo@4586 S.sparksDo@5376 S.sparksDo@7110 S.hide@7110 M.end@7111 M.forget@7882 M.stat@7884 S.actor@7884 S.show@7885 S.move@7976 S.stat@9049 M.stat@9054",
+  "longTasks": [
+   [
+    579107,
+    57
+   ]
+  ],
+  "longest": 57
+ },
+ {
+  "rate": "12",
+  "moment": {
+   "frames": 0,
+   "slow": 0,
+   "worst": 0,
+   "ms": 0
+  },
+  "stage": {
+   "frames": 37,
+   "slow": 37,
+   "worst": 350,
+   "ms": 8211
+  },
+  "playAt": 2632,
+  "leapAt": 3069,
+  "calls": "S.sparks@1925 M.img@2496 M.stat@2631 M.play@2632 S.hide@3066 S.act@3069 S.show@3069 S.move@3170 S.sparksDo@3311 S.sparksDo@4073 S.sparksDo@5994 S.hide@5994 M.end@6009 M.forget@6974 M.stat@6987 S.actor@7001 S.show@7002 S.move@7069 S.stat@7586 M.stat@7591",
+  "longTasks": [],
+  "longest": 0
+ },
+ {
+  "rate": "lite",
+  "moment": {
+   "frames": 6,
+   "slow": 6,
+   "worst": 300,
+   "ms": 1383
+  },
+  "stage": {
+   "frames": 46,
+   "slow": 45,
+   "worst": 533,
+   "ms": 9959
+  },
+  "playAt": 7619,
+  "leapAt": 8085,
+  "calls": "M.img@924 M.img@957 M.img@963 S.sparks@3431 S.parts@3528 S.parts@3529 S.parts@3530 S.parts@3530 S.parts@3531 S.parts@3532 S.parts@3535 S.parts@3538 S.parts@3539 S.parts@3539 S.parts@3608 S.parts@3608 M.img@5073 M.img@5089 S.parts@7563 S.parts@7579 S.parts@7589 S.parts@7598 S.track@7599 S.track@7604 M.stat@7619 M.play@7619 S.hide@8065 S.act@8085 S.show@8096 S.move@8181 S.sparksDo@8307 S.parts@8435 S.parts@8502 S.track@8507 S.sparksDo@9096 S.stat@9367 M.stat@9367",
+  "longTasks": [
+   [
+    41062,
+    52
+   ],
+   [
+    41233,
+    76
+   ],
+   [
+    42652,
+    69
+   ],
+   [
+    42724,
+    116
+   ]
+  ],
+  "longest": 116
+ }
+]
