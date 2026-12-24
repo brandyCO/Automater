@@ -1,41 +1,49 @@
-[0:31] flags: 1|none|ar|true
-[1:06] dark: false
-[1:34]   board drawn 4257 ms after it was asked for
-[1:50]   11-goal-yes: tapped "لنفعلها" → nothing drawn
-[1:52] PASS goal accepted
-[2:00]   12-member: tapped "مريم" → nothing drawn
-[2:20]   13-cheer: tapped "تشجيع لـمريم" → show fam-cheer-2 sent 565 ms, drawn 888 ms
-[2:30]   13-cheer: tapped "أفتخر بك" → update fam-cheer-2 sent 820 ms, drawn 1158 ms
-[2:42]   13-cheer: tapped "أرسل" → update fam-cheer-2 sent 465 ms, drawn -81810 ms
-[2:48]   sending a cheer: 4 frames/s, middle 400 ms, slowest tenth 650 ms (software graphics: slower than a phone)
-[2:48]   the heart's flight: ["null"]
-[2:52] PASS cheer sent: [["fam_cheer",{"p_to":"m2","p_kind":"cheer","p_line":1}]]
-[3:04]   13-cheer: tapped "متابعة" → update family sent 845 ms, drawn 1208 ms
-[3:17]   14-dua: tapped "مريم" → show fam-member-3 sent 339 ms, drawn 514 ms
-[3:29]   14-dua: tapped "دعاء" → show fam-cheer-4 sent 471 ms, drawn 811 ms
-[3:49]   14-dua: tapped "أرسل" → update fam-cheer-4 sent 511 ms, drawn 776 ms
-[3:55]   the light's flight: ["null"]
-[4:07]   14-dua: tapped "متابعة" → update fam-member-3 sent 755 ms, drawn 1306 ms
-[4:31]   15-received: tapped "جديد من عائلتك" → show fam-got-5 sent 996 ms, drawn 1233 ms
-[4:45]   15-received: tapped "آمين" → update fam-got-5 sent 654 ms, drawn 1252 ms
-[4:50]   answering: 5 frames/s, middle 400 ms, slowest tenth 600 ms (software graphics: slower than a phone)
-[4:53] PASS Ameen sent
-[5:14]   16-got-cheer: tapped "جديد من عائلتك" → show fam-got-6 sent 456 ms, drawn 724 ms
-[5:28]   16-got-cheer: tapped "أرسل قلبًا" → update fam-got-6 sent 772 ms, drawn -247611 ms
-[5:44]   20-recite-real-mic: tapped "اتلُ لعائلتك" → show fam-rec-7 sent 611 ms, drawn 756 ms
-[5:51]   20-recite-real-mic: tapped "سجّل" → nothing drawn
-[5:53] PASS refusing the microphone
-[6:02]   20-recite-real-mic: tapped "فتح الإعدادات" → nothing drawn
-[6:02] PASS the phone settings open
-[6:11]   20-recite-real-mic: tapped "سجّل" → nothing drawn
-[6:14] PASS the phone asks for the microphone
-[6:56]   21-recite: tapped "اتلُ لعائلتك" → show fam-rec-1 sent 643 ms, drawn 1426 ms
-[7:10]   21-recite: tapped "سجّل" → update fam-rec-1 sent 1247 ms, drawn 1278 ms
-[7:21]   21-recite: tapped "أرسل إلى عائلتي" → update fam-rec-1 sent 515 ms, drawn 1100 ms
-[7:27]   sent to the family: 4 frames/s, middle 400 ms, slowest tenth 650 ms (software graphics: slower than a phone)
-[7:30] PASS recitation uploaded and added: [["storage","POST /storage/v1/object/family-recordings/11111111-1111-4111-8111-111111111111/fam-full/6e1d8ec39f004ee2a1ae7c52016ac61a.webm"],["fam_recording_add",{"p_path":"11111111-1111-4111-8111-111111111111/fam-full/6e1d8ec39f004ee2a1ae7c52016ac61a.webm","p
-[7:42]   21-recite: tapped "متابعة" → update family sent 806 ms, drawn 1231 ms
-[8:02]   22-album: tapped "عرض الكل" → show fam-rec-2 sent 462 ms, drawn 779 ms
-[8:22]   23-report: tapped "أسبوع عائلتك جاهز" → show fam-rep-3 sent 940 ms, drawn 1196 ms
-[8:29] PASS no page or screen errors
-[8:29] done: 0 failed
+[0:29] flags: |||false
+[0:47] flags: 1|none|ar|true
+[1:19] dark: false
+[1:44]   board drawn 1371 ms after it was asked for
+[2:35]   11-goal-yes: tapped "هدف لك من مريم" → show fam-offer-1 sent 522 ms, drawn 855 ms
+[2:48]   11-goal-yes: tapped "لنفعلها" → update fam-offer-1 sent 239 ms, drawn 467 ms
+[2:49] PASS goal accepted
+[2:59]   11-goal-yes: tapped "متابعة" → update family sent 406 ms, drawn 814 ms
+[3:07]   12-member: tapped "مريم" → show fam-member-2 sent 640 ms, drawn 784 ms
+[3:29]   13-cheer: tapped "تشجيع لـمريم" → show fam-cheer-3 sent 638 ms, drawn 997 ms
+[3:43]   13-cheer: tapped "أفتخر بك" → update fam-cheer-3 sent 754 ms, drawn 1424 ms
+[3:55]   13-cheer: tapped "أرسل" → update fam-cheer-3 sent 694 ms, drawn 1174 ms
+[3:59]   sending a cheer: 5 frames/s, middle 500 ms, slowest tenth 650 ms (software graphics: slower than a phone)
+[4:00]   the heart's flight: ["null"]
+[4:03] PASS cheer sent: [["fam_cheer",{"p_to":"m2","p_kind":"cheer","p_line":1}]]
+[4:14]   13-cheer: tapped "متابعة" → update family sent 413 ms, drawn 817 ms
+[4:32]   14-dua: tapped "مريم" → show fam-member-4 sent 285 ms, drawn 578 ms
+[4:43]   14-dua: tapped "دعاء" → show fam-cheer-5 sent 418 ms, drawn 639 ms
+[4:57]   14-dua: tapped "أرسل" → update fam-cheer-5 sent 358 ms, drawn 497 ms
+[5:02]   the light's flight: ["null"]
+[5:17]   14-dua: tapped "متابعة" → update fam-member-4 sent 510 ms, drawn 800 ms
+[5:46]   15-received: tapped "جديد من عائلتك" → show fam-got-6 sent 424 ms, drawn 522 ms
+[5:59]   15-received: tapped "آمين" → update fam-got-6 sent 993 ms, drawn -266760 ms
+[6:03]   answering: 6 frames/s, middle 300 ms, slowest tenth 550 ms (software graphics: slower than a phone)
+[6:07] PASS Ameen sent
+[6:33]   16-got-cheer: tapped "جديد من عائلتك" → show fam-got-7 sent 364 ms, drawn 773 ms
+[6:49]   16-got-cheer: tapped "أرسل قلبًا" → update fam-got-7 sent 718 ms, drawn 1132 ms
+[7:17]   17-goal: tapped "يوسف" → show fam-member-8 sent 412 ms, drawn 661 ms
+[7:29]   17-goal: tapped "هدف" → show fam-goal-9 sent 344 ms, drawn 658 ms
+[7:37]   17-goal: tapped "أرسل الهدف" → update fam-goal-9 sent 552 ms, drawn 797 ms
+[7:39] PASS goal offered
+[7:50]   17-goal: tapped "متابعة" → update fam-member-8 sent 350 ms, drawn 700 ms
+[8:07]   20-recite-real-mic: tapped "اتلُ لعائلتك" → show fam-rec-10 sent 359 ms, drawn 712 ms
+[8:14]   20-recite-real-mic: tapped "سجّل" → nothing drawn
+[8:16] PASS refusing the microphone
+[8:24]   20-recite-real-mic: tapped "فتح الإعدادات" → nothing drawn
+[8:24] PASS the phone settings open
+[8:33]   20-recite-real-mic: tapped "سجّل" → nothing drawn
+[8:35] PASS the phone asks for the microphone
+[9:21]   21-recite: tapped "اتلُ لعائلتك" → update family sent 46 ms, drawn 495 ms
+[9:32]   21-recite: tapped "سجّل" → update fam-rec-1 sent 1464 ms, drawn 1490 ms
+[9:43]   21-recite: tapped "أرسل إلى عائلتي" → update fam-rec-1 sent 627 ms, drawn 1131 ms
+[9:49]   sent to the family: 4 frames/s, middle 350 ms, slowest tenth 500 ms (software graphics: slower than a phone)
+[9:52] PASS recitation uploaded and added: [["storage","POST /storage/v1/object/family-recordings/11111111-1111-4111-8111-111111111111/fam-full/b9bae451b1f041a799ec7cf5aa5575bc.webm"],["fam_recording_add",{"p_path":"11111111-1111-4111-8111-111111111111/fam-full/b9bae451b1f041a799ec7cf5aa5575bc.webm","p
+[10:03]   21-recite: tapped "متابعة" → update family sent 342 ms, drawn 736 ms
+[10:33]   22-album: tapped "عرض الكل" → show fam-album-2 sent 242 ms, drawn 470 ms
+[10:57]   23-report: tapped "أسبوع عائلتك جاهز" → show fam-rep-3 sent 768 ms, drawn 991 ms
+[11:04] PASS no page or screen errors
+[11:05] done: 0 failed
