@@ -1,0 +1,25 @@
+[0:33] flags: undefined
+[0:52] flags: 1|T|ar|true
+[1:56] — as S|true —
+[2:08]   50-offer: tapped "أخبرني عندما يصل المقرر" → show course-path sent 1410 ms, drawn 1545 ms
+[2:16]   50-offer: tapped "Allow" → show ranks sent 282 ms, drawn 344 ms
+[2:16] PASS the phone asked the server for its key
+[2:19] PASS not offered again
+[2:25] PASS the app is closed
+[2:25]   the phone's clock: Fri Dec 25 12:00:00 UTC 2026
+[2:27]   its jobs: 0
+[2:27]   Running job [FORCED]
+[2:27] PASS the phone asked with its key alone: [["p_key","p_since"]]
+[2:27] PASS a new portion is said with the app closed
+[2:46]   51-closed: tapped "مقرر جديد من الأستاذ بلال" → nothing drawn
+[2:56] PASS the notice opens the class: #/class/study
+[2:58] PASS with the portion on it
+[2:58] PASS and the notice is gone
+[3:07]   52-switch: tapped "الإعدادات" → show kit-scrim-1 sent 602 ms, drawn 828 ms
+[3:13]   52-switch: tapped "إشعارات الحلقة" → update kit-sheet-1 sent 475 ms, drawn 920 ms
+[3:14] PASS off: the key is thrown away
+[3:21]   52-switch: tapped "إشعارات الحلقة" → update kit-sheet-1 sent 1059 ms, drawn 1105 ms
+[3:21] PASS on again: a new key
+[3:23] PASS no page or screen errors
+[3:23] class calls: 12
+[3:23] done: 0 failed

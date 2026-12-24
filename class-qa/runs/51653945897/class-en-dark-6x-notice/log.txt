@@ -1,0 +1,24 @@
+[0:28] flags: 1|T|en|true
+[1:23] — as S|true —
+[1:35]   50-offer: tapped "Tell me when there is one" → nothing drawn
+[1:42]   50-offer: tapped "Allow" → update class-study sent 302 ms, drawn 308 ms
+[1:42] PASS the phone asked the server for its key
+[1:44] PASS not offered again
+[1:50] PASS the app is closed
+[1:51]   the phone's clock: Fri Dec 25 12:00:00 UTC 2026
+[1:53]   its jobs: 0
+[1:53]   Running job [FORCED]
+[1:53] PASS the phone asked with its key alone: [["p_key","p_since"]]
+[1:53] PASS a new portion is said with the app closed
+[2:09]   51-closed: tapped "A new portion from Ustadh Bilal" → nothing drawn
+[2:19] PASS the notice opens the class: #/class/study
+[2:21] PASS with the portion on it
+[2:21] PASS and the notice is gone
+[2:29]   52-switch: tapped "Settings" → show kit-scrim-1 sent 283 ms, drawn 418 ms
+[2:35]   52-switch: tapped "Class notices" → update kit-sheet-1 sent 307 ms, drawn 637 ms
+[2:36] PASS off: the key is thrown away
+[2:43]   52-switch: tapped "Class notices" → update kit-sheet-1 sent 833 ms, drawn 939 ms
+[2:43] PASS on again: a new key
+[2:45] PASS no page or screen errors
+[2:45] class calls: 11
+[2:45] done: 0 failed

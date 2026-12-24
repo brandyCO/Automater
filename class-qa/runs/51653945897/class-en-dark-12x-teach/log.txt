@@ -1,0 +1,33 @@
+[0:31] flags: 1|T|en|true
+[1:21] — as T|true —
+[1:26]   the class of ten drawn 732 ms after it was asked for
+[1:27]   the class of ten, with its students, 3554 ms after it was asked for
+[1:34]   scrolling the class: 4 frames/s, middle 150 ms, slowest tenth 250 ms (software graphics: slower than a phone)
+[1:49]   scrolling Goals, to compare: 7 frames/s, middle 300 ms, slowest tenth 400 ms (software graphics: slower than a phone)
+[2:06]   the class, the app just started drawn 1201 ms after it was asked for
+[2:06]   the class, the app just started, with its students, 1124 ms after it was asked for
+[2:16]   11-student: tapped "Yusuf" → show class-kstudent000 sent 1009 ms, drawn 1250 ms
+[2:39]   12-good: tapped "Good" → update class-kstudent000 sent 576 ms, drawn 1100 ms
+[2:50]   12-good: tapped "Masha’Allah, beautiful" → update class-kstudent000 sent 527 ms, drawn 1101 ms
+[2:53] PASS marked Good: {"t":"heard","id":"508nd48b0sxi","who":"kstudent000","kind":"new","s":67,"a":6,"b":10,"good":true,"line":null,"rec":null,"por":"p4r000000000","at":1798141436931}
+[3:02]   13-next: tapped "Change" → show class-range-1 sent 550 ms, drawn 791 ms
+[3:08]   13-next: tapped "Set portion" → update class-kstudent000 sent 703 ms, drawn 962 ms
+[3:09] PASS next portion set: {"t":"portion","id":"yimi4cffmst3","who":"kstudent000","kind":"new","s":67,"a":11,"b":17,"due":"2026-12-31","at":1798141464899}
+[3:31]   14-surah: tapped "Heard something else" → show class-range-2 sent 177 ms, drawn 409 ms
+[3:50]   14-surah: tapped "Al-Kahf" → update class-range-2 sent 640 ms, drawn 963 ms
+[3:55]   14-surah: tapped "Again" → update class-kstudent000 sent 934 ms, drawn 1124 ms
+[3:56] PASS marked Again: {"t":"heard","id":"ke3b0jve2d4w","who":"kstudent000","kind":"review","s":18,"a":1,"b":5,"good":false,"line":null,"rec":null,"por":null,"at":1798141512557}
+[4:05]   15-again-row: tapped "Layla" → show class-kstudent003 sent 690 ms, drawn 749 ms
+[4:14]   15-again-row: tapped "Heard part of it" → show class-range-4 sent 245 ms, drawn 425 ms
+[4:32]   17-give: tapped "Give a portion" → show class-range-5 sent 453 ms, drawn 600 ms
+[4:39]   17-give: tapped "Give to " → update kit-note sent 633 ms, drawn 1451 ms
+[4:41] PASS no raw words on the screen
+[4:41] PASS one portion for several students at once: 5 portions
+[4:56]   18-look: tapped "Maryam" → show class-kstudent001 sent 682 ms, drawn 759 ms
+[5:04]   18-look: tapped "Change the name" → show kit-scrim-1 sent 177 ms, drawn 371 ms
+[5:11]   18-look: tapped "Change their character" → show kit-scrim-2 sent 455 ms, drawn 788 ms
+[5:23]   16-settings: tapped "Settings" → show class-set-6 sent 903 ms, drawn 943 ms
+[5:46]   16-settings: tapped "Close this class" → show kit-scrim-3 sent 379 ms, drawn 704 ms
+[5:49] PASS no page or screen errors
+[5:49] class calls: 28
+[5:50] done: 0 failed
