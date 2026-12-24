@@ -9,7 +9,7 @@ const kept = localStorage.getItem('qaFam');
 if (kept) {
   const ar = localStorage.getItem('uiLang') === 'ar';
   const N = ar ? { fam: 'عائلة الحسن', me: 'بلال', a: 'مريم', b: 'يوسف', c: 'عمر', d: 'هدى', p: 'نزهة في الحديقة' } : { fam: 'The Hassan family', me: 'Bilal', a: 'Maryam', b: 'Yusuf', c: 'Omar', d: 'Huda', p: 'Ice cream by the sea' };
-  const fig = { me: '02010110000000', a: '01100043340100', b: '06010124000000', d: '05100042310000' };
+  const fig = { me: '02010110000000', a: '01100043340100', b: '06010124000000', d: '05100042310000', c: '04010213030000' };
   const uid = '11111111-1111-4111-8111-111111111111';
   const b64 = (o: unknown) => btoa(JSON.stringify(o)).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
   const jwt = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: uid, role: 'authenticated', exp: 4102444800, aud: 'authenticated' })}.x`;
@@ -34,7 +34,7 @@ if (kept) {
     ...(S.alone ? [] : [
       { mid: 'm2', role: S.org ? 'member' : 'organiser', share: true, joined_at: iso(-19), name: N.a, figure: fig.a, streak: 41, me: false, days: 0b011111, today: false },
       { mid: 'm3', role: 'member', share: true, joined_at: iso(-18), name: N.b, figure: fig.b, streak: 6, me: false, days: 0b111000, today: true },
-      { mid: 'm4', role: 'member', share: false, joined_at: iso(-2), name: N.c, figure: null, streak: null, me: false, days: null, today: null }])];
+      { mid: 'm4', role: 'member', share: false, joined_at: iso(-2), name: N.c, figure: fig.c, streak: null, me: false, days: null, today: null }])];
   const state = () => (!S.in ? null : { family: { id: `fam-${kept}`, name: S.name, created_at: iso(-20), code: S.org ? '482615' : null, code_until: S.org ? iso(1.4) : null, token: S.org ? 'AbCdEfGh12345678' : null, token_until: S.org ? iso(12) : null },
     me: { mid: 'm1', role: S.org ? 'organiser' : 'member', share: S.share, report_push: S.push, may_record: S.share, age_band: S.age }, members: members(), goals: S.goals, cheers: S.cheers, sent: S.sent });
   const rep = (w: number, days: number) => ({ week: date(w), at: iso(w + 7), read: w !== -12 || !!S.read, body: { week: date(w), last: date(w + 6), hidden: 1, members: [

@@ -87,6 +87,7 @@ jobs:
           QA_RATE: ${{ matrix.lane.rate }}
           QA_LITE: ${{ matrix.lane.lite }}
           QA_ONLY: ${{ matrix.lane.only }}
+          QA_FONT: ${{ matrix.lane.font }}
           QA_MINUTES: ${{ needs.build.outputs.minutes }}
           FAMILY_TS: family.ts
         with:
