@@ -1,0 +1,127 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "console-no-screen-failed",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no native screen failed"
+ },
+ {
+  "name": "ds-goals",
+  "phase": "devsale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1952,
+  "showMs": 1189,
+  "alive": true,
+  "a": {
+   "frames": 418,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2833,
+   "settleMs": 2833,
+   "blank": "24 frames, first at +2033 ms"
+  }
+ },
+ {
+  "name": "ds-pass-card-shows",
+  "phase": "devsale",
+  "kind": "check",
+  "ok": true,
+  "note": "card found"
+ },
+ {
+  "name": "ds-pass-free-line",
+  "phase": "devsale",
+  "kind": "check",
+  "ok": true,
+  "note": "The free gifts are yours. Day 7's outfit comes with Devoted. This week's rival Duelendsin1day \u00bb 00 ? \u00a9 3"
+ },
+ {
+  "name": "ds-pass-day7-devoted",
+  "phase": "devsale",
+  "kind": "check",
+  "ok": true,
+  "note": "a Devoted tag read on the card (Day 7)"
+ },
+ {
+  "name": "ds-take-day3",
+  "phase": "devsale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 449,
+  "y": 1124,
+  "uiMs": 2910,
+  "showMs": 0,
+  "alive": true,
+  "frames": 45,
+  "fps": 5.1,
+  "jankPct": 91.11,
+  "p50": 450,
+  "p90": 600,
+  "p99": 700,
+  "over50": 45,
+  "a": {
+   "frames": 325,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 567
+  }
+ },
+ {
+  "name": "ds-support",
+  "phase": "devsale",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/support",
+  "uiMs": 2269,
+  "showMs": 1221,
+  "alive": true,
+  "a": {
+   "frames": 331,
+   "reactMs": 0,
+   "switchMs": 233,
+   "settleMs": 1000,
+   "blank": "20 frames, first at +233 ms"
+  }
+ },
+ {
+  "name": "ds-support-not-open",
+  "phase": "devsale",
+  "kind": "check",
+  "ok": false,
+  "note": "(\"Not open yet\" not read)"
+ },
+ {
+  "name": "ds-thanks",
+  "phase": "devsale",
+  "kind": "run",
+  "rate": 6,
+  "uiMs": 16639,
+  "showMs": 0,
+  "alive": true,
+  "frames": 119,
+  "fps": 6.1,
+  "jankPct": 100,
+  "p50": 300,
+  "p90": 450,
+  "p99": 500,
+  "over50": 119,
+  "a": {
+   "frames": 647,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 4333
+  }
+ }
+]
