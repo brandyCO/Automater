@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;background:#0c1418;font-family:Nunito,sans-serif;color:#eef3f5;-webkit-font-smoothing:antialiased}
+body.ar{font-family:'Baloo Bhaijaan 2',Nunito,sans-serif}
+.screen{padding:14px 16px 18px;background:#121c22;min-height:100%}
+.status{display:flex;justify-content:space-between;font-weight:800;font-size:13px;color:#cfd9de;padding:0 4px 10px;direction:ltr}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.top .back{width:30px;height:30px;border-radius:10px;background:#1b2a31;display:grid;place-items:center;color:#9fb2bb;font-weight:900}
+.top h1{font-size:21px;font-weight:900;flex:1}
+.ar .top h1{font-size:22px}
+.brand{font-weight:900;font-size:13px;color:#b9a8ff;letter-spacing:.3px;direction:ltr}
+.sub{color:#8fa3ad;font-size:13.5px;font-weight:700;margin:0 0 12px 40px}
+.ar .sub{margin:0 40px 12px 0;font-size:14.5px}
+.banner{background:#5B3FBF;border-radius:16px;padding:11px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 0 #3f2a8c;margin-bottom:14px;font-weight:800;font-size:14px;line-height:1.3}
+.ar .banner{font-size:15px}
+.banner .star{flex:none}
+.card{background:#1a272e;border:2px solid #26363f;border-radius:20px;box-shadow:0 4px 0 #22323a;padding:13px 13px 12px;margin-bottom:14px}
+.head{display:flex;align-items:center;gap:11px}
+.av{width:54px;height:54px;border-radius:50%;flex:none;overflow:hidden}
+.name{font-size:19px;font-weight:900;line-height:1.1}
+.age{font-size:12.5px;color:#8fa3ad;font-weight:700}
+.ar .age{font-size:13.5px}
+.streak{margin-inline-start:auto;text-align:center;font-weight:900;color:#ff9b1a;font-size:19px;line-height:1}
+.streak small{display:block;font-size:10.5px;color:#8fa3ad;font-weight:800;margin-top:2px}
+.ar .streak small{font-size:11.5px}
+.days{display:flex;gap:5px;margin:11px 0 3px}
+.d{flex:1;text-align:center;font-size:10.5px;font-weight:800;color:#7d919b}
+.ar .d{font-size:11px}
+.d i{display:block;height:22px;border-radius:8px;margin-bottom:3px;background:#26363f;position:relative}
+.d.on i{background:#58CC02;box-shadow:0 2px 0 #46a302}
+.d.on i:after{content:"";position:absolute;left:50%;top:50%;width:9px;height:5px;border:solid #fff;border-width:0 0 2.6px 2.6px;transform:translate(-50%,-70%) rotate(-45deg)}
+.d.fri i{background:#26363f;border:2px dashed #3b5059}
+.own{font-size:12.5px;font-weight:800;color:#7fe05a;margin-bottom:10px}
+.ar .own{font-size:13.5px}
+.row{display:flex;gap:8px;margin-bottom:9px}
+.tile{flex:1;background:#142026;border-radius:14px;padding:9px 10px}
+.tile .lbl{font-size:10.5px;font-weight:900;letter-spacing:.6px;color:#8fa3ad;text-transform:uppercase;margin-bottom:4px}
+.ar .tile .lbl{font-size:12px;letter-spacing:0}
+.tile .big{font-size:15px;font-weight:900;line-height:1.2}
+.ar .tile .big{font-size:15.5px}
+.tile .small{font-size:11.5px;font-weight:700;color:#a9bac2;line-height:1.3;margin-top:3px}
+.ar .tile .small{font-size:12.5px}
+.tag{display:inline-block;background:#FFC800;color:#3b2a00;font-size:9.5px;font-weight:900;border-radius:6px;padding:1px 5px;vertical-align:2px;margin-inline-start:4px}
+.ar .tag{font-size:10.5px}
+.bar{height:6px;background:#26363f;border-radius:4px;margin-top:6px;overflow:hidden}
+.bar b{display:block;height:100%;background:#FFC800;border-radius:4px}
+.rec{background:#142026;border-radius:14px;padding:9px 10px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.play{width:38px;height:38px;border-radius:50%;background:#1cb0f6;box-shadow:0 3px 0 #1287c2;flex:none;display:grid;place-items:center}
+.rec .t{font-size:13.5px;font-weight:900;line-height:1.2}
+.ar .rec .t{font-size:14.5px}
+.rec .m{font-size:11px;color:#8fa3ad;font-weight:700}
+.ar .rec .m{font-size:12px}
+.wave{display:flex;align-items:center;gap:2px;height:22px;margin-top:3px;direction:ltr}
+.wave span{width:3px;border-radius:2px;background:#1cb0f6}
+.wave span.p{background:#3b5059}
+.saved{margin-inline-start:auto;font-size:10.5px;font-weight:900;color:#7fe05a;text-align:center;line-height:1.15;flex:none}
+.ar .saved{font-size:11.5px}
+.acts{display:flex;gap:7px}
+.btn{flex:1;border-radius:13px;padding:9px 4px 8px;text-align:center;font-size:12.5px;font-weight:900;line-height:1.1}
+.ar .btn{font-size:13.5px}
+.btn .e{display:block;font-size:17px;margin-bottom:2px}
+.b1{background:#58CC02;box-shadow:0 3px 0 #46a302;color:#fff}
+.b2{background:#1b2a31;border:2px solid #2f4049;box-shadow:0 3px 0 #2a3b44;color:#e3ecef}
+.foot{text-align:center;font-size:11.5px;color:#6f838d;font-weight:700;margin-top:2px}
+.ar .foot{font-size:12.5px}
+</style></head>
+<body>
+<div class="screen">
+  <div class="status"><span>9:41</span><span>▂▄▆ 100%</span></div>
+  <div class="top"><div class="back" data-t="back"></div><h1 data-t="title"></h1><span class="brand">Monaya</span></div>
+  <div class="sub" data-t="week"></div>
+  <div class="banner">
+    <svg class="star" width="30" height="30" viewBox="0 0 24 24"><path d="M12 1.8l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 16.8l-6 3.3 1.3-6.7-5-4.6 6.8-.8z" fill="#FFC800" stroke="#e0a800" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    <span data-t="summary"></span>
+  </div>
+
+  <!-- CHILD 1 -->
+  <div class="card">
+    <div class="head">
+      <svg class="av" viewBox="0 0 60 60"><rect width="60" height="60" fill="#e9e3ff"/>
+        <path d="M10 60c0-12 9-17 20-17s20 5 20 17z" fill="#fff"/><rect x="29" y="47" width="2" height="6" rx="1" fill="#cfd6e0"/>
+        <ellipse cx="13" cy="31" rx="3.5" ry="4.5" fill="#c98a5a"/><ellipse cx="47" cy="31" rx="3.5" ry="4.5" fill="#c98a5a"/>
+        <rect x="14" y="14" width="32" height="34" rx="15" fill="#d9965f"/>
+        <path d="M14 21c0-7 7-11 16-11s16 4 16 11v2H14z" fill="#fff"/><rect x="13.5" y="21" width="33" height="4" rx="2" fill="#e4e8ee"/>
+        <circle cx="21" cy="15" r="1.1" fill="#cfd6e0"/><circle cx="26" cy="13" r="1.1" fill="#cfd6e0"/><circle cx="31" cy="12.6" r="1.1" fill="#cfd6e0"/><circle cx="36" cy="13.4" r="1.1" fill="#cfd6e0"/>
+        <ellipse cx="24" cy="31.5" rx="4.6" ry="5.2" fill="#fff"/><ellipse cx="36" cy="31.5" rx="4.6" ry="5.2" fill="#fff"/>
+        <circle cx="24.6" cy="30" r="2.3" fill="#2b1d16"/><circle cx="36.6" cy="30" r="2.3" fill="#2b1d16"/>
+        <ellipse cx="30" cy="37.5" rx="2.3" ry="1.8" fill="#c27f4c"/>
+        <path d="M24 41q7 5 13-1" stroke="#7a2b1b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div><div class="name" data-t="c1name"></div><div class="age" data-t="c1age"></div></div>
+      <div class="streak">🔥 6<small data-t="streak"></small></div>
+    </div>
+    <div class="days" id="days1"></div>
+    <div class="own" data-t="c1own"></div>
+    <div class="row">
+      <div class="tile"><div class="lbl" data-t="learned"></div><div class="big" data-t="c1learn"></div><div class="small" data-t="c1learn2"></div></div>
+      <div class="tile"><div class="lbl" data-t="memorised"></div><div class="big"><span data-t="c1mem"></span><span class="tag" data-t="new"></span></div><div class="small" data-t="c1mem2"></div><div class="bar"><b style="width:30%"></b></div></div>
+    </div>
+    <div class="rec">
+      <div class="play"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M2 1.5l10.5 6.5L2 14.5z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+      <div style="min-width:0"><div class="t" data-t="c1rec"></div><div class="m" data-t="c1recm"></div><div class="wave" id="w1"></div></div>
+      <div class="saved">✓<br><span data-t="saved"></span></div>
+    </div>
+    <div class="acts">
+      <div class="btn b1"><span class="e">👏</span><span data-t="cheer"></span></div>
+      <div class="btn b2"><span class="e">🤲</span><span data-t="dua"></span></div>
+      <div class="btn b2"><span class="e">🎯</span><span data-t="goal"></span></div>
+    </div>
+  </div>
+
+  <!-- CHILD 2 -->
+  <div class="card">
+    <div class="head">
+      <svg class="av" viewBox="0 0 60 60"><rect width="60" height="60" fill="#e9e3ff"/>
+        <path d="M8 60c0-14 9-19 22-19s22 5 22 19z" fill="#2c3a7a"/>
+        <path d="M11 47c-1-21 7-37 19-37s20 16 19 37c-6 4-32 4-38 0z" fill="#7b5ce0"/>
+        <path d="M11 47c-1-21 7-37 19-37" stroke="#6a4bd1" stroke-width="0" fill="none"/>
+        <rect x="17" y="19" width="26" height="26" rx="12" fill="#f6cfa6"/>
+        <ellipse cx="24.5" cy="30" rx="4.2" ry="4.8" fill="#fff"/><ellipse cx="35.5" cy="30" rx="4.2" ry="4.8" fill="#fff"/>
+        <circle cx="25" cy="28.7" r="2.1" fill="#2b1d16"/><circle cx="36" cy="28.7" r="2.1" fill="#2b1d16"/>
+        <ellipse cx="30" cy="35.5" rx="2" ry="1.5" fill="#e6a983"/>
+        <path d="M25.5 38.5q5 4 9.5 0" stroke="#b5463a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <circle cx="42" cy="39" r="1.6" fill="#FFC800"/>
+      </svg>
+      <div><div class="name" data-t="c2name"></div><div class="age" data-t="c2age"></div></div>
+      <div class="streak">🔥 3<small data-t="streak"></small></div>
+    </div>
+    <div class="days" id="days2"></div>
+    <div class="own" data-t="c2own" style="color:#ffb648"></div>
+    <div class="row">
+      <div class="tile"><div class="lbl" data-t="learned"></div><div class="big" data-t="c2learn"></div><div class="small" data-t="c2learn2"></div></div>
+      <div class="tile"><div class="lbl" data-t="memorised"></div><div class="big"><span data-t="c2mem"></span><span class="tag" data-t="new"></span></div><div class="small" data-t="c2mem2"></div><div class="bar"><b style="width:11%"></b></div></div>
+    </div>
+    <div class="rec">
+      <div class="play"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M2 1.5l10.5 6.5L2 14.5z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+      <div style="min-width:0"><div class="t" data-t="c2rec"></div><div class="m" data-t="c2recm"></div><div class="wave" id="w2"></div></div>
+      <div class="saved">✓<br><span data-t="saved"></span></div>
+    </div>
+    <div class="acts">
+      <div class="btn b1"><span class="e">👏</span><span data-t="cheer"></span></div>
+      <div class="btn b2"><span class="e">🤲</span><span data-t="dua"></span></div>
+      <div class="btn b2"><span class="e">🎯</span><span data-t="goal"></span></div>
+    </div>
+  </div>
+  <div class="foot" data-t="foot"></div>
+</div>
+<script>
+const T={
+en:{back:"‹",title:"Your children's week",week:"Sat 19 – Fri 25 Dec",
+summary:"Adam and Layla both opened Monaya on their own this week. Adam memorised a new surah!",
+c1name:"Adam",c1age:"9 years old",streak:"day streak",
+c1own:"Came back on his own 6 of 7 days, no reminder needed",
+learned:"Learned",memorised:"Memorised",new:"NEW",
+c1learn:"Smiling is charity",c1learn2:"Hadith lesson · plus 3 more lessons on kindness",
+c1mem:"Al-Ikhlas",c1mem2:"Juz 'Amma: 11 of 37 surahs",
+c1rec:"Adam reciting Al-Ikhlas",c1recm:"Tuesday 22 Dec · 0:24",
+saved:"Saved",cheer:"Send a cheer",dua:"Send a du'a",goal:"Set a goal",
+c2name:"Layla",c2age:"7 years old",
+c2own:"Came back on her own 4 of 7 days",
+c2learn:"Bismillah before eating",c2learn2:"Hadith lesson · plus 1 more lesson",
+c2mem:"Al-Kawthar",c2mem2:"Juz 'Amma: 4 of 37 surahs",
+c2rec:"Layla reciting Al-Kawthar",c2recm:"Thursday 24 Dec · 0:15",
+foot:"Every recording is kept safe for you · Lessons always free for your children",
+days:["Sa","Su","Mo","Tu","We","Th","Fr"]},
+ar:{back:"›",title:"أسبوع أولادك",week:"السبت ١٩ – الجمعة ٢٥ ديسمبر",
+summary:"آدم وليلى فتحا Monaya بأنفسهما هذا الأسبوع. وآدم حفظ سورة جديدة!",
+c1name:"آدم",c1age:"٩ سنوات",streak:"أيام متتالية",
+c1own:"عاد بنفسه ٦ من ٧ أيام، من غير تذكير",
+learned:"تعلّم",memorised:"حفظ",new:"جديد",
+c1learn:"تبسّمك صدقة",c1learn2:"درس حديث، و٣ دروس أخرى عن اللطف",
+c1mem:"سورة الإخلاص",c1mem2:"جزء عمّ: ١١ من ٣٧ سورة",
+c1rec:"آدم يتلو سورة الإخلاص",c1recm:"الثلاثاء ٢٢ ديسمبر ، ٢٤ ثانية",
+saved:"محفوظ",cheer:"أرسل تشجيعًا",dua:"أرسل دعاءً",goal:"ضع هدفًا",
+c2name:"ليلى",c2age:"٧ سنوات",
+c2own:"عادت بنفسها ٤ من ٧ أيام",
+c2learn:"التسمية قبل الأكل",c2learn2:"درس حديث، ودرس آخر",
+c2mem:"سورة الكوثر",c2mem2:"جزء عمّ: ٤ من ٣٧ سورة",
+c2rec:"ليلى تتلو سورة الكوثر",c2recm:"الخميس ٢٤ ديسمبر ، ١٥ ثانية",
+foot:"كل تسجيل محفوظ لك بأمان، الدروس مجانية دائمًا لأولادك",
+days:["سبت","أحد","اثن","ثلا","أرب","خمي","جمع"]}};
+const L=location.hash.slice(1)||"en", t=T[L];
+if(L==="ar"){document.documentElement.dir="rtl";document.documentElement.lang="ar";document.body.classList.add("ar")}
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+function days(id,on){const el=document.getElementById(id);t.days.forEach((d,i)=>{const x=document.createElement("div");x.className="d"+(on[i]?" on":"");x.innerHTML="<i></i>"+d;el.appendChild(x)})}
+days("days1",[0,1,1,1,1,1,1]);days("days2",[0,1,0,1,1,1,0]);
+function wave(id,n,seed){const el=document.getElementById(id);let s=seed;for(let i=0;i<n;i++){s=(s*9301+49297)%233280;const h=5+Math.round(17*Math.abs(Math.sin(i*0.55))*(0.45+s/233280*0.55));const sp=document.createElement("span");sp.style.height=h+"px";el.appendChild(sp)}}
+wave("w1",34,7);wave("w2",34,3);
+</script>
+</body></html>
