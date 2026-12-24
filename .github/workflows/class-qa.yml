@@ -109,6 +109,8 @@ jobs:
         run: |
           sudo apt-get install -y -qq ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
           mkdir -p out/jpg; for f in out/shots/*.png; do [ -e "$f" ] && ffmpeg -loglevel error -y -i "$f" -q:v 3 "out/jpg/$(basename "${f%.png}").jpg"; done; rm -rf out/shots
+          # the moment after Good, six pictures a second: is the student's place ever empty?
+          [ -e out/clips/good.mp4 ] && ffmpeg -loglevel error -y -i out/clips/good.mp4 -t 12 -vf "fps=6,crop=720:500:0:200,scale=180:-2,tile=8x9" -frames:v 1 -q:v 4 out/jpg/12-good-film.jpg || true
       - name: What passed (the log, as notes on the run; red when a check failed)
         if: always()
         run: python3 qa/class-qa/say.py out

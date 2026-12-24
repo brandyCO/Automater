@@ -56,7 +56,12 @@ const HOOK = `(() => { const C = window.Capacitor; if (!C || C.__qa) return; C._
   C.nativePromise = (p, m, o) => { const w = window.__word; if (w && p === 'NativeUi' && (m === 'show' || m === 'update') && JSON.stringify(o).includes(w)) { window.__wordAt = performance.now(); window.__word = ''; } const c = [p, m, performance.now(), 0, o && o.sid]; window.__calls.push(c); const r = np(p, m, o); Promise.resolve(r).then((v) => { c[3] = performance.now(); c[5] = m === 'hero' ? JSON.stringify(v ?? null).slice(0, 120) : ''; }, (e) => { c[5] = 'refused ' + String(e && e.message || e); }); return r; }; })()`;
 async function start(rate = RATE, wait = 6000) {
   shq(`adb shell am force-stop ${PKG}`); await sleep(1200);
-  shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+  // (a launch the phone drops is asked again, and what ended the last one is written down, so a real crash is never taken for that)
+  for (let i = 0; i < 4; i++) {
+    shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`); await sleep(2500);
+    if (shq(`adb shell pidof ${PKG}`)) break;
+    log(`  launch ${i + 1} did not come up: ${shq(`adb shell dumpsys activity exit-info ${PKG} | grep -m3 -E "reason=|description="`).replace(/\s+/g, ' ').slice(0, 300)}`);
+  }
   await attach(rate);
   for (let i = 0; i < 80; i++) { if (await run(`location.protocol.startsWith('http') && document.readyState === 'complete'`)) break; await sleep(250); }
   await run(HOOK); if (!DARK) await run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: 'light' }).then(() => 1)`); await sleep(wait);
@@ -116,7 +121,7 @@ async function fps(name, f) {
   log(`  ${name}: ${Math.round(num(/Total frames rendered: (\d+)/) / ((Date.now() - t) / 1000))} frames/s, middle ${num(/50th percentile: (\d+)ms/)} ms, slowest tenth ${num(/90th percentile: (\d+)ms/)} ms (software graphics: slower than a phone)`);
 }
 const go = async (h, wait = 3500) => { await run(`location.hash = ${JSON.stringify(h)}`); await sleep(wait); };
-const step = async (name, f) => { cur = name; try { await f(); } catch (e) { check(name, false, String(e?.stack ?? e).slice(0, 300)); shot(`${name}-error`); } if (!shq(`adb shell pidof ${PKG}`)) { check(`${name} alive`, false, 'the app closed'); fs.appendFileSync(`${OUT}/crashes.txt`, `${name}\n${shq('adb logcat -d -s AndroidRuntime:E DEBUG:F | tail -60')}\n`); await start(); } };
+const step = async (name, f) => { cur = name; try { await f(); } catch (e) { check(name, false, String(e?.stack ?? e).slice(0, 300)); shot(`${name}-error`); } if (!shq(`adb shell pidof ${PKG}`)) { check(`${name} alive`, false, 'the app closed'); fs.appendFileSync(`${OUT}/crashes.txt`, `${name}\n${shq('adb logcat -d -s AndroidRuntime:E DEBUG:F | tail -60')}\n${shq(`adb shell dumpsys activity exit-info ${PKG} | grep -m12 -E "timestamp=|reason=|description="`)}\n`); await start(); } };
 const net = async (on) => { shq(`adb shell cmd connectivity airplane-mode ${on ? 'disable' : 'enable'}`); await sleep(on ? 6000 : 3000); };
 
 /** Types into the nth text field on the screen, −1 the last one (a page over another comes after it), Latin letters as adb
