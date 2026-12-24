@@ -37,6 +37,8 @@ try {
     const boards = [{ id: 'b1', name: 'Fath Makkah learners circle of the masjid', code: 'FATH12', mine: true, members: rows.length }];
     const answers: Record<string, unknown> = { rank_league: { tier: 2, players: rows }, rank_status: status, rank_my_duel: duel, rank_profile: profile,
       rank_global: rows, rank_board: rows, rank_my_boards: boards, rank_my_friends: friends, rank_my_challenges: challenges, rank_feats_feed: feats };
+    // Sentry AYAH-STUDIO-22/23 (PR 450): rank_my_friends can answer null (no rank row yet); localStorage qaNullFriends = 1 says so.
+    if (localStorage.getItem('qaNullFriends') === '1') answers.rank_my_friends = null;
     const real = window.fetch.bind(window);
     const json = (o: unknown) => new Response(JSON.stringify(o), { status: 200, headers: { 'content-type': 'application/json' } });
     window.fetch = (async (input: any, init?: any) => {

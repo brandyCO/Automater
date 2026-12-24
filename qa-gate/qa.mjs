@@ -918,6 +918,29 @@ if (ONLY.includes('coursekeys') && !over()) { phase = 'coursekeys';
   log(`ck: courseSeen ${String(await run("localStorage.getItem('courseSeen')")).slice(0, 160)}; courseLessonLog ${String(await run("localStorage.getItem('courseLessonLog')")).slice(0, 160)}`);
 }
 
+// nullfriends (Sentry AYAH-STUDIO-22/23, PR 450): rank_my_friends answers null; friendMoments() read .friends on app open and
+// on return (unhandled rejection, ~45 events from the rig 24 Dec). Open, background + back, Ranks -> Friends, News.
+if (ONLY.includes('nullfriends') && !over()) { phase = 'nullfriends';
+  const friendErr = () => { let a = []; try { a = fs.readFileSync(`${OUT}/errors.txt`, 'utf8').split('\n').filter((l) => l.startsWith('nullfriends/') && /friends/.test(l) && /TypeError|Cannot read|exception|Uncaught/i.test(l)); } catch { /* none */ }
+    const lc = shq(`adb logcat -d -v time | grep -E "reading 'friends'|friends.*(TypeError|null)" | tail -8`).split('\n').filter(Boolean); return [...a, ...lc]; };
+  await run(`localStorage.setItem('qaNullFriends', '1'); if (!localStorage.getItem('rankFigure')) localStorage.setItem('rankFigure', '02011010001000')`);
+  await start(rate, 9000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(8000); await clearPopups('nf-clear');
+  log(`nf: rank_my_friends fake = ${await run("localStorage.getItem('qaNullFriends')")}; sent ${String(await run("(window.__qaSent || []).filter((p) => p.includes('rank_my_friends')).length"))} friends asks`);
+  await step('nf-home', 'key', key('KEYCODE_HOME'), { wait: 6000 });
+  shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`); await sleep(9000); await attach(rate); await run(HOOK);
+  log(`nf: after return, friends asks ${String(await run("(window.__qaSent || []).filter((p) => p.includes('rank_my_friends')).length"))}`);
+  await run(`sessionStorage.setItem('rankView', 'friends')`);
+  await step('nf-ranks-friends', 'route', route('#/ranks'), { wait: 7000 }); await clearPopups('nf-ranks-clear');
+  const wr = ocr('nf-ranks-friends');
+  await step('nf-news', 'route', route('#/news'), { wait: 7000 });
+  const wn = ocr('nf-news'), fe = friendErr(), sf = screenFails().filter((l) => /rank|news|friend/i.test(l));
+  fs.writeFileSync(`${OUT}/null-friends.txt`, [...fe, ...sf].join('\n'));
+  check('nf-ranks-friends-shows', wr.length > 6, `Ranks on the Friends view with a null friends answer: ${wr.length} words read`);
+  check('nf-news-shows', wn.length > 6, `News with a null friends answer: ${wn.length} words read`);
+  check('nf-no-friends-error', fe.length === 0 && sf.length === 0, fe.length || sf.length ? `${fe.length + sf.length} lines (null-friends.txt): ${[...fe, ...sf][0].slice(0, 200)}` : "no page error or screen failure reading 'friends' over open, return, Ranks Friends and News");
+  await run(`localStorage.removeItem('qaNullFriends')`);
+}
+
 // 8. Notes (the one pop-up that replaced toasts): call to first frame, a long one, Continue.
 phase = 'notes';
 await step('goals-for-notes', 'tap', tab('goals'));
@@ -1903,7 +1926,7 @@ if (ONLY.includes(phase) && !over()) {
   check('fresh-onboarding-first', !!(find(w, 'started') || find(w, 'STARTED') || find(w, 'already')), 'the first screen (Get started / I already have an account) comes first');
 }
 // Page errors over the whole run (Sentry AYAH-STUDIO-F, 8 Dec: 'dialog:modal' threw "is not a valid selector" on old WebViews).
-{ const bad = shq('adb logcat -d -v time | grep -E "is not a valid selector|Uncaught (Syntax|Type|Reference)Error" | tail -20');
+{ const bad = shq('adb logcat -d -v time | grep -E "is not a valid selector|Uncaught (\\(in promise\\) )?(Syntax|Type|Reference)Error" | tail -20');
   fs.writeFileSync(`${OUT}/page-errors.txt`, bad);
   const n = bad.split('\n').filter(Boolean).length; phase = 'console';
   steps.push({ name: 'console-no-page-errors', phase, kind: 'check', ok: n === 0, note: n ? `${n} page errors (page-errors.txt): ${bad.split('\n')[0].slice(0, 160)}` : 'no uncaught page errors or bad selectors in the log' }); save();
