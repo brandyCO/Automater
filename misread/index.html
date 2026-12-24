@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Test recordings</title>
+<meta name="theme-color" content="#0f1513">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
+<!-- Misreading test recordings (Marwan 24 Dec): people sent a private link read short ayat, some with one described
+     mistake on purpose and some correctly, to measure whether the recitation checker hears it. The Quran text is always
+     shown exactly; a mistake is only described. Clips go to Supabase misread_add (private table, caps); nothing else. -->
+<style>
+:root{--bg:#0f1513;--card:#18201d;--edge:#0b100e;--ink:#eef3f1;--mute:#9fb0aa;--go:#58cc02;--goe:#3f9a00;--amb:#ffb020;--red:#ff4b4b;--ok:#2fd3a0}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Figtree,system-ui,sans-serif}
+html[dir=rtl] body{font-family:Figtree,'Noto Sans Arabic',system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:14px 18px calc(18px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px}.top .sp{flex:1}
+.pill{border:1.5px solid var(--amb);color:var(--amb);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800;letter-spacing:.04em}
+.lnk{background:none;border:0;color:var(--mute);font:inherit;font-size:14px;padding:8px;text-decoration:underline}
+h1{font-size:26px;margin:14px 0 8px;font-weight:800}
+.card{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 4px 0 var(--edge);margin:10px 0}
+.bar{height:12px;background:#26302c;border-radius:99px;overflow:hidden;margin:12px 0 4px}.bar i{display:block;height:100%;background:var(--go);border-radius:99px;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+.ref{color:var(--mute);font-size:14px;font-weight:700}
+.ayah{direction:rtl;font-family:'Amiri Quran',serif;font-size:29px;line-height:2.25;text-align:center;margin:6px 0;word-spacing:.1em}
+.ayah u{text-decoration:none;border-bottom:4px solid var(--amb);padding-bottom:2px}.ayah b{font-weight:400;color:var(--amb)}
+.do{border-radius:16px;padding:12px 14px;margin:8px 0;background:#2b2210;border:1.5px solid #6b4a10}.do.ok{background:#11271f;border-color:#1f6b4f}
+.do strong{color:var(--amb)}.do.ok strong{color:var(--ok)}.do .ar{margin-top:6px;color:#e7dcc6}.do.ok .ar{color:#cfe9df}
+.L{font-family:'Amiri Quran',serif;font-size:22px;color:var(--amb)}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;font:800 17px Figtree,system-ui,sans-serif;color:#fff;background:var(--go);box-shadow:0 4px 0 var(--goe);cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--goe)}.btn:disabled{background:#3a4642;box-shadow:0 4px 0 #222b28;color:#8a9893}
+.two{display:flex;gap:10px;margin:10px 0}.two .btn{background:#26302c;box-shadow:0 4px 0 #151c19}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chip{border:1.5px solid #34403b;background:#1c2421;color:var(--ink);border-radius:12px;padding:9px 12px;font:600 15px inherit;font-family:inherit;cursor:pointer}.chip.on{border-color:var(--ok);background:#123228}
+.mic{width:110px;height:110px;border-radius:50%;border:0;background:var(--red);box-shadow:0 6px 0 #a82727,0 0 0 12px #ff4b4b22;margin:18px auto 8px;display:block;cursor:pointer;position:relative}
+.mic::after{content:'';position:absolute;left:41px;top:28px;width:28px;height:46px;border-radius:14px;background:#fff}
+.mic.rec{animation:pulse 1.2s infinite}.mic.rec::after{left:37px;top:37px;width:36px;height:36px;border-radius:8px}
+@keyframes pulse{50%{box-shadow:0 6px 0 #a82727,0 0 0 22px #ff4b4b11}}
+.hint{text-align:center;color:var(--mute);font-size:14px}.grow{flex:1}
+.foot{display:flex;justify-content:center;gap:18px}
+.warn{background:#2b2210;border:1.5px solid #6b4a10;border-radius:14px;padding:10px 12px;font-size:14px;margin:10px 0}
+ul{padding-inline-start:20px}li{margin:6px 0}
+label.agree{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px}label.agree input{width:22px;height:22px;flex:none;margin-top:1px}
+.err{color:var(--red);font-size:14px;text-align:center;min-height:20px}
+.timer{text-align:center;font-variant-numeric:tabular-nums;color:var(--mute)}
+.kinds div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #26302c}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+'use strict';
+const SB='https://jposubjybzstfmnngews.supabase.co',KEY='sb_publishable_Su6KSbkC7LHqqLwoKbrj6w_aevj2aY9';
+const MAXS=25,PLAN={letter_drop:10,letter_swap:10,word_drop:10,word_twice:10,correct:20};
+const S={en:{
+ title:'Help test the checker',test:'TESTING · PRIVATE',
+ c1:'You will read short ayat. <b>In most of them you will be asked to make one mistake on purpose</b> (leave out a letter, say a different letter, leave out a word, or say a word twice). The others you read correctly.',
+ c2:'This is only to test whether our recitation checker hears mistakes. The recordings are <b>never</b> shown, shared or used for anyone\'s recitation, streak or points.',
+ c3:'About 60 ayat, ~20 minutes. Stop any time and carry on later with the same link on this phone.',
+ c4:'No app or account. Kept privately on our server. <b>Delete my recordings</b> removes them all, any time.',
+ c5:'If you would rather not make mistakes in the Quran on purpose, please don\'t start.',
+ agree:'I agree to record ayat, some with a mistake on purpose, for testing only',start:'Start',lang:'العربية',
+ wa:'Opened inside WhatsApp or another app? If the microphone does not start, tap ⋮ → <b>Open in Chrome</b> (iPhone: share → <b>Open in Safari</b>).',
+ hi:n=>`Assalamu alaykum ${n}`,of:(a,b)=>`${a} of ${b}`,
+ K:{letter_drop:'Letter left out',letter_swap:'Confused letter',word_drop:'Word left out',word_twice:'Word said twice',correct:'Correct reading'},
+ make:'Make this mistake:',read:'Read this ayah correctly,',readR:'as you normally would.',
+ dLetter:l=>`in the underlined word, leave out the letter ${l}. Read everything else correctly.`,
+ sLetter:(l,t)=>`in the underlined word, say ${t} instead of ${l}. Read everything else correctly.`,
+ dWord:'leave out the underlined word. Read everything else correctly.',
+ tWord:'say the underlined word twice. Read everything else correctly.',
+ tap:'Tap and read the whole ayah',stop:'Tap when you finish',listen:'▶ Listen',pause:'❚❚ Pause',redo:'↻ Redo',
+ did:'Listen back. Did you make the mistake?',didOk:'Listen back. Did you read it correctly?',
+ yes:'Yes, exactly that',also:'I made another mistake too',unclear:'Not clear',
+ yesOk:'Yes, correctly',alsoOk:'I slipped somewhere',save:'Save and next',saving:'Saving…',saved:'Saved only after you confirm',
+ skip:'Skip this one',later:'Stop for now',del:'Delete my recordings',
+ delQ:'Delete every recording you made with this link?',delDone:n=>`Deleted ${n} recordings.`,
+ paused:'Paused',pausedT:'Your place is kept. Open the same link on this phone to carry on.',cont:'Carry on',
+ done:'Thank you!',doneT:'All done. JazakAllahu khayran.',more:'Do 20 more',
+ off:'This link is not open',offT:'It was switched off, or the address is not complete. Ask the person who sent it.',
+ nolink:'This page needs your private link. Open the link you were sent.',
+ micNo:'The microphone did not start. Allow it in the browser, or open the page in Chrome / Safari.',
+ tooLong:'Stopped at 25 seconds.',full:'You have reached the limit for this link. Thank you!',
+ net:'Could not save. Check the connection and tap Save again.',
+ kinds:'Your progress',test2:'Test the microphone',testRec:'Say something, then tap to stop',testOk:'If you can hear yourself, you are ready.'},
+ar:{
+ title:'ساعدنا في اختبار المصحّح',test:'اختبار · خاص',
+ c1:'ستقرأ آيات قصيرة. <b>في أغلبها سيُطلب منك أن تخطئ خطأً واحدًا عمدًا</b> (ترك حرف، أو قول حرف آخر، أو ترك كلمة، أو تكرار كلمة)، والباقي تقرؤه صحيحًا.',
+ c2:'هذا فقط لنختبر هل يسمع مصحّح التلاوة الأخطاء. التسجيلات <b>لا</b> تُعرض ولا تُشارك ولا تُستعمل في تلاوة أحد ولا سلسلته ولا نقاطه.',
+ c3:'نحو ٦٠ آية، قرابة ٢٠ دقيقة. توقّف متى شئت وأكمل لاحقًا بالرابط نفسه على هذا الهاتف.',
+ c4:'بلا تطبيق ولا حساب. تُحفظ بخصوصية على خادمنا. <b>احذف تسجيلاتي</b> يحذفها كلها في أي وقت.',
+ c5:'إن كنت لا ترغب في الخطأ في القرآن عمدًا، فلا تبدأ من فضلك.',
+ agree:'أوافق على تسجيل آيات، بعضها بخطأ متعمّد، للاختبار فقط',start:'ابدأ',lang:'English',
+ wa:'فتحت الصفحة داخل واتساب أو تطبيق آخر؟ إن لم يعمل الميكروفون اضغط ⋮ ← <b>فتح في Chrome</b> (آيفون: مشاركة ← <b>فتح في Safari</b>).',
+ hi:n=>`السلام عليكم ${n}`,of:(a,b)=>`${a} من ${b}`,
+ K:{letter_drop:'ترك حرف',letter_swap:'حرف بدل حرف',word_drop:'ترك كلمة',word_twice:'تكرار كلمة',correct:'قراءة صحيحة'},
+ make:'اخطئ هذا الخطأ:',read:'اقرأ هذه الآية صحيحة',readR:'كما تقرؤها عادة.',
+ dLetter:l=>`في الكلمة المسطّرة اترك حرف «${l}»، واقرأ الباقي صحيحًا.`,
+ sLetter:(l,t)=>`في الكلمة المسطّرة قل «${t}» بدل «${l}»، واقرأ الباقي صحيحًا.`,
+ dWord:'اترك الكلمة المسطّرة، واقرأ الباقي صحيحًا.',tWord:'قل الكلمة المسطّرة مرتين، واقرأ الباقي صحيحًا.',
+ tap:'اضغط واقرأ الآية كاملة',stop:'اضغط عند الانتهاء',listen:'▶ استمع',pause:'❚❚ إيقاف',redo:'↻ أعد',
+ did:'استمع. هل أخطأت الخطأ المطلوب؟',didOk:'استمع. هل قرأتها صحيحة؟',
+ yes:'نعم، هذا بالضبط',also:'أخطأت خطأً آخر أيضًا',unclear:'غير واضح',
+ yesOk:'نعم، صحيحة',alsoOk:'أخطأت في موضع',save:'احفظ وتابع',saving:'جارٍ الحفظ…',saved:'لا يُحفظ إلا بعد تأكيدك',
+ skip:'تخطَّ هذه',later:'توقّف الآن',del:'احذف تسجيلاتي',
+ delQ:'حذف كل التسجيلات التي سجّلتها بهذا الرابط؟',delDone:n=>`حُذف ${n} تسجيلًا.`,
+ paused:'متوقّف',pausedT:'مكانك محفوظ. افتح الرابط نفسه على هذا الهاتف لتكمل.',cont:'أكمل',
+ done:'شكرًا لك!',doneT:'انتهيت. جزاك الله خيرًا.',more:'٢٠ أخرى',
+ off:'هذا الرابط غير مفتوح',offT:'أُغلق، أو العنوان ناقص. اسأل من أرسله إليك.',
+ nolink:'هذه الصفحة تحتاج رابطك الخاص. افتح الرابط الذي أُرسل إليك.',
+ micNo:'لم يعمل الميكروفون. اسمح به في المتصفح، أو افتح الصفحة في Chrome أو Safari.',
+ tooLong:'توقّف عند ٢٥ ثانية.',full:'بلغت الحدّ لهذا الرابط. شكرًا لك!',
+ net:'تعذّر الحفظ. تحقّق من الاتصال واضغط احفظ مرة أخرى.',
+ kinds:'تقدّمك',test2:'جرّب الميكروفون',testRec:'قل شيئًا ثم اضغط للإيقاف',testOk:'إن سمعت صوتك فأنت جاهز.'}};
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const code=(new URLSearchParams(location.hash.slice(1)).get('k')||'').replace(/[^0-9a-f]/g,'');
+const LS=k=>'mr:'+code.slice(0,12)+':'+k;
+let lang=localStorage.getItem('mrLang')||((navigator.language||'').startsWith('ar')?'ar':'en'),T=S[lang];
+function setLang(l){lang=l;T=S[l];localStorage.setItem('mrLang',l);document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr'}
+setLang(lang);
+async function rpc(f,a){const r=await fetch(SB+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(a)});const t=await r.text();const j=t?JSON.parse(t):null;if(!r.ok){const e=new Error((j&&j.message)||('Error '+r.status));e.status=r.status;throw e}return j}
+const inApp=/WhatsApp|FBAN|FBAV|Instagram|Line\/|Snapchat|; wv\)/i.test(navigator.userAgent);
+// a seeded order per link, so the same person always gets the same 60 (and others get others)
+function rng(seed){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%1e9)/1e9}}
+let D=null,me=null,done=new Set(),skipped=new Set(JSON.parse(localStorage.getItem(LS('skip'))||'[]')),plan=[],extra=+localStorage.getItem(LS('extra'))||0;
+function makePlan(){const r=rng(code),by={};for(const p of D.p)(by[p[1]]=by[p[1]]||[]).push(p);
+ for(const k in by){const a=by[k];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+ const rounds=1+Math.ceil(extra/60);plan=[];
+ for(let q=0;q<rounds;q++){const part=[];for(const k in PLAN)part.push(...by[k].slice(q*PLAN[k],(q+1)*PLAN[k]));
+  for(let i=part.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[part[i],part[j]]=[part[j],part[i]]}plan.push(...part)}
+ plan=plan.slice(0,60+extra)}
+const pid=p=>'p'+p[0];
+const next=()=>plan.find(p=>!done.has(pid(p))&&!skipped.has(pid(p)));
+const MARK=/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/;
+function ayahHtml(p){const ws=D.t[p[2]+':'+p[3]],w=p[4],at=p[5];
+ return ws.map((x,i)=>{if(i!==w||p[1]==='correct')return esc(x);
+  if(at==null)return '<u>'+esc(x)+'</u>';
+  let n=-1,k=0;for(;k<x.length;k++){if(!MARK.test(x[k]))n++;if(n===at)break}
+  let e=k+1;while(e<x.length&&MARK.test(x[e]))e++;
+  // the letter keeps its joined shape: a zero-width joiner on each side of the coloured part
+  return '<u>'+esc(x.slice(0,k))+(k?'\u200d':'')+'<b>'+(k?'\u200d':'')+esc(x.slice(k,e))+(e<x.length?'\u200d':'')+'</b>'+(e<x.length?'\u200d':'')+esc(x.slice(e))+'</u>'}).join(' ')}
+function instr(p){const L=l=>`<span class="L">${esc(l)}</span>`;
+ const one=t=>p[1]==='letter_drop'?t.dLetter(L(p[6])):p[1]==='letter_swap'?t.sLetter(L(p[6]),L(p[7])):p[1]==='word_drop'?t.dWord:t.tWord;
+ if(p[1]==='correct')return `<div class="do ok"><strong>${T.read}</strong> ${T.readR}<div class="ar" dir="${lang==='ar'?'ltr':'rtl'}">${lang==='ar'?S.en.read+' '+S.en.readR:S.ar.read+' '+S.ar.readR}</div></div>`;
+ const o=lang==='ar'?S.en:S.ar;return `<div class="do"><strong>${T.make}</strong> ${one(T)}<div class="ar" dir="${lang==='ar'?'ltr':'rtl'}">${o.make} ${one(o)}</div></div>`}
+function screen(h){app.innerHTML=h;window.scrollTo(0,0)}
+function topBar(){return `<div class="top"><span class="pill">${T.test}</span><span class="sp"></span><button class="lnk" id="lg">${T.lang}</button></div>`}
+function bindTop(again){const b=$('#lg');if(b)b.onclick=()=>{setLang(lang==='ar'?'en':'ar');again()}}
+function msg(t,b){screen(topBar()+`<h1>${t}</h1><p>${b}</p>`);bindTop(()=>msg(t,b))}
+// ---------- recording ----------
+let stream=null,rec=null,chunks=[],blob=null,mime='',url=null,audio=null,t0=0,tick=null,dur=0;
+const TYPES=[['audio/webm;codecs=opus','webm'],['audio/ogg;codecs=opus','ogg'],['audio/mp4','mp4'],['audio/webm','webm']];
+async function mic(){if(stream&&stream.active)return stream;stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1}});return stream}
+async function startRec(onTick,onStop){const s=await mic();const t=TYPES.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t[0]));
+ rec=new MediaRecorder(s,t?{mimeType:t[0],audioBitsPerSecond:64000}:{audioBitsPerSecond:64000});chunks=[];
+ rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ rec.onstop=()=>{clearInterval(tick);dur=Math.min(MAXS*1000,Date.now()-t0);const ty=rec.mimeType||(t&&t[0])||'';
+  mime=/mp4|aac|m4a/.test(ty)?'mp4':/ogg/.test(ty)?'ogg':'webm';blob=new Blob(chunks,{type:ty||'audio/webm'});
+  if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);onStop()};
+ t0=Date.now();rec.start(250);tick=setInterval(()=>{const s=(Date.now()-t0)/1000;onTick(s);if(s>=MAXS){stopRec();onTick(-1)}},200)}
+function stopRec(){if(rec&&rec.state!=='inactive')rec.stop()}
+function playBtn(b){if(audio&&!audio.paused){audio.pause();return}audio=new Audio(url);audio.onended=audio.onpause=()=>{b.textContent=T.listen};audio.play();b.textContent=T.pause}
+const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
+// ---------- screens ----------
+function consent(){screen(topBar()+`<h1>${T.title}</h1><ul><li>${T.c1}</li><li>${T.c2}</li><li>${T.c3}</li><li>${T.c4}</li></ul><p><b>${T.c5}</b></p>
+ ${inApp?`<div class="warn">${T.wa}</div>`:''}<label class="agree"><input type="checkbox" id="ag"> <span>${T.agree}</span></label><div class="grow"></div>
+ <div class="err" id="er"></div><button class="btn" id="go" disabled>${T.start}</button><div class="foot"><button class="lnk" id="mt">${T.test2}</button></div>`);
+ bindTop(consent);$('#ag').onchange=e=>{$('#go').disabled=!e.target.checked};
+ $('#go').onclick=async()=>{try{await mic();localStorage.setItem(LS('ok'),'1');step()}catch(e){$('#er').textContent=T.micNo}};
+ $('#mt').onclick=testMic}
+function testMic(){screen(topBar()+`<h1>${T.test2}</h1><button class="mic" id="m"></button><p class="hint" id="h">${T.tap}</p><div class="two" id="pb" hidden><button class="btn" id="l">${T.listen}</button></div><p class="hint" id="ok"></p><div class="grow"></div><button class="btn" id="bk">${T.cont}</button>`);
+ bindTop(testMic);const m=$('#m');$('#bk').onclick=()=>localStorage.getItem(LS('ok'))?step():consent();
+ m.onclick=async()=>{if(rec&&rec.state==='recording'){stopRec();return}try{await startRec(()=>{},()=>{m.classList.remove('rec');$('#pb').hidden=false;$('#ok').textContent=T.testOk;$('#h').textContent=T.tap});m.classList.add('rec');$('#h').textContent=T.testRec}catch(e){$('#h').textContent=T.micNo}};
+ $('#l').onclick=e=>playBtn(e.target)}
+function kindPos(p){const same=plan.filter(q=>q[1]===p[1]);return T.K[p[1]]+' · '+T.of(same.indexOf(p)+1,same.length)}
+function step(){const p=next();if(!p){finish();return}
+ const n=plan.filter(q=>done.has(pid(q))||skipped.has(pid(q))).length,N=plan.length;blob=null;
+ const nm=D.n[p[2]];
+ screen(topBar()+`<div class="bar"><i style="width:${100*n/N}%"></i></div><div class="meta"><span>${T.of(n+1,N)}</span><span>${kindPos(p)}</span></div>
+ <div class="card"><div class="ref">${esc(lang==='ar'?nm[1]:nm[0])} · ${p[2]}:${p[3]}</div><div class="ayah">${ayahHtml(p)}</div></div>${instr(p)}
+ <div id="z"></div>`);bindTop(step);recArea(p)}
+function recArea(p){const z=$('#z');
+ z.innerHTML=`<div class="grow"></div><button class="mic" id="m" aria-label="record"></button><p class="hint" id="h">${T.tap}</p><p class="timer" id="tm"></p>
+ <div class="foot"><button class="lnk" id="sk">${T.skip}</button><button class="lnk" id="lt">${T.later}</button></div>`;
+ const m=$('#m');$('#sk').onclick=()=>{skipped.add(pid(p));localStorage.setItem(LS('skip'),JSON.stringify([...skipped]));step()};$('#lt').onclick=pause;
+ m.onclick=async()=>{if(rec&&rec.state==='recording'){stopRec();return}
+  try{await startRec(s=>{if(s<0){$('#h').textContent=T.tooLong;return}$('#tm').textContent=Math.floor(s)+' / '+MAXS+' s'},()=>review(p));m.classList.add('rec');$('#h').textContent=T.stop}
+  catch(e){$('#h').textContent=T.micNo}}}
+function review(p){const ok=p[1]==='correct',z=$('#z');let pick=null;
+ z.innerHTML=`<div class="two"><button class="btn" id="l">${T.listen}</button><button class="btn" id="r">${T.redo}</button></div>
+ <p style="font-weight:800;margin:10px 0 2px">${ok?T.didOk:T.did}</p><div class="chips">
+ <button class="chip" data-v="yes">✓ ${ok?T.yesOk:T.yes}</button><button class="chip" data-v="also">${ok?T.alsoOk:T.also}</button><button class="chip" data-v="unclear">${T.unclear}</button></div>
+ <div class="grow"></div><div class="err" id="er"></div><button class="btn" id="sv" disabled>${T.save}</button><p class="hint">${T.saved}</p>
+ <div class="foot"><button class="lnk" id="sk">${T.skip}</button><button class="lnk" id="lt">${T.later}</button></div>`;
+ $('#l').onclick=e=>playBtn(e.target);$('#r').onclick=()=>{if(audio)audio.pause();recArea(p)};
+ $('#lt').onclick=pause;$('#sk').onclick=()=>{skipped.add(pid(p));localStorage.setItem(LS('skip'),JSON.stringify([...skipped]));step()};
+ z.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{pick=c.dataset.v;z.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));$('#sv').disabled=false});
+ $('#sv').onclick=async()=>{const b=$('#sv');b.disabled=true;b.textContent=T.saving;$('#er').textContent='';if(audio)audio.pause();
+  try{await rpc('misread_add',{p_code:code,p_pid:pid(p),p_kind:p[1],p_surah:p[2],p_ayah:p[3],p_word:p[4]==null?null:p[4],p_confirm:pick,p_mime:mime,p_dur_ms:Math.max(500,dur),p_audio:await b64(blob)});
+   done.add(pid(p));step()}
+  catch(e){b.disabled=false;b.textContent=T.save;if(e.status===400&&/Too many/.test(e.message)){msg(T.done,T.full);return}
+   if(/not open/.test(e.message)){msg(T.off,T.offT);return}$('#er').textContent=T.net}}}
+function progress(){const k={};for(const p of plan)if(done.has(pid(p)))k[p[1]]=(k[p[1]]||0)+1;
+ return `<div class="card kinds"><b>${T.kinds}</b>${Object.keys(PLAN).map(x=>`<div><span>${T.K[x]}</span><span>${k[x]||0}</span></div>`).join('')}</div>`}
+function pause(){if(rec&&rec.state==='recording'){rec.onstop=null;rec.stop();clearInterval(tick)}
+ screen(topBar()+`<h1>${T.paused}</h1><p>${T.pausedT}</p>${progress()}<div class="grow"></div><button class="btn" id="c">${T.cont}</button><div class="foot"><button class="lnk" id="d">${T.del}</button></div>`);
+ bindTop(pause);$('#c').onclick=step;$('#d').onclick=forget}
+function finish(){screen(topBar()+`<h1>${T.done}</h1><p>${T.doneT}</p>${progress()}<div class="grow"></div>${plan.length<me.max?`<button class="btn" id="mo">${T.more}</button>`:''}<div class="foot"><button class="lnk" id="d">${T.del}</button></div>`);
+ bindTop(finish);const mo=$('#mo');if(mo)mo.onclick=()=>{extra=Math.min(me.max-60,extra+20);localStorage.setItem(LS('extra'),extra);makePlan();step()};$('#d').onclick=forget}
+async function forget(){if(!confirm(T.delQ))return;try{const n=await rpc('misread_forget',{p_code:code});done.clear();skipped.clear();localStorage.removeItem(LS('skip'));msg(T.del,T.delDone(n))}catch(e){alert(T.net)}}
+// ---------- start ----------
+(async()=>{if(code.length<32){msg(T.title,T.nolink);return}
+ try{const [d,h]=await Promise.all([fetch('prompts.json').then(r=>r.json()),rpc('misread_hello',{p_code:code})]);D=d;me=h;done=new Set(h.done)}
+ catch(e){/not open/.test(e.message)?msg(T.off,T.offT):msg(T.title,T.net);return}
+ makePlan();localStorage.getItem(LS('ok'))?(done.size?pause():step()):consent()})();
+</script>
+</body>
+</html>
