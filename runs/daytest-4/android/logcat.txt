@@ -1,0 +1,216 @@
+--------- beginning of system
+12-24 19:42:40.516 W/ActivityManager(  514): Unable to start service Intent { cmp=com.google.android.projection.gearhead/com.google.android.apps.auto.carservice.service.impl.GearheadCarStartupService } U=0: not found
+12-24 19:42:40.516 W/ActivityManager(  514): Unbind failed: could not find connection for android.os.BinderProxy@a844fc2
+12-24 19:42:41.653 W/ActivityManager(  514): Receiver with filter android.content.IntentFilter@f5f2a12 already registered for pid 1084, callerPackage is com.google.android.apps.nexuslauncher
+12-24 19:42:42.535 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gm/com.android.email.job.UpgradeJob$UpgradeJobService in 1000ms for connection
+12-24 19:42:42.535 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gm/androidx.work.impl.background.systemjob.SystemJobService in 11000ms for connection
+12-24 19:42:42.537 W/ActivityManager(  514): ProcessRecord{b303bab 0:com.google.android.gm/u0a144} is attached to a previous process 2548
+12-24 19:42:42.546 W/ActivityManager(  514): ProcessRecord{b303bab 0:com.google.android.gm/u0a144} is attached to a previous process 2548
+12-24 19:42:43.452 W/ActivityManager(  514): Receiver with filter android.content.IntentFilter@26a7c7b already registered for pid 4814, callerPackage is com.google.android.googlequicksearchbox
+12-24 19:42:43.855 W/ActivityManager(  514): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-24 19:42:44.833 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.permissioncontroller/com.android.permissioncontroller.role.service.RoleControllerServiceImpl in 1000ms for connection
+12-24 19:42:44.833 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.permissioncontroller/com.android.permissioncontroller.permission.service.PermissionControllerServiceImpl in 11000ms for connection
+12-24 19:42:44.845 W/ActivityManager(  514): ProcessRecord{cdd4b54 0:com.google.android.permissioncontroller/u0a165} is attached to a previous process 820
+12-24 19:42:44.850 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.permissioncontroller/com.android.permissioncontroller.role.service.RoleControllerServiceImpl in 9983ms for mem-pressure-event
+12-24 19:42:44.850 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.permissioncontroller/com.android.permissioncontroller.permission.service.PermissionControllerServiceImpl in 29983ms for mem-pressure-event
+12-24 19:42:44.974 W/ActivityManager(  514): Slow operation: 130ms so far, now at startProcess: asking zygote to start proc
+12-24 19:42:44.980 W/ActivityManager(  514): Slow operation: 136ms so far, now at startProcess: returned from zygote!
+12-24 19:42:44.980 W/ActivityManager(  514): Slow operation: 136ms so far, now at startProcess: done updating battery stats
+12-24 19:42:44.981 W/ActivityManager(  514): Slow operation: 136ms so far, now at startProcess: building log message
+12-24 19:42:44.981 W/ActivityManager(  514): Slow operation: 136ms so far, now at startProcess: starting to update pids map
+12-24 19:42:44.981 W/ActivityManager(  514): Slow operation: 137ms so far, now at startProcess: done updating pids map
+12-24 19:42:45.207 W/ActivityManager(  514): ProcessRecord{1dfbda1 0:com.google.android.settings.intelligence/u0a107} is attached to a previous process 3901
+12-24 19:42:49.503 W/ActivityManager(  514): Unable to start service Intent { act=com.google.android.play.core.splitinstall.BIND_SPLIT_INSTALL_SERVICE pkg=com.android.vending } U=0: not found
+12-24 19:42:50.493 W/ActivityManager(  514): Foreground service started from background can not have location/camera/microphone access: service com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService
+12-24 19:42:53.970 W/ActivityManager(  514): Slow operation: 68ms so far, now at startProcess: returned from zygote!
+12-24 19:42:53.970 W/ActivityManager(  514): Slow operation: 68ms so far, now at startProcess: done updating battery stats
+12-24 19:42:53.970 W/ActivityManager(  514): Slow operation: 68ms so far, now at startProcess: building log message
+12-24 19:42:53.970 W/ActivityManager(  514): Slow operation: 68ms so far, now at startProcess: starting to update pids map
+12-24 19:42:53.970 W/ActivityManager(  514): Slow operation: 68ms so far, now at startProcess: done updating pids map
+12-24 19:42:54.389 W/ActivityManager(  514): Slow operation: 96ms so far, now at attachApplicationLocked: immediately after bindApplication
+12-24 19:42:54.389 W/ActivityManager(  514): Slow operation: 96ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+12-24 19:42:54.390 W/ActivityManager(  514): Slow operation: 97ms so far, now at attachApplicationLocked: after mServices.attachApplicationLocked
+--------- beginning of main
+12-24 19:42:55.322 E/chromium( 5700): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-24 19:42:55.322 E/chromium( 5700): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-24 19:42:55.460 W/ActivityManager(  514): Unable to start service Intent { act=com.google.android.play.core.assetmoduleservice.BIND_ASSET_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+12-24 19:43:01.258 W/ActivityManager(  514): Slow operation: 78ms so far, now at startProcess: returned from zygote!
+12-24 19:43:01.259 W/ActivityManager(  514): Slow operation: 80ms so far, now at startProcess: done updating battery stats
+12-24 19:43:01.259 W/ActivityManager(  514): Slow operation: 80ms so far, now at startProcess: building log message
+12-24 19:43:01.259 W/ActivityManager(  514): Slow operation: 80ms so far, now at startProcess: starting to update pids map
+12-24 19:43:01.259 W/ActivityManager(  514): Slow operation: 80ms so far, now at startProcess: done updating pids map
+12-24 19:43:02.180 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.appsearchindexing.impl.AppSearchIndexUpdateJobService in 1000ms for connection
+12-24 19:43:02.180 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.ComputeNewInferencesJobService in 11000ms for connection
+12-24 19:43:02.180 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.PruneDatabaseJobService in 21000ms for connection
+12-24 19:43:02.180 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService in 31000ms for connection
+12-24 19:43:02.197 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.appsearchindexing.impl.AppSearchIndexUpdateJobService in 9983ms for mem-pressure-event
+12-24 19:43:02.197 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.ComputeNewInferencesJobService in 29983ms for mem-pressure-event
+12-24 19:43:02.197 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.PruneDatabaseJobService in 49983ms for mem-pressure-event
+12-24 19:43:02.197 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService in 69983ms for mem-pressure-event
+12-24 19:43:03.867 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.ComputeNewInferencesJobService in 0ms for mem-pressure-event
+12-24 19:43:03.867 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.PruneDatabaseJobService in 0ms for mem-pressure-event
+12-24 19:43:10.762 W/ActivityManager(  514): setHasOverlayUi called on unknown pid: 5700
+12-24 19:43:14.055 E/chromium( 6253): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-24 19:43:14.055 E/chromium( 6253): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-24 19:43:14.055 E/chromium( 6253): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-24 19:43:14.170 W/ActivityManager(  514): Unable to start service Intent { act=com.google.android.play.core.assetmoduleservice.BIND_ASSET_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+12-24 19:43:26.971 W/ActivityManager(  514): setHasOverlayUi called on unknown pid: 6253
+12-24 19:43:29.751 W/ActivityManager(  514): Unable to start service Intent { act=com.google.android.play.core.assetmoduleservice.BIND_ASSET_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+12-24 19:43:36.776 W/ActivityManager(  514): Slow operation: 52ms so far, now at attachApplicationLocked: immediately before bindApplication
+12-24 19:43:36.776 W/ActivityManager(  514): Slow operation: 52ms so far, now at attachApplicationLocked: immediately after bindApplication
+12-24 19:43:36.776 W/ActivityManager(  514): Slow operation: 52ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+12-24 19:43:36.777 W/ActivityManager(  514): Slow operation: 52ms so far, now at attachApplicationLocked: after mServices.attachApplicationLocked
+12-24 19:43:36.777 W/ActivityManager(  514): Slow operation: 53ms so far, now at attachApplicationLocked: after sendPendingBroadcastsLocked
+12-24 19:43:40.913 W/ActivityManager(  514): setHasOverlayUi called on unknown pid: 6730
+12-24 19:43:42.878 W/ActivityManager(  514): Exception when unbinding service com.google.android.gms/.chimera.GmsBoundBrokerService
+12-24 19:43:42.878 W/ActivityManager(  514): android.os.DeadObjectException
+12-24 19:43:42.878 W/ActivityManager(  514): 	at android.os.BinderProxy.transactNative(Native Method)
+12-24 19:43:42.878 W/ActivityManager(  514): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-24 19:43:42.878 W/ActivityManager(  514): 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1346)
+12-24 19:43:42.878 W/ActivityManager(  514): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:4923)
+12-24 19:43:42.878 W/ActivityManager(  514): 	at com.android.server.am.ActiveServices.killServicesLocked(ActiveServices.java:5441)
+12-24 19:43:42.878 W/ActivityManager(  514): 	at com.android.server.am.ActivityManagerService.cleanUpApplicationRecordLocked(ActivityManagerService.java:12441)
+12-24 19:43:42.878 W/ActivityManager(  514): 	at com.android.server.am.ActivityManagerService.handleAppDiedLocked(ActivityManagerService.java:3246)
+12-24 19:43:42.878 W/ActivityManager(  514): 	at com.android.server.am.ActivityManagerService.appDiedLocked(ActivityManagerService.java:3353)
+12-24 19:43:42.878 W/ActivityManager(  514): 	at com.android.server.am.ActivityManagerService.appDiedLocked(ActivityManagerService.java:3298)
+12-24 19:43:42.878 W/ActivityManager(  514): 	at com.android.server.am.ContentProviderHelper.unstableProviderDied(ContentProviderHelper.java:919)
+12-24 19:43:42.878 W/ActivityManager(  514): 	at com.android.server.am.ActivityManagerService.unstableProviderDied(ActivityManagerService.java:6623)
+12-24 19:43:42.878 W/ActivityManager(  514): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:3706)
+12-24 19:43:42.878 W/ActivityManager(  514): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2628)
+12-24 19:43:42.878 W/ActivityManager(  514): 	at android.os.Binder.execTransactInternal(Binder.java:1280)
+12-24 19:43:42.878 W/ActivityManager(  514): 	at android.os.Binder.execTransact(Binder.java:1244)
+12-24 19:43:42.907 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.location.persistent.LocationPersistentService in 1000ms for start-requested
+12-24 19:43:42.907 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService in 11000ms for start-requested
+12-24 19:43:42.907 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.thunderbird.EmergencyPersistentService in 21000ms for start-requested
+12-24 19:43:42.907 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService in 31000ms for start-requested
+12-24 19:43:42.907 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.location.geocode.GeocodeService in 41000ms for connection
+12-24 19:43:42.907 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.common.stats.GmsCoreStatsService in 51000ms for start-requested
+12-24 19:43:42.907 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.auth.setup.devicesignals.LockScreenService in 61000ms for start-requested
+12-24 19:43:42.907 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentApiService in 71000ms for connection
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.gcm.nts.SchedulerService in 81000ms for start-requested
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.fido.fido2.pollux.CableAuthenticatorService in 91000ms for start-requested
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.nearby.sharing.ReceiveSurfaceService in 101000ms for start-requested
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.fused.FusedLocationService in 111000ms for connection
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.nearby.messages.service.NearbyMessagesService in 121000ms for start-requested
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService in 131000ms for connection
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService in 141000ms for start-requested
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.deviceconnection.service.DeviceConnectionWatcherService in 151000ms for start-requested
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService in 160999ms for start-requested
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentIntentOperationService in 170999ms for start-requested
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentDirectBootAwareApiService in 180999ms for connection
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.fido.authenticator.service.AuthenticatorService in 190999ms for start-requested
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.reporting.service.ReportingAndroidService in 200999ms for connection
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.nearby.exposurenotification.service.ExposureMatchingService in 210999ms for start-requested
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentBoundBrokerService in 220999ms for connection
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.gcm.GcmService in 230999ms for start-requested
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.geotimezone.GeoTimeZoneService in 240999ms for connection
+12-24 19:43:42.908 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.network.NetworkLocationService in 250999ms for connection
+12-24 19:43:42.915 W/ActivityManager(  514): ProcessRecord{f0ceca6 0:com.google.android.gms.persistent/u0a120} is attached to a previous process 1155
+12-24 19:43:42.992 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.chimera.container.ExternalFileApkService in 260915ms for start-requested
+12-24 19:43:42.992 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.chimera.GmsApiService in 270915ms for connection
+12-24 19:43:42.992 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.icing.service.IndexService in 280915ms for connection
+12-24 19:43:42.992 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.icing.service.IndexWorkerService in 290915ms for start-requested
+12-24 19:43:42.992 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 300915ms for start-requested
+12-24 19:43:43.017 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.gms/.chimera.container.ExternalFileApkService in 9975ms for other
+12-24 19:43:43.017 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsApiService in 29975ms for other
+12-24 19:43:43.017 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.gms/.icing.service.IndexService in 49975ms for other
+12-24 19:43:43.017 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.gms/.icing.service.IndexWorkerService in 69975ms for other
+12-24 19:43:43.017 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 89975ms for other
+12-24 19:43:44.025 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.gms/.chimera.container.ExternalFileApkService in 0ms for mem-pressure-event
+12-24 19:43:44.025 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsApiService in 0ms for mem-pressure-event
+12-24 19:43:44.025 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.gms/.icing.service.IndexService in 0ms for mem-pressure-event
+12-24 19:43:44.025 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.gms/.icing.service.IndexWorkerService in 0ms for mem-pressure-event
+12-24 19:43:44.025 W/ActivityManager(  514): Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 0ms for mem-pressure-event
+12-24 19:43:44.216 W/ActivityManager(  514): Unable to start service Intent { act=com.google.android.play.core.assetmoduleservice.BIND_ASSET_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+12-24 19:43:47.626 W/ActivityManager(  514): Unable to start service Intent { act=com.google.android.gms.home.service.START pkg=com.google.android.gms } U=0: not found
+12-24 19:43:47.626 W/ActivityManager(  514): Unbind failed: could not find connection for android.os.BinderProxy@826a56b
+12-24 19:43:50.697 W/ActivityManager(  514): Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+12-24 19:44:02.938 W/ActivityManager(  514): Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+12-24 19:47:00.715 E/chromium( 7310): [ERROR:logger.cc(46)] Too many GL errors, not reporting any more for this context. use --disable-gl-error-limit to see all errors.
+12-24 19:48:27.300 W/ActivityManager(  514): stopServiceToken startId 50 is last, but have 1 remaining args
+12-24 19:52:14.732 W/ActivityManager(  514): setHasOverlayUi called on unknown pid: 7310
+12-24 19:52:14.763 W/ActivityManager(  514): Scheduling restart of crashed service com.google.android.webview/org.chromium.android_webview.services.MetricsBridgeService in 1000ms for connection
+12-24 19:52:14.796 W/ActivityManager(  514): setHasOverlayUi called on unknown pid: 1229
+12-24 19:52:16.947 W/ActivityManager(  514): Unable to start service Intent { act=com.google.android.play.core.assetmoduleservice.BIND_ASSET_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+12-24 19:52:36.968 W/ActivityManager(  514): setHasOverlayUi called on unknown pid: 9284
+12-24 19:52:39.527 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/376b951370bb2f37_0
+12-24 19:52:39.527 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/1785225937b68918_0
+12-24 19:52:39.527 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/81d4e4320849a487_0
+12-24 19:52:39.527 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/d99721f86d144611_0
+12-24 19:52:39.527 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/f0eb1dbfa52087c2_0
+12-24 19:52:39.527 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/dd73801421d397f7_0
+12-24 19:52:39.527 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/0b7e26751eee2ad6_0
+12-24 19:52:39.527 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/67740a2bf2944b51_0
+12-24 19:52:39.527 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/8ccfc56cc2230368_0
+12-24 19:52:39.528 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/63100fbc1f70a10f_0
+12-24 19:52:39.528 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/8781987b0d9d488c_0
+12-24 19:52:39.528 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/48c7e80defbda970_0
+12-24 19:52:39.528 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/d25c7bada6b5533c_0
+12-24 19:52:39.528 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/2aa6cd1c490021fb_0
+12-24 19:52:39.528 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/94d0c3eb99b79a2d_0
+12-24 19:52:39.528 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/3fa5604110364835_0
+12-24 19:52:39.528 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/af5a7afef2bd82f8_0
+12-24 19:52:39.528 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/dfbeebf127f87df1_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/bfc79b2ab1845501_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/530063143a50c9ba_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/c3ec925369c09835_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/55a07d8cb7864ee4_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/1ed620a6a30af88a_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/793d5409d2bfe68d_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/958922373df508ce_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/7a482b1e762a2715_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/34f022d0f4a7a81a_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/b42371070fdd9e5d_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/eeb979d2666b049c_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/07c729fba698243b_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/3ae0ab206fbf7620_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/ca529dd381e07819_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/2e22f753b493e740_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/603406ba0b7c1e14_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/4f8cfe1f98c92609_0
+12-24 19:52:39.529 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/e705a5bfeadd406e_0
+12-24 19:52:39.530 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/9141ad87044b362a_0
+12-24 19:52:39.530 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/28ce932a35cc5edf_0
+12-24 19:52:39.530 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/9e237394ba07d2c0_0
+12-24 19:52:39.530 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/3f9267a6553a2168_0
+12-24 19:52:39.530 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/75b88b10199a72bf_0
+12-24 19:52:39.530 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/6db530b6a17c4374_0
+12-24 19:52:39.530 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/73ebe1725739b3c6_0
+12-24 19:52:39.530 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/56dc2f97de2c4ec0_0
+12-24 19:52:39.530 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/87ead2761b85881c_0
+12-24 19:52:39.530 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/2adc83a8cc7f8ad3_0
+12-24 19:52:39.530 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/7df45ae4b08d3f6a_0
+12-24 19:52:39.530 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/ba95c9a33fea704e_0
+12-24 19:52:39.530 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/0dbccf67bb0c0e4e_0
+12-24 19:52:39.530 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/d5a093ad04fc864d_0
+12-24 19:52:39.530 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/506a8762fa99192d_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/7b08da4c406b25b7_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/f86dd796f549267c_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/c97a45d9b0a1b299_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/4f04d9c22a5c1961_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/28f5016879678622_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/7bf154647f17ca87_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/2f6883b1f0943527_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/666e18a73730c9b9_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/57b6222739bb6770_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/1376b1fb279be982_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/9cda943843ecbfe9_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/0f2baec907fcd29b_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/e17c2c46be094d60_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/58f82e1e0445d282_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/c5d5155b10de757e_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/0fe6552472e8929d_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/025a76b2b55a2da8_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/6158125f38535bff_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/ff00833751196ef5_0
+12-24 19:52:39.531 E/chromium( 9545): [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/com.brandyco.ayahstudio/cache/WebView/Default/HTTP Cache/Code Cache/js/f0ad54084c7322e0_0
+12-24 19:52:39.574 W/ActivityManager(  514): Unable to start service Intent { act=com.google.android.play.core.assetmoduleservice.BIND_ASSET_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+12-24 19:52:52.720 W/ActivityManager(  514): setHasOverlayUi called on unknown pid: 9545
+12-24 19:52:55.360 W/ActivityManager(  514): Unable to start service Intent { act=com.google.android.play.core.assetmoduleservice.BIND_ASSET_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+12-24 19:53:16.710 W/ActivityManager(  514): setHasOverlayUi called on unknown pid: 9743
+12-24 19:53:19.202 W/ActivityManager(  514): Unable to start service Intent { act=com.google.android.play.core.assetmoduleservice.BIND_ASSET_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+12-24 19:53:32.692 W/ActivityManager(  514): setHasOverlayUi called on unknown pid: 10038
+12-24 19:53:35.299 W/ActivityManager(  514): Unable to start service Intent { act=com.google.android.play.core.assetmoduleservice.BIND_ASSET_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+12-24 19:53:57.056 W/ActivityManager(  514): setHasOverlayUi called on unknown pid: 10266
+12-24 19:53:59.419 W/ActivityManager(  514): Unable to start service Intent { act=com.google.android.play.core.assetmoduleservice.BIND_ASSET_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+shared-image GL complaints left out: 444

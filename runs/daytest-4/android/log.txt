@@ -1,0 +1,47 @@
+[  18s] start#0 worker 1x: shown 7625 ms, long 16 (3660 ms, max 1276), worst frame 1467, slow 31/36, dpr 3
+[  35s] start#1 worker 1x: shown 8496 ms, long 20 (4719 ms, max 693), worst frame 833, slow 43/46, dpr 3
+[  49s] start#2 worker 1x: shown 7840 ms, long 19 (4434 ms, max 1024), worst frame 1017, slow 44/53, dpr 3
+[  66s] settled#0 none 1x: shown 312 ms, long 1 (315 ms, max 315), worst frame 333, slow 4/6, dpr 3
+[  70s] settled#1 none 1x: shown 419 ms, long 7 (983 ms, max 420), worst frame 350, slow 4/6, dpr 3
+[  85s] settled#0 worker 1x: shown 11908 ms, long 13 (9324 ms, max 7746), worst frame 7633, slow 19/21, dpr 3
+[  97s] settled#1 worker 1x: shown 6417 ms, long 9 (989 ms, max 193), worst frame 350, slow 38/40, dpr 3
+[ 116s] settled#0 worker+webp 1x: shown 15030 ms, long 10 (2086 ms, max 1235), worst frame 817, slow 83/86, dpr 3, webp 17/17 in 15425 ms
+[ 132s] settled#1 worker+webp 1x: shown 11021 ms, long 1 (376 ms, max 376), worst frame 1733, slow 57/59, dpr 3, webp 17/17 in 11458 ms
+[ 159s] settled#0 slices 1x: shown 23531 ms, long 5 (562 ms, max 237), worst frame 1267, slow 160/165, dpr 3
+[ 185s] settled#1 slices 1x: shown 23730 ms, long 7 (621 ms, max 232), worst frame 1917, slow 168/171, dpr 3
+[ 190s] settled#0 none 6x: shown 239 ms, long 2 (322 ms, max 267), worst frame 1933, slow 3/5, dpr 3
+[ 192s] settled#1 none 6x: shown 264 ms, long 2 (326 ms, max 275), worst frame 217, slow 5/7, dpr 3
+[ 204s] settled#0 worker 6x: shown 5927 ms, long 10 (1038 ms, max 262), worst frame 283, slow 37/39, dpr 3
+[ 216s] settled#1 worker 6x: shown 6042 ms, long 12 (1261 ms, max 388), worst frame 583, slow 36/38, dpr 3
+[ 230s] settled#0 worker+webp 6x: shown 9898 ms, long 18 (1458 ms, max 263), worst frame 533, slow 62/65, dpr 3, webp 17/17 in 10402 ms
+[ 245s] settled#1 worker+webp 6x: shown 9443 ms, long 9 (940 ms, max 385), worst frame 1183, slow 54/56, dpr 3, webp 17/17 in 9916 ms
+[ 307s] settled#0 slices 6x: shown -1 ms, long 69 (19923 ms, max 957), worst frame 1117, slow 305/311, dpr 3
+[ 370s] settled#1 slices 6x: shown -1 ms, long 80 (21095 ms, max 789), worst frame 2983, slow 287/292, dpr 3
+[ 376s] settled#0 none 12x: shown 272 ms, long 2 (377 ms, max 306), worst frame 2733, slow 3/5, dpr 3
+[ 379s] settled#1 none 12x: shown 305 ms, long 1 (306 ms, max 306), worst frame 217, slow 5/7, dpr 3
+[ 391s] settled#0 worker 12x: shown 6523 ms, long 15 (1587 ms, max 334), worst frame 283, slow 39/42, dpr 3
+[ 405s] settled#1 worker 12x: shown 6129 ms, long 14 (1645 ms, max 471), worst frame 600, slow 34/36, dpr 3
+[ 421s] settled#0 worker+webp 12x: shown 10910 ms, long 23 (2457 ms, max 387), worst frame 517, slow 66/69, dpr 3, webp 17/17 in 11275 ms
+[ 436s] settled#1 worker+webp 12x: shown 9337 ms, long 14 (1743 ms, max 378), worst frame 1117, slow 55/57, dpr 3, webp 17/17 in 9655 ms
+[ 499s] settled#0 slices 12x: shown -1 ms, long 128 (26152 ms, max 943), worst frame 1000, slow 300/304, dpr 3
+[ 562s] settled#1 slices 12x: shown -1 ms, long 121 (22818 ms, max 679), worst frame 2950, slow 303/307, dpr 3
+[ 585s] fresh#0 worker 1x: shown 5028 ms, long 6 (3110 ms, max 2572), worst frame 2417, slow 19/21, dpr 3
+[ 600s] fresh#1 none 1x: shown 242 ms, long 1 (243 ms, max 243), worst frame 217, slow 6/8, dpr 3
+[ 624s] fresh#2 worker 1x: shown 5312 ms, long 6 (4150 ms, max 3737), worst frame 3483, slow 15/17, dpr 3
+[ 640s] fresh#3 none 1x: shown 201 ms, long 1 (203 ms, max 203), worst frame 200, slow 5/7, dpr 3
+[ 665s] fresh#4 worker 1x: shown 5193 ms, long 7 (2349 ms, max 1494), worst frame 1350, slow 27/31, dpr 3
+[ 681s] fresh#5 none 1x: shown 234 ms, long 1 (235 ms, max 235), worst frame 233, slow 5/7, dpr 3
+[ 681s] | when | route | CPU | runs | failures | shown (median) | worst frame (max) | long tasks (max) |
+|---|---|---|---|---|---|---|---|
+| start | worker×2 | 1x | 3 | 0 | 7840 ms | 1467 ms | 1276 ms |
+| settled | none | 1x | 2 | 0 | 419 ms | 350 ms | 420 ms |
+| settled | worker×2 | 1x | 4 | 0 | 11908 ms | 7633 ms | 7746 ms |
+| settled | slices | 1x | 2 | 0 | 23730 ms | 1917 ms | 237 ms |
+| settled | none | 6x | 2 | 0 | 264 ms | 1933 ms | 275 ms |
+| settled | worker×2 | 6x | 4 | 0 | 9443 ms | 1183 ms | 388 ms |
+| settled | slices | 6x | 2 | 0 | -1 ms | 2983 ms | 957 ms |
+| settled | none | 12x | 2 | 0 | 305 ms | 2733 ms | 306 ms |
+| settled | worker×2 | 12x | 4 | 0 | 9337 ms | 1117 ms | 471 ms |
+| settled | slices | 12x | 2 | 0 | -1 ms | 2950 ms | 943 ms |
+| fresh | worker×2 | 1x | 3 | 0 | 5193 ms | 3483 ms | 3737 ms |
+| fresh | none | 1x | 3 | 0 | 234 ms | 233 ms | 243 ms |
