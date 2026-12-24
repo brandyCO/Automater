@@ -1,0 +1,51 @@
+# How fast the bone-driven characters play on Android: a tiny app with only their player, on an emulator.
+# Starts when rigtest/ changes; the numbers are in the log and in the artifact.
+name: Rig speed on Android
+
+on:
+  push:
+    branches: ['claude/project-thread-u2dha8']
+    paths: ['rigtest/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  speed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [26, 33]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: rigtest
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: bash rigtest/build.sh "$GITHUB_WORKSPACE/rig.apk"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 30
+        with:
+          api-level: ${{ matrix.api }}
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 3072M
+          cores: 4
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash rigtest/run.sh rig.apk out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rig-api${{ matrix.api }}
+          path: out
