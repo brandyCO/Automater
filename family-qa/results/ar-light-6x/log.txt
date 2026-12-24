@@ -1,0 +1,37 @@
+[1:10] flags: undefined
+[1:27] flags: 1|none|ar|true
+[2:05] PASS settings has Family
+[2:12] PASS intro shows
+[2:21]   03-make: tapped "أنشئ عائلة" → show fam-make-1 sent 352 ms, drawn 706 ms
+[2:27]   03-make: tapped "18 فأكثر" → update fam-make-1 sent 409 ms, drawn 619 ms
+[2:34]   03-make: tapped "أنشئ عائلتي" → update fam-make-1 sent 436 ms, drawn 611 ms
+[2:35] PASS family made: [["fam_create",{"p_name":"عائلتنا","p_age":"18+","p_eu":false,"p_kept":0}]]
+[2:40] PASS sharing turned on by hand only
+[2:51] FAIL the code shows: by its name
+[3:29] FAIL 13-cheer tap "تشجيع لـمريم": not on the screen
+[3:48] FAIL 13-cheer tap "أفتخر بك": not on the screen
+[4:03] FAIL 13-cheer tap "أرسل": not on the screen
+[4:07]   sending a cheer: 0 frames/s, middle 4950 ms, slowest tenth 4950 ms (software graphics: slower than a phone)
+[4:07]   the heart's flight: []
+[4:08] FAIL cheer sent: []
+[4:23] FAIL 13-cheer tap "متابعة": not on the screen
+[4:41] FAIL 14-dua tap "مريم": not on the screen
+[4:56] FAIL 14-dua tap "دعاء": not on the screen
+[5:15] FAIL 14-dua tap "أرسل": not on the screen
+[5:19]   the light's flight: []
+[5:35] FAIL 14-dua tap "متابعة": not on the screen
+[5:58] FAIL 15-received tap "جديد من عائلتك": not on the screen
+[6:14] FAIL 15-received tap "آمين": not on the screen
+[6:17]   answering: 0 frames/s, middle 4950 ms, slowest tenth 4950 ms (software graphics: slower than a phone)
+[6:18] FAIL Ameen sent
+[6:39] FAIL 16-got-cheer tap "جديد من عائلتك": not on the screen
+[6:55] FAIL 16-got-cheer tap "أرسل قلبًا": not on the screen
+[7:14] FAIL 24-settings tap "إعدادات العائلة": not on the screen
+[7:38] PASS the board opens offline
+[7:57] FAIL 30-offline tap "تشجيع لـيوسف": not on the screen
+[8:16] FAIL 30-offline tap "أرسل": not on the screen
+[8:26] FAIL says it waits
+[8:44] FAIL 30-offline tap "متابعة": not on the screen
+[9:25] FAIL the waiting cheer goes when back online
+[9:26] FAIL no page or screen errors: : [error] Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style') |     at <anonymous>:2:28 | : [error] Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style') |     at <anonymous>:2:28
+[9:27] done: 22 failed
