@@ -1,0 +1,87 @@
+[
+ {
+  "name": "nf-home",
+  "phase": "nullfriends",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_HOME",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 501,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 600
+  }
+ },
+ {
+  "name": "nf-ranks-friends",
+  "phase": "nullfriends",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/ranks",
+  "uiMs": 505,
+  "showMs": 120,
+  "alive": true,
+  "a": {
+   "frames": 291,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "nf-news",
+  "phase": "nullfriends",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 2356,
+  "showMs": 678,
+  "alive": true,
+  "a": {
+   "frames": 310,
+   "reactMs": 0,
+   "switchMs": 3600,
+   "settleMs": 3867,
+   "blank": "8 frames, first at +3333 ms",
+   "dark": "dark flash at +3333 ms"
+  }
+ },
+ {
+  "name": "nf-ranks-friends-shows",
+  "phase": "nullfriends",
+  "kind": "check",
+  "ok": true,
+  "note": "Ranks on the Friends view with a null friends answer: 51 words read"
+ },
+ {
+  "name": "nf-news-shows",
+  "phase": "nullfriends",
+  "kind": "check",
+  "ok": true,
+  "note": "News with a null friends answer: 124 words read"
+ },
+ {
+  "name": "nf-no-friends-error",
+  "phase": "nullfriends",
+  "kind": "check",
+  "ok": false,
+  "note": "1 lines (null-friends.txt): 12-24 19:06:23.267 V/Capacitor( 8634): callback: 65877259, pluginId: NativeUi, methodName: update, methodData: {\"sid\":\"news\",\"x\":0,\"y\":0,\"w\":360,\"h\":0,\"scroll\":true,\"bg\":\"#ff0e1110\",\"top\":{\"t\":\"b\",\"d\""
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "console-no-screen-failed",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no native screen failed"
+ }
+]
