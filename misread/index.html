@@ -24,11 +24,12 @@ h1{font-size:26px;margin:14px 0 8px;font-weight:800}
 .card{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 4px 0 var(--edge);margin:10px 0}
 .bar{height:12px;background:#26302c;border-radius:99px;overflow:hidden;margin:12px 0 4px}.bar i{display:block;height:100%;background:var(--go);border-radius:99px;transition:width .3s}
 .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
-.ref{color:var(--mute);font-size:14px;font-weight:700}
+.ref{color:var(--mute);font-size:14px;font-weight:700;font-family:system-ui,'Amiri Quran',serif}
 .ayah{direction:rtl;font-family:'Amiri Quran',serif;font-size:29px;line-height:2.25;text-align:center;margin:6px 0;word-spacing:.1em}
 .ayah u{text-decoration:none;border-bottom:4px solid var(--amb);padding-bottom:2px}.ayah b{font-weight:400;color:var(--amb)}
 .do{border-radius:16px;padding:12px 14px;margin:8px 0;background:#2b2210;border:1.5px solid #6b4a10}.do.ok{background:#11271f;border-color:#1f6b4f}
 .do strong{color:var(--amb)}.do.ok strong{color:var(--ok)}.do .ar{margin-top:6px;color:#e7dcc6}.do.ok .ar{color:#cfe9df}
+.bk{color:var(--ok);font-family:system-ui;font-size:20px}
 .L{font-family:'Amiri Quran',serif;font-size:22px;color:var(--amb)}
 .btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;font:800 17px Figtree,system-ui,sans-serif;color:#fff;background:var(--go);box-shadow:0 4px 0 var(--goe);cursor:pointer}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--goe)}.btn:disabled{background:#3a4642;box-shadow:0 4px 0 #222b28;color:#8a9893}
@@ -64,12 +65,14 @@ const S={en:{
  agree:'I agree to record ayat, some with a mistake on purpose, for testing only',start:'Start',lang:'العربية',
  wa:'Opened inside WhatsApp or another app? If the microphone does not start, tap ⋮ → <b>Open in Chrome</b> (iPhone: share → <b>Open in Safari</b>).',
  hi:n=>`Assalamu alaykum ${n}`,of:(a,b)=>`${a} of ${b}`,
- K:{letter_drop:'Letter left out',letter_swap:'Confused letter',word_drop:'Word left out',word_twice:'Word said twice',correct:'Correct reading'},
+ K:{letter_drop:'Letter left out',letter_swap:'Confused letter',word_drop:'Word left out',word_twice:'Word said twice',correct:'Correct reading',breath:'Correct, with a breath',quick:'Correct, usual pace'},
  make:'Make this mistake:',read:'Read this ayah correctly,',readR:'as you normally would.',
  dLetter:l=>`in the underlined word, leave out the letter ${l}. Read everything else correctly.`,
  sLetter:(l,t)=>`in the underlined word, say ${t} instead of ${l}. Read everything else correctly.`,
  dWord:'leave out the underlined word. Read everything else correctly.',
  tWord:'say the underlined word twice. Read everything else correctly.',
+ bBreath:'after the underlined word, stop and take a normal breath. Then go back to the word marked ↩ and carry on to the end, as you do when your breath runs out.',
+ bQuick:'at your usual pace. Do not slow down or stretch the short underlined word.',
  tap:'Tap and read the whole ayah',stop:'Tap when you finish',listen:'▶ Listen',pause:'❚❚ Pause',redo:'↻ Redo',
  did:'Listen back. Did you make the mistake?',didOk:'Listen back. Did you read it correctly?',
  yes:'Yes, exactly that',also:'I made another mistake too',unclear:'Not clear',
@@ -94,11 +97,13 @@ ar:{
  agree:'أوافق على تسجيل آيات، بعضها بخطأ متعمّد، للاختبار فقط',start:'ابدأ',lang:'English',
  wa:'فتحت الصفحة داخل واتساب أو تطبيق آخر؟ إن لم يعمل الميكروفون اضغط ⋮ ← <b>فتح في Chrome</b> (آيفون: مشاركة ← <b>فتح في Safari</b>).',
  hi:n=>`السلام عليكم ${n}`,of:(a,b)=>`${a} من ${b}`,
- K:{letter_drop:'ترك حرف',letter_swap:'حرف بدل حرف',word_drop:'ترك كلمة',word_twice:'تكرار كلمة',correct:'قراءة صحيحة'},
+ K:{letter_drop:'ترك حرف',letter_swap:'حرف بدل حرف',word_drop:'ترك كلمة',word_twice:'تكرار كلمة',correct:'قراءة صحيحة',breath:'صحيحة مع أخذ نفَس',quick:'صحيحة بسرعتك المعتادة'},
  make:'اخطئ هذا الخطأ:',read:'اقرأ هذه الآية صحيحة',readR:'كما تقرؤها عادة.',
  dLetter:l=>`في الكلمة المسطّرة اترك حرف «${l}»، واقرأ الباقي صحيحًا.`,
  sLetter:(l,t)=>`في الكلمة المسطّرة قل «${t}» بدل «${l}»، واقرأ الباقي صحيحًا.`,
  dWord:'اترك الكلمة المسطّرة، واقرأ الباقي صحيحًا.',tWord:'قل الكلمة المسطّرة مرتين، واقرأ الباقي صحيحًا.',
+ bBreath:'بعد الكلمة المسطَّرة توقّف وخذ نفَسًا عاديًا، ثم ارجع إلى الكلمة المعلَّمة بـ ↩ وأكمل إلى آخر الآية، كما تفعل حين ينقطع نفَسك.',
+ bQuick:'بسرعتك المعتادة، ولا تُبطئ عند الكلمة القصيرة المسطَّرة ولا تمدّها.',
  tap:'اضغط واقرأ الآية كاملة',stop:'اضغط عند الانتهاء',listen:'▶ استمع',pause:'❚❚ إيقاف',redo:'↻ أعد',
  did:'استمع. هل أخطأت الخطأ المطلوب؟',didOk:'استمع. هل قرأتها صحيحة؟',
  yes:'نعم، هذا بالضبط',also:'أخطأت خطأً آخر أيضًا',unclear:'غير واضح',
@@ -125,7 +130,8 @@ const inApp=/WhatsApp|FBAN|FBAV|Instagram|Line\/|Snapchat|; wv\)/i.test(navigato
 // a seeded order per link, so the same person always gets the same 60 (and others get others)
 function rng(seed){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%1e9)/1e9}}
 let D=null,me=null,done=new Set(),skipped=new Set(JSON.parse(localStorage.getItem(LS('skip'))||'[]')),plan=[],extra=+localStorage.getItem(LS('extra'))||0;
-function makePlan(){const r=rng(code),by={};for(const p of D.p)(by[p[1]]=by[p[1]]||[]).push(p);
+const SET=/[&#]s=b(&|$)/.test(location.hash),EXTRA={breath:1,quick:1},isOk=k=>k==='correct'||k in EXTRA;
+function makePlan(){if(SET){plan=D.p.filter(p=>p[1] in EXTRA);return}const r=rng(code),by={};for(const p of D.p)(by[p[1]]=by[p[1]]||[]).push(p);
  for(const k in by){const a=by[k];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
  const rounds=1+Math.ceil(extra/60);plan=[];
  for(let q=0;q<rounds;q++){const part=[];for(const k in PLAN)part.push(...by[k].slice(q*PLAN[k],(q+1)*PLAN[k]));
@@ -135,7 +141,8 @@ const pid=p=>'p'+p[0];
 const next=()=>plan.find(p=>!done.has(pid(p))&&!skipped.has(pid(p)));
 const MARK=/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/;
 function ayahHtml(p){const ws=D.t[p[2]+':'+p[3]],w=p[4],at=p[5];
- return ws.map((x,i)=>{if(i!==w||p[1]==='correct')return esc(x);
+ if(p[1]==='breath')return ws.map((x,i)=>(i===at?'<b class="bk">↩</b>\u00a0':'')+(i===w?'<u>'+esc(x)+'</u>':esc(x))).join(' ');
+ return ws.map((x,i)=>{if(i!==w||p[1]==='correct')return esc(x);if(p[1]==='quick')return '<u>'+esc(x)+'</u>';
   if(at==null)return '<u>'+esc(x)+'</u>';
   let n=-1,k=0;for(;k<x.length;k++){if(!MARK.test(x[k]))n++;if(n===at)break}
   let e=k+1;while(e<x.length&&MARK.test(x[e]))e++;
@@ -143,6 +150,7 @@ function ayahHtml(p){const ws=D.t[p[2]+':'+p[3]],w=p[4],at=p[5];
   return '<u>'+esc(x.slice(0,k))+(k?'\u200d':'')+'<b>'+(k?'\u200d':'')+esc(x.slice(k,e))+(e<x.length?'\u200d':'')+'</b>'+(e<x.length?'\u200d':'')+esc(x.slice(e))+'</u>'}).join(' ')}
 function instr(p){const L=l=>`<span class="L">${esc(l)}</span>`;
  const one=t=>p[1]==='letter_drop'?t.dLetter(L(p[6])):p[1]==='letter_swap'?t.sLetter(L(p[6]),L(p[7])):p[1]==='word_drop'?t.dWord:t.tWord;
+ if(p[1] in EXTRA){const o=lang==='ar'?S.en:S.ar,f=t=>p[1]==='breath'?t.bBreath:t.bQuick;return `<div class="do ok"><strong>${T.read}</strong> ${f(T)}<div class="ar" dir="${lang==='ar'?'ltr':'rtl'}">${o.read} ${f(o)}</div></div>`}
  if(p[1]==='correct')return `<div class="do ok"><strong>${T.read}</strong> ${T.readR}<div class="ar" dir="${lang==='ar'?'ltr':'rtl'}">${lang==='ar'?S.en.read+' '+S.en.readR:S.ar.read+' '+S.ar.readR}</div></div>`;
  const o=lang==='ar'?S.en:S.ar;return `<div class="do"><strong>${T.make}</strong> ${one(T)}<div class="ar" dir="${lang==='ar'?'ltr':'rtl'}">${o.make} ${one(o)}</div></div>`}
 function screen(h){app.innerHTML=h;window.scrollTo(0,0)}
@@ -188,7 +196,7 @@ function recArea(p){const z=$('#z');
  m.onclick=async()=>{if(rec&&rec.state==='recording'){stopRec();return}
   try{await startRec(s=>{if(s<0){$('#h').textContent=T.tooLong;return}$('#tm').textContent=Math.floor(s)+' / '+MAXS+' s'},()=>review(p));m.classList.add('rec');$('#h').textContent=T.stop}
   catch(e){$('#h').textContent=T.micNo}}}
-function review(p){const ok=p[1]==='correct',z=$('#z');let pick=null;
+function review(p){const ok=isOk(p[1]),z=$('#z');let pick=null;
  z.innerHTML=`<div class="two"><button class="btn" id="l">${T.listen}</button><button class="btn" id="r">${T.redo}</button></div>
  <p style="font-weight:800;margin:10px 0 2px">${ok?T.didOk:T.did}</p><div class="chips">
  <button class="chip" data-v="yes">✓ ${ok?T.yesOk:T.yes}</button><button class="chip" data-v="also">${ok?T.alsoOk:T.also}</button><button class="chip" data-v="unclear">${T.unclear}</button></div>
@@ -198,7 +206,7 @@ function review(p){const ok=p[1]==='correct',z=$('#z');let pick=null;
  $('#lt').onclick=pause;$('#sk').onclick=()=>{skipped.add(pid(p));localStorage.setItem(LS('skip'),JSON.stringify([...skipped]));step()};
  z.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{pick=c.dataset.v;z.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));$('#sv').disabled=false});
  $('#sv').onclick=async()=>{const b=$('#sv');b.disabled=true;b.textContent=T.saving;$('#er').textContent='';if(audio)audio.pause();
-  try{await rpc('misread_add',{p_code:code,p_pid:pid(p),p_kind:p[1],p_surah:p[2],p_ayah:p[3],p_word:p[4]==null?null:p[4],p_confirm:pick,p_mime:mime,p_dur_ms:Math.max(500,dur),p_audio:await b64(blob)});
+  try{await rpc('misread_add',{p_code:code,p_pid:pid(p),p_kind:p[1] in EXTRA?'correct':p[1],p_surah:p[2],p_ayah:p[3],p_word:p[4]==null?null:p[4],p_confirm:pick,p_mime:mime,p_dur_ms:Math.max(500,dur),p_audio:await b64(blob)});
    done.add(pid(p));step()}
   catch(e){b.disabled=false;b.textContent=T.save;if(e.status===400&&/Too many/.test(e.message)){msg(T.done,T.full);return}
    if(/not open/.test(e.message)){msg(T.off,T.offT);return}$('#er').textContent=T.net}}}
@@ -207,7 +215,7 @@ function progress(){const k={};for(const p of plan)if(done.has(pid(p)))k[p[1]]=(
 function pause(){if(rec&&rec.state==='recording'){rec.onstop=null;rec.stop();clearInterval(tick)}
  screen(topBar()+`<h1>${T.paused}</h1><p>${T.pausedT}</p>${progress()}<div class="grow"></div><button class="btn" id="c">${T.cont}</button><div class="foot"><button class="lnk" id="d">${T.del}</button></div>`);
  bindTop(pause);$('#c').onclick=step;$('#d').onclick=forget}
-function finish(){screen(topBar()+`<h1>${T.done}</h1><p>${T.doneT}</p>${progress()}<div class="grow"></div>${plan.length<me.max?`<button class="btn" id="mo">${T.more}</button>`:''}<div class="foot"><button class="lnk" id="d">${T.del}</button></div>`);
+function finish(){screen(topBar()+`<h1>${T.done}</h1><p>${T.doneT}</p>${progress()}<div class="grow"></div>${!SET&&plan.length<me.max?`<button class="btn" id="mo">${T.more}</button>`:''}<div class="foot"><button class="lnk" id="d">${T.del}</button></div>`);
  bindTop(finish);const mo=$('#mo');if(mo)mo.onclick=()=>{extra=Math.min(me.max-60,extra+20);localStorage.setItem(LS('extra'),extra);makePlan();step()};$('#d').onclick=forget}
 async function forget(){if(!confirm(T.delQ))return;try{const n=await rpc('misread_forget',{p_code:code});done.clear();skipped.clear();localStorage.removeItem(LS('skip'));msg(T.del,T.delDone(n))}catch(e){alert(T.net)}}
 // ---------- start ----------
