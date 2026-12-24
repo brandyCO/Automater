@@ -62,7 +62,7 @@ async function attach(r = rate) {
 const send = (method, params = {}) => new Promise((r) => { if (!ws || ws.readyState !== 1) return r({}); const i = ++id; waiting.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); setTimeout(() => { if (waiting.delete(i)) r({}); }, 20000); });
 const run = async (e) => (await send('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true })).result?.result?.value;
 const HOOK = `(() => { const C = window.Capacitor; if (!C || C.__qa) return; C.__qa = 1; window.__calls = []; const np = C.nativePromise.bind(C);
-  C.nativePromise = (p, m, o) => { window.__calls.push([p, m, performance.now()]); return np(p, m, o); }; })()`;
+  C.nativePromise = (p, m, o) => { window.__calls.push([p, m, performance.now(), o && o.sid, o && o.y, o && o.hidden, o && o.h]); return np(p, m, o); }; })()`;
 
 // —— the phone ——
 async function start(r = rate, wait = 0) {
@@ -2620,6 +2620,8 @@ if (ONLY.includes('studio') && !over()) { phase = 'studio';
     const nb = await run(`document.querySelector('.studio') && document.querySelector('.studio').classList.contains('nbars')`);
     const nui = JSON.parse(await calls('NativeUi')).length;
     check(`st-${tag}-native-bars`, !!nb && nui > 0, `studio .nbars ${!!nb}; NativeUi calls ${nui}`);
+    // What decides whether the phone's bars and timeline show (run 428: neither was seen).
+    log(`studio ${tag} state: ${await run(`JSON.stringify({ kitFull: document.documentElement.classList.contains('kit-full'), cls: document.querySelector('.studio')?.className, dialogs: [...document.querySelectorAll('dialog[open]')].map((d) => d.className + (d.checkVisibility && !d.checkVisibility() ? ' (unseen)' : '')), overlay: document.querySelector('.export-overlay, .studio .overlay')?.hidden, inner: [innerWidth, innerHeight], st: (window.__calls || []).filter((c) => c[0] === 'NativeUi' && /^st-/.test(c[3] || '')).map((c) => [c[1], c[3], c[4], c[6]]).slice(-14), tl: (window.__calls || []).filter((c) => c[0] === 'Studio' && /timelineOpen|previewMove/.test(c[1])).map((c) => [c[1], c[5]]).slice(-6) })`)}`);
     const opened = await ncall('Studio', 'previewOpen'), tlo = await ncall('Studio', 'timelineOpen');
     check(`st-${tag}-native-preview-open`, opened > 0, `Studio.previewOpen x${opened}; calls: ${(await calls('Studio')).slice(0, 300)}`);
     check(`st-${tag}-native-timeline-open`, tlo > 0, `Studio.timelineOpen x${tlo}, timelineSpec x${await ncall('Studio', 'timelineSpec')}, peaks x${await ncall('Studio', 'timelinePeaks')}`);
