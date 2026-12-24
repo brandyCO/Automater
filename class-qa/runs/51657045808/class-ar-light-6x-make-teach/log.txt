@@ -1,0 +1,47 @@
+[0:31] flags: 1|T|ar|true
+[1:10] PASS Settings offers a class
+[1:47]   02-form: tapped "عمري 18 سنة أو أكثر، وهذه حلقتي التي أعلّمها" → update class sent 362 ms, drawn 588 ms
+[1:54]   02-form: tapped "أنشئ حلقتي" → update class sent 376 ms, drawn 726 ms
+[1:54] PASS class made: {"p_name":"Saturday halaqah","p_by":"Ustadh Bilal","p_adult":true}
+[1:59]   03-add: tapped "أضف بالاسم" → show class-add-1 sent 320 ms, drawn 489 ms
+[2:26]   03-add: tapped "تم" → update class sent 579 ms, drawn 779 ms
+[2:29] PASS three students kept: Yusuf, Maryam, Omar
+[2:33]   04-invite: tapped "إضافة طلاب" → show kit-scrim-1 sent 334 ms, drawn 546 ms
+[2:40]   04-invite: tapped "ادعُ برمز" → show kit-scrim-2 sent 318 ms, drawn 449 ms
+[2:42] PASS a code shows
+[2:52]   05-first: tapped "Yusuf" → show class-kpaaaxd4xwi sent 742 ms, drawn 1060 ms
+[2:57]   05-first: tapped "تحديد المقرر" → show class-range-2 sent 426 ms, drawn 645 ms
+[3:03]   05-first: tapped "تحديد المقرر" → update class-kpaaaxd4xwi sent 673 ms, drawn 821 ms
+[3:03] PASS a portion set: {"t":"portion","id":"d0iwmgs1u6qh","who":"kpaaaxd4xwi","kind":"new","s":114,"a":1,"b":6,"due":"2026-12-31","at":1798142770080}
+[3:26] — as T|true —
+[3:30]   the class of ten drawn 509 ms after it was asked for
+[3:31]   the class of ten, with its students, 1825 ms after it was asked for
+[3:37]   scrolling the class: 4 frames/s, middle 150 ms, slowest tenth 200 ms (software graphics: slower than a phone)
+[3:52]   scrolling Goals, to compare: 8 frames/s, middle 250 ms, slowest tenth 400 ms (software graphics: slower than a phone)
+[4:10]   the class, the app just started drawn 523 ms after it was asked for
+[4:10]   the class, the app just started, with its students, 498 ms after it was asked for
+[4:20]   11-student: tapped "يوسف" → show class-kstudent000 sent 709 ms, drawn 974 ms
+[4:44]   12-good: tapped "متقن" → update class-kstudent000 sent 333 ms, drawn 799 ms
+[4:58]   12-good: tapped "ما شاء الله، تلاوة جميلة" → update class-kstudent000 sent 407 ms, drawn 813 ms
+[5:01] PASS marked Good: {"t":"heard","id":"om3x0iifufpo","who":"kstudent000","kind":"new","s":67,"a":6,"b":10,"good":true,"line":null,"rec":null,"por":"p4r000000000","at":1798142872554}
+[5:09]   13-next: tapped "تغيير" → show class-range-1 sent 254 ms, drawn 583 ms
+[5:15]   13-next: tapped "تحديد المقرر" → update class-kstudent000 sent 621 ms, drawn 877 ms
+[5:16] PASS next portion set: {"t":"portion","id":"gb0891h3ofkv","who":"kstudent000","kind":"new","s":67,"a":11,"b":17,"due":"2026-12-31","at":1798142901697}
+[5:40]   14-surah: tapped "سمّع غير المقرر" → show class-range-2 sent 284 ms, drawn 489 ms
+[5:57]   14-surah: tapped "الكهف" → update class-range-2 sent 562 ms, drawn 1101 ms
+[6:02]   14-surah: tapped "يُعاد" → update class-kstudent000 sent 622 ms, drawn 1167 ms
+[6:03] PASS marked Again: {"t":"heard","id":"pb0q7uetxppv","who":"kstudent000","kind":"review","s":18,"a":1,"b":5,"good":false,"line":null,"rec":null,"por":null,"at":1798142949457}
+[6:12]   15-again-row: tapped "ليلى" → show class-kstudent003 sent 621 ms, drawn 701 ms
+[6:19]   15-again-row: tapped "سمّع بعضه" → show class-range-4 sent 363 ms, drawn 523 ms
+[6:37]   17-give: tapped "إعطاء مقرر" → show class-range-5 sent 389 ms, drawn 567 ms
+[6:43]   17-give: tapped "إعطاء لـ" → update kit-note sent 510 ms, drawn 976 ms
+[6:45] PASS no raw words on the screen
+[6:45] PASS one portion for several students at once: 5 portions
+[7:00]   18-look: tapped "مريم" → show class-kstudent001 sent 621 ms, drawn 706 ms
+[7:07]   18-look: tapped "تغيير الاسم" → show kit-scrim-1 sent 193 ms, drawn 452 ms
+[7:14]   18-look: tapped "تغيير الشخصية" → show kit-scrim-2 sent 420 ms, drawn 723 ms
+[7:24]   16-settings: tapped "الإعدادات" → show class-set-6 sent 493 ms, drawn 726 ms
+[7:47]   16-settings: tapped "إغلاق هذه الحلقة" → show kit-scrim-3 sent 424 ms, drawn 645 ms
+[7:51] PASS no page or screen errors
+[7:51] class calls: 25
+[7:51] done: 0 failed

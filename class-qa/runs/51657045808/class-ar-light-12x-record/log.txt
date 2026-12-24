@@ -1,0 +1,48 @@
+[0:32] flags: 1|T|ar|true
+[2:06] — as undefined —
+[2:51] FAIL Settings offers to join
+[4:16] FAIL 30-join tap "18 أو أكثر": not on the screen
+[4:39] FAIL 30-join tap "انضم إلى الحلقة": not on the screen
+[4:39] PASS sharing is asked, not assumed
+[5:40] FAIL 30-join tap "نعم، أشاركه": not on the screen
+[6:03] FAIL 30-join tap "انضم إلى الحلقة": not on the screen
+[6:03] FAIL joined
+[6:03] FAIL 30-join alive: the app closed
+[7:26] FAIL Goals shows the teacher's portion
+[7:33]   my class drawn 2162 ms after it was asked for
+[8:40] FAIL 33-lesson tap "ابدأ": not on the screen
+[8:42] FAIL the lesson opens on the portion: #/class/join
+[9:51] FAIL 34-recite tap "تدرّب على التسميع": not on the screen
+[10:12] FAIL 34-recite tap "أظهر النص": not on the screen
+[10:35] FAIL 34-recite tap "أتقنته": not on the screen
+[11:41] FAIL 34-recite tap "العودة إلى حلقتي": not on the screen
+[11:42] FAIL back in the class: #/class/join
+[13:04] FAIL 35-ready-offline tap "أخبر معلّمي أني جاهز": not on the screen
+[13:53] FAIL "I am ready", said offline, reaches the teacher
+[14:13] FAIL 36-settings tap "الإعدادات": not on the screen
+[14:34] FAIL 36-settings tap "مغادرة الحلقة": not on the screen
+[15:43] FAIL 40-record tap "سجّل لمعلّمي": not on the screen
+[16:05] FAIL 40-record tap "ابدأ التسجيل": not on the screen
+[16:10]   recording: 2 frames/s, middle 34 ms, slowest tenth 44 ms (software graphics: slower than a phone)
+[16:22] FAIL Android's back while recording keeps the recitation
+[16:35] FAIL and is asked before it is thrown away
+[16:55] FAIL 40-record tap "أرسل إلى الأستاذ بلال": not on the screen
+[16:56] FAIL a recording sent: {"bytes":[]}
+[17:19] FAIL 40-record tap "تم": not on the screen
+[18:23] FAIL 41-record-offline tap "أرسل تسجيلًا جديدًا": not on the screen
+[18:44] FAIL 41-record-offline tap "ابدأ التسجيل": not on the screen
+[19:10] FAIL 41-record-offline tap "أرسل إلى الأستاذ بلال": not on the screen
+[19:18] FAIL said to be kept
+[19:41] FAIL 41-record-offline: TypeError: Cannot read properties of undefined (reading 'recs')
+    at file:///home/runner/work/Automater/Automater/qa/class-qa/drive.mjs:238:58
+    at async step (file:///home/runner/work/Automater/Automater/qa/class-qa/drive.mjs:119:53)
+    at async file:///home/runner/work/Automater/Automater/qa/
+[20:06] — as T|true —
+[20:11] FAIL 42-listen: TypeError: Cannot read properties of undefined (reading 'name')
+    at file:///home/runner/work/Automater/Automater/qa/class-qa/drive.mjs:242:63
+    at async step (file:///home/runner/work/Automater/Automater/qa/class-qa/drive.mjs:119:53)
+    at async file:///home/runner/work/Automater/Automater/qa/
+[20:37] — as S|true —
+[20:42] FAIL no page or screen errors: 31-goals: [error] [qa] native screen slow goals  | 34-recite: [error] Object | 36-settings: [error] Object | 36-settings: [error] Object
+[20:42] class calls: 13
+[20:42] done: 33 failed
