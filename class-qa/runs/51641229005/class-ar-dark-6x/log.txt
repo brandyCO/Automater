@@ -1,0 +1,56 @@
+[0:42] flags: 1|T|ar|true
+[1:39] — as T|true —
+[1:45]   the class of ten drawn 191 ms after it was asked for
+[1:48]   the class of ten, with its students, 8510 ms after it was asked for
+[1:55]   scrolling the class: 2 frames/s, middle 250 ms, slowest tenth 600 ms (software graphics: slower than a phone)
+[2:11]   scrolling Goals, to compare: 0 frames/s, middle 4950 ms, slowest tenth 4950 ms (software graphics: slower than a phone)
+[2:30]   the class, the app just started drawn 921 ms after it was asked for
+[2:30]   the class, the app just started, with its students, 3031 ms after it was asked for
+[2:41]   11-student: tapped "يوسف" → nothing drawn
+[3:05]   12-good: tapped "متقن" → nothing drawn
+[3:12] (the screen could not be read: ERROR: null root node returned by UiTestAutomationBridge.)
+[3:38]   12-good: tapped "ما شاء الله، تلاوة جميلة" → update class-kstudent000 sent 445 ms, drawn 1676 ms
+[3:42] PASS marked Good: {"t":"heard","id":"fwqkuv4fmiwq","who":"kstudent000","kind":"new","s":67,"a":6,"b":10,"good":true,"line":null,"rec":null,"por":"p4r000000000","at":1798136467531}
+[3:57]   13-next: tapped "تغيير" → show class-range-1 sent 1051 ms, drawn 1489 ms
+[4:04]   13-next: tapped "تحديد المقرر" → update class-kstudent000 sent 1580 ms, drawn 2586 ms
+[4:07] PASS next portion set: {"t":"portion","id":"t2zwa9tjc6wy","who":"kstudent000","kind":"new","s":67,"a":11,"b":17,"due":"2026-12-31","at":1798136524400}
+[4:22]   14-surah: tapped "سمّع شيئًا آخر" → show class-range-2 sent 426 ms, drawn 1261 ms
+[4:48]   14-surah: tapped "الكهف" → update class-range-2 sent 1233 ms, drawn 1825 ms
+[4:54]   14-surah: tapped "يُعاد" → update class-kstudent000 sent 1325 ms, drawn 1955 ms
+[4:56] PASS marked Again: {"t":"heard","id":"hgp4805rdpx6","who":"kstudent000","kind":"review","s":18,"a":1,"b":5,"good":false,"line":null,"rec":null,"por":null,"at":1798136574194}
+[5:05]   15-again-row: tapped "ليلى" → show class-kstudent003 sent 1585 ms, drawn 2038 ms
+[5:13]   15-again-row: tapped "سمّع جزءًا منه" → show class-range-4 sent 351 ms, drawn 739 ms
+[5:36]   17-give: tapped "إعطاء مقرر" → show class-range-5 sent 2365 ms, drawn 2443 ms
+[5:45]   17-give: tapped "إعطاء لـ" → update kit-note sent 899 ms, drawn 1875 ms
+[5:48] PASS no raw words on the screen
+[5:48] PASS one portion for several students at once: 5 portions
+[5:57]   18-look: tapped "مريم" → show class-kstudent001 sent 1527 ms, drawn 1913 ms
+[6:04]   18-look: tapped "تغيير الاسم" → show kit-scrim-1 sent 143 ms, drawn 591 ms
+[6:12]   18-look: tapped "تغيير الشخصية" → show kit-scrim-2 sent 700 ms, drawn 1228 ms
+[6:26]   16-settings: tapped "الإعدادات" → show class-set-6 sent 1386 ms, drawn 1723 ms
+[6:51]   16-settings: tapped "إغلاق هذه الحلقة" → show kit-scrim-3 sent 771 ms, drawn 1256 ms
+[7:19] — as S|true —
+[7:26] PASS Settings offers to join
+[7:55]   30-join: tapped "18 أو أكثر" → update class-join sent 745 ms, drawn 1493 ms
+[8:00]   30-join: tapped "انضم إلى الحلقة" → update class-join sent 768 ms, drawn 1094 ms
+[8:01] PASS sharing is asked, not assumed
+[8:12]   30-join: tapped "نعم، أشاركه" → update class-join sent 695 ms, drawn 1098 ms
+[8:19]   30-join: tapped "انضم إلى الحلقة" → update class-join sent 638 ms, drawn 1312 ms
+[8:20] PASS joined: {"p":"453514","p_name":"Sara","p_age":"18+","p_eu":false,"p_share":true}
+[9:03] PASS Goals shows the teacher's portion
+[9:11]   my class drawn 2004 ms after it was asked for
+[9:29]   33-lesson: tapped "ابدأ" → show hifz-lesson sent 1846 ms, drawn 2117 ms
+[9:30] PASS the lesson opens on the portion: #/learn/108/m1-3
+[9:46]   34-recite: tapped "التسميع من الحفظ" → show hifz-lesson sent 1263 ms, drawn 1591 ms
+[9:52]   34-recite: tapped "أظهر النص" → update hifz-lesson sent 871 ms, drawn 1203 ms
+[10:07]   34-recite: tapped "أتقنته" → update hifz-lesson sent 817 ms, drawn 1772 ms
+[10:12] (the screen could not be read: ERROR: null root node returned by UiTestAutomationBridge.)
+[10:36]   34-recite: tapped "العودة إلى حلقتي" → show class-study sent 757 ms, drawn 1232 ms
+[10:37] PASS back in the class: #/class/study
+[11:00]   35-ready-offline: tapped "أنا جاهز للتسميع" → show course-path sent 1129 ms, drawn 1365 ms
+[11:09] PASS "I am ready", said offline, reaches the teacher
+[11:16]   36-settings: tapped "الإعدادات" → show kit-scrim-1 sent 673 ms, drawn 1138 ms
+[11:23]   36-settings: tapped "مغادرة الحلقة" → show kit-scrim-2 sent 880 ms, drawn 1109 ms
+[11:34] PASS no page or screen errors
+[11:34] class calls: 16
+[11:35] done: 0 failed

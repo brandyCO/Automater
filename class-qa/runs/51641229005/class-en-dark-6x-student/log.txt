@@ -1,0 +1,47 @@
+[0:33] flags: 1|T|en|true
+[1:25] — as S|true —
+[1:31] PASS Settings offers to join
+[2:00]   30-join: tapped "18 or older" → update class-join sent 543 ms, drawn 873 ms
+[2:05]   30-join: tapped "Join the class" → update class-join sent 445 ms, drawn 812 ms
+[2:05] PASS sharing is asked, not assumed
+[2:16]   30-join: tapped "Yes, share it" → update class-join sent 427 ms, drawn 744 ms
+[2:22]   30-join: tapped "Join the class" → update class-join sent 480 ms, drawn 884 ms
+[2:23] PASS joined: {"p":"571044","p_name":"Sara","p_age":"18+","p_eu":false,"p_share":true}
+[2:49] PASS Goals shows the teacher's portion
+[2:56]   my class drawn 2070 ms after it was asked for
+[3:14]   33-lesson: tapped "Start" → show hifz-lesson sent 1349 ms, drawn 1483 ms
+[3:14] PASS the lesson opens on the portion: #/learn/108/m1-3
+[3:30]   34-recite: tapped "Recite it from memory" → show hifz-lesson sent 937 ms, drawn 1159 ms
+[3:36]   34-recite: tapped "Show the text" → update hifz-lesson sent 708 ms, drawn 1032 ms
+[3:47]   34-recite: tapped "I had it" → update hifz-lesson sent 643 ms, drawn 1478 ms
+[4:11]   34-recite: tapped "Back to my class" → show class-study sent 637 ms, drawn 758 ms
+[4:11] PASS back in the class: #/class/study
+[4:35]   35-ready-offline: tapped "I am ready to recite" → update class-study sent 1453 ms, drawn 1647 ms
+[4:42] PASS "I am ready", said offline, reaches the teacher
+[4:47]   36-settings: tapped "Settings" → show kit-scrim-1 sent 436 ms, drawn 724 ms
+[4:52]   36-settings: tapped "Leave the class" → show kit-scrim-2 sent 484 ms, drawn 741 ms
+[5:11]   40-record: tapped "Record and send" → show class-rec-1 sent 858 ms, drawn 1136 ms
+[5:16]   40-record: tapped "Start recording" → update class-rec-1 sent 1629 ms, drawn 1868 ms
+[5:22]   recording: 6 frames/s, middle 350 ms, slowest tenth 450 ms (software graphics: slower than a phone)
+[5:34] PASS Android's back while recording keeps the recitation
+[5:44] PASS and is asked before it is thrown away
+[5:55]   40-record: tapped "Send to Ustadh Bilal" → update class-rec-1 sent 267 ms, drawn 781 ms
+[5:56] PASS a recording sent: {"p_path":"c3c3c3c3-0000-0000-0000-000000000003/b96e628f-763f-4515-b6d0-45ad4a224e94/78f144628d78481698482962af55596e.webm","p_surah":112,"p_from":1,"p_to":4,"p_secs":10,"p_portion":"ppppppppppp2","bytes":[12183]}
+[6:03]   40-record: tapped "Done" → update class-study sent 313 ms, drawn 638 ms
+[6:11]   41-record-offline: tapped "Record again" → show class-rec-2 sent 385 ms, drawn 614 ms
+[6:19]   41-record-offline: tapped "Start recording" → update class-rec-2 sent 1357 ms, drawn 1391 ms
+[6:31]   41-record-offline: tapped "Send to Ustadh Bilal" → update class-rec-2 sent 356 ms, drawn 751 ms
+[6:36] PASS said to be kept
+[6:57] PASS a recording made offline goes out after the app was closed: 2 files, 2 on the class
+[6:57] PASS only the newer one waits for the teacher
+[7:17] — as T|true —
+[7:30]   42-listen: tapped "Sara" → show class-xjijsc67 sent 791 ms, drawn 955 ms
+[7:34]   42-listen: tapped "Play" → update class-xjijsc67 sent 599 ms, drawn 1165 ms
+[7:47] FAIL its sound came to the teacher's phone
+[7:52]   42-listen: tapped "Good" → update class-xjijsc67 sent 417 ms, drawn 791 ms
+[7:52] PASS marked with the recording: {"t":"heard","id":"jlobdbc8wjr3","who":"xjijsc67","kind":"review","s":112,"a":1,"b":4,"good":true,"line":null,"rec":2,"por":"ppppppppppp2","at":1798136756857}
+[7:53] PASS nothing new to hear
+[8:13] — as S|true —
+[8:18] PASS no page or screen errors
+[8:18] class calls: 30
+[8:18] done: 1 failed
