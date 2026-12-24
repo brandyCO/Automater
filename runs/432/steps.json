@@ -1,0 +1,310 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "console-no-screen-failed",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no native screen failed"
+ },
+ {
+  "name": "st-en-goals",
+  "phase": "store",
+  "kind": "tap",
+  "rate": 1,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 702,
+  "showMs": 68,
+  "alive": true,
+  "a": {
+   "frames": 348,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2067,
+   "settleMs": 2567
+  }
+ },
+ {
+  "name": "st-en-learn-landed",
+  "phase": "store",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/goals\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me scr (bar-probe.txt, shots/probe-st-en-learn.jpg)"
+ },
+ {
+  "name": "st-en-learn",
+  "phase": "store",
+  "kind": "tap",
+  "rate": 1,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 879,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 600
+  }
+ },
+ {
+  "name": "st-en-ranks",
+  "phase": "store",
+  "kind": "tap",
+  "rate": 1,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2049,
+  "showMs": 61,
+  "alive": true,
+  "a": {
+   "frames": 388,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5533
+  }
+ },
+ {
+  "name": "st-en-me-landed",
+  "phase": "store",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/ranks\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me scr (bar-probe.txt, shots/probe-st-en-me.jpg)"
+ },
+ {
+  "name": "st-en-me",
+  "phase": "store",
+  "kind": "tap",
+  "rate": 1,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 6897,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 602,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "st-en-mushaf",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/s/18",
+  "uiMs": 0,
+  "showMs": 1650,
+  "alive": true,
+  "a": {
+   "frames": 641,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3667,
+   "blank": "12 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "st-en-mushaf-bars",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 71,
+   "reactMs": 0,
+   "switchMs": 400,
+   "settleMs": 300
+  }
+ },
+ {
+  "name": "st-en-hadith",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/hadith",
+  "uiMs": 531,
+  "showMs": 102,
+  "alive": true,
+  "a": {
+   "frames": 81,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 933,
+   "blank": "10 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "st-en-tasbih",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/me/tasbih",
+  "uiMs": 6325,
+  "showMs": 275,
+  "alive": true,
+  "a": {
+   "frames": 399,
+   "reactMs": 0,
+   "switchMs": 733,
+   "settleMs": 733
+  }
+ },
+ {
+  "name": "st-ar-goals-landed",
+  "phase": "store",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/s/17/105\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"span.tab-av\",\"path\",\"rect\",\"path\",\"path\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"mushaf-mode tabs-up\",\"bars\":[{\"cls\":\"tabbar\",\"screen\" (bar-probe.txt, shots/probe-st-ar-goals.jpg)"
+ },
+ {
+  "name": "st-ar-goals",
+  "phase": "store",
+  "kind": "tap",
+  "rate": 1,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 91,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "st-ar-learn",
+  "phase": "store",
+  "kind": "tap",
+  "rate": 1,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 900,
+  "showMs": 87,
+  "alive": true,
+  "a": {
+   "frames": 281,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "st-ar-ranks",
+  "phase": "store",
+  "kind": "tap",
+  "rate": 1,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1387,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 400,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "st-ar-me",
+  "phase": "store",
+  "kind": "tap",
+  "rate": 1,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1379,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 301,
+   "finger": true,
+   "reactMs": 200,
+   "switchMs": 2900,
+   "settleMs": 2333
+  }
+ },
+ {
+  "name": "st-ar-mushaf",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/s/18",
+  "uiMs": 0,
+  "showMs": 385,
+  "alive": true,
+  "a": {
+   "frames": 154,
+   "reactMs": 0,
+   "switchMs": 733,
+   "settleMs": 2000
+  }
+ },
+ {
+  "name": "st-ar-mushaf-bars",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 80,
+   "reactMs": 0,
+   "switchMs": 567,
+   "settleMs": 200
+  }
+ },
+ {
+  "name": "st-ar-hadith",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/hadith",
+  "uiMs": 235,
+  "showMs": 81,
+  "alive": true,
+  "a": {
+   "frames": 78,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 833,
+   "blank": "11 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "st-ar-tasbih",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/me/tasbih",
+  "uiMs": 2413,
+  "showMs": 154,
+  "alive": true,
+  "a": {
+   "frames": 282,
+   "reactMs": 0,
+   "switchMs": 600,
+   "settleMs": 3567
+  }
+ }
+]
