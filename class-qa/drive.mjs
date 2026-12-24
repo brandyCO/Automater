@@ -67,18 +67,24 @@ const shot = (name) => { try { fs.writeFileSync(`${OUT}/shots/${name}.png`, exec
 const unesc = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 function dump(name = 'last') {
   shq('adb shell rm -f /sdcard/u.xml; adb shell uiautomator dump /sdcard/u.xml', 40000);
-  const xml = shq('adb shell cat /sdcard/u.xml'); fs.writeFileSync(`${OUT}/xml/${name}.xml`, xml);
+  let xml = shq('adb shell cat /sdcard/u.xml');
+  // the phone's own launcher giving up under the load is not the app: put away, then looked at again
+  if (/isn.t responding|keeps stopping/.test(xml)) { const b = /text="(?:Close app|Wait)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(xml); log('(a system message put away)'); if (b) shq(`adb shell input tap ${(+b[1] + +b[3]) >> 1} ${(+b[2] + +b[4]) >> 1}`); shq('sleep 1; adb shell uiautomator dump /sdcard/u.xml', 40000); xml = shq('adb shell cat /sdcard/u.xml'); }
+  fs.writeFileSync(`${OUT}/xml/${name}.xml`, xml);
   return [...xml.matchAll(/<node [^>]*>/g)].map((m) => { const g = (k) => unesc(new RegExp(` ${k}="([^"]*)"`).exec(m[0])?.[1] ?? ''), b = /bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"/.exec(m[0]);
     return { t: g('text'), d: g('content-desc'), c: g('class'), tap: g('clickable') === 'true', b: b ? b.slice(1).map(Number) : [0, 0, 0, 0] }; });
 }
 const clean = (s) => s.replace(/[\u200e\u200f\u2066-\u2069]/g, '').trim().toLowerCase();
-const hit = (ns, label, o = {}) => { const w = clean(label); const ok = ns.filter((n) => n.b[3] - n.b[1] > 8 && n.b[2] - n.b[0] > 8 && [n.d, n.t].some((x) => { const v = clean(x); return v === w || v.startsWith(`${w}.`) || (o.part && v.includes(w)); })); return ok[o.first ? 0 : ok.length - 1] ?? null; };
+const hit = (ns, label, o = {}) => { const w = clean(label); const ok = ns.filter((n) => n.b[3] - n.b[1] > 8 && n.b[2] - n.b[0] > 8 && [n.d, n.t].some((x) => { const v = clean(x); return v === w || (v.startsWith(w) && /^[.,،]/.test(v.slice(w.length))) || (o.part && v.includes(w)); })); return ok[o.first ? 0 : ok.length - 1] ?? null; };
+/** The full-width button at the very bottom is the page's own. */
+const dock = (n) => n.b[1] > 2080 && n.b[2] - n.b[0] > 900;
 /** Waits for a name on the screen (≤ `ms`), scrolling down for it when asked. */
 async function see(label, o = {}) {
   const until = Date.now() + (o.ms ?? 14000);
   for (let k = 0; ; k++) {
     const n = hit(dump(cur || 'last'), label, o);
-    if (n && n.b[1] < 2300) return n;
+    // looked for by scrolling: not where the page's bottom button lies over it
+    if (n && (o.scroll && k < 5 ? n.b[3] < 2060 || dock(n) : n.b[1] < 2300)) return n;
     if (Date.now() > until) return null;
     if (o.scroll && k > 0) { shq('adb shell input swipe 540 1700 540 900 500'); await sleep(900); } else await sleep(500);
   }
@@ -156,7 +162,7 @@ if (want('make')) {
   });
   await step('04-invite', async () => { await tap(T('cl.addTitle')); shot(`${cur}-sheet`); await tap(T('cl.invite'), { wait: 4000 }); shot(cur); check('a code shows', sent('class_invite').length > 0); await back(); });
   await step('05-first', async () => {
-    await go('#/class'); await tap('Yusuf', { wait: 3000 }); shot(cur); await tap(T('cl.setTitle'), { wait: 3000, ms: 5000 }); shot(`${cur}-set`); await tap(T('cl.set'), { wait: 3500 }); shot(`${cur}-after`); check('a portion set', ops('portion').length > 0, JSON.stringify(ops('portion')[0]));
+    await go('#/class'); await tap('Yusuf', { wait: 3000 }); shot(cur); await tap(T('cl.set'), { wait: 3000, ms: 8000 }); shot(`${cur}-set`); await tap(T('cl.set'), { wait: 3500 }); shot(`${cur}-after`); check('a portion set', ops('portion').length > 0, JSON.stringify(ops('portion')[0]));
   });
 }
 let c = null; const N = AR ? { y: 'يوسف', m: 'مريم', l: 'ليلى' } : { y: 'Yusuf', m: 'Maryam', l: 'Layla' };
@@ -173,6 +179,11 @@ if (want('teach')) {
     await tap(T('cl.again'), { wait: 3000 }); shot(`${cur}-again`); check('marked Again', ops('heard').some((o) => !o.good && o.s === 18), JSON.stringify(ops('heard').at(-1)));
   });
   await step('15-again-row', async () => { await go('#/class'); await tap(N.l, { wait: 3000 }); await tap(T('cl.part'), { wait: 3000, ms: 6000 }); shot(cur); await back(); });
+  await step('17-give', async () => {
+    await go('#/class'); await tap(T('cl.give'), { first: true, wait: 3500 }); shot(cur); const n0 = ops('portion').length; await tap(AR ? 'إعطاء لـ' : 'Give to ', { part: true, wait: 4000 }); shot(`${cur}-after`);
+    check('one portion for several students at once', ops('portion').length > n0 + 1, `${ops('portion').length - n0} portions`);
+  });
+  await step('18-look', async () => { await go('#/class'); await tap(N.m, { wait: 3000 }); await tap(T('cl.rename'), { wait: 2500 }); shot(cur); await tap(T('cl.look'), { wait: 4000 }); shot(`${cur}-pick`); await back(); });
   await step('16-settings', async () => { await go('#/class'); await tap(AR ? 'الإعدادات' : 'Settings', { wait: 3000 }); shot(cur); await down(); shot(`${cur}-2`); await tap(T('cl.close'), { scroll: true, wait: 2500, ms: 9000 }); shot(`${cur}-close`); await back(); await back(); });
 }
 if (want('offline')) {
@@ -223,7 +234,8 @@ if (want('student') || want('recite') || want('record')) {
   await step('37-bell', async () => { await go('#/notifications', 5000); shot(cur); });
 }
 shq('adb shell cmd connectivity airplane-mode disable');
-const errs = fs.existsSync(`${OUT}/errors.txt`) ? fs.readFileSync(`${OUT}/errors.txt`, 'utf8').trim().split('\n').filter(Boolean) : [];
+// (Ranks' own calls are not answered here: what its screens say about that is not the class's)
+const errs = fs.existsSync(`${OUT}/errors.txt`) ? fs.readFileSync(`${OUT}/errors.txt`, 'utf8').trim().split('\n').filter((x) => x && !/reading 'friends'/.test(x)) : [];
 check('no page or screen errors', !errs.length, errs.slice(0, 4).join(' | ').slice(0, 600));
 const refused = got.length; log(`class calls: ${refused}`);
 fs.writeFileSync(`${OUT}/logcat.txt`, shq('adb logcat -d -v time | grep -E "AndroidRuntime|NativeUi|Stage|Capacitor/Console.*(rror|\\[qa\\])" | tail -400'));

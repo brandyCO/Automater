@@ -23,7 +23,9 @@ export function seed(ar) {
   const c = rpc(T, 'class_create', { p_name: ar ? 'حلقة السبت' : 'Saturday halaqah', p_by: ar ? 'الأستاذ بلال' : 'Ustadh Bilal', p_adult: true }).teach[0];
   const N = ar ? ['يوسف', 'مريم', 'عمر', 'ليلى', 'آدم', 'هدى', 'خالد', 'سلمى', 'زيد', 'نور'] : ['Yusuf', 'Maryam', 'Omar', 'Layla', 'Adam', 'Huda', 'Khalid', 'Salma', 'Zayd', 'Noor'];
   const w = N.map((_, i) => `kstudent${String(i).padStart(3, '0')}`), ops = [];
-  N.forEach((name, i) => ops.push({ t: 'kept', who: w[i], name, at: now - 50 * D }));
+  // the characters the teacher picked for them (the last one has none: a letter)
+  const LOOKS = '01210016230004 0134104236000f 0026000423000m 01340047370005 0721201402000q 0210004737000n 04060213251004 0234004332000o 0122100724000j'.split(' ');
+  N.forEach((name, i) => ops.push({ t: 'kept', who: w[i], name, look: LOOKS[i] ?? null, at: now - 50 * D }));
   const heard = (i, days, s, a, b, good, o = {}) => ops.push({ t: 'heard', id: id('h'), who: w[i], kind: o.kind || 'new', s, a, b, good, line: o.line ?? null, rec: null, por: null, at: now - days * D });
   const por = (i, s, a, b, due, kind = 'new') => ops.push({ t: 'portion', id: id('p'), who: w[i], kind, s, a, b, due: due === null ? null : new Date(now + due * D).toISOString().slice(0, 10), at: now });
   for (const i of [0, 1, 2, 3, 4, 5, 6, 7]) for (let s = 114; s > 100 - i * 2; s--) heard(i, 40 - (114 - s), s, 1, AY[s - 1], true);
