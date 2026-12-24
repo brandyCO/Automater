@@ -1,0 +1,93 @@
+[
+ {
+  "rate": "6",
+  "moment": {
+   "frames": 0,
+   "slow": 0,
+   "worst": 0,
+   "ms": 0
+  },
+  "stage": {
+   "frames": 47,
+   "slow": 47,
+   "worst": 357,
+   "ms": 9074
+  },
+  "playAt": 2984,
+  "leapAt": 3258,
+  "calls": "S.sparks@2654 M.img@2839 M.stat@2982 M.play@2984 S.hide@3257 S.act@3258 S.show@3261 S.move@3344 S.sparksDo@3459 S.sparksDo@4262 S.sparksDo@6049 S.hide@6059 M.end@6059 M.forget@6909 M.stat@6926 S.actor@6935 S.show@6935 S.move@7008 S.stat@8113 M.stat@8119",
+  "longTasks": [
+   [
+    512054,
+    52
+   ]
+  ],
+  "longest": 52
+ },
+ {
+  "rate": "12",
+  "moment": {
+   "frames": 0,
+   "slow": 0,
+   "worst": 0,
+   "ms": 0
+  },
+  "stage": {
+   "frames": 44,
+   "slow": 44,
+   "worst": 423,
+   "ms": 8475
+  },
+  "playAt": 2552,
+  "leapAt": 2816,
+  "calls": "S.sparks@1845 M.img@2245 M.stat@2551 M.play@2552 S.hide@2797 S.act@2816 S.show@2821 S.move@2900 S.sparksDo@2974 S.sparksDo@3778 S.sparksDo@5566 S.hide@5566 M.end@5567 M.forget@6284 M.stat@6317 S.actor@6318 S.show@6318 S.move@6416 S.stat@7651 M.stat@7670",
+  "longTasks": [
+   [
+    531609,
+    64
+   ],
+   [
+    532003,
+    57
+   ],
+   [
+    535385,
+    94
+   ],
+   [
+    536783,
+    64
+   ]
+  ],
+  "longest": 94
+ },
+ {
+  "rate": "lite",
+  "moment": {
+   "frames": 0,
+   "slow": 0,
+   "worst": 0,
+   "ms": 0
+  },
+  "stage": {
+   "frames": 46,
+   "slow": 44,
+   "worst": 400,
+   "ms": 9609
+  },
+  "playAt": 4411,
+  "leapAt": 4812,
+  "calls": "M.img@650 M.img@650 M.img@696 S.sparks@2888 S.parts@3028 S.parts@3030 S.parts@3030 S.parts@3030 S.parts@3031 S.parts@3031 S.parts@3031 S.parts@3032 S.parts@3040 S.parts@3045 S.parts@3097 M.img@3862 M.img@3879 S.parts@4312 S.parts@4324 S.parts@4336 S.parts@4345 S.track@4350 S.track@4392 M.stat@4408 M.play@4411 S.hide@4811 S.act@4812 S.show@4813 S.parts@4828 S.move@4900 S.sparksDo@5058 S.sparksDo@5936 S.sparksDo@7640 S.hide@7640 M.end@7640 M.forget@8371 M.stat@8373 S.actor@8374 S.show@8374 S.stat@8435 M.stat@8435 S.move@8459",
+  "longTasks": [
+   [
+    39083,
+    174
+   ],
+   [
+    40693,
+    65
+   ]
+  ],
+  "longest": 174
+ }
+]
