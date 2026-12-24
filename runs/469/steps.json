@@ -1,0 +1,87 @@
+[
+ {
+  "name": "nf-home",
+  "phase": "nullfriends",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_HOME",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 198,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 800
+  }
+ },
+ {
+  "name": "nf-ranks-friends",
+  "phase": "nullfriends",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/ranks",
+  "uiMs": 1133,
+  "showMs": 386,
+  "alive": true,
+  "a": {
+   "frames": 302,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 633
+  }
+ },
+ {
+  "name": "nf-news",
+  "phase": "nullfriends",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 2572,
+  "showMs": 1180,
+  "alive": true,
+  "a": {
+   "frames": 152,
+   "reactMs": 0,
+   "switchMs": 3433,
+   "settleMs": 3533,
+   "blank": "3 frames, first at +3433 ms",
+   "dark": "dark flash at +3433 ms"
+  }
+ },
+ {
+  "name": "nf-ranks-friends-shows",
+  "phase": "nullfriends",
+  "kind": "check",
+  "ok": true,
+  "note": "Ranks on the Friends view with a null friends answer: 57 words read"
+ },
+ {
+  "name": "nf-news-shows",
+  "phase": "nullfriends",
+  "kind": "check",
+  "ok": false,
+  "note": "News with a null friends answer: 6 words read"
+ },
+ {
+  "name": "nf-no-friends-error",
+  "phase": "nullfriends",
+  "kind": "check",
+  "ok": false,
+  "note": "14 lines (null-friends.txt): nullfriends/: [exception] TypeError: Cannot read properties of null (reading 'friends')"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": false,
+  "note": "2 page errors (page-errors.txt): 12-24 20:23:08.116 E/Capacitor/Console( 8926): File: https://localhost/assets/ranks-BQblAo8i.js - Line 2 - Msg: Uncaught (in promise) TypeError: Cannot read pro"
+ },
+ {
+  "name": "console-no-screen-failed",
+  "phase": "console",
+  "kind": "check",
+  "ok": false,
+  "note": "1 native screen failures (screen-failed.txt): news TypeError: Cannot read properties of null (reading 'asks')"
+ }
+]

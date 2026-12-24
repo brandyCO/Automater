@@ -1,0 +1,22 @@
+[0:02] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:09] origin https://localhost
+[0:34] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:49] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:49] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:11] pop-up flags set to shown (week gifts today, season teaser)
+[2:11] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[3:28] lesson: 4 path tips still up after the taps; rig marks them seen
+[4:41] nf: rank_my_friends fake = 1; sent 1 friends asks
+[5:00] nullfriends nf-home: ui - ms, show - ms
+[5:11] nf: after return, friends asks 2
+[5:25] nullfriends nf-ranks-friends: ui 1133 ms, show 386 ms
+[8:31] nullfriends nf-news: ui 2572 ms, show 1180 ms
+[8:32] nf: after Ranks and News, friends asks 4; fake still 1
+[8:32] PASS nullfriends nf-ranks-friends-shows: Ranks on the Friends view with a null friends answer: 57 words read
+[8:32] FAIL nullfriends nf-news-shows: News with a null friends answer: 6 words read
+[8:32] FAIL nullfriends nf-no-friends-error: 14 lines (null-friends.txt): nullfriends/: [exception] TypeError: Cannot read properties of null (reading 'friends')
+[8:32] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[8:32] FAIL console console-no-page-errors: 2 lines
+[8:32] FAIL console console-no-screen-failed: news TypeError: Cannot read properties of null (reading 'asks')
+[8:32] native lines ([nbar], goals slow, card times): 14 (native-lines.txt)
+[8:33] done
