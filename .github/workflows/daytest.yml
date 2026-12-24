@@ -1,0 +1,127 @@
+# The everyday stills' route (characters built and painted in workers, handed back as bitmaps; the page-only fallback that
+# paints in slices) on WebKit (Safari / iPhone's engine, many rounds, Chromium beside it) and inside the app's own WebView
+# on an Android emulator (CPU 1/6/12x and right at app start). Started by a push of daytest/trigger.env (REF = app branch
+# or sha, ROUNDS) or by hand. Results: branch char-videos, runs/daytest-<run>/.
+name: Everyday stills route (WebKit + Android)
+
+on:
+  push:
+    branches: ['claude/project-thread-9hapu0']
+    paths: ['daytest/trigger.env']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: rig
+      - id: t
+        run: |
+          set -a; . rig/daytest/trigger.env; set +a
+          echo "ref=${REF:-claude/char-moments}" >> "$GITHUB_OUTPUT"; echo "rounds=${ROUNDS:-8}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: brandyCO/ayah-studio
+          ref: ${{ steps.t.outputs.ref }}
+          path: app
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci && npm i --no-save playwright@1.63.0 && npx playwright install --with-deps webkit chromium
+        working-directory: app
+      - name: Run
+        working-directory: app
+        run: |
+          npx vite --port 5199 --strictPort --host 127.0.0.1 > ../vite.log 2>&1 &
+          for i in $(seq 60); do curl -sf http://127.0.0.1:5199/bench/daytest.html >/dev/null && break; sleep 2; done
+          node ../rig/daytest/webkit.mjs http://127.0.0.1:5199/ ../out/webkit ${{ steps.t.outputs.rounds }} || echo "exit $?"
+          cat ../out/webkit/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Publish
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash rig/daytest/publish.sh webkit "${{ github.run_number }}" "$(git -C app rev-parse --short HEAD)"
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: rig
+      - id: t
+        run: |
+          set -a; . rig/daytest/trigger.env; set +a
+          echo "ref=${REF:-claude/char-moments}" >> "$GITHUB_OUTPUT"; echo "android=${ANDROID:-1}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.t.outputs.android == '1'
+        with:
+          repository: brandyCO/ayah-studio
+          ref: ${{ steps.t.outputs.ref }}
+          path: app
+      - uses: actions/setup-node@v4
+        if: steps.t.outputs.android == '1'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        if: steps.t.outputs.android == '1'
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+          cache-dependency-path: |
+            app/android/**/*.gradle*
+            app/android/gradle/wrapper/gradle-wrapper.properties
+      - if: steps.t.outputs.android == '1'
+        run: npm ci
+        working-directory: app
+      - name: The test as one script
+        if: steps.t.outputs.android == '1'
+        working-directory: app
+        run: cp ../rig/daytest/vite.config.mjs vite.daytest.mjs && APP=. OUT=../dtd npx vite build --config vite.daytest.mjs && rm vite.daytest.mjs && ls -la ../dtd
+      - if: steps.t.outputs.android == '1'
+        run: npm run build && rm -rf dist/data/words && npx cap sync android
+        working-directory: app
+      - name: Build the debug APK (retries, Maven Central sometimes answers 429)
+        if: steps.t.outputs.android == '1'
+        working-directory: app/android
+        run: |
+          for i in 1 2 3 4; do ./gradlew assembleDebug --no-daemon && cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/app.apk" && exit 0; echo "gradle failed, retry $i"; sleep 30; done; exit 1
+      - name: Enable KVM
+        if: steps.t.outputs.android == '1'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Test on the emulator
+        if: steps.t.outputs.android == '1'
+        timeout-minutes: 60
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          ram-size: 4096M
+          heap-size: 512M
+          cores: 4
+          emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash rig/daytest/run.sh app.apk out/android dtd/daytest.js
+      - name: Publish
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f out/android/summary.md ] && cat out/android/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+          bash rig/daytest/publish.sh android "${{ github.run_number }}" "$(git -C app rev-parse --short HEAD 2>/dev/null)"
