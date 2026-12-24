@@ -1,0 +1,60 @@
+[0:49] flags: |||false
+[1:08] flags: 1|T|en|true
+[1:57] — as T|true —
+[2:02]   the class of ten drawn 1274 ms after it was asked for
+[2:07]   scrolling the class: 6 frames/s, middle 117 ms, slowest tenth 200 ms (software graphics: slower than a phone)
+[2:24] FAIL 11-student tap "Yusuf": not on the screen
+[2:48] FAIL 12-good tap "Good": not on the screen
+[3:04] FAIL 12-good tap "Masha’Allah, beautiful": not on the screen
+[3:06] FAIL marked Good
+[3:22] FAIL 13-next tap "Change": not on the screen
+[3:37] FAIL 13-next tap "Set portion": not on the screen
+[3:37] FAIL next portion set
+[3:52] FAIL 14-surah tap "Heard something else": not on the screen
+[3:55] FAIL the surah row
+[4:09] FAIL 14-surah tap "Again": not on the screen
+[4:10] FAIL marked Again
+[4:28] FAIL 15-again-row tap "Layla": not on the screen
+[4:35] FAIL 15-again-row tap "Heard part of it": not on the screen
+[4:47]   16-settings: tapped "Settings" → show class-set-1 sent 290 ms, drawn 578 ms
+[4:54]   16-settings: tapped "Close this class" → show kit-scrim-1 sent 408 ms, drawn 615 ms
+[5:18] — as S|true —
+[5:44] PASS Goals shows the teacher's portion
+[5:51]   my class drawn 1211 ms after it was asked for
+[6:05]   33-lesson: tapped "Start" → show hifz-lesson sent 1623 ms, drawn 1716 ms
+[6:05] PASS the lesson opens on the portion: #/learn/108/m1-3
+[6:21]   34-recite: tapped "Recite it from memory" → show hifz-lesson sent 928 ms, drawn 1198 ms
+[6:27]   34-recite: tapped "Show the text" → update hifz-lesson sent 689 ms, drawn 960 ms
+[6:39]   34-recite: tapped "I had it" → update hifz-lesson sent 713 ms, drawn 1841 ms
+[7:01]   34-recite: tapped "Back to my class" → show class-study sent 761 ms, drawn 847 ms
+[7:01] PASS back in the class: #/class/study
+[7:24]   35-ready-offline: tapped "I am ready to recite" → update class-study sent 459 ms, drawn 854 ms
+[7:30] PASS "I am ready", said offline, reaches the teacher
+[7:35]   36-settings: tapped "Settings" → show kit-scrim-1 sent 459 ms, drawn 792 ms
+[7:40]   36-settings: tapped "Leave the class" → show kit-scrim-2 sent 573 ms, drawn 979 ms
+[7:53]   40-record: tapped "Record for my teacher" → show class-rec-1 sent 653 ms, drawn 792 ms
+[7:58]   40-record: tapped "Start recording" → update class-rec-1 sent 1488 ms, drawn 1514 ms
+[8:04]   recording: 6 frames/s, middle 350 ms, slowest tenth 500 ms (software graphics: slower than a phone)
+[8:12] PASS Android's back while recording keeps the recitation
+[8:18] PASS and is asked before it is thrown away
+[8:26]   40-record: tapped "Send to Ustadh Bilal" → update class-rec-1 sent 756 ms, drawn 984 ms
+[8:26] PASS a recording sent: {"p_path":"c3c3c3c3-0000-0000-0000-000000000003/83fc0319-7600-4182-b71a-1ff459bac19e/cbd9e5f940c448e0b76c15c52e096278.webm","p_surah":112,"p_from":1,"p_to":4,"p_secs":10,"p_portion":"ppppppppppp2","bytes":[13778]}
+[8:30]   40-record: tapped "Done" → update class-study sent 548 ms, drawn 897 ms
+[8:39]   41-record-offline: tapped "Record again" → show class-rec-2 sent 476 ms, drawn 954 ms
+[8:46]   41-record-offline: tapped "Start recording" → update class-rec-2 sent 1286 ms, drawn 1316 ms
+[9:10] FAIL 41-record-offline tap "Stop": not on the screen
+[9:35] FAIL 41-record-offline tap "Send to Ustadh Bilal": not on the screen
+[9:49] FAIL said to be kept
+[10:49] FAIL a recording made offline goes out after the app was closed: 1 files, 1 on the class
+[10:49] PASS only the newer one waits for the teacher
+[11:09] — as T|true —
+[11:29] FAIL 42-listen tap "Sara": not on the screen
+[11:44] FAIL 42-listen tap "Play": not on the screen
+[11:45] FAIL its sound came to the teacher's phone
+[11:59] FAIL 42-listen tap "Good": not on the screen
+[12:00] FAIL marked with the recording
+[12:00] FAIL nothing new to hear
+[12:19] — as S|true —
+[12:25] FAIL no page or screen errors: : [error] Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style') |     at <anonymous>:2:28 | : [error] Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style') |     at <anonymous>:2:28
+[12:25] class calls: 16
+[12:26] done: 24 failed

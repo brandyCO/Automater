@@ -1,0 +1,44 @@
+[1:09] flags: |||false
+[1:27] flags: 1|T|ar|true
+[2:13] — as T|true —
+[2:18]   the class of ten drawn 348 ms after it was asked for
+[2:22]   scrolling the class: 4 frames/s, middle 150 ms, slowest tenth 200 ms (software graphics: slower than a phone)
+[2:39] FAIL 11-student tap "يوسف": not on the screen
+[3:03] FAIL 12-good tap "متقن": not on the screen
+[3:20] FAIL 12-good tap "ما شاء الله، تلاوة جميلة": not on the screen
+[3:22] FAIL marked Good
+[3:37] FAIL 13-next tap "تغيير": not on the screen
+[3:52] FAIL 13-next tap "تحديد المقرر": not on the screen
+[3:53] FAIL next portion set
+[4:08] FAIL 14-surah tap "سمّع شيئًا آخر": not on the screen
+[4:10] FAIL the surah row
+[4:25] FAIL 14-surah tap "يُعاد": not on the screen
+[4:26] FAIL marked Again
+[4:44] FAIL 15-again-row tap "ليلى": not on the screen
+[4:51] FAIL 15-again-row tap "سمّع جزءًا منه": not on the screen
+[5:02]   16-settings: tapped "الإعدادات" → show class-set-1 sent 319 ms, drawn 561 ms
+[5:09]   16-settings: tapped "إغلاق هذه الحلقة" → show kit-scrim-1 sent 398 ms, drawn 580 ms
+[5:33] — as S|true —
+[5:39] PASS Settings offers to join
+[6:02]   30-join: tapped "18 أو أكثر" → update class-join sent 437 ms, drawn 759 ms
+[6:06]   30-join: tapped "انضم إلى الحلقة" → update class-join sent 337 ms, drawn 566 ms
+[6:07] PASS sharing is asked, not assumed
+[6:11]   30-join: tapped "نعم، أشاركه" → update class-join sent 478 ms, drawn 846 ms
+[6:18]   30-join: tapped "انضم إلى الحلقة" → update class-join sent 446 ms, drawn 663 ms
+[6:18] PASS joined: {"p":"553326","p_name":"Sara","p_age":"18+","p_eu":false,"p_share":true}
+[6:44] PASS Goals shows the teacher's portion
+[6:51]   my class drawn 840 ms after it was asked for
+[7:04]   33-lesson: tapped "ابدأ" → show hifz-lesson sent 1258 ms, drawn 1408 ms
+[7:04] PASS the lesson opens on the portion: #/learn/108/m1-3
+[7:20]   34-recite: tapped "التسميع من الحفظ" → show hifz-lesson sent 835 ms, drawn 935 ms
+[7:26]   34-recite: tapped "أظهر النص" → update hifz-lesson sent 521 ms, drawn 941 ms
+[7:38]   34-recite: tapped "أتقنته" → update hifz-lesson sent 606 ms, drawn 1398 ms
+[7:58]   34-recite: tapped "العودة إلى حلقتي" → show class-study sent 768 ms, drawn 902 ms
+[7:58] PASS back in the class: #/class/study
+[8:20]   35-ready-offline: tapped "أنا جاهز للتسميع" → update class-study sent 453 ms, drawn 756 ms
+[8:26] PASS "I am ready", said offline, reaches the teacher
+[8:32]   36-settings: tapped "الإعدادات" → show kit-scrim-1 sent 408 ms, drawn 694 ms
+[8:36]   36-settings: tapped "مغادرة الحلقة" → show kit-scrim-2 sent 413 ms, drawn 681 ms
+[8:46] FAIL no page or screen errors: : [exception] TypeError: Cannot read properties of null (reading 'friends') |     at G (https://localhost/assets/ranks-rpAgPkO7.js:2:17539) | : [exception] TypeError: Cannot read properties of null (reading 'friends') |     at G (https://localhost/assets/ranks-rpAgPkO7.js:2:17539)
+[8:46] class calls: 16
+[8:46] done: 14 failed

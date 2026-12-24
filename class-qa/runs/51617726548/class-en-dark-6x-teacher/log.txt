@@ -1,0 +1,47 @@
+[0:41] flags: 1|T|en|true
+[1:54] FAIL Settings offers a class
+[2:18] FAIL 02-form tap "Make my class": not on the screen
+[2:21] FAIL 02-form field 0: 0 fields on the screen
+[2:23] FAIL 02-form field 1: 0 fields on the screen
+[2:39] FAIL 02-form tap "I am 18 or older and I teach this class": not on the screen
+[2:55] FAIL 02-form tap "Make my class": not on the screen
+[2:56] FAIL class made
+[3:11] FAIL 03-add tap "Add by name": not on the screen
+[3:14] FAIL 03-add field 0: 0 fields on the screen
+[3:16] FAIL 03-add field 0: 0 fields on the screen
+[3:18] FAIL 03-add field 0: 0 fields on the screen
+[3:35] FAIL 03-add tap "Done": not on the screen
+[3:38] FAIL three students kept
+[3:53] FAIL 04-invite tap "Add students": not on the screen
+[4:09] FAIL 04-invite tap "Invite with a code": not on the screen
+[4:09] FAIL a code shows
+[4:30] FAIL 05-first tap "Yusuf": not on the screen
+[4:38] FAIL 05-first tap "Set a portion": not on the screen
+[4:54] FAIL 05-first tap "Set portion": not on the screen
+[4:55] FAIL a portion set
+[5:19] — as T|true —
+[5:24]   the class of ten drawn 911 ms after it was asked for
+[5:29]   scrolling the class: 3 frames/s, middle 150 ms, slowest tenth 400 ms (software graphics: slower than a phone)
+[5:46] FAIL 11-student tap "Yusuf": not on the screen
+[6:10] FAIL 12-good tap "Good": not on the screen
+[6:28] FAIL 12-good tap "Masha’Allah, beautiful": not on the screen
+[6:30] FAIL marked Good
+[6:45] FAIL 13-next tap "Change": not on the screen
+[7:01] FAIL 13-next tap "Set portion": not on the screen
+[7:02] FAIL next portion set
+[7:17] FAIL 14-surah tap "Heard something else": not on the screen
+[7:20] FAIL the surah row
+[7:35] FAIL 14-surah tap "Again": not on the screen
+[7:36] FAIL marked Again
+[7:55] FAIL 15-again-row tap "Layla": not on the screen
+[8:03] FAIL 15-again-row tap "Heard part of it": not on the screen
+[8:24] FAIL 16-settings tap "Settings": not on the screen
+[8:39] FAIL 16-settings tap "Close this class": not on the screen
+[9:07]   the class, offline, cold drawn 1090 ms after it was asked for
+[9:24] FAIL 20-offline tap "Maryam": not on the screen
+[9:40] FAIL 20-offline tap "Good": not on the screen
+[9:44] PASS nothing went out offline
+[10:49] FAIL the mark made offline goes out after the app was closed
+[11:07] FAIL no page or screen errors: : [error] Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style') |     at <anonymous>:2:28 | : [error] Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style') |     at <anonymous>:2:28
+[11:07] class calls: 4
+[11:08] done: 39 failed

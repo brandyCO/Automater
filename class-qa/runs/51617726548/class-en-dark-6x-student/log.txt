@@ -1,0 +1,48 @@
+[0:34] flags: 1|T|en|true
+[1:25] — as S|true —
+[1:33] PASS Settings offers to join
+[1:57]   30-join: tapped "18 or older" → update class-join sent 689 ms, drawn 1100 ms
+[2:03]   30-join: tapped "Join the class" → update class-join sent 517 ms, drawn 725 ms
+[2:03] PASS sharing is asked, not assumed
+[2:08]   30-join: tapped "Yes, share it" → update class-join sent 580 ms, drawn 1026 ms
+[2:14]   30-join: tapped "Join the class" → update class-join sent 437 ms, drawn 701 ms
+[2:15] PASS joined: {"p":"836736","p_name":"Sara","p_age":"18+","p_eu":false,"p_share":true}
+[2:41] PASS Goals shows the teacher's portion
+[2:48]   my class drawn 697 ms after it was asked for
+[3:01]   33-lesson: tapped "Start" → show hifz-lesson sent 1317 ms, drawn 1384 ms
+[3:02] PASS the lesson opens on the portion: #/learn/108/m1-3
+[3:18]   34-recite: tapped "Recite it from memory" → show hifz-lesson sent 911 ms, drawn 1042 ms
+[3:24]   34-recite: tapped "Show the text" → update hifz-lesson sent 567 ms, drawn 700 ms
+[3:35]   34-recite: tapped "I had it" → update hifz-lesson sent 724 ms, drawn 1809 ms
+[3:57]   34-recite: tapped "Back to my class" → show class-study sent 723 ms, drawn 1001 ms
+[3:57] PASS back in the class: #/class/study
+[4:21]   35-ready-offline: tapped "I am ready to recite" → update class-study sent 493 ms, drawn 910 ms
+[4:27] PASS "I am ready", said offline, reaches the teacher
+[4:33]   36-settings: tapped "Settings" → show kit-scrim-1 sent 425 ms, drawn 936 ms
+[4:38]   36-settings: tapped "Leave the class" → show kit-scrim-2 sent 446 ms, drawn 832 ms
+[4:50]   40-record: tapped "Record for my teacher" → show class-rec-1 sent 531 ms, drawn 965 ms
+[4:56]   40-record: tapped "Start recording" → update class-rec-1 sent 1594 ms, drawn 1689 ms
+[5:02]   recording: 6 frames/s, middle 350 ms, slowest tenth 500 ms (software graphics: slower than a phone)
+[5:09] PASS Android's back while recording keeps the recitation
+[5:16] PASS and is asked before it is thrown away
+[5:23]   40-record: tapped "Send to Ustadh Bilal" → update class-rec-1 sent 518 ms, drawn 821 ms
+[5:23] PASS a recording sent: {"p_path":"c3c3c3c3-0000-0000-0000-000000000003/fb7d0f7e-7ad4-44f0-a15a-4e090a063340/623714127121484bb078b40de34bf17f.webm","p_surah":112,"p_from":1,"p_to":4,"p_secs":9,"p_portion":"ppppppppppp2","bytes":[11951]}
+[5:28]   40-record: tapped "Done" → update class-study sent 539 ms, drawn 893 ms
+[5:36]   41-record-offline: tapped "Record again" → show class-rec-2 sent 423 ms, drawn 868 ms
+[5:44]   41-record-offline: tapped "Start recording" → update class-rec-2 sent 1331 ms, drawn 1344 ms
+[6:08] FAIL 41-record-offline tap "Stop": not on the screen
+[6:32] FAIL 41-record-offline tap "Send to Ustadh Bilal": not on the screen
+[6:45] FAIL said to be kept
+[7:48] FAIL a recording made offline goes out after the app was closed: 1 files, 1 on the class
+[7:48] PASS only the newer one waits for the teacher
+[8:08] — as T|true —
+[8:29] FAIL 42-listen tap "Sara": not on the screen
+[8:44] FAIL 42-listen tap "Play": not on the screen
+[8:45] FAIL its sound came to the teacher's phone
+[9:00] FAIL 42-listen tap "Good": not on the screen
+[9:01] FAIL marked with the recording
+[9:01] FAIL nothing new to hear
+[9:21] — as S|true —
+[9:26] FAIL no page or screen errors: : [exception] TypeError: Cannot read properties of null (reading 'friends') |     at G (https://localhost/assets/ranks-rpAgPkO7.js:2:17539) | : [exception] TypeError: Cannot read properties of null (reading 'friends') |     at G (https://localhost/assets/ranks-rpAgPkO7.js:2:17539)
+[9:26] class calls: 25
+[9:27] done: 11 failed
