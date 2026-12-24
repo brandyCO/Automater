@@ -12,7 +12,7 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    env: { AS_BRANCH: claude/project-thread-da8gnw }
+    env: { AS_BRANCH: claude/recite-word-only }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
