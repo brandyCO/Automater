@@ -1,0 +1,313 @@
+[
+ {
+  "name": "obnotes-ar-open",
+  "phase": "obnotes",
+  "kind": "launch",
+  "rate": 6,
+  "a": {
+   "frames": 2597,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 167,
+   "blank": "374 frames, first at +167 ms"
+  }
+ },
+ {
+  "name": "obnotes-ar-shows",
+  "phase": "obnotes",
+  "kind": "check",
+  "ok": false,
+  "note": "the Arabic reminders step is on screen (shot obnotes-ar)"
+ },
+ {
+  "name": "obnotes-en-open",
+  "phase": "obnotes",
+  "kind": "launch",
+  "rate": 6,
+  "a": {
+   "frames": 1467,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 133,
+   "blank": "280 frames, first at +133 ms"
+  }
+ },
+ {
+  "name": "obnotes-en-shows",
+  "phase": "obnotes",
+  "kind": "check",
+  "ok": true,
+  "note": "NOT NOW on screen (REMIND ME found as the green button below)"
+ },
+ {
+  "name": "obnotes-en-line",
+  "phase": "obnotes",
+  "kind": "check",
+  "ok": true,
+  "note": "the line and the sample reminder are on screen"
+ },
+ {
+  "name": "obnotes-phone-prompt",
+  "phase": "obnotes",
+  "kind": "check",
+  "ok": true,
+  "note": "after REMIND ME: mCurrentFocus=Window{cd516f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}\n  mCurrentFocus=Window{49fc342 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}"
+ },
+ {
+  "name": "obnotes-en-yes",
+  "phase": "obnotes",
+  "kind": "tap",
+  "rate": 6,
+  "a": {
+   "frames": 297,
+   "reactMs": 0,
+   "switchMs": 933,
+   "settleMs": 1100
+  }
+ },
+ {
+  "name": "obnotes-goes-on",
+  "phase": "obnotes",
+  "kind": "check",
+  "ok": true,
+  "note": "after Allow the onboarding goes on to the next step"
+ },
+ {
+  "name": "dlist-en-fajr-locked",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 121,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-en-fajr-locked",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"Fajr\" on screen (shot dlist-en-fajr-locked)"
+ },
+ {
+  "name": "dlist-en-fajr-ready",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 167,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-en-fajr-ready",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"Open\" on screen (shot dlist-en-fajr-ready)"
+ },
+ {
+  "name": "dlist-en-widget-offer",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "dlist-en-widget-offer",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"sight\" on screen (shot dlist-en-widget-offer)"
+ },
+ {
+  "name": "dlist-en-badge-sheet",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "dlist-en-badge-sheet",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"Share\" on screen (shot dlist-en-badge-sheet)"
+ },
+ {
+  "name": "dlist-en-badge-card",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "dlist-en-badge-card",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"BADGE\" on screen (shot dlist-en-badge-card)"
+ },
+ {
+  "name": "dlist-en-first-friend",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "dlist-en-first-friend",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"friends\" on screen (shot dlist-en-first-friend)"
+ },
+ {
+  "name": "dlist-ar-fajr-locked",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 576,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-ar-fajr-locked",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"\u0627\u0644\u0641\u062c\u0631\" on screen (shot dlist-ar-fajr-locked)"
+ },
+ {
+  "name": "dlist-ar-fajr-ready",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 305,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-ar-fajr-ready",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"\u0627\u0641\u062a\u062d\u0647\" on screen (shot dlist-ar-fajr-ready)"
+ },
+ {
+  "name": "dlist-ar-widget-offer",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 568,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-ar-widget-offer",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"\u0623\u0645\u0627\u0645\" on screen (shot dlist-ar-widget-offer)"
+ },
+ {
+  "name": "dlist-ar-badge-sheet",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 319,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-ar-badge-sheet",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"\u0634\u0627\u0631\u0643\" on screen (shot dlist-ar-badge-sheet)"
+ },
+ {
+  "name": "dlist-ar-badge-card",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 263,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-ar-badge-card",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"\u0648\u0633\u0627\u0645\" on screen (shot dlist-ar-badge-card)"
+ },
+ {
+  "name": "dlist-ar-first-friend",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 515,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-ar-first-friend",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"\u0635\u062f\u064a\u0642\u0627\u0646\" on screen (shot dlist-ar-first-friend)"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "console-no-screen-failed",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no native screen failed"
+ }
+]

@@ -1,0 +1,34 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:17] origin https://localhost
+[0:40] flags after restart 1: undefined
+[1:01] flags after restart 2: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:58] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:58] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:59] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[11:17] lesson: 4 path tips still up after the taps; rig marks them seen
+[11:59] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[15:06] obnotes ar permission: prompt; hash #/s/1/1
+[15:06] FAIL obnotes obnotes-ar-shows: the Arabic reminders step is on screen (shot obnotes-ar)
+[16:17] obnotes en permission: prompt; hash #/s/1/1
+[16:17] PASS obnotes obnotes-en-shows: NOT NOW on screen (REMIND ME found as the green button below)
+[16:17] PASS obnotes obnotes-en-line: the line and the sample reminder are on screen
+[16:23] PASS obnotes obnotes-phone-prompt: after REMIND ME: mCurrentFocus=Window{cd516f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mCurrentFocus=Window{49fc342 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}
+[16:35] obnotes after: permission granted; notesAsk {"n":1,"at":1798113016886,"settings":0,"yes":true}
+[16:35] PASS obnotes obnotes-goes-on: after Allow the onboarding goes on to the next step
+[16:58] FAIL dlist dlist-en-fajr-locked: "Fajr" on screen (shot dlist-en-fajr-locked)
+[17:08] FAIL dlist dlist-en-fajr-ready: "Open" on screen (shot dlist-en-fajr-ready)
+[17:17] FAIL dlist dlist-en-widget-offer: "sight" on screen (shot dlist-en-widget-offer)
+[17:24] FAIL dlist dlist-en-badge-sheet: "Share" on screen (shot dlist-en-badge-sheet)
+[17:34] FAIL dlist dlist-en-badge-card: "BADGE" on screen (shot dlist-en-badge-card)
+[17:42] FAIL dlist dlist-en-first-friend: "friends" on screen (shot dlist-en-first-friend)
+[18:24] FAIL dlist dlist-ar-fajr-locked: "الفجر" on screen (shot dlist-ar-fajr-locked)
+[18:40] FAIL dlist dlist-ar-fajr-ready: "افتحه" on screen (shot dlist-ar-fajr-ready)
+[19:05] FAIL dlist dlist-ar-widget-offer: "أمام" on screen (shot dlist-ar-widget-offer)
+[19:23] FAIL dlist dlist-ar-badge-sheet: "شارك" on screen (shot dlist-ar-badge-sheet)
+[19:37] FAIL dlist dlist-ar-badge-card: "وسام" on screen (shot dlist-ar-badge-card)
+[20:02] FAIL dlist dlist-ar-first-friend: "صديقان" on screen (shot dlist-ar-first-friend)
+[20:05] PASS console console-no-page-errors: 0 lines
+[20:06] PASS console console-no-screen-failed: none
+[20:06] native lines ([nbar], goals slow, card times): 274 (native-lines.txt)
+[20:07] done
