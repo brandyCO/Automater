@@ -1,0 +1,61 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "console-no-screen-failed",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no native screen failed"
+ },
+ {
+  "name": "ds-support",
+  "phase": "devsale",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/support",
+  "uiMs": 3746,
+  "showMs": 2457,
+  "alive": true,
+  "a": {
+   "frames": 355,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ds-support-not-open",
+  "phase": "devsale",
+  "kind": "check",
+  "ok": true,
+  "note": "(\"Not open yet\" not read)"
+ },
+ {
+  "name": "ds-thanks",
+  "phase": "devsale",
+  "kind": "run",
+  "rate": 6,
+  "uiMs": 26912,
+  "showMs": 0,
+  "alive": true,
+  "frames": 141,
+  "fps": 4.7,
+  "jankPct": 97.87,
+  "p50": 400,
+  "p90": 600,
+  "p99": 700,
+  "over50": 141,
+  "a": {
+   "frames": 962,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5967
+  }
+ }
+]
