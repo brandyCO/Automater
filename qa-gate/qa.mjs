@@ -473,6 +473,14 @@ async function guidebook(name) {
   await step(`${name}-close`, 'key', key('KEYCODE_BACK'));
 }
 /** The course picker (the flag): a Topics row for a hadith course that opens its topics; none for Memorise. */
+/** The coin popover's own START under the bubble at b (runs 372-425 took the dock's START LESSON at y 1972, which under
+ *  the full-screen popover only closes it): within the card's band, else under its "Lesson n of m" line. */
+function popStart(w, b) {
+  const g = find(w, 'START', { ymin: b[1] + 120, ymax: b[1] + 800 });
+  if (g) return g;
+  const l = find(w, 'Lesson', { ymin: b[1] + 120, ymax: b[1] + 700 });
+  return l ? [540, l[1] + 150] : null;
+}
 async function picker(name, wantTopics) {
   if (ONLY.length && !ONLY.includes(phase)) return;
   await step(name, 'route', route('#/learn/courses'), { wait: 2500 });
@@ -868,7 +876,7 @@ if (ONLY.includes('coins') && !over()) {
     const w3 = ocr('co-popover-back'), h2 = await run('location.hash'), f = shq('adb shell dumpsys window | grep mCurrentFocus');
     check('co-back-closes-popover', /ayahstudio/.test(f) && h2 === h0 && !find(w3, 'Lesson', { ymin: b[1] }), `after back: ${h2}, focus ${f.trim()}`);
     await step('co-start-bubble-2', 'tap', tap(b[0], b[1]), { wait: 1500 });
-    const g = find(ocr('co-popover-2'), 'START', { ymin: b[1] + 120 });
+    const g = popStart(ocr('co-popover-2'), b);
     if (g) {
       await step('co-popover-start', 'tap', tap(g[0], g[1]), { wait: 1000 });
       let ok = false; for (let i = 0; i < 12 && !ok; i++) { ok = /learn\/c\/[^/]+\/[^/]+\/\d/.test((await run('location.hash')) ?? ''); if (!ok) await sleep(1000); }
@@ -928,7 +936,10 @@ for (let i = 0; i < 5; i++) if (!(await pathCoach(`lesson-coach-${i}`))) break;
 { const w = ocr('lesson-open-find'), b = find(w, 'START', { ymin: 300, ymax: 1700 }); let opened = false;
   // 5de1b200: the START bubble opens the step like its coin (Duolingo way, with the hero move): tap the bubble first.
   const inLesson = async () => { for (let i = 0; i < 12; i++) { if (/learn\/c\/[^/]+\/[^/]+\/\d/.test((await run('location.hash')) ?? '')) return true; await sleep(1000); } return false; };
-  if (b) { await step('lesson-open', 'tap', tap(b[0], b[1]), { wait: 4000 }); opened = await inLesson(); check('lesson-start-bubble-opens', opened, `START bubble tap at ${b[0]},${b[1]} -> ${await run('location.hash')}`); }
+  // 22 Dec (path coins): the bubble opens the coin's popover; its own START opens the lesson.
+  if (b) { await step('lesson-open', 'tap', tap(b[0], b[1]), { wait: 2500 }); const g = popStart(ocr('lesson-open-popover'), b);
+    if (g) await step('lesson-open-popover-start', 'tap', tap(g[0], g[1]), { wait: 4000 });
+    opened = await inLesson(); check('lesson-start-bubble-opens', opened, `START bubble tap at ${b[0]},${b[1]}, popover START ${g ? g.join(',') : 'not found'} -> ${await run('location.hash')}`); }
   if (b && !opened) { const cy = b[1] + 190; await step('lesson-open-coin', 'tap', tap(b[0], cy), { wait: 4000 }); opened = await inLesson(); log(`lesson: coin tap at ${b[0]},${cy} -> ${await run('location.hash')}`); }
   if (!opened) opened = !!(await tapText('lesson-open-card', ['LESSON', 'Lesson']));
   if (opened) await lessonRun('lesson'); }
