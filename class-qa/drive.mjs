@@ -4,7 +4,7 @@
 // (QA_RATE). Every step leaves a picture (shots/), some a recording (clips/), and log.txt says what passed.
 import { execSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
-import { T as TEACHER, S as STUDENT, fresh, got, listen, rpc, seed } from './server.mjs';
+import { T as TEACHER, S as STUDENT, files, fresh, got, listen, rpc, seed } from './server.mjs';
 const OUT = process.argv[2] ?? 'out', LANG = process.env.QA_LANG || 'en', DARK = process.env.QA_DARK !== '0', RATE = Number(process.env.QA_RATE || 6), LITE = process.env.QA_LITE === '1', AR = LANG === 'ar';
 const PKG = 'com.brandyco.ayahstudio', T0 = Date.now(), BUDGET = Number(process.env.QA_MINUTES || 40) * 60000;
 for (const d of ['clips', 'shots', 'xml']) fs.mkdirSync(`${OUT}/${d}`, { recursive: true });
@@ -181,7 +181,7 @@ if (want('offline')) {
 }
 if (want('goals')) await step('22-goals', async () => { await go('#/goals', 9000); shot(cur); await down(); shot(`${cur}-2`); });
 
-if (want('student') || want('recite')) {
+if (want('student') || want('recite') || want('record')) {
   fresh(); got.length = 0; const k = rpc(TEACHER, 'class_create', { p_name: AR ? 'حلقة السبت' : 'Saturday halaqah', p_by: AR ? 'الأستاذ بلال' : 'Ustadh Bilal', p_adult: true }).teach[0];
   const inv = rpc(TEACHER, 'class_invite', { p_class: k.id }).teach[0], code = String(inv.code).replace(/\D/g, ''); await as('S');
   if (want('student')) await step('30-join', async () => {
@@ -202,6 +202,24 @@ if (want('student') || want('recite')) {
   });
   await step('35-ready-offline', async () => { await net(false); await start(); await go('#/class/study'); await tap(T('cl.imReady'), { scroll: true, wait: 3000 }); shot(cur); await net(true); const ready = () => rpc(TEACHER, 'class_roster', { p_class: k.id }).people[0]?.portions.some((p) => p.ready); for (let i = 0; i < 16 && !ready(); i++) await sleep(2500); check('"I am ready", said offline, reaches the teacher', ready()); });
   await step('36-settings', async () => { await tap(AR ? 'الإعدادات' : 'Settings', { wait: 3000 }); shot(cur); await tap(T('cl.leave'), { wait: 2500 }); shot(`${cur}-leave`); await back(); await back(); });
+  if (want('record')) {
+    const sendTo = T('cl.rc.send', { teacher: AR ? 'الأستاذ بلال' : 'Ustadh Bilal' }), roster = () => rpc(TEACHER, 'class_roster', { p_class: k.id }).people[0];
+    await step('40-record', async () => {
+      await go('#/class/study'); await tap(T('cl.record'), { scroll: true, wait: 3000 }); shot(cur); await tap(T('cl.rc.start'), { wait: 3000 }); await fps('recording', () => sleep(5000)); shot(`${cur}-live`); await back(3500); shot(`${cur}-hear`);
+      check('Android\'s back while recording keeps the recitation', !!(await see(sendTo, { ms: 6000 }))); await back(2500); shot(`${cur}-asks`); await back(2000); check('and is asked before it is thrown away', !!(await see(sendTo, { ms: 6000 })));
+      await tap(sendTo, { wait: 5000 }); shot(`${cur}-sent`); const a = sent('class_recording_add').at(-1)?.[1]; check('a recording sent', files.size === 1 && !!a, JSON.stringify({ ...a, bytes: [...files.values()].map((f) => f.length) })); await tap(T('cl.done'), { wait: 2500 }); shot(`${cur}-after`);
+    });
+    await step('41-record-offline', async () => {
+      await net(false); await tap(T('cl.rc.again'), { scroll: true, wait: 3000 }); await tap(T('cl.rc.start'), { wait: 5000 }); await tap(T('cl.rc.stop'), { wait: 2500 }); await tap(sendTo, { wait: 3500 }); shot(cur); check('said to be kept', !!(await see(T('cl.rc.kept'), { ms: 6000 }))); await start(); await go('#/class/study'); shot(`${cur}-waits`);
+      await net(true); for (let i = 0; i < 16 && files.size < 2; i++) await sleep(2500); check('a recording made offline goes out after the app was closed', files.size === 2 && roster().recs.length === 2, `${files.size} files, ${roster().recs.length} on the class`); check('only the newer one waits for the teacher', roster().recs.filter((x) => x.new).length === 1);
+    });
+    await as('T');
+    await step('42-listen', async () => {
+      await go('#/class', 5000); shot(cur); await tap(roster().name, { wait: 3500 }); shot(`${cur}-student`); await tap(T('cl.rc.play'), { part: true, first: true, wait: 1200 }); shot(`${cur}-plays`); check('its sound came to the teacher\'s phone', Number(await run("(window.__cls.calls || []).filter((c) => c[0] === 'storage GET').length")) > 0);
+      await tap(T('cl.good'), { wait: 3500 }); shot(`${cur}-good`); check('marked with the recording', ops('heard').some((o) => o.rec), JSON.stringify(ops('heard').at(-1))); check('nothing new to hear', !roster().recs.some((x) => x.new));
+    });
+    await as('S');
+  }
   await step('37-bell', async () => { await go('#/notifications', 5000); shot(cur); });
 }
 shq('adb shell cmd connectivity airplane-mode disable');
@@ -210,4 +228,4 @@ check('no page or screen errors', !errs.length, errs.slice(0, 4).join(' | ').sli
 const refused = got.length; log(`class calls: ${refused}`);
 fs.writeFileSync(`${OUT}/logcat.txt`, shq('adb logcat -d -v time | grep -E "AndroidRuntime|NativeUi|Stage|Capacitor/Console.*(rror|\\[qa\\])" | tail -400'));
 log(`done: ${bad} failed`);
-process.exit(0);
+process.exit(bad ? 1 : 0);

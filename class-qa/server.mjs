@@ -12,7 +12,7 @@ export function fresh() {
 const types = {}, lit = (v) => '$q$' + v + '$q$';
 export function rpc(uid, fn, args = {}) {
   types[fn] ??= Object.fromEntries(psql(`select unnest(proargnames[1:pronargs]) || '|' || format_type(unnest(proargtypes), null) from pg_proc where proname='${fn}' and pronamespace='public'::regnamespace;`).trim().split('\n').filter(Boolean).map((l) => l.split('|')));
-  const as = Object.entries(args).map(([k, v]) => `${k} => ${v === null ? 'null' : typeof v === 'object' ? lit(JSON.stringify(v)) : lit(String(v))}::${types[fn][k]}`).join(', ');
+  const as = Object.entries(args).map(([k, v]) => `${k} => ${v === null ? 'null' : types[fn][k] === 'text[]' ? lit(`{${v.map((x) => JSON.stringify(x)).join()}}`) : typeof v === 'object' ? lit(JSON.stringify(v)) : lit(String(v))}::${types[fn][k]}`).join(', ');
   const out = psql(`begin; select set_config('request.jwt.claims', '${JSON.stringify({ sub: uid, role: 'authenticated', is_anonymous: false })}', true) is null; set local role authenticated; select 'OUT' || coalesce(to_jsonb(public.${fn}(${as}))::text, 'null'); commit;`);
   const m = out.split('\n').find((l) => l.startsWith('OUT')); return m ? JSON.parse(m.slice(3)) : null;
 }
@@ -38,11 +38,29 @@ export function seed(ar) {
 }
 /** The phone's side: POST /{function}?uid=… with the call's arguments. Calls are kept in `got`. */
 export const got = [];
+/** The recordings' files, by path. The bucket's own rules (upload own, read, delete own) are asked of the database. */
+export const files = new Map();
+const asUser = (uid, sql) => psql(`begin; select set_config('request.jwt.claims', '${JSON.stringify({ sub: uid, role: 'authenticated', is_anonymous: false })}', true) is null; set local role authenticated; ${sql}; commit;`).includes('YES');
+const B = 'class-recordings', safe = (p) => { if (!/^[\w./-]+$/.test(p)) throw new Error('bad path'); return p; };
+function storage(u, m, uid, body, s) {
+  const say = (code, o) => { s.writeHead(code, { 'access-control-allow-origin': '*', 'content-type': 'application/json' }); s.end(JSON.stringify(o)); }, at = decodeURIComponent(u.pathname).replace('/storage/v1/object', '');
+  try {
+    if (at.startsWith('/list/')) { const { prefix } = JSON.parse(body); return say(200, [...new Set([...files.keys()].filter((k) => k.startsWith(`${prefix}/`)).map((k) => k.slice(prefix.length + 1).split('/')[0]))].map((name) => ({ name }))); }
+    if (m === 'DELETE') return say(200, JSON.parse(body).prefixes.filter((p) => asUser(uid, `delete from storage.objects where bucket_id = '${B}' and name = '${safe(p)}' returning 'YES'`) && files.delete(p)).map((name) => ({ name })));
+    const p = safe(at.replace('/sign', '').replace(`/${B}/`, ''));
+    if (m === 'GET') { const f = files.get(p); if (!f) return say(404, { message: 'not found' }); s.writeHead(200, { 'access-control-allow-origin': '*', 'content-type': /ogg$/.test(p) ? 'audio/ogg' : 'audio/webm' }); return s.end(f); }
+    if (at.startsWith('/sign/')) return asUser(uid, `select 'YES' from storage.objects where bucket_id = '${B}' and name = '${p}'`) ? say(200, { signedURL: `/object/sign/${B}/${p}?token=x` }) : say(400, { message: 'Object not found' });
+    const from = body.indexOf('\r\n\r\n', body.lastIndexOf('filename=')) + 4, f = body.subarray(from, body.lastIndexOf('\r\n--'));
+    asUser(uid, `insert into storage.objects (bucket_id, name, metadata) values ('${B}', '${p}', '{"size": ${f.length}}')`); files.set(p, f); say(200, { Key: p });
+  } catch (e) { say(400, { message: (/ERROR:\s+(.*)/.exec(String(e.stderr || e)) || [])[1] || String(e).slice(0, 300) }); }
+}
 export const listen = () => http.createServer((q, s) => {
-  const u = new URL(q.url, 'http://x'), fn = u.pathname.slice(1); let b = '';
-  q.on('data', (d) => (b += d)); q.on('end', () => {
+  const u = new URL(q.url, 'http://x'), fn = u.pathname.slice(1), parts = [];
+  q.on('data', (d) => parts.push(d)); q.on('end', () => {
+    const b = Buffer.concat(parts), uid = u.searchParams.get('uid') === T ? T : S;
+    if (u.pathname.startsWith('/storage/')) return storage(u, u.searchParams.get('m') ?? q.method, uid, b, s);
     let code = 200, out;
-    try { const a = JSON.parse(b || '{}'); got.push([fn, a, u.searchParams.get('uid')]); if (!/^class_[a-z_]+$/.test(fn)) throw new Error('no such call'); out = rpc(u.searchParams.get('uid') === T ? T : S, fn, a); }
+    try { const a = JSON.parse(b || '{}'); got.push([fn, a, u.searchParams.get('uid')]); if (!/^class_[a-z_]+$/.test(fn)) throw new Error('no such call'); out = rpc(uid, fn, a); }
     catch (e) { const t = String(e.stderr || e); code = 400; out = { message: (/ERROR:\s+(.*)/.exec(t) || [])[1] || t.slice(0, 300), code: 'P0001' }; }
     s.writeHead(code, { 'access-control-allow-origin': '*', 'content-type': 'application/json' }); s.end(JSON.stringify(out ?? null));
   });

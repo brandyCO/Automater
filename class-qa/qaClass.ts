@@ -22,6 +22,11 @@ if (who && PEOPLE[who]) {
     const p = new URL(url).pathname;
     if (p.endsWith('/auth/v1/user')) return json(user);
     if (p.startsWith('/auth/')) return json({});
+    if (p.startsWith('/storage/')) { // recordings: the check's own store (POST and GET only, no headers: no preflight)
+      const m = init?.method ?? 'GET', r = await real(`${QA}${p}?uid=${uid}&m=${m}`, m === 'GET' ? {} : { method: 'POST', body: init?.body }), type = r.headers.get('content-type') ?? '';
+      calls.push([`storage ${m}`, p]);
+      return new Response(await r.blob(), { status: r.status, headers: { 'content-type': type } });
+    }
     const fn = /\/rpc\/([a-z_]+)/.exec(p)?.[1];
     if (fn && !fn.startsWith('class_')) return json(null);
     if (fn) {

@@ -1,7 +1,8 @@
 # Monaya Class on an Android emulator, before it goes into a test build: one copy of the app is built with the class on
 # (VITE_CLASS=1), its class calls answered by the app's own SQL on a real Postgres on the runner (class-qa/server.mjs), then
 # driven by real taps as the teacher and as a student, in English and Arabic, at once. Started by a push of
-# class-qa/trigger.env. Results: the run's artifacts.
+# class-qa/trigger.env. Results: notes on the run
+# (say.py), pictures in its artifacts.
 name: Class QA
 
 on:
@@ -108,6 +109,9 @@ jobs:
         run: |
           sudo apt-get install -y -qq ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
           mkdir -p out/jpg; for f in out/shots/*.png; do [ -e "$f" ] && ffmpeg -loglevel error -y -i "$f" -q:v 3 "out/jpg/$(basename "${f%.png}").jpg"; done; rm -rf out/shots
+      - name: What passed (the log, as notes on the run; red when a check failed)
+        if: always()
+        run: python3 qa/class-qa/say.py out
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'class-${{ matrix.lane.name }}', path: out, retention-days: 14 }
