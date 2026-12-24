@@ -47,7 +47,7 @@ async function attach(rate) {
     if (d.id && waiting.has(d.id)) { waiting.get(d.id)(d); waiting.delete(d.id); return; }
     let line = '';
     if (d.method === 'Runtime.exceptionThrown') { const e = d.params.exceptionDetails; line = `[exception] ${e.exception?.description ?? e.text}`; } else if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') line = `[error] ${d.params.args.map((x) => x.value ?? x.description ?? x.type).join(' ')}`;
-    if (line && !/Failed to load resource|net::ERR|status of 40|favicon/.test(line)) fs.appendFileSync(`${OUT}/errors.txt`, `${cur}: ${line.slice(0, 700)}\n`);
+    if (line && !/Failed to load resource|net::ERR|status of 40|favicon/.test(line)) fs.appendFileSync(`${OUT}/errors.txt`, `${cur}: ${line.replace(/\s*\n\s*/g, ' ').slice(0, 700)}\n`);
   };
   await send('Runtime.enable'); await send('Emulation.setCPUThrottlingRate', { rate });
   return true;
@@ -81,7 +81,7 @@ function dump(name = 'last') {
 }
 const clean = (s) => s.replace(/[\u200e\u200f\u2066-\u2069]/g, '').trim().toLowerCase();
 const hit = (ns, label, o = {}) => { const w = clean(label); const ok = ns.filter((n) => n.b[3] - n.b[1] > 8 && n.b[2] - n.b[0] > 8 && (!o.dock || dock(n)) && [n.d, n.t].some((x) => { const v = clean(x); return v === w || (v.startsWith(w) && /^[.,،]/.test(v.slice(w.length))) || (o.part && v.includes(w)); })); return ok[o.first ? 0 : ok.length - 1] ?? null; };
-/** The full-width button at the very bottom is the page's own. */
+/** The full-width button at the very bottom is the page's own (a row of a list there moves up when scrolled). */
 const dock = (n) => n.b[1] > 2080 && n.b[2] - n.b[0] > 900;
 /** Waits for a name on the screen (≤ `ms`), scrolling down for it when asked. */
 async function see(label, o = {}) {
@@ -90,7 +90,7 @@ async function see(label, o = {}) {
   for (let k = 0; ; k++) {
     const n = hit(dump(cur || 'last'), label, o);
     // looked for by scrolling: not where the page's bottom button lies over it
-    if (n && (o.scroll && k < 5 ? n.b[3] < 2060 || dock(n) : n.b[1] < 2300)) return n;
+    if (n && (o.scroll && k < 5 ? n.b[3] < 2060 || (dock(n) && (o.dock || k > 1)) : n.b[1] < 2230)) return n;
     if (Date.now() > until) return null;
     if (o.scroll && k > 0) { shq('adb shell input swipe 540 1700 540 900 500'); await sleep(900); } else await sleep(500);
   }
@@ -119,10 +119,11 @@ const go = async (h, wait = 3500) => { await run(`location.hash = ${JSON.stringi
 const step = async (name, f) => { cur = name; try { await f(); } catch (e) { check(name, false, String(e?.stack ?? e).slice(0, 300)); shot(`${name}-error`); } if (!shq(`adb shell pidof ${PKG}`)) { check(`${name} alive`, false, 'the app closed'); fs.appendFileSync(`${OUT}/crashes.txt`, `${name}\n${shq('adb logcat -d -s AndroidRuntime:E DEBUG:F | tail -60')}\n`); await start(); } };
 const net = async (on) => { shq(`adb shell cmd connectivity airplane-mode ${on ? 'disable' : 'enable'}`); await sleep(on ? 6000 : 3000); };
 
-/** Types into the nth text field on the screen (Latin letters: adb types nothing else), then the keyboard's Done. */
+/** Types into the nth text field on the screen, −1 the last one (a page over another comes after it), Latin letters as adb
+ *  types nothing else, then the keyboard's Done. */
 async function type(n, text, done = false) {
-  const f = dump(cur).filter((x) => /EditText/.test(x.c)); if (!f[n]) { check(`${cur} field ${n}`, false, `${f.length} fields on the screen`); shot(`${cur}-nofield`); return; }
-  press(f[n]); await sleep(1200); shq(`adb shell input text "${text}"`); await sleep(900);
+  const f = dump(cur).filter((x) => /EditText/.test(x.c)); if (!f.at(n)) { check(`${cur} field ${n}`, false, `${f.length} fields on the screen`); shot(`${cur}-nofield`); return; }
+  press(f.at(n)); await sleep(1200); shq(`adb shell input text "${text}"`); await sleep(900);
   if (done) { shq('adb shell input keyevent KEYCODE_ENTER'); await sleep(1500); }
 }
 const hideKeys = async () => { if (/mInputShown=true/.test(shq('adb shell dumpsys input_method | grep mInputShown'))) await back(1200); };
@@ -187,7 +188,7 @@ if (want('teach')) {
   await step('13-next', async () => { await tap(T('cl.nextChange'), { scroll: true, wait: 3000 }); shot(cur); await tap(T('cl.set'), { dock: true, wait: 3500 }); shot(`${cur}-after`); check('next portion set', ops('portion').length > 0, JSON.stringify(ops('portion').at(-1))); });
   await step('14-surah', async () => {
     await tap(T('cl.hearOther'), { scroll: true, wait: 3000 }); shot(cur); const h = await see(T('cl.surah'), { ms: 6000 }), s = h && { b: [400, h.b[3] + 50, 680, h.b[3] + 120] }; // the row under its heading
-    if (s) { press(s); await sleep(3000); shot(`${cur}-pick`); await type(0, 'kahf'); await sleep(1500); shot(`${cur}-found`); await tap(AR ? 'الكهف' : 'Al-Kahf', { part: true, wait: 3000 }); await hideKeys(); shot(`${cur}-set`); } else check('the surah row', false);
+    if (s) { press(s); await sleep(3000); shot(`${cur}-pick`); await type(-1, 'kahf'); await sleep(1500); shot(`${cur}-found`); await tap(AR ? 'الكهف' : 'Al-Kahf', { part: true, wait: 3000 }); await hideKeys(); shot(`${cur}-set`); } else check('the surah row', false);
     await tap(T('cl.again'), { wait: 3000 }); shot(`${cur}-again`); check('marked Again', ops('heard').some((o) => !o.good && o.s === 18), JSON.stringify(ops('heard').at(-1)));
   });
   await step('15-again-row', async () => { await go('#/class'); await tap(N.l, { scroll: true, wait: 3000 }); await tap(T('cl.part'), { wait: 3000, ms: 6000 }); shot(cur); await back(); });
@@ -196,7 +197,7 @@ if (want('teach')) {
     check('one portion for several students at once', ops('portion').length > n0 + 1, `${ops('portion').length - n0} portions`);
   });
   await step('18-look', async () => { await go('#/class'); await tap(N.m, { scroll: true, wait: 3000 }); await tap(T('cl.rename'), { wait: 2500 }); shot(cur); await tap(T('cl.look'), { wait: 4000 }); shot(`${cur}-pick`); await back(); });
-  await step('16-settings', async () => { await go('#/class'); await tap(AR ? 'الإعدادات' : 'Settings', { wait: 3000 }); shot(cur); await down(); shot(`${cur}-2`); await tap(T('cl.close'), { scroll: true, wait: 2500, ms: 9000 }); shot(`${cur}-close`); await back(); await back(); });
+  await step('16-settings', async () => { await go('#/class'); await tap(AR ? 'الإعدادات' : 'Settings', { wait: 3000 }); shot(cur); await down(); shot(`${cur}-2`); await tap(T('cl.close'), { scroll: true, wait: 2500 }); shot(`${cur}-close`); await back(); await back(); });
 }
 if (want('offline')) {
   await step('20-offline', async () => { await go('#/class'); await net(false); await start(); await timed('#/class', 'the class, offline, cold'); shot(cur); await tap(N.m, { scroll: true, wait: 3000 }); { const e = hit(dump(cur), T('cl.hearNow')); if (e) { press(e); await sleep(2500); } } /* its lesson is another day */ await tap(T('cl.good'), { scroll: true, wait: 2500 }); shot(`${cur}-marked`); await back(); await sleep(1500); shot(`${cur}-waits`); check('nothing went out offline', !ops('heard').some((o) => o.who === c.who[1])); });
@@ -238,7 +239,7 @@ if (want('student') || want('recite') || want('record')) {
     });
     await as('T');
     await step('42-listen', async () => {
-      await go('#/class', 5000); shot(cur); await tap(roster().name, { wait: 3500 }); shot(`${cur}-student`); await tap(T('cl.rc.play'), { part: true, first: true, scroll: true, wait: 1200 }); shot(`${cur}-plays`); check('its sound came to the teacher\'s phone', Number(await run("(window.__cls.calls || []).filter((c) => c[0] === 'storage GET').length")) > 0);
+      await go('#/class', 5000); shot(cur); await tap(roster().name, { wait: 3500 }); shot(`${cur}-student`); await tap(T('cl.rc.play'), { part: true, first: true, scroll: true, wait: 1200 }); shot(`${cur}-plays`); { let n = 0; for (let i = 0; i < 24 && !n; i++) { n = Number(await run("(window.__cls.calls || []).filter((c) => c[0] === 'storage GET').length")); if (!n) await sleep(500); } check('its sound came to the teacher\'s phone', n > 0); }
       await tap(T('cl.good'), { scroll: true, wait: 3500 }); shot(`${cur}-good`); check('marked with the recording', ops('heard').some((o) => o.rec), JSON.stringify(ops('heard').at(-1))); check('nothing new to hear', !roster().recs.some((x) => x.new));
     });
     await as('S');
