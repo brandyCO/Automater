@@ -1,0 +1,492 @@
+[
+ {
+  "name": "x12-cold-start",
+  "phase": "x12",
+  "kind": "launch",
+  "rate": 12,
+  "a": {
+   "frames": 704,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 267,
+   "blank": "180 frames, first at +533 ms"
+  }
+ },
+ {
+  "name": "x12-tab-goals",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 14781,
+  "showMs": 12511,
+  "alive": true,
+  "a": {
+   "frames": 922,
+   "finger": true,
+   "reactMs": 8633,
+   "switchMs": 17900,
+   "settleMs": 0,
+   "blank": "278 frames, first at +8633 ms"
+  }
+ },
+ {
+  "name": "x12-tab-learn-landed",
+  "phase": "x12",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/goals\",\"html\":\"\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"html\",\"html\",\"html\",\"html\",\"html\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-learn screen-kept (bar-probe.txt, shots/probe-x12-tab-learn.jpg)"
+ },
+ {
+  "name": "x12-tab-learn",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2190,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 744,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3467,
+   "blank": "82 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "x12-tab-ranks-landed",
+  "phase": "x12",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/goals\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me scr (bar-probe.txt, shots/probe-x12-tab-ranks.jpg)"
+ },
+ {
+  "name": "x12-tab-ranks",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 20306,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 981,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 567
+  }
+ },
+ {
+  "name": "x12-tab-me",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 2646,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 310,
+   "finger": true,
+   "reactMs": 500,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "x12-tab-read",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 4609,
+  "alive": true,
+  "a": {
+   "frames": 608,
+   "finger": true,
+   "reactMs": 8333,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "x12-shop",
+  "phase": "x12",
+  "kind": "hook",
+  "rate": 12,
+  "hook": "sheet:shop",
+  "uiMs": 6362,
+  "showMs": 5261,
+  "alive": true,
+  "a": {
+   "frames": 334,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 333
+  }
+ },
+ {
+  "name": "x12-shop-back",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 108,
+  "y": 218,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 746,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 500
+  }
+ },
+ {
+  "name": "lite-cold-start",
+  "phase": "lite",
+  "kind": "launch",
+  "rate": 6,
+  "a": {
+   "frames": 476,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 233,
+   "blank": "198 frames, first at +233 ms"
+  }
+ },
+ {
+  "name": "lite-tab-goals",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1803,
+  "showMs": 499,
+  "alive": true,
+  "a": {
+   "frames": 476,
+   "finger": true,
+   "reactMs": 5833,
+   "switchMs": 8900,
+   "settleMs": 5833,
+   "blank": "13 frames, first at +8467 ms"
+  }
+ },
+ {
+  "name": "lite-tab-learn",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1749,
+  "showMs": 163,
+  "alive": true,
+  "a": {
+   "frames": 317,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "lite-tab-ranks",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 4143,
+  "showMs": 1203,
+  "alive": true,
+  "a": {
+   "frames": 337,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "lite-tab-me",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 2411,
+  "showMs": 335,
+  "alive": true,
+  "a": {
+   "frames": 301,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 533,
+   "settleMs": 3333
+  }
+ },
+ {
+  "name": "lite-tab-read",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 679,
+  "alive": true,
+  "a": {
+   "frames": 373,
+   "finger": true,
+   "reactMs": 2567,
+   "switchMs": null,
+   "settleMs": 2700
+  }
+ },
+ {
+  "name": "lite-path",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1602,
+  "showMs": 254,
+  "alive": true,
+  "a": {
+   "frames": 316,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2300,
+   "settleMs": 2633
+  }
+ },
+ {
+  "name": "lite-path-scroll",
+  "phase": "lite",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1128,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5267
+  }
+ },
+ {
+  "name": "lite-chest",
+  "phase": "lite",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:chest",
+  "uiMs": 0,
+  "showMs": 2305,
+  "alive": true,
+  "frames": 80,
+  "fps": 2.7,
+  "jankPct": 100,
+  "p50": 800,
+  "p90": 1250,
+  "p99": 1850,
+  "over50": 80,
+  "a": {
+   "frames": 948,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1500
+  }
+ },
+ {
+  "name": "lite-chest-tap",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1300,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 84,
+  "fps": 2.7,
+  "jankPct": 95.24,
+  "p50": 750,
+  "p90": 1150,
+  "p99": 1400,
+  "over50": 84,
+  "a": {
+   "frames": 1007,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "fs13-goals",
+  "phase": "fontscale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 3864,
+  "showMs": 2981,
+  "alive": true,
+  "a": {
+   "frames": 489,
+   "finger": true,
+   "reactMs": 7033,
+   "switchMs": 9267,
+   "settleMs": 0,
+   "blank": "67 frames, first at +7033 ms"
+  }
+ },
+ {
+  "name": "fs13-goals-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": false,
+  "note": "cut with dots: ... | ..."
+ },
+ {
+  "name": "fs13-goals-no-cut-text-2",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "scrolled: no word ends in dots"
+ },
+ {
+  "name": "fs13-learn",
+  "phase": "fontscale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2099,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 338,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs13-learn-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "no word ends in dots"
+ },
+ {
+  "name": "fs13-learn-no-cut-text-2",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "scrolled: no word ends in dots"
+ },
+ {
+  "name": "fs13-me",
+  "phase": "fontscale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1816,
+  "showMs": 103,
+  "alive": true,
+  "a": {
+   "frames": 269,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1400
+  }
+ },
+ {
+  "name": "fs13-me-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "no word ends in dots"
+ },
+ {
+  "name": "fs13-me-no-cut-text-2",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "scrolled: no word ends in dots"
+ },
+ {
+  "name": "fs13-read",
+  "phase": "fontscale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 1448,
+  "alive": true,
+  "a": {
+   "frames": 213,
+   "finger": true,
+   "reactMs": 1800,
+   "switchMs": null,
+   "settleMs": 1933
+  }
+ },
+ {
+  "name": "fs13-read-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "no word ends in dots"
+ },
+ {
+  "name": "fs13-lesson-open",
+  "phase": "fontscale",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/c/arbain/h1/0",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 837,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "fs13-lesson-no-cut-text",
+  "phase": "fontscale",
+  "kind": "check",
+  "ok": true,
+  "note": "no word ends in dots"
+ }
+]

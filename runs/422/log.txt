@@ -1,0 +1,48 @@
+[0:02] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:25] origin https://localhost
+[0:49] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:47] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:47] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:14] pop-up flags set to shown (week gifts today, season teaser)
+[2:15] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[4:52] lesson: 4 path tips still up after the taps; rig marks them seen
+[5:34] (reader bars hidden before the goals tab: page tap to show them)
+[6:03] x12 x12-tab-goals: ui 14781 ms, show 12511 ms
+[6:14] !! x12-tab-learn: the learn tap landed on #/goals: tab bar probe
+[6:32] x12 x12-tab-learn: ui 2190 ms, show - ms
+[6:58] !! x12-tab-ranks: the ranks tap landed on #/goals: tab bar probe
+[7:11] x12 x12-tab-ranks: ui 20306 ms, show - ms
+[7:26] x12 x12-tab-me: ui 2646 ms, show 1 ms
+[7:48] x12 x12-tab-read: ui - ms, show 4609 ms
+[8:03] x12 x12-shop: ui 6362 ms, show 5261 ms
+[8:20] x12 x12-shop-back: ui - ms, show - ms
+[8:52] (reader bars hidden before the goals tab: page tap to show them)
+[9:09] lite lite-tab-goals: ui 1803 ms, show 499 ms
+[9:25] lite lite-tab-learn: ui 1749 ms, show 163 ms
+[9:41] lite lite-tab-ranks: ui 4143 ms, show 1203 ms
+[9:57] lite lite-tab-me: ui 2411 ms, show 335 ms
+[10:13] lite lite-tab-read: ui - ms, show 679 ms
+[10:15] (reader bars hidden before the learn tab: page tap to show them)
+[10:28] lite lite-path: ui 1602 ms, show 254 ms
+[11:09] lite lite-path-scroll: ui - ms, show - ms
+[11:46] lite lite-chest: ui - ms, show 2305 ms, 2.7 fps (80 frames, jank 100%, p90 1250 p99 1850 ms, 80 over 50 ms)
+[12:24] lite lite-chest-tap: ui - ms, show - ms, 2.7 fps (84 frames, jank 95.24%, p90 1150 p99 1400 ms, 84 over 50 ms)
+[12:34] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[12:35] PASS console console-no-page-errors: 0 lines
+[12:35] native lines ([nbar], goals slow, card times): 24 (native-lines.txt)
+[12:55] (reader bars hidden before the goals tab: page tap to show them)
+[13:12] fontscale fs13-goals: ui 3864 ms, show 2981 ms
+[15:57] FAIL fontscale fs13-goals-no-cut-text: cut with dots: ... | ...
+[17:44] PASS fontscale fs13-goals-no-cut-text-2: scrolled: no word ends in dots
+[18:01] fontscale fs13-learn: ui 2099 ms, show 1 ms
+[19:14] PASS fontscale fs13-learn-no-cut-text: no word ends in dots
+[19:47] PASS fontscale fs13-learn-no-cut-text-2: scrolled: no word ends in dots
+[20:02] fontscale fs13-me: ui 1816 ms, show 103 ms
+[22:28] PASS fontscale fs13-me-no-cut-text: no word ends in dots
+[24:04] PASS fontscale fs13-me-no-cut-text-2: scrolled: no word ends in dots
+[24:20] fontscale fs13-read: ui - ms, show 1448 ms
+[24:40] PASS fontscale fs13-read-no-cut-text: no word ends in dots
+[24:44] first lesson page: #/learn/c/arbain/h1/0
+[25:16] fontscale fs13-lesson-open: ui - ms, show - ms
+[27:32] PASS fontscale fs13-lesson-no-cut-text: no word ends in dots
+[27:34] done
