@@ -1,0 +1,126 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "console-no-screen-failed",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no native screen failed"
+ },
+ {
+  "name": "ds-goals",
+  "phase": "devsale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 598,
+  "showMs": 108,
+  "alive": true,
+  "a": {
+   "frames": 384,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1833,
+   "settleMs": 2500
+  }
+ },
+ {
+  "name": "ds-pass-card-shows",
+  "phase": "devsale",
+  "kind": "check",
+  "ok": true,
+  "note": "card found"
+ },
+ {
+  "name": "ds-pass-free-line",
+  "phase": "devsale",
+  "kind": "check",
+  "ok": true,
+  "note": "The free gifts are yours. Day 7's outfit comes with Devoted. This week's rival Duelendsiniday \u00bb 8 (6) @ "
+ },
+ {
+  "name": "ds-pass-day7-devoted",
+  "phase": "devsale",
+  "kind": "check",
+  "ok": true,
+  "note": "a Devoted tag read on the card (Day 7)"
+ },
+ {
+  "name": "ds-take-day3",
+  "phase": "devsale",
+  "kind": "tap",
+  "rate": 6,
+  "x": 449,
+  "y": 1142,
+  "uiMs": 2026,
+  "showMs": 0,
+  "alive": true,
+  "frames": 38,
+  "fps": 5.1,
+  "jankPct": 100,
+  "p50": 450,
+  "p90": 550,
+  "p99": 600,
+  "over50": 38,
+  "a": {
+   "frames": 281,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 667
+  }
+ },
+ {
+  "name": "ds-support",
+  "phase": "devsale",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/support",
+  "uiMs": 1597,
+  "showMs": 646,
+  "alive": true,
+  "a": {
+   "frames": 329,
+   "reactMs": 0,
+   "switchMs": 800,
+   "settleMs": 1067,
+   "blank": "17 frames, first at +233 ms"
+  }
+ },
+ {
+  "name": "ds-support-not-open",
+  "phase": "devsale",
+  "kind": "check",
+  "ok": false,
+  "note": "(\"Not open yet\" not read)"
+ },
+ {
+  "name": "ds-thanks",
+  "phase": "devsale",
+  "kind": "run",
+  "rate": 6,
+  "uiMs": 14679,
+  "showMs": 0,
+  "alive": true,
+  "frames": 108,
+  "fps": 6.2,
+  "jankPct": 99.07,
+  "p50": 300,
+  "p90": 450,
+  "p99": 500,
+  "over50": 108,
+  "a": {
+   "frames": 576,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 4400
+  }
+ }
+]
