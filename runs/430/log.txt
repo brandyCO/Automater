@@ -1,0 +1,20 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:08] origin https://localhost
+[0:30] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:35] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:35] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:36] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[7:59] lesson: 4 path tips still up after the taps; rig marks them seen
+[8:54] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[9:55] obnotes ar permission: prompt; hash #/s/1/1
+[9:55] FAIL obnotes obnotes-ar-shows: the Arabic reminders step is on screen (shot obnotes-ar)
+[10:40] obnotes en permission: prompt; hash #/s/1/1
+[10:40] FAIL obnotes obnotes-en-shows: REMIND ME and NOT NOW on screen
+[10:40] PASS obnotes obnotes-en-line: the line and the sample reminder are on screen
+[10:45] PASS obnotes obnotes-phone-prompt: after REMIND ME: mCurrentFocus=Window{af2cc0f u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}
+[11:29] obnotes after: permission prompt; notesAsk {"n":1,"at":1798110111633,"settings":0}
+[11:29] FAIL obnotes obnotes-goes-on: after Allow the onboarding goes on to the next step
+[11:30] PASS console console-no-page-errors: 0 lines
+[11:30] PASS console console-no-screen-failed: none
+[11:30] native lines ([nbar], goals slow, card times): 234 (native-lines.txt)
+[11:30] done

@@ -1,0 +1,89 @@
+[
+ {
+  "name": "obnotes-ar-open",
+  "phase": "obnotes",
+  "kind": "launch",
+  "rate": 6,
+  "a": {
+   "frames": 995,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 200,
+   "blank": "311 frames, first at +200 ms"
+  }
+ },
+ {
+  "name": "obnotes-ar-shows",
+  "phase": "obnotes",
+  "kind": "check",
+  "ok": false,
+  "note": "the Arabic reminders step is on screen (shot obnotes-ar)"
+ },
+ {
+  "name": "obnotes-en-open",
+  "phase": "obnotes",
+  "kind": "launch",
+  "rate": 6,
+  "a": {
+   "frames": 664,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "292 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "obnotes-en-shows",
+  "phase": "obnotes",
+  "kind": "check",
+  "ok": false,
+  "note": "REMIND ME and NOT NOW on screen"
+ },
+ {
+  "name": "obnotes-en-line",
+  "phase": "obnotes",
+  "kind": "check",
+  "ok": true,
+  "note": "the line and the sample reminder are on screen"
+ },
+ {
+  "name": "obnotes-phone-prompt",
+  "phase": "obnotes",
+  "kind": "check",
+  "ok": true,
+  "note": "after REMIND ME: mCurrentFocus=Window{af2cc0f u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}"
+ },
+ {
+  "name": "obnotes-en-yes",
+  "phase": "obnotes",
+  "kind": "tap",
+  "rate": 6,
+  "a": {
+   "frames": 1349,
+   "reactMs": 0,
+   "switchMs": 533,
+   "settleMs": 1367
+  }
+ },
+ {
+  "name": "obnotes-goes-on",
+  "phase": "obnotes",
+  "kind": "check",
+  "ok": false,
+  "note": "after Allow the onboarding goes on to the next step"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "console-no-screen-failed",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no native screen failed"
+ }
+]
