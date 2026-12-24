@@ -1,0 +1,65 @@
+[0:39] flags: 1|none|ar|true
+[1:50] FAIL settings has Family
+[2:10] FAIL intro shows
+[2:28] FAIL 03-make tap "أنشئ عائلة": not on the screen
+[2:53] FAIL 03-make tap "18 فأكثر": not on the screen
+[3:11] FAIL 03-make tap "أنشئ عائلتي": not on the screen
+[3:14] FAIL family made: []
+[3:30] FAIL sharing turned on by hand only
+[3:52] FAIL 05-invite tap "ادعُ عائلتك": not on the screen
+[4:05] FAIL the code shows: by its name
+[4:48] FAIL 06-join tap "انضمّ برمز": not on the screen
+[5:01] FAIL a wrong code says so
+[5:26] FAIL 06-join tap "18 فأكثر": not on the screen
+[5:41] FAIL 06-join tap "انضمّ إلى العائلة": not on the screen
+[5:44] FAIL joined
+[6:25] FAIL the link opens the invite: #/me/family
+[6:51]   board drawn 1108 ms after it was asked for
+[7:15] FAIL 11-goal-yes tap "لنفعلها": not on the screen
+[7:18] FAIL goal accepted
+[7:33] FAIL 12-member tap "مريم": not on the screen
+[7:58] FAIL 13-cheer tap "تشجيع لـمريم": not on the screen
+[8:20] FAIL 13-cheer tap "أفتخر بك": not on the screen
+[8:39] FAIL 13-cheer tap "أرسل": not on the screen
+[8:47]   sending a cheer: 3 frames/s, middle 650 ms, slowest tenth 900 ms (software graphics: slower than a phone)
+[8:47]   the heart's flight: []
+[8:51] FAIL cheer sent: []
+[9:06] FAIL 13-cheer tap "متابعة": not on the screen
+[9:27] FAIL 14-dua tap "مريم": not on the screen
+[9:44] FAIL 14-dua tap "دعاء": not on the screen
+[10:05] FAIL 14-dua tap "أرسل": not on the screen
+[10:13]   the light's flight: []
+[10:32] FAIL 14-dua tap "متابعة": not on the screen
+[10:58] FAIL 15-received tap "جديد من عائلتك": not on the screen
+[11:18] FAIL 15-received tap "آمين": not on the screen
+[11:25]   answering: 3 frames/s, middle 600 ms, slowest tenth 850 ms (software graphics: slower than a phone)
+[11:28] FAIL Ameen sent
+[11:50] FAIL 16-got-cheer tap "جديد من عائلتك": not on the screen
+[12:09] FAIL 16-got-cheer tap "أرسل قلبًا": not on the screen
+[12:31] FAIL 17-goal tap "يوسف": not on the screen
+[12:47] FAIL 17-goal tap "هدف": not on the screen
+[13:04] FAIL 17-goal tap "أرسل الهدف": not on the screen
+[13:07] FAIL goal offered
+[13:28] FAIL 20-recite-real-mic tap "اتلُ لعائلتك": not on the screen
+[13:46] FAIL 20-recite-real-mic tap "سجّل": not on the screen
+[13:52] FAIL the phone asks for the microphone
+[14:08] FAIL 20-recite-real-mic tap "إيقاف": not on the screen
+[14:56] FAIL 21-recite tap "اتلُ لعائلتك": not on the screen
+[15:13] FAIL 21-recite tap "سجّل": not on the screen
+[15:30] FAIL 21-recite tap "إيقاف": not on the screen
+[15:51] FAIL 21-recite tap "أرسل إلى عائلتي": not on the screen
+[15:59]   sent to the family: 3 frames/s, middle 750 ms, slowest tenth 1050 ms (software graphics: slower than a phone)
+[16:03] FAIL recitation uploaded and added: []
+[16:18] FAIL 21-recite tap "متابعة": not on the screen
+[16:37] FAIL 22-album tap "عرض الكل": not on the screen
+[17:05] FAIL 23-report tap "أسبوع عائلتك جاهز": not on the screen
+[17:31] FAIL 24-settings tap "إعدادات العائلة": not on the screen
+[18:07] FAIL the board opens offline
+[18:25] FAIL 30-offline tap "تشجيع لـيوسف": not on the screen
+[18:43] FAIL 30-offline tap "أرسل": not on the screen
+[18:51] FAIL says it waits
+[19:07] FAIL 30-offline tap "متابعة": not on the screen
+[19:49] FAIL the waiting cheer goes when back online
+[20:26] FAIL Me shows the family card
+[20:38] FAIL no page or screen errors: : [error] Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style') |     at <anonymous>:2:28 | : [error] Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style') |     at <anonymous>:2:28
+[20:38] done: 57 failed
