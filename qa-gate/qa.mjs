@@ -2208,7 +2208,10 @@ if (ONLY.includes('devsale') && !over()) { phase = 'devsale';
   await run(`globalThis.__check.run('qa:pace')`); await sleep(9000);
   await start(rate, 9000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(4000); await clearPopups('ds-clear');
   if (ONLY.includes('devlight')) { void run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: 'light', hash: location.hash })`); await sleep(6000); await attach(rate); await run(HOOK); }
+  if (ONLY.includes('devar')) { void run(`globalThis.__check.run('qa:lang-ar')`); try { ws && ws.close(); } catch { /* gone */ } ws = null; await sleep(12000); await attach(rate); await run(HOOK); await clearPopups('ds-clear-ar'); globalThis.OCR_LANG = 'ara+eng'; }
+  const supportOnly = ONLY.includes('dsonly');
   log(`ds: journey lit 15-23: ${await run("(() => { const d = (JSON.parse(localStorage.getItem('journey') || '{}').days) || {}; return Object.keys(d).filter((k) => k >= '2026-12-15' && k <= '2026-12-23' && d[k].f).length; })()")}; goals set ${await run("localStorage.getItem('goals') !== null")}; clock ${await run('new Date().toString()')}`);
+  if (!supportOnly) {
   await step('ds-goals', 'tap', tab('goals'), { wait: 6000 });
   const at = await scrollFind('ds-pass', ['set', 'SET', 'Devoted', 'TAKE'], { swipes: 7, ymin: 250, ymax: 1900 });
   if (at && at[1] > 1100) { swipe(540, 1700, 540, 1000, 700); await sleep(2500); }
@@ -2221,14 +2224,18 @@ if (ONLY.includes('devsale') && !over()) { phase = 'devsale';
   let d3 = null; for (let i = 0; i < w.length - 1; i++) if (/^Day$/i.test(w[i].t) && w[i + 1].t === '3' && Math.abs(w[i + 1].y - w[i].y) < 30) { d3 = [w[i].x + w[i].w + 6, w[i].y + w[i].h / 2]; break; }
   log(`ds: Day 3 label at ${d3}; top bar before: ${text(w.filter((z) => z.y < 200))}`);
   if (d3) { await step('ds-take-day3', 'tap', tap(d3[0], d3[1] + 62), { wait: 4000, gfx: true }); shot('ds-after-take'); const w2 = ocr('ds-after-take-read'); log(`ds: after TAKE: top bar ${text(w2.filter((z) => z.y < 200))}; card ${text(w2).slice(0, 300)}`); }
+  }
   // Support page and its thank-you.
   await step('ds-support', 'route', route('#/me/support'), { wait: 6000 });
   const sw = text(ocr('ds-support-read')); log(`ds: support page: ${sw.slice(0, 400)}`);
-  check('ds-support-not-open', /Not open yet/i.test(sw), `${(/Not open yet.{0,60}/i.exec(sw) || ['("Not open yet" not read)'])[0]}`);
+  for (let i = 1; i <= 3; i++) { swipe(540, 1800, 540, 900, 700); await sleep(1800); shot(`ds-support-page-${i}`); }
+  for (let i = 0; i < 4; i++) { swipe(540, 900, 540, 1900, 500); await sleep(600); } await sleep(1500);
+  if (!ONLY.includes('devar')) check('ds-support-not-open', /not open/i.test(sw), `${(/Not open yet.{0,60}/i.exec(sw) || ['("Not open yet" not read)'])[0]}`);
   log(`ds: __spThanks is ${await run('typeof window.__spThanks')}`);
-  await step('ds-thanks', 'run', async () => { void run('window.__spThanks && window.__spThanks()'); for (let i = 0; i < 8; i++) { await sleep(500); shot(`ds-thanks-${i}`); } return {}; }, { wait: 1500, gfx: true });
+  await step('ds-thanks', 'run', async () => { void run('window.__spThanks && window.__spThanks()'); for (let i = 0; i < 12; i++) { await sleep(300); shot(`ds-thanks-${i}`); } return {}; }, { wait: 1500, gfx: true });
   const tw = text(ocr('ds-thanks-read')); log(`ds: during thanks: ${tw.slice(0, 300)}`);
   await sleep(3000); shot('ds-thanks-after');
+  if (ONLY.includes('devar')) globalThis.OCR_LANG = '';
 }
 if (ONLY.includes('hadlevel') && !over()) { phase = 'hadlevel';
   const light = ONLY.includes('hllight'), ar = ONLY.includes('hlar'), en = !ar;
