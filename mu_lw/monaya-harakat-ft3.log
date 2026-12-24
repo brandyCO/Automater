@@ -1,0 +1,156 @@
+[{"stream_name":"stdout","time":0.845957843,"data":"$ pip install -q \"transformers\u003e=4.55,\u003c5\" quran-transcript diff-match-patch rich soundfile pandas pyarrow \u0026\u0026 pip install -q --no-deps quran-muaalem\n"}
+,{"stream_name":"stderr","time":28.651621022,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":28.651647884,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":28.651654322,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.5.5 which is incompatible.\n"}
+,{"stream_name":"stderr","time":28.651659725000002,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":28.651664751,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":28.651669777,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":28.651675434,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.5.5 which is incompatible.\n"}
+,{"stream_name":"stderr","time":28.651680293,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":28.651685461,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":28.651690557,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":28.65169577,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":30.637482648,"data":"/usr/bin/ffmpeg\n"}
+,{"stream_name":"stderr","time":59.848411746,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":59.848435106,"data":"I0000 00:00:1798124291.021256       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":97.572742017,"data":"qdat ref قَالُوا۟ لَا عِلْمَ لَنَآ إِنَّكَ أَنتَ عَلَّـٰمُ ٱلْغُيُوبِ\n"}
+,{"stream_name":"stdout","time":98.263063981,"data":"train by source {'tarteel': 1214} hours {'tarteel': 2.14}\n"}
+,{"stream_name":"stdout","time":98.264251806,"data":"clean 1314 train 1214 incl. open sets 0 val 100\n"}
+,{"stream_name":"stdout","time":98.314787967,"data":"measure rows 700\n"}
+,{"stream_name":"stdout","time":106.158848087,"data":"smoke ok 19676 41\n"}
+,{"stream_name":"stdout","time":106.3501645,"data":"skip 15657 OverflowError('Python integer 182 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":140.915559316,"data":"skip 21495 OverflowError('Python integer 180 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":150.651967077,"data":"progress 32 {'letter_drop': '23/30', 'letter_swap': '1/16', 'word_drop': '29/30', 'word_swap': '28/30', 'control_same_letter': '0/30', 'control_join': '2/29'} 86\n"}
+,{"stream_name":"stdout","time":151.947962695,"data":"skip 13610 OverflowError('Python integer 146 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":161.085486241,"data":"skip 14854 OverflowError('Python integer 146 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":180.700103021,"data":"skip 17978 OverflowError('Python integer 144 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":188.095664773,"data":"skip 21770 OverflowError('Python integer 152 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":191.271893394,"data":"skip 11860 OverflowError('Python integer 210 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":191.271935273,"data":"progress 64 {'letter_drop': '43/56', 'letter_swap': '1/29', 'word_drop': '53/54', 'word_swap': '50/54', 'control_same_letter': '4/54', 'control_join': '4/55'} 126\n"}
+,{"stream_name":"stdout","time":202.30742559,"data":"skip 21446 OverflowError('Python integer 232 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":203.77841919,"data":"skip 17964 OverflowError('Python integer 174 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":208.614648405,"data":"skip 17640 OverflowError('Python integer 228 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":212.753308294,"data":"skip 13742 OverflowError('Python integer 230 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":230.34707921,"data":"skip 12932 OverflowError('Python integer 158 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":230.347191958,"data":"progress 96 {'letter_drop': '62/83', 'letter_swap': '1/46', 'word_drop': '77/80', 'word_swap': '74/80', 'control_same_letter': '5/78', 'control_join': '7/82'} 165\n"}
+,{"stream_name":"stdout","time":234.378476389,"data":"skip 19369 OverflowError('Python integer 154 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":235.857846962,"data":"skip 912 OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":236.080433262,"data":"skip 21319 OverflowError('Python integer 232 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":237.387399266,"data":"skip 16870 OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":237.577340322,"data":"skip 8308 OverflowError('Python integer 182 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":243.835388,"data":"skip 19323 OverflowError('Python integer 140 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":265.185233495,"data":"skip 2232 OverflowError('Python integer 152 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":269.009302125,"data":"progress 128 {'letter_drop': '78/108', 'letter_swap': '1/57', 'word_drop': '99/104', 'word_swap': '98/104', 'control_same_letter': '6/102', 'control_join': '7/107'} 204\n"}
+,{"stream_name":"stdout","time":291.599855043,"data":"skip 20225 OverflowError('Python integer 134 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":298.11638456,"data":"skip 18605 OverflowError('Python integer 158 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":299.450957752,"data":"skip 20682 OverflowError('Python integer 266 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":312.486799774,"data":"progress 160 {'letter_drop': '98/136', 'letter_swap': '2/78', 'word_drop': '126/133', 'word_swap': '127/133', 'control_same_letter': '7/127', 'control_join': '9/136'} 248\n"}
+,{"stream_name":"stdout","time":329.022132425,"data":"skip 20560 OverflowError('Python integer 194 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":329.147623365,"data":"skip 16780 OverflowError('Python integer 162 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":333.287426349,"data":"skip 12920 OverflowError('Python integer 146 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":333.446219155,"data":"skip 19265 OverflowError('Python integer 140 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":333.620854777,"data":"skip 21546 OverflowError('Python integer 172 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":347.366652918,"data":"progress 192 {'letter_drop': '119/163', 'letter_swap': '2/92', 'word_drop': '152/159', 'word_swap': '153/159', 'control_same_letter': '8/151', 'control_join': '9/163'} 282\n"}
+,{"stream_name":"stdout","time":351.684599156,"data":"skip 15214 OverflowError('Python integer 156 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":359.700121849,"data":"skip 14776 OverflowError('Python integer 180 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":363.387218225,"data":"skip 18611 OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":379.322454764,"data":"skip 21680 OverflowError('Python integer 142 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":387.066106775,"data":"skip 10216 OverflowError('Python integer 180 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":387.066270747,"data":"progress 224 {'letter_drop': '138/189', 'letter_swap': '2/109', 'word_drop': '177/186', 'word_swap': '178/185', 'control_same_letter': '9/175', 'control_join': '11/190'} 322\n"}
+,{"stream_name":"stdout","time":389.981789907,"data":"skip 21786 OverflowError('Python integer 152 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":409.112676339,"data":"skip 11052 OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":412.723464012,"data":"skip 21205 OverflowError('Python integer 130 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":412.870289865,"data":"skip 15185 OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":412.98381565,"data":"skip 19663 OverflowError('Python integer 140 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":414.709572381,"data":"skip 19512 OverflowError('Python integer 154 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":417.491833929,"data":"skip 11924 OverflowError('Python integer 160 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":424.770790101,"data":"progress 256 {'letter_drop': '157/214', 'letter_swap': '2/126', 'word_drop': '200/210', 'word_swap': '201/209', 'control_same_letter': '10/199', 'control_join': '13/215'} 360\n"}
+,{"stream_name":"stdout","time":445.274053547,"data":"skip 21530 OverflowError('Python integer 172 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":465.580368903,"data":"skip 4740 OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":465.785619263,"data":"skip 12524 OverflowError('Python integer 136 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":465.78564396,"data":"progress 288 {'letter_drop': '183/243', 'letter_swap': '3/144', 'word_drop': '226/237', 'word_swap': '226/236', 'control_same_letter': '10/226', 'control_join': '15/244'} 401\n"}
+,{"stream_name":"stdout","time":466.952121243,"data":"skip 5248 OverflowError('Python integer 146 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":484.307947297,"data":"skip 13833 OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":495.989144201,"data":"skip 21870 OverflowError('Python integer 142 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":497.989682774,"data":"skip 980 OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":505.578866865,"data":"skip 17681 OverflowError('Python integer 144 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":506.707893436,"data":"progress 320 {'letter_drop': '202/270', 'letter_swap': '5/161', 'word_drop': '249/260', 'word_swap': '249/259', 'control_same_letter': '11/252', 'control_join': '15/271'} 442\n"}
+,{"stream_name":"stdout","time":522.644997849,"data":"skip 2384 OverflowError('Python integer 190 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":522.812739649,"data":"skip 4244 OverflowError('Python integer 178 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":524.343295623,"data":"skip 13729 OverflowError('Python integer 158 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":527.978416373,"data":"skip 6288 OverflowError('Python integer 140 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":532.407814643,"data":"skip 12604 OverflowError('Python integer 162 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":535.253595664,"data":"skip 3796 OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":538.106562169,"data":"skip 12300 OverflowError('Python integer 158 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":540.496951878,"data":"progress 352 {'letter_drop': '218/293', 'letter_swap': '7/173', 'word_drop': '272/284', 'word_swap': '273/283', 'control_same_letter': '11/274', 'control_join': '17/296'} 476\n"}
+,{"stream_name":"stdout","time":547.586340852,"data":"skip 21738 OverflowError('Python integer 152 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":547.736270113,"data":"skip 18671 OverflowError('Python integer 128 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":548.754431942,"data":"skip 14831 OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":559.041593224,"data":"skip 21824 OverflowError('Python integer 142 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":569.880788343,"data":"skip 14394 OverflowError('Python integer 206 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":570.095552445,"data":"skip 6228 OverflowError('Python integer 150 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":572.621226628,"data":"skip 11268 OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":579.344240587,"data":"progress 384 {'letter_drop': '234/318', 'letter_swap': '9/182', 'word_drop': '297/309', 'word_swap': '297/308', 'control_same_letter': '13/295', 'control_join': '21/321'} 514\n"}
+,{"stream_name":"stdout","time":580.534026923,"data":"skip 14522 OverflowError('Python integer 162 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":609.561424677,"data":"skip 10836 OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":615.975265913,"data":"progress 416 {'letter_drop': '256/347', 'letter_swap': '9/198', 'word_drop': '324/336', 'word_swap': '323/334', 'control_same_letter': '13/321', 'control_join': '22/351'} 551\n"}
+,{"stream_name":"stdout","time":633.248200796,"data":"skip 16898 OverflowError('Python integer 212 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":645.86048065,"data":"skip 11568 OverflowError('Python integer 188 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":647.433491736,"data":"skip 18092 OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":655.280238522,"data":"progress 448 {'letter_drop': '281/375', 'letter_swap': '10/214', 'word_drop': '350/364', 'word_swap': '350/362', 'control_same_letter': '14/347', 'control_join': '25/380'} 590\n"}
+,{"stream_name":"stdout","time":661.96096504,"data":"skip 15594 OverflowError('Python integer 156 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":672.207508663,"data":"skip 1888 OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":684.973471962,"data":"skip 14273 OverflowError('Python integer 146 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":697.671156232,"data":"progress 480 {'letter_drop': '304/404', 'letter_swap': '11/229', 'word_drop': '377/393', 'word_swap': '377/391', 'control_same_letter': '15/369', 'control_join': '29/409'} 633\n"}
+,{"stream_name":"stdout","time":719.725432868,"data":"skip 13760 OverflowError('Python integer 174 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":727.635431336,"data":"skip 13681 OverflowError('Python integer 136 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":727.843204486,"data":"skip 6836 OverflowError('Python integer 194 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":727.967876449,"data":"skip 21045 OverflowError('Python integer 130 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":729.303173484,"data":"skip 1400 OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":738.694257608,"data":"progress 512 {'letter_drop': '325/431', 'letter_swap': '12/246', 'word_drop': '403/420', 'word_swap': '403/418', 'control_same_letter': '16/391', 'control_join': '30/436'} 674\n"}
+,{"stream_name":"stdout","time":747.446454855,"data":"skip 4268 OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":754.8686904,"data":"skip 5956 OverflowError('Python integer 136 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":761.006025994,"data":"skip 13828 OverflowError('Python integer 146 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":761.220781278,"data":"skip 16924 OverflowError('Python integer 190 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":771.237907277,"data":"skip 20058 OverflowError('Python integer 166 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":776.131636158,"data":"skip 14701 OverflowError('Python integer 158 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":783.017510306,"data":"progress 544 {'letter_drop': '342/457', 'letter_swap': '13/262', 'word_drop': '429/446', 'word_swap': '429/444', 'control_same_letter': '18/414', 'control_join': '33/462'} 718\n"}
+,{"stream_name":"stdout","time":786.07246816,"data":"skip 21125 OverflowError('Python integer 130 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":800.832726409,"data":"skip 14675 OverflowError('Python integer 150 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":801.007033619,"data":"skip 16086 OverflowError('Python integer 172 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":807.075817913,"data":"skip 14700 OverflowError('Python integer 138 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":815.073264001,"data":"skip 8420 OverflowError('Python integer 164 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":815.25229694,"data":"skip 15938 OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":817.447667797,"data":"skip 14057 OverflowError('Python integer 150 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":822.7082013,"data":"skip 13527 OverflowError('Python integer 160 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":822.708236262,"data":"progress 576 {'letter_drop': '363/481', 'letter_swap': '14/276', 'word_drop': '451/468', 'word_swap': '450/466', 'control_same_letter': '20/436', 'control_join': '33/486'} 758\n"}
+,{"stream_name":"stdout","time":823.980514589,"data":"skip 15596 OverflowError('Python integer 190 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":843.564128769,"data":"skip 20626 OverflowError('Python integer 194 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":843.701034492,"data":"skip 14767 OverflowError('Python integer 150 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":848.867472421,"data":"skip 13678 OverflowError('Python integer 158 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":849.127677214,"data":"skip 21027 OverflowError('Python integer 224 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":859.680179164,"data":"skip 15056 OverflowError('Python integer 200 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":859.680336803,"data":"progress 608 {'letter_drop': '387/507', 'letter_swap': '17/290', 'word_drop': '476/493', 'word_swap': '475/491', 'control_same_letter': '20/460', 'control_join': '34/512'} 795\n"}
+,{"stream_name":"stdout","time":861.137652904,"data":"skip 13709 OverflowError('Python integer 174 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":868.263991223,"data":"skip 14828 OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":868.444522013,"data":"skip 15259 OverflowError('Python integer 172 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":868.564192198,"data":"skip 15386 OverflowError('Python integer 156 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":876.495203329,"data":"skip 14362 OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":876.692317697,"data":"skip 13783 OverflowError('Python integer 136 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":887.513099493,"data":"skip 15607 OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":892.309186433,"data":"progress 640 {'letter_drop': '411/532', 'letter_swap': '17/299', 'word_drop': '500/517', 'word_swap': '499/515', 'control_same_letter': '20/483', 'control_join': '37/537'} 827\n"}
+,{"stream_name":"stdout","time":898.84178802,"data":"skip 14703 OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":923.740429491,"data":"skip 21804 OverflowError('Python integer 182 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":935.222056116,"data":"progress 672 {'letter_drop': '436/561', 'letter_swap': '19/317', 'word_drop': '529/546', 'word_swap': '528/544', 'control_same_letter': '24/509', 'control_join': '41/567'} 870\n"}
+,{"stream_name":"stdout","time":949.950799966,"data":"skip 6224 OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":954.491330245,"data":"skip 10384 OverflowError('Python integer 164 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":954.66708966,"data":"skip 16100 OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":971.229593102,"data":"progress 700 {'letter_drop': '457/586', 'letter_swap': '21/329', 'word_drop': '553/571', 'word_swap': '550/569', 'control_same_letter': '24/533', 'control_join': '41/592'} 906\n"}
+,{"stream_name":"stdout","time":971.250930125,"data":"SUMMARY {\"letter_drop\": {\"n\": 586, \"flagged\": 457, \"heard_edit\": 381, \"heard_orig\": 118, \"new_flags\": 124, \"words\": 2019, \"flagged_pct\": 78.0, \"heard_edit_pct\": 65.0, \"new_flag_pct\": 6.1}, \"letter_swap\": {\"n\": 329, \"flagged\": 21, \"heard_edit\": 6, \"heard_orig\": 317, \"new_flags\": 5, \"words\": 1271, \"flagged_pct\": 6.4, \"heard_edit_pct\": 1.8, \"new_flag_pct\": 0.4}, \"word_drop\": {\"n\": 571, \"flagged\": 553, \"heard_edit\": 556, \"heard_orig\": 9, \"new_flags\": 404, \"words\": 1965, \"flagged_pct\": 96.8, \"heard_edit_pct\": 97.4, \"new_flag_pct\": 20.6}, \"word_swap\": {\"n\": 569, \"flagged\": 550, \"heard_edit\": 553, \"heard_orig\": 5, \"new_flags\": 456, \"words\": 1959, \"flagged_pct\": 96.7, \"heard_edit_pct\": 97.2, \"new_flag_pct\": 23.3}, \"control_same_letter\": {\"n\": 533, \"flagged\": 24, \"heard_edit\": 0, \"heard_orig\": 0, \"new_flags\": 25, \"words\": 2445, \"flagged_pct\": 4.5, \"heard_edit_pct\": 0.0, \"new_flag_pct\": 1.0}, \"control_join\": {\"n\": 592, \"flagged\": 41, \"heard_edit\": 0, \"heard_orig\": 0, \"new_flags\": 42, \"words\": 2634, \"flagged_pct\": 6.9, \"heard_edit_pct\": 0.0, \"new_flag_pct\": 1.6}} 906\n"}
+,{"stream_name":"stderr","time":978.704413848,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":978.704444716,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":978.90811958,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":978.908144513,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":979.668920466,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":980.277940025,"data":"[NbConvertApp] Writing 431890 bytes to __results__.html\n"}
+]
