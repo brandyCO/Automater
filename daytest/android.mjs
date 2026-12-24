@@ -32,8 +32,10 @@ async function attach() {
     if (!ws) await sleep(250);
   }
   if (!ws) { log('!! no DevTools socket'); return false; }
-  ws.onclose = () => { gone ||= 'DevTools link closed'; };
+  const me = ws;
+  ws.onclose = () => { if (ws === me) gone ||= 'DevTools link closed'; };
   ws.onmessage = (m) => {
+    if (ws !== me) return;
     const d = JSON.parse(m.data);
     if (d.id && waiting.has(d.id)) { waiting.get(d.id)(d); waiting.delete(d.id); return; }
     if (d.method === 'Inspector.targetCrashed') gone = 'renderer crashed';
@@ -55,6 +57,7 @@ const run = async (e, ms = 60000) => {
   return { v: r.result?.result?.value };
 };
 async function launch() {
+  const old = ws; ws = null; try { old?.close(); } catch { /* gone */ }
   shq(`adb shell am force-stop ${PKG}`); await sleep(1500);
   shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
   return attach();
@@ -74,7 +77,16 @@ async function test(label, how, rate, early = false) {
   const res = r.v ?? {};
   rows.push({ label, how, rate, fail, ...res, route: res.how });
   log(`${label} ${how} ${rate}x: ${fail || `shown ${res.shownMs} ms, long ${res.longTasks.length} (${res.longTotal} ms, max ${Math.max(0, ...res.longTasks)}), worst frame ${res.worstFrame}, slow ${res.slowFrames}/${res.frames}, dpr ${res.dpr}${how.includes('webp') ? `, webp ${res.webp}/${res.n} in ${res.webpMs} ms` : ''}`}${res.errors?.length ? ' errors: ' + res.errors.join('; ') : ''}`);
-  if (fail) { shq(`adb exec-out screencap -p > ${OUT}/fail-${rows.length}.png`); await launch(); await sleep(8000); }
+  if (fail) {
+    const n = rows.length;
+    shq(`adb exec-out screencap -p > ${OUT}/fail-${n}.png`);
+    fs.writeFileSync(`${OUT}/fail-${n}.txt`, [`${label} ${how} ${rate}x: ${fail}`, `pid before ${pid0} after ${pid1}`,
+      '--- top activity', shq('adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | head -3'),
+      '--- exit-info', shq(`adb shell dumpsys activity exit-info ${PKG} | head -80`),
+      '--- crash buffer', shq('adb logcat -d -b crash -v time | tail -120'),
+      '--- tombstones', shq('adb shell ls -l /data/tombstones 2>&1 | tail -5')].join('\n'));
+    await launch(); await sleep(8000);
+  }
 }
 if (!(await launch())) process.exit(3);
 await sleep(2000);
@@ -82,7 +94,9 @@ await sleep(2000);
 for (let k = 0; k < 3; k++) { if (k) await launch(); await test(`start#${k}`, 'worker', 1, true); }
 // 2) on a settled app: every route at 1x, 6x, 12x, twice
 await launch(); await sleep(10000);
-for (const rate of [1, 6, 12]) for (const how of ['worker', 'worker+webp', 'slices']) for (let k = 0; k < 2; k++) await test(`settled#${k}`, how, rate);
+for (const rate of [1, 6, 12]) for (const how of ['none', 'worker', 'worker+webp', 'slices']) for (let k = 0; k < 2; k++) await test(`settled#${k}`, how, rate);
+// 3) run 1's one failure was here (worker, settled, 1x, 10 s after a fresh start): again, each time after a fresh start
+for (let k = 0; k < 6; k++) { await launch(); await sleep(10000); await test(`fresh#${k}`, k % 2 ? 'none' : 'worker', 1); }
 fs.writeFileSync(`${OUT}/results.json`, JSON.stringify(rows, null, 1));
 const sum = ['| when | route | CPU | runs | failures | shown (median) | worst frame (max) | long tasks (max) |', '|---|---|---|---|---|---|---|---|'];
 const med = (a) => (a.length ? a.sort((x, y) => x - y)[a.length >> 1] : '-');
@@ -92,3 +106,6 @@ for (const g of Object.values(Object.groupBy(rows, (x) => `${x.label.split('#')[
 }
 fs.writeFileSync(`${OUT}/summary.md`, sum.join('\n') + '\n');
 log(sum.join('\n'));
+fs.writeFileSync(`${OUT}/exit-info.txt`, shq(`adb shell dumpsys activity exit-info ${PKG} | head -200`));
+try { ws?.close(); } catch { /* done */ }
+process.exit(0);
