@@ -922,8 +922,10 @@ if (ONLY.includes('coursekeys') && !over()) { phase = 'coursekeys';
 // on return (unhandled rejection, ~45 events from the rig 24 Dec). Open, background + back, Ranks -> Friends, News.
 if (ONLY.includes('nullfriends') && !over()) { phase = 'nullfriends';
   const friendErr = () => { let a = []; try { a = fs.readFileSync(`${OUT}/errors.txt`, 'utf8').split('\n').filter((l) => l.startsWith('nullfriends/') && /friends/.test(l) && /TypeError|Cannot read|exception|Uncaught/i.test(l)); } catch { /* none */ }
-    const lc = shq(`adb logcat -d -v time | grep -E "reading 'friends'|friends.*(TypeError|null)" | tail -8`).split('\n').filter(Boolean); return [...a, ...lc]; };
-  await run(`localStorage.setItem('qaNullFriends', '1'); if (!localStorage.getItem('rankFigure')) localStorage.setItem('rankFigure', '02011010001000')`);
+    const lc = shq(`adb logcat -d -v time | grep -F "reading 'friends'" | tail -8`).split('\n').filter(Boolean); return [...a, ...lc]; };
+  // The flag is read when qaFake.ts loads: set it on a running page (run 462: set before any start, it never landed), then start again.
+  await start(rate, 6000);
+  await run(`localStorage.setItem('qaNullFriends', '1'); if (!localStorage.getItem('rankFigure')) localStorage.setItem('rankFigure', '02011010001000')`); await sleep(800);
   await start(rate, 9000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(8000); await clearPopups('nf-clear');
   log(`nf: rank_my_friends fake = ${await run("localStorage.getItem('qaNullFriends')")}; sent ${String(await run("(window.__qaSent || []).filter((p) => p.includes('rank_my_friends')).length"))} friends asks`);
   await step('nf-home', 'key', key('KEYCODE_HOME'), { wait: 6000 });
@@ -933,7 +935,9 @@ if (ONLY.includes('nullfriends') && !over()) { phase = 'nullfriends';
   await step('nf-ranks-friends', 'route', route('#/ranks'), { wait: 7000 }); await clearPopups('nf-ranks-clear');
   const wr = ocr('nf-ranks-friends');
   await step('nf-news', 'route', route('#/news'), { wait: 7000 });
-  const wn = ocr('nf-news'), fe = friendErr(), sf = screenFails().filter((l) => /rank|news|friend/i.test(l));
+  const wn = ocr('nf-news');
+  log(`nf: after Ranks and News, friends asks ${String(await run("(window.__qaSent || []).filter((p) => p.includes('rank_my_friends')).length"))}; fake still ${await run("localStorage.getItem('qaNullFriends')")}`);
+  const fe = friendErr(), sf = screenFails().filter((l) => /rank|news|friend/i.test(l));
   fs.writeFileSync(`${OUT}/null-friends.txt`, [...fe, ...sf].join('\n'));
   check('nf-ranks-friends-shows', wr.length > 6, `Ranks on the Friends view with a null friends answer: ${wr.length} words read`);
   check('nf-news-shows', wn.length > 6, `News with a null friends answer: ${wn.length} words read`);
