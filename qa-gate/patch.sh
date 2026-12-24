@@ -12,6 +12,10 @@ sed -i "1i import './qaFake';" "$APP/src/main.ts"
 [ -f "$APP/src/ui/courseRun.ts" ] && sed -i 's/^\(  constructor(readonly p: Prep, private readonly changed.*{\)$/\1 (window as any).__qaRun = this;/' "$APP/src/ui/courseRun.ts"
 # Recite mode (mushaf thread 14 Dec): the emulator has no Arabic recogniser, so with reciteTest = 1 the test copy counts
 # the phone as able to listen (the words come from __reciteSay).
+# Native screen failures go to Sentry only (base.ts report, screenNative.ts failed): say them on the console too, so the
+# gate's errors.txt holds them and console-no-screen-failed fails the run (Sentry AYAH-STUDIO-20, course-path, 24 Dec).
+[ -f "$APP/src/native/screens/base.ts" ] && sed -i "s/^function report(sid: string, kind: 'slow' | 'failed', e?: unknown) {$/&\n  if (kind === 'failed') console.error('[qa] native screen failed', sid, String((e as Error)?.stack ?? (e as Error)?.message ?? e).slice(0, 400));/" "$APP/src/native/screens/base.ts"
+[ -f "$APP/src/native/screenNative.ts" ] && sed -i "s/^function failed(e: unknown) {$/&\n  console.error('[qa] native screen failed', 'screenNative', String((e as Error)?.message ?? e).slice(0, 300));/" "$APP/src/native/screenNative.ts"
 [ -f "$APP/src/ui/follow.ts" ] && sed -i "s/^export function followSupported(): Promise<boolean> {$/&\n  try { if (localStorage.getItem('reciteTest') === '1') return Promise.resolve(true); } catch { \/* blocked *\/ }/" "$APP/src/ui/follow.ts"
 cat >> "$APP/src/appCheck.ts" <<'TS'
 

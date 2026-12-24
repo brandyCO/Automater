@@ -166,6 +166,8 @@ async function step(name, kind, act, o = {}) {
   save();
   log(`${phase} ${name}: ui ${ui || '-'} ms, show ${show || '-'} ms${fx.fps ? `, ${fx.fps} fps (${fx.frames} frames, jank ${fx.jankPct}%, p90 ${fx.p90} p99 ${fx.p99} ms, ${fx.over50} over 50 ms)` : ''}${ok ? '' : ' CRASH'}`);
 }
+// Native screen failures said on the console by patch.sh (base.ts report / screenNative failed), from errors.txt.
+const screenFails = () => { try { return fs.readFileSync(`${OUT}/errors.txt`, 'utf8').split('\n').filter((l) => l.includes('[qa] native screen failed')); } catch { return []; } };
 const tab = (t) => {
   const f = async () => tap(...TAB[t])();
   f.tab = t;
@@ -892,7 +894,22 @@ if (ONLY.includes('finish') && !over()) { phase = 'finish'; await step('fin-open
     const t = lc.join(' | '); log(`fin: Lesson complete screens (${lc.length}): ${t.slice(0, 400)}`);
     if (lc.length) check(ONLY.includes('finboost') ? 'fin-boost-pill' : 'fin-no-boost-pill', ONLY.includes('finboost') ? /Maghrib\s*boost/i.test(t) : !/boost/i.test(t), `Lesson complete: ${lc[0].slice(0, 200)}`);
   } catch (e) { log(`fin: Lesson complete read failed ${e}`); }
+  // AYAH-STUDIO-20 (PR 445): after a course lesson the course path threw "object is not iterable" (the lesson log and the
+  // spaced-review items shared localStorage 'courseSeen'). Back on the path: it shows, and no native screen failure is said.
+  await sleep(3000); await step('fin-path-after', 'route', route('#/learn'), { wait: 7000 }); await clearPopups('fin-path-clear');
+  { const pw = ocr('fin-path-after'), sf = screenFails().filter((l) => /course-path|not iterable/i.test(l));
+    check('fin-path-after-lesson', pw.length > 8 && !sf.length, `course path after the lesson: ${pw.length} words read; ${sf.length ? sf[0].slice(0, 200) : 'no course-path failure'}`);
+    log(`fin: courseLessonLog ${String(await run("localStorage.getItem('courseLessonLog')")).slice(0, 160)}; courseSeen ${String(await run("localStorage.getItem('courseSeen')")).slice(0, 160)}`); }
   phase = 'lesson'; }
+// coursekeys: an old-shape courseSeen (the lesson log as it was before PR 445) must not break the course path.
+if (ONLY.includes('coursekeys') && !over()) { phase = 'coursekeys';
+  await run(`localStorage.setItem('courseSeen', JSON.stringify({ arbain: { n: 3, s: {} } })); localStorage.setItem('courseNow', 'arbain')`);
+  await start(rate, 9000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups('ck-clear');
+  await step('ck-path', 'route', route('#/learn'), { wait: 8000 }); await clearPopups('ck-path-clear');
+  const w = ocr('ck-path'), sf = screenFails();
+  check('ck-path-opens-old-courseSeen', w.length > 8 && !sf.some((l) => /course-path|not iterable/i.test(l)), `course path with an old courseSeen: ${w.length} words read; ${sf.join(' | ').slice(0, 200) || 'no screen failure'}`);
+  log(`ck: courseSeen ${String(await run("localStorage.getItem('courseSeen')")).slice(0, 160)}; courseLessonLog ${String(await run("localStorage.getItem('courseLessonLog')")).slice(0, 160)}`);
+}
 
 // 8. Notes (the one pop-up that replaced toasts): call to first frame, a long one, Continue.
 phase = 'notes';
@@ -1884,6 +1901,12 @@ if (ONLY.includes(phase) && !over()) {
   const n = bad.split('\n').filter(Boolean).length; phase = 'console';
   steps.push({ name: 'console-no-page-errors', phase, kind: 'check', ok: n === 0, note: n ? `${n} page errors (page-errors.txt): ${bad.split('\n')[0].slice(0, 160)}` : 'no uncaught page errors or bad selectors in the log' }); save();
   log(`${n ? 'FAIL' : 'PASS'} console console-no-page-errors: ${n} lines`); }
+// Native screen failures over the whole run (patch.sh says them on the console; Sentry AYAH-STUDIO-20 course-path, 24 Dec).
+{ const lc = shq('adb logcat -d -v time | grep -F "[qa] native screen failed" | tail -20').split('\n').filter(Boolean), sf = screenFails();
+  const all = [...new Set([...sf, ...lc].map((l) => l.replace(/^.*\[qa\] native screen failed/, '').trim().slice(0, 300)))];
+  fs.writeFileSync(`${OUT}/screen-failed.txt`, all.join('\n'));
+  steps.push({ name: 'console-no-screen-failed', phase: 'console', kind: 'check', ok: !all.length, note: all.length ? `${all.length} native screen failures (screen-failed.txt): ${all[0].slice(0, 200)}` : 'no native screen failed' }); save();
+  log(`${all.length ? 'FAIL' : 'PASS'} console console-no-screen-failed: ${all.length ? all.join(' | ').slice(0, 300) : 'none'}`); }
 // The phone's own bar and Goals lines for the native thread (12 Dec round 3): [nbar], [kit] goals slow, [goals] card.
 { const nb = fs.existsSync(`${OUT}/native-lines.txt`) ? fs.readFileSync(`${OUT}/native-lines.txt`, 'utf8') : '';
   log(`native lines ([nbar], goals slow, card times): ${nb.split('\n').filter(Boolean).length} (native-lines.txt)`); }
