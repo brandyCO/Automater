@@ -12,7 +12,7 @@ const rows = [], log = (s) => { console.log(s); fs.appendFileSync(`${OUT}/log.tx
 const ENG = (process.env.ENGINES || 'webkit,chromium').split(',');
 for (const [name, type, dev] of [['webkit', webkit, devices['iPhone 13']], ['chromium', chromium, devices['Pixel 7']]].filter((x) => ENG.includes(x[0]))) {
   const b = await type.launch();
-  for (const how of ['worker', 'worker+webp', 'slices']) {
+  for (const how of ['none', 'worker', 'worker+webp', 'slices']) {
     for (let r = 0; r < +ROUNDS; r++) {
       const ctx = await b.newContext({ ...dev }); const p = await ctx.newPage();
       const ev = { crash: false, errors: [] };
@@ -42,7 +42,7 @@ for (const [name, type, dev] of [['webkit', webkit, devices['iPhone 13']], ['chr
 fs.writeFileSync(`${OUT}/results.json`, JSON.stringify(rows, null, 1));
 // summary per engine and route
 const sum = ['| engine | route | rounds | crashes / hangs | shown (median) | worst frame (max) | webp |', '|---|---|---|---|---|---|---|'];
-for (const e of ENG) for (const h of ['worker', 'worker+webp', 'slices']) {
+for (const e of ENG) for (const h of ['none', 'worker', 'worker+webp', 'slices']) {
   const g = rows.filter((x) => x.engine === e && x.how === h), ok = g.filter((x) => !x.fail);
   const med = (a) => (a.length ? a.sort((x, y) => x - y)[a.length >> 1] : '-');
   sum.push(`| ${e} | ${h} | ${g.length} | ${g.length - ok.length}${g.filter((x) => x.fail).map((x) => ' ' + x.fail).slice(0, 2).join(';')} | ${med(ok.map((x) => x.shownMs))} ms | ${ok.length ? Math.max(...ok.map((x) => x.worstFrame)) : '-'} ms | ${h.includes('webp') ? ok.map((x) => `${x.webp}/${x.n}`).join(' ') : ''} |`);
