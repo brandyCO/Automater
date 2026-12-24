@@ -1,0 +1,55 @@
+[
+ {
+  "name": "ck-away",
+  "phase": "coursekeys",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me",
+  "uiMs": 964,
+  "showMs": 143,
+  "alive": true,
+  "a": {
+   "frames": 203,
+   "reactMs": 0,
+   "switchMs": 367,
+   "settleMs": 467
+  }
+ },
+ {
+  "name": "ck-path",
+  "phase": "coursekeys",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 2559,
+  "showMs": 187,
+  "alive": true,
+  "a": {
+   "frames": 388,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ck-path-opens-old-courseSeen",
+  "phase": "coursekeys",
+  "kind": "check",
+  "ok": false,
+  "note": "course path with an old courseSeen: 25 words read; coursekeys/ck-path: [error] [qa] native screen failed course-path TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "console-no-screen-failed",
+  "phase": "console",
+  "kind": "check",
+  "ok": false,
+  "note": "1 native screen failures (screen-failed.txt): course-path TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))"
+ }
+]

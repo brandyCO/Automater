@@ -1,0 +1,11 @@
+setup/: [error] Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+    at <anonymous>:2:28
+setup/: [error] Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+    at <anonymous>:2:28
+coursekeys/ck-path: [error] [qa] native screen failed course-path TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+    at Ee (https://localhost/assets/courseSpaced-CifZk8-l.js:2:10642)
+    at u (https://localhost/assets/courseModel-DlpaUiMd.js:2:4554)
+    at https://localhost/assets/courseModel-DlpaUiMd.js:2:5426
+    at Array.forEach (<anonymous>)
+    at https://localhost/assets/courseModel-DlpaUiMd.js:2:5392
+    at Array.forEach 
