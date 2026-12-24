@@ -1,0 +1,87 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:07] origin https://localhost
+[0:29] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:22] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:22] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:41] pop-up flags set to shown (week gifts today, season teaser)
+[1:41] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[1:43] (reader bars hidden before the learn tab: page tap to show them)
+[1:56] path path-open: ui 2467 ms, show 216 ms
+[3:47] path path-coach-continue: ui 1669 ms, show - ms
+[5:45] path path-scroll: ui - ms, show - ms
+[6:58] path path-course-guidebook: ui 1835 ms, show 862 ms
+[7:06] PASS path path-course-guidebook-opens: book button -> guidebook sheet
+[7:14] path path-course-guidebook-close: ui 529 ms, show 170 ms
+[7:22] path path-course-picker: ui 1312 ms, show 745 ms
+[7:32] path path-course-picker-topics-tap: ui 1354 ms, show 863 ms
+[7:32] PASS path path-course-picker-topics-opens: Topics row -> #/learn/c/arbain/topics
+[7:40] path path-course-picker-back: ui 661 ms, show 175 ms
+[8:23] ?? path path-course-jump: none of ["Jump","JUMP"] on screen (ocr/path-course-jump.txt)
+[8:34] path path-course-jump-back: ui - ms, show 261 ms
+[8:41] ?? path path-jump-leave: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/path-jump-leave.txt)
+[8:49] path path-memorise: ui 698 ms, show 1 ms
+[10:03] path path-memorise-guidebook: ui 1421 ms, show 836 ms
+[10:14] PASS path path-memorise-guidebook-opens: book button -> guidebook sheet
+[10:22] path path-memorise-guidebook-close: ui 521 ms, show 133 ms
+[10:30] path path-memorise-picker: ui 1074 ms, show 402 ms
+[10:36] FAIL path path-memorise-picker-no-topics: Memorise shows a Topics row
+[10:44] path path-memorise-picker-back: ui 513 ms, show 140 ms
+[12:03] path path-memorise-start: ui - ms, show 342 ms
+[13:21] FAIL path path-memorise-start-bubble-opens: START bubble at 540,733.5: #/learn -> #/learn; nothing opened
+[13:52] path path-memorise-scroll: ui - ms, show - ms
+[15:21] ?? path path-memorise-jump: none of ["Jump","JUMP"] on screen (ocr/path-memorise-jump.txt)
+[15:41] path path-memorise-jump-back: ui - ms, show - ms
+[16:27] ?? path path-memorise-jump-leave: none of ["Quit","Leave","End","QUIT","LEAVE","END"] on screen (ocr/path-memorise-jump-leave.txt)
+[16:49] coins co-path: ui - ms, show - ms
+[18:04] coins co-start-bubble: ui - ms, show 101 ms
+[18:55] PASS coins co-popover-opens: START bubble at 540,744.5: #/learn -> #/learn; "Lesson" line START button
+[19:21] PASS coins co-back-closes-popover: after back: #/learn, focus mCurrentFocus=Window{66742d3 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity}
+[19:40] coins co-start-bubble-2: ui - ms, show 442 ms
+[20:55] coins co-popover-start: ui - ms, show - ms
+[21:10] FAIL coins co-popover-start-opens-lesson: hash #/learn
+[21:12] coins: live moment set: h1 rounds 8 seen 7
+[21:22] coins co-goals: ui 1191 ms, show 1 ms
+[21:35] coins co-live: ui 1379 ms, show 1 ms
+[21:37] coins: after the moment cpSeen = {"r":{"h1":8,"h2":0,"h3":0},"o":["h1"],"g":1}
+[21:42] PASS coins co-a11y-nodes: 23 named nodes, 19 clickable (a11y-path.xml)
+[22:02] coins co-scroll-down: ui - ms, show - ms, 6.1 fps (97 frames, jank 100%, p90 450 p99 600 ms, 97 over 50 ms)
+[22:24] coins co-scroll-down-2: ui - ms, show - ms, 6.3 fps (99 frames, jank 100%, p90 450 p99 550 ms, 99 over 50 ms)
+[22:45] coins co-scroll-up: ui - ms, show - ms, 6.2 fps (102 frames, jank 100%, p90 450 p99 500 ms, 102 over 50 ms)
+[23:06] coins co-scroll-up-2: ui - ms, show - ms, 6.3 fps (94 frames, jank 100%, p90 450 p99 550 ms, 94 over 50 ms)
+[23:06] coins: new unit moment set: h1 passed, next null
+[23:16] coins co-goals-2: ui 1148 ms, show 95 ms
+[23:31] coins co-newunit: ui 1375 ms, show 54 ms, 6.1 fps (60 frames, jank 100%, p90 500 p99 550 ms, 60 over 50 ms)
+[24:36] PASS coins co-newunit-popover: Start popover at 540,857
+[25:09] lesson player-start: ui 19956 ms, show 17043 ms
+[25:58] lesson lesson-clear0-toast-0: ui 1740 ms, show - ms
+[27:48] lesson path-open-playing: ui - ms, show - ms
+[31:43] lesson lesson-open: ui - ms, show 218 ms
+[31:58] FAIL lesson lesson-start-bubble-opens: START bubble tap at 540,857.5 -> #/learn
+[32:15] lesson lesson-open-coin: ui 7189 ms, show - ms
+[32:30] lesson: coin tap at 540,1047.5 -> #/learn
+[33:48] ?? lesson lesson-open-card: none of ["LESSON","Lesson"] on screen (ocr/lesson-open-card.txt)
+[33:53] first lesson page: #/learn/c/arbain/h1/0
+[34:13] lesson long-open: ui - ms, show 1675 ms
+[36:44] lesson long-1-intro-continue: ui - ms, show - ms
+[37:47] lesson long-2-scroll-hadith: ui - ms, show - ms
+[38:46] FAIL lesson long-2-hadith-scrolls-alone: swipe in the hadith: question/bar moved ? px, hadith moved ? px, options moved ? px
+[39:02] lesson long-2-scroll-options: ui - ms, show - ms
+[39:37] FAIL lesson long-2-options-scroll-alone: swipe in the options: question/bar moved ? px, hadith moved ? px
+[40:52] lesson long-3-option: ui - ms, show - ms
+[42:40] lesson long-4-green-button: ui - ms, show - ms, 7.7 fps (97 frames, jank 100%, p90 350 p99 400 ms, 97 over 50 ms)
+[44:36] lesson long-5-report: ui - ms, show - ms
+[45:56] PASS lesson long-5-report-opens: the report sheet opened
+[46:12] lesson long-5-report-reason: ui - ms, show - ms
+[49:55] lesson long-5-report-send: ui - ms, show - ms
+[49:55] PASS lesson long-5-report-sent: Send reached send_report
+[51:03] lesson long-6-option: ui - ms, show - ms
+[52:24] lesson long-7-green-button: ui - ms, show - ms, 7.5 fps (101 frames, jank 100%, p90 350 p99 450 ms, 101 over 50 ms)
+[53:50] lesson long-8-option: ui - ms, show - ms
+[55:19] lesson 10: nothing to tap
+[55:20] lesson 11: nothing to tap
+[55:22] lesson 12: nothing to tap
+[55:22] FAIL lesson long-back-asks: Back mid-lesson: no quit sheet (left at once?)
+[55:22] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[55:23] PASS console console-no-page-errors: 0 lines
+[55:23] native lines ([nbar], goals slow, card times): 3 (native-lines.txt)
+[55:24] done
