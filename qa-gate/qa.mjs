@@ -1916,11 +1916,15 @@ if (ONLY.includes(phase) && !over()) {
     await sleep(9000);
     cur = `obnotes-${lang}-open`; const r = recStart(cur);
     await start(rate, 0); await sleep(7000);
-    const f = shot(`obnotes-${lang}`), w = ocr(`obnotes-${lang}`, f); await recStop(r);
+    // Run 430: the Arabic start was still on the launch screen at 7 s (the Arabic strings load first): look again, ≤ 20 s more.
+    let f = shot(`obnotes-${lang}`), w = ocr(`obnotes-${lang}`, f);
+    for (let k = 0; k < 4 && !(find(w, 'NOW') || find(w, 'الآن') || find(w, 'Not')); k++) { await sleep(5000); f = shot(`obnotes-${lang}`); w = ocr(`obnotes-${lang}`, f); }
+    await recStop(r);
     steps.push({ name: cur, phase, kind: 'launch', rate }); save();
     log(`obnotes ${lang} permission: ${await run(`window.Capacitor.Plugins.LocalNotifications.checkPermissions().then((p) => p.display)`)}; hash ${await run('location.hash')}`);
     if (lang === 'ar') { check('obnotes-ar-shows', !!(find(w, 'ذكرني') || find(w, 'ذكّرني') || find(w, 'الآن')), 'the Arabic reminders step is on screen (shot obnotes-ar)'); continue; }
-    check('obnotes-en-shows', !!(find(w, 'REMIND') && (find(w, 'NOW') || find(w, 'Not'))), 'REMIND ME and NOT NOW on screen');
+    // Run 430: OCR does not read the letter-spaced REMIND ME on the accent button; the button itself is found below.
+    check('obnotes-en-shows', !!(find(w, 'NOW') || find(w, 'Not')), 'NOT NOW on screen (REMIND ME found as the green button below)');
     check('obnotes-en-line', !!(find(w, 'place') || find(w, 'reminder')), 'the line and the sample reminder are on screen');
     const btn = greenBtn('obnotes-en-btn', 1900, 2340, 'green') || greenBtn('obnotes-en-btn2', 1900, 2340, 'accent');
     if (!btn) { check('obnotes-en-button', false, 'no main button found'); continue; }
@@ -1928,12 +1932,35 @@ if (ONLY.includes(phase) && !over()) {
     shq(`adb shell input tap ${btn[0]} ${btn[1]}`); await sleep(2500);
     const foc = shq('adb shell dumpsys window | grep mCurrentFocus'); shot('obnotes-en-prompt');
     check('obnotes-phone-prompt', /permissioncontroller|GrantPermissions/i.test(foc), `after REMIND ME: ${foc.trim()}`);
-    const wp = ocr('obnotes-en-prompt', `${OUT}/shots/obnotes-en-prompt.png`), allow = find(wp, 'Allow');
+    const wp = ocr('obnotes-en-prompt', `${OUT}/shots/obnotes-en-prompt.png`), allow = find(wp, 'Allow', { ymin: 1200 }); // run 430: the first 'Allow' is the title's
     if (allow) shq(`adb shell input tap ${allow[0]} ${allow[1]}`); await sleep(3500);
     const w2 = ocr('obnotes-en-after', shot('obnotes-en-after')); await recStop(r2);
     steps.push({ name: cur, phase, kind: 'tap', rate }); save();
     log(`obnotes after: permission ${await run(`window.Capacitor.Plugins.LocalNotifications.checkPermissions().then((p) => p.display)`)}; notesAsk ${await run(`localStorage.getItem('notesAsk')`)}`);
     check('obnotes-goes-on', !find(w2, 'REMIND') && !!(find(w2, 'hear') || find(w2, 'Where') || find(w2, 'CONTINUE')), 'after Allow the onboarding goes on to the next step');
+  }
+}
+// dlist (named, onboarding thread 24 Dec): the Duolingo checklist's sheets opened as a user sees them (appCheck 'dl:'),
+// English then Arabic, each shot, its words read, then back: Fajr chest found / open, widget offer, badge sheet, badge
+// share card, first friend (and its Claim: chest moment, then the friend's profile is asked for).
+phase = 'dlist';
+if (ONLY.includes(phase) && !over()) {
+  const WANT = { 'dl:fajr-locked': ['Fajr', 'الفجر'], 'dl:fajr-ready': ['Open', 'افتحه'], 'dl:widget-offer': ['sight', 'أمام'], 'dl:badge-sheet': ['Share', 'شارك'], 'dl:badge-card': ['BADGE', 'وسام'], 'dl:first-friend': ['friends', 'صديقان'] };
+  for (const lang of ['en', 'ar']) {
+    if (over()) break;
+    await run(`localStorage.setItem('uiLang', '${lang}'); 1`); await sleep(1500); await start(rate, 9000);
+    await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(2500);
+    for (const [name, words] of Object.entries(WANT)) {
+      if (over()) break;
+      const k = `dlist-${lang}-${name.slice(3)}`; cur = k; const r = recStart(k);
+      await run(`globalThis.__check && globalThis.__check.run(${JSON.stringify(name)})`); await sleep(3500);
+      const w = ocr(k, shot(k)); await recStop(r);
+      steps.push({ name: k, phase, kind: 'hook', rate }); save();
+      const want = lang === 'en' ? words[0] : words[1];
+      check(k, !!find(w, want) || w.some((x) => x.t.includes(want)), `"${want}" on screen (shot ${k})`);
+      shq('adb shell input keyevent KEYCODE_BACK'); await sleep(2000);
+      if (name === 'dl:badge-card') { shq('adb shell input tap 540 1200'); await sleep(800); }
+    }
   }
 }
 // Page errors over the whole run (Sentry AYAH-STUDIO-F, 8 Dec: 'dialog:modal' threw "is not a valid selector" on old WebViews).
