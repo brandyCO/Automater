@@ -53,13 +53,13 @@ async function attach(rate) {
   return true;
 }
 const HOOK = `(() => { const C = window.Capacitor; if (!C || C.__qa) return; C.__qa = 1; window.__calls = []; const np = C.nativePromise.bind(C);
-  C.nativePromise = (p, m, o) => { const c = [p, m, performance.now(), 0, o && o.sid]; window.__calls.push(c); const r = np(p, m, o); Promise.resolve(r).then((v) => { c[3] = performance.now(); c[5] = m === 'hero' ? JSON.stringify(v ?? null).slice(0, 120) : ''; }, (e) => { c[5] = 'refused ' + String(e && e.message || e); }); return r; }; })()`;
+  C.nativePromise = (p, m, o) => { const w = window.__word; if (w && p === 'NativeUi' && (m === 'show' || m === 'update') && JSON.stringify(o).includes(w)) { window.__wordAt = performance.now(); window.__word = ''; } const c = [p, m, performance.now(), 0, o && o.sid]; window.__calls.push(c); const r = np(p, m, o); Promise.resolve(r).then((v) => { c[3] = performance.now(); c[5] = m === 'hero' ? JSON.stringify(v ?? null).slice(0, 120) : ''; }, (e) => { c[5] = 'refused ' + String(e && e.message || e); }); return r; }; })()`;
 async function start(rate = RATE, wait = 6000) {
   shq(`adb shell am force-stop ${PKG}`); await sleep(1200);
   shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
   await attach(rate);
   for (let i = 0; i < 80; i++) { if (await run(`location.protocol.startsWith('http') && document.readyState === 'complete'`)) break; await sleep(250); }
-  await run(HOOK); await sleep(wait);
+  await run(HOOK); if (!DARK) await run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: 'light' }).then(() => 1)`); await sleep(wait);
 }
 
 // —— the phone ——
@@ -134,9 +134,12 @@ async function as(who) {
   const p = await run(`[localStorage.getItem('qaWho'), !!window.__cls].join('|')`); log(`— as ${p} —`);
 }
 /** Opens an address and says how long after it was asked for the phone had drawn it. */
-async function timed(h, name, wait = 4500) {
-  await run('window.__calls = []'); const t = await run('performance.now()'); await go(h, wait);
-  const c = await run(`(() => { const h = (window.__calls || []).find((c) => c[0] === 'NativeUi' && c[1] === 'show'); return h ? Math.round(h[3] - ${t}) : 0; })()`); log(`  ${name} drawn ${c} ms after it was asked for`); return c;
+async function timed(h, name, wait = 4500, word = '') {
+  await run(`(window.__calls = [], window.__wordAt = 0, window.__word = ${JSON.stringify(word)})`); const t = await run('performance.now()'); await go(h, wait);
+  const c = await run(`(() => { const h = (window.__calls || []).find((c) => c[0] === 'NativeUi' && c[1] === 'show'); return h ? Math.round(h[3] - ${t}) : 0; })()`); log(`  ${name} drawn ${c} ms after it was asked for`);
+  // what it is opened for (not its grey shapes): the first student's name on its way to the phone
+  if (word) { let at = 0; for (let i = 0; i < 60 && !(at = await run('window.__wordAt')); i++) await sleep(500); log(`  ${name}, with its students, ${at ? Math.round(at - t) : 'more than 30000'} ms after it was asked for`); }
+  return c;
 }
 
 // —— set up: signed in, past the first screens, the language, dark or light ——
@@ -173,8 +176,9 @@ if (want('make')) {
 let c = null; const N = AR ? { y: 'يوسف', m: 'مريم', l: 'ليلى' } : { y: 'Yusuf', m: 'Maryam', l: 'Layla' };
 if (want('teach') || want('offline') || want('goals')) { c = seed(AR); got.length = 0; await as('T'); }
 if (want('teach')) {
-  await step('10-home', async () => { await timed('#/class', 'the class of ten'); shot(cur); await fps('scrolling the class', async () => { await down(2); }); shot(`${cur}-2`); shq('adb shell input swipe 540 700 540 2100 300'); await sleep(1500);
-    await go('#/goals', 6000); await down(1); await fps('scrolling Goals, to compare', async () => { await down(2); }); });
+  await step('10-home', async () => { await timed('#/class', 'the class of ten', 4500, N.y); await sleep(2500); shot(cur); await fps('scrolling the class', async () => { await down(2); }); shot(`${cur}-2`); shq('adb shell input swipe 540 700 540 2100 300'); await sleep(1500);
+    await go('#/goals', 6000); await down(1); await fps('scrolling Goals, to compare', async () => { await down(2); });
+    await start(); await timed('#/class', 'the class, the app just started', 4500, N.y); });
   await step('11-student', async () => { await go('#/class'); await tap(N.y, { wait: 3500 }); if (!(await see(T('cl.good'), { ms: 8000 }))) { check('the tap opened the student', false); await go('#/class/kstudent000', 5000); } shot(cur); await down(); shot(`${cur}-2`); await down(); shot(`${cur}-3`); for (let i = 0; i < 3; i++) shq('adb shell input swipe 540 700 540 2100 300'); await sleep(1500); });
   await step('12-good', async () => {
     const r = rec('good'); await sleep(1200); await tap(T('cl.good'), { wait: 1200 }); shot(cur); await sleep(1500); await tap(T('cl.g0'), { wait: 2000 }); shot(`${cur}-word`); await recEnd(r); check('marked Good', ops('heard').some((o) => o.good), JSON.stringify(ops('heard').at(-1)));
