@@ -1,0 +1,23 @@
+# Saves a class-qa run's log and small pictures on this branch (class-qa/runs/<run>/). Started by a push of class-qa/collect.env
+# (RUN = the run, ONLY = lanes, empty for all of them); class-qa.yml does the same by itself at its end.
+name: Class QA pictures
+
+on:
+  push:
+    branches: ['claude/project-thread-c411mh']
+    paths: ['class-qa/collect.env']
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency: class-qa-pictures
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: . class-qa/collect.env && bash class-qa/collect.sh "$RUN" $ONLY
+        env: { GH_TOKEN: '${{ github.token }}' }

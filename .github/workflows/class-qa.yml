@@ -2,7 +2,7 @@
 # (VITE_CLASS=1), its class calls answered by the app's own SQL on a real Postgres on the runner (class-qa/server.mjs), then
 # driven by real taps as the teacher and as a student, in English and Arabic, at once. Started by a push of
 # class-qa/trigger.env. Results: notes on the run
-# (say.py), pictures in its artifacts.
+# (say.py), pictures in its artifacts and, smaller, in class-qa/runs/<run>/ on this branch (collect.sh).
 name: Class QA
 
 on:
@@ -115,3 +115,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'class-${{ matrix.lane.name }}', path: out, retention-days: 14 }
+
+  collect:
+    needs: drive
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write, actions: read }
+    steps:
+      - uses: actions/checkout@v4
+      - run: git pull -q --ff-only origin "$GITHUB_REF_NAME" && bash class-qa/collect.sh "$GITHUB_RUN_ID"
+        env: { GH_TOKEN: '${{ github.token }}' }
