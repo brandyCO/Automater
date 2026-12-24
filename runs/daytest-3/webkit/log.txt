@@ -1,0 +1,62 @@
+webkit none #0: shown -1 ms, long 0 (0 ms), worst frame 23, slow 5/3702
+webkit none #1: shown -1 ms, long 0 (0 ms), worst frame 48, slow 2/3722
+webkit none #2: shown 1 ms, long 0 (0 ms), worst frame 74, slow 2/44
+webkit none #3: shown 1 ms, long 0 (0 ms), worst frame 31, slow 1/46
+webkit none #4: shown -1 ms, long 0 (0 ms), worst frame 48, slow 2/3723
+webkit worker #0: shown 1077 ms, long 0 (0 ms), worst frame 86, slow 22/88
+webkit worker #1: shown 856 ms, long 0 (0 ms), worst frame 93, slow 21/76
+webkit worker #2: shown 807 ms, long 0 (0 ms), worst frame 52, slow 21/78
+webkit worker #3: shown 854 ms, long 0 (0 ms), worst frame 55, slow 26/79
+webkit worker #4: shown 827 ms, long 0 (0 ms), worst frame 52, slow 22/78
+webkit worker1 #0: shown 980 ms, long 0 (0 ms), worst frame 56, slow 23/93
+webkit worker1 #1: shown 1000 ms, long 0 (0 ms), worst frame 51, slow 21/96
+webkit worker1 #2: shown 994 ms, long 0 (0 ms), worst frame 59, slow 26/95
+webkit worker1 #3: shown 962 ms, long 0 (0 ms), worst frame 52, slow 27/92
+webkit worker1 #4: shown 988 ms, long 0 (0 ms), worst frame 51, slow 28/94
+webkit worker+webp #0: shown 870 ms, long 0 (0 ms), worst frame 55, slow 23/80, webp 17/17 in 870 ms 93 KB
+webkit worker+webp #1: shown 870 ms, long 0 (0 ms), worst frame 56, slow 23/79, webp 17/17 in 871 ms 93 KB
+webkit worker+webp #2: shown 920 ms, long 0 (0 ms), worst frame 53, slow 24/82, webp 17/17 in 920 ms 93 KB
+webkit worker+webp #3: shown 910 ms, long 0 (0 ms), worst frame 57, slow 27/84, webp 17/17 in 910 ms 93 KB
+webkit worker+webp #4: shown 938 ms, long 0 (0 ms), worst frame 51, slow 26/80, webp 17/17 in 939 ms 93 KB
+webkit slices #0: shown 1856 ms, long 0 (0 ms), worst frame 58, slow 24/138
+webkit slices #1: shown 1846 ms, long 0 (0 ms), worst frame 42, slow 25/140
+webkit slices #2: shown 1827 ms, long 0 (0 ms), worst frame 65, slow 25/139
+webkit slices #3: shown 1732 ms, long 0 (0 ms), worst frame 45, slow 25/133
+webkit slices #4: shown 1831 ms, long 0 (0 ms), worst frame 60, slow 19/138
+chromium none #0: shown 0 ms, long 0 (0 ms), worst frame 17, slow 0/49
+chromium none #1: shown 0 ms, long 0 (0 ms), worst frame 17, slow 0/49
+chromium none #2: shown 0 ms, long 0 (0 ms), worst frame 17, slow 0/49
+chromium none #3: shown 0 ms, long 0 (0 ms), worst frame 17, slow 0/49
+chromium none #4: shown 0 ms, long 0 (0 ms), worst frame 17, slow 0/49
+chromium worker #0: shown 404 ms, long 0 (0 ms), worst frame 17, slow 0/74
+chromium worker #1: shown 506 ms, long 0 (0 ms), worst frame 17, slow 0/79
+chromium worker #2: shown 414 ms, long 0 (0 ms), worst frame 17, slow 0/74
+chromium worker #3: shown 415 ms, long 0 (0 ms), worst frame 17, slow 0/74
+chromium worker #4: shown 418 ms, long 0 (0 ms), worst frame 17, slow 0/75
+chromium worker1 #0: shown 560 ms, long 0 (0 ms), worst frame 17, slow 0/83
+chromium worker1 #1: shown 487 ms, long 0 (0 ms), worst frame 17, slow 0/79
+chromium worker1 #2: shown 508 ms, long 0 (0 ms), worst frame 17, slow 0/79
+chromium worker1 #3: shown 501 ms, long 0 (0 ms), worst frame 17, slow 0/79
+chromium worker1 #4: shown 502 ms, long 0 (0 ms), worst frame 17, slow 0/80
+chromium worker+webp #0: shown 431 ms, long 0 (0 ms), worst frame 17, slow 0/75, webp 17/17 in 434 ms 78 KB
+chromium worker+webp #1: shown 441 ms, long 0 (0 ms), worst frame 17, slow 0/76, webp 17/17 in 445 ms 78 KB
+chromium worker+webp #2: shown 449 ms, long 0 (0 ms), worst frame 17, slow 0/76, webp 17/17 in 454 ms 78 KB
+chromium worker+webp #3: shown 435 ms, long 0 (0 ms), worst frame 17, slow 0/75, webp 17/17 in 438 ms 78 KB
+chromium worker+webp #4: shown 461 ms, long 0 (0 ms), worst frame 17, slow 0/77, webp 17/17 in 465 ms 78 KB
+chromium slices #0: shown 740 ms, long 0 (0 ms), worst frame 17, slow 0/94
+chromium slices #1: shown 778 ms, long 0 (0 ms), worst frame 17, slow 0/96
+chromium slices #2: shown 748 ms, long 0 (0 ms), worst frame 17, slow 0/94
+chromium slices #3: shown 752 ms, long 0 (0 ms), worst frame 17, slow 0/95
+chromium slices #4: shown 752 ms, long 0 (0 ms), worst frame 17, slow 0/95
+| engine | route | rounds | crashes / hangs | shown (median) | worst frame (max) | frames > 20 ms | webp |
+|---|---|---|---|---|---|---|---|
+| webkit | none | 5 | 0 | -1 ms | 74 ms | 0 % |  |
+| webkit | worker | 5 | 0 | 854 ms | 93 ms | 28 % |  |
+| webkit | worker1 | 5 | 0 | 988 ms | 59 ms | 27 % |  |
+| webkit | worker+webp | 5 | 0 | 910 ms | 57 ms | 30 % | 17/17 17/17 17/17 17/17 17/17 |
+| webkit | slices | 5 | 0 | 1831 ms | 65 ms | 17 % |  |
+| chromium | none | 5 | 0 | 0 ms | 17 ms | 0 % |  |
+| chromium | worker | 5 | 0 | 415 ms | 17 ms | 0 % |  |
+| chromium | worker1 | 5 | 0 | 502 ms | 17 ms | 0 % |  |
+| chromium | worker+webp | 5 | 0 | 441 ms | 17 ms | 0 % | 17/17 17/17 17/17 17/17 17/17 |
+| chromium | slices | 5 | 0 | 752 ms | 17 ms | 0 % |  |
