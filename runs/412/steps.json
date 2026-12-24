@@ -1,0 +1,39 @@
+[
+ {
+  "name": "ck-path",
+  "phase": "coursekeys",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 393,
+  "showMs": 68,
+  "alive": true,
+  "a": {
+   "frames": 330,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ck-path-opens-old-courseSeen",
+  "phase": "coursekeys",
+  "kind": "check",
+  "ok": true,
+  "note": "course path with an old courseSeen: 25 words read; no screen failure"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "console-no-screen-failed",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no native screen failed"
+ }
+]
