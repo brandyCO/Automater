@@ -87,7 +87,7 @@ function dump(name = 'last') {
 const clean = (s) => s.replace(/[\u200e\u200f\u2066-\u2069]/g, '').trim().toLowerCase();
 const hit = (ns, label, o = {}) => { const w = clean(label); const ok = ns.filter((n) => n.b[3] - n.b[1] > 8 && n.b[2] - n.b[0] > 8 && (!o.dock || dock(n)) && [n.d, n.t].some((x) => { const v = clean(x); return v === w || (v.startsWith(w) && /^[.,،]/.test(v.slice(w.length))) || (o.part && v.includes(w)); })); return ok[o.first ? 0 : ok.length - 1] ?? null; };
 /** The full-width button at the very bottom is the page's own (a row of a list there moves up when scrolled). */
-const dock = (n) => n.b[1] > 2080 && n.b[2] - n.b[0] > 900;
+const dock = (n) => n.b[1] > 2080 && n.b[2] - n.b[0] > 900 && n.b[3] - n.b[1] > 90; // (not the top edge of a button further down)
 /** Waits for a name on the screen (≤ `ms`), scrolling down for it when asked. */
 async function see(label, o = {}) {
   // reading the screen takes seconds while someone on it moves: scrolling gets the time for a whole page
