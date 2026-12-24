@@ -12,9 +12,10 @@ try {
     const user = { id: uid, aud: 'authenticated', role: 'authenticated', email: 'qa@example.com', app_metadata: { provider: 'google' }, user_metadata: { full_name: 'Amina Test' }, created_at: '2026-11-01T00:00:00Z' };
     if (!localStorage.getItem(KEY)) localStorage.setItem(KEY, JSON.stringify({ access_token: jwt, refresh_token: 'r', expires_at: 4102444800, expires_in: 99999999, token_type: 'bearer', user }));
     const day = new Date().toISOString().slice(0, 10);
-    const me = { name: 'Amina Test', score: 340, me: true, pid: 'p1', xp: 2900, tier: 2, avatar: 1, frame: 0 };
-    const rival = { name: 'Yusuf Abdullah-Rahman', score: 365, me: false, pid: 'p2', xp: 3100, tier: 2, avatar: 3, frame: 0 };
-    const names = ['Fatima Az-Zahra', 'Omar', 'Khadija Bint Khuwaylid', 'Ibrahim', 'Maryam', 'Hamza', 'Zaynab', 'Bilal', 'Aisha', 'Salman', 'Ruqayya', 'Anas'];
+    const store = localStorage.getItem('qaStore') === '1'; // store screenshots: plain first names, no famous names
+    const me = { name: store ? 'Amina' : 'Amina Test', score: 340, me: true, pid: 'p1', xp: 2900, tier: 2, avatar: 1, frame: 0 };
+    const rival = { name: store ? 'Yusuf' : 'Yusuf Abdullah-Rahman', score: 365, me: false, pid: 'p2', xp: 3100, tier: 2, avatar: 3, frame: 0 };
+    const names = store ? ['Sara', 'Omar', 'Layla', 'Ibrahim', 'Maryam', 'Hamza', 'Zaynab', 'Adam', 'Noor', 'Salman', 'Huda', 'Anas'] : ['Fatima Az-Zahra', 'Omar', 'Khadija Bint Khuwaylid', 'Ibrahim', 'Maryam', 'Hamza', 'Zaynab', 'Bilal', 'Aisha', 'Salman', 'Ruqayya', 'Anas'];
     const rows = [rival, ...names.map((n, i) => ({ name: n, score: 600 - i * 45, me: false, pid: `p${i + 3}`, xp: 4000 - i * 200, tier: 2, avatar: (i % 8) + 1, frame: 0 })), me]
       .sort((a, b) => b.score - a.score);
     const status = { name: me.name, tier: 2, avatar: 1, frame: 0, figure: null, bestTier: 2, bestPlace: 3, wins: 1, prizes: 2, private: false, total: 2900, week: 340, weekPlace: rows.indexOf(me) + 1, weekPlayers: rows.length, allPlace: 420, allPlayers: 9000,
@@ -34,7 +35,7 @@ try {
     const feat = (r: any, f: any) => ({ ...r, score: undefined, ...f, cheers: 1, cheered: false });
     const feats = { friends: [feat(rows[1], { id: 901, kind: 'unit', n: 1003, at: ago(0.05) }), feat(rows[2], { id: 902, kind: 'month', n: 144807, at: ago(0.2) }),
       feat(rows[3], { id: 903, kind: 'unit', n: 3002, at: ago(0.6) }), feat(rows[4], { id: 904, kind: 'streak', n: 30, at: ago(1.2) })], mine: [] };
-    const boards = [{ id: 'b1', name: 'Fath Makkah learners circle of the masjid', code: 'FATH12', mine: true, members: rows.length }];
+    const boards = [{ id: 'b1', name: store ? 'Weekend circle' : 'Fath Makkah learners circle of the masjid', code: 'FATH12', mine: true, members: rows.length }];
     const answers: Record<string, unknown> = { rank_league: { tier: 2, players: rows }, rank_status: status, rank_my_duel: duel, rank_profile: profile,
       rank_global: rows, rank_board: rows, rank_my_boards: boards, rank_my_friends: friends, rank_my_challenges: challenges, rank_feats_feed: feats };
     const real = window.fetch.bind(window);

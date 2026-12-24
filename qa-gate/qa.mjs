@@ -2767,6 +2767,33 @@ if (ONLY.includes('startprof') && !over()) { phase = 'startprof';
   if (ONLY.includes('startlite')) { await run(`localStorage.setItem('liteMode', 'off')`); await sleep(9000); }
   if (ONLY.includes('startlight')) await mode('dark');
 }
+// 10a. Store screenshots (named only): the Play listing's pictures from the real native screens, at 1x, in English
+// and Arabic, signed in (qaFake, plain first names via qaStore), with the player's own character. Raw 1080 x 2400
+// shots go to store/{en,ar}/; framing and captions are done afterwards (Play needs at most 2:1).
+phase = 'store';
+if (ONLY.includes(phase) && !over()) {
+  rate = 1; await send('Emulation.setCPUThrottlingRate', { rate: 1 });
+  await run(`(() => { localStorage.setItem('qaStore', '1'); for (const k of Object.keys(localStorage)) { if (!/^sb-.*auth-token$/.test(k)) continue; try { const v = JSON.parse(localStorage.getItem(k)); v.user.user_metadata.full_name = 'Amina'; localStorage.setItem(k, JSON.stringify(v)); } catch { /* */ } } return 1; })()`);
+  await run(`globalThis.__check && globalThis.__check.run('figure')`); await sleep(9000);
+  for (const lang of ['en', 'ar']) {
+    fs.mkdirSync(`${OUT}/store/${lang}`, { recursive: true });
+    await run(`localStorage.setItem('uiLang', '${lang}')`); await sleep(9000);
+    await start(1, 12000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups(`st-${lang}-clear`);
+    const grab = (name) => { const f = `${OUT}/store/${lang}/${name}.png`; try { fs.writeFileSync(f, execSync('adb exec-out screencap -p', { maxBuffer: 64 << 20, timeout: 30000 })); log(`store ${lang}/${name}`); } catch (e) { log(`!! store ${lang}/${name}: ${e}`); } };
+    const go = async (name, act, wait = 5000) => { await step(`st-${lang}-${name}`, act.tab ? 'tap' : 'route', act, { wait }); await clearPopups(`st-${lang}-${name}-clear`); await sleep(1500); grab(name); };
+    await go('goals', tab('goals'));
+    await go('learn', tab('learn'));
+    await go('ranks', tab('ranks'), 7000);
+    await go('me', tab('me'));
+    await go('mushaf', route('#/s/18'), 7000);
+    await go('mushaf-bars', async () => { shq('adb shell input tap 540 1250'); return {}; }, 3000);
+    await go('hadith', route('#/hadith'), 6000);
+    await go('tasbih', route('#/me/tasbih'), 5000);
+    shq('adb shell input keyevent KEYCODE_BACK'); await sleep(2000);
+  }
+  await run(`localStorage.setItem('uiLang', 'en'); localStorage.removeItem('qaStore')`); await sleep(9000);
+  rate = RATE; await send('Emulation.setCPUThrottlingRate', { rate });
+}
 // 10b. The phone's text size at 130% (12 Dec batch: kit text follows it): Goals, Learn, a lesson, Me, the Read bars.
 phase = 'fontscale';
 if (ONLY.includes(phase) && !over()) {
