@@ -226,10 +226,13 @@ def groups_of(r, w):
     lp = torch.log_softmax(lg.float(), -1).cpu().numpy(); span = ctc_viterbi(lp, list(ids))
     if not span: return None
     spf = len(w) / lp.shape[0]; out = []; pos = 0
+    # CTC marks each sound with a spike of 1-2 frames, while the sound itself runs from about halfway after the previous
+    # spike to halfway before the next one: cut at those midpoints (run 1 swapped only the spikes, 6 % were heard).
+    B = [0] + [(span[i - 1][1] + 1 + span[i][0]) / 2 for i in range(1, len(span))] + [lp.shape[0]]
     for x in sf:
         g = x.phonemes; n = len(g); core = 1
         while core < n and g[core] == g[0]: core += 1
-        s0 = int(span[pos][0] * spf); c1 = int((span[pos + core - 1][1] + 1) * spf); s1 = int((span[pos + n - 1][1] + 1) * spf)
+        s0 = int(B[pos] * spf); c1 = int(B[pos + core] * spf); s1 = int(B[pos + n] * spf)
         out.append({'g': g, 'pos': pos, 'core': core, 's0': s0, 'c1': c1, 's1': s1, 'w': ph_word(r, pos)})
         pos += n
     for k, o in enumerate(out): o['nx'] = out[k + 1]['s0'] if k + 1 < len(out) else None  # where the next sound starts
@@ -267,7 +270,7 @@ def edits(r, w, G, rng):
     starts = {}
     for o in gs:
         if o['w'] is not None and o['w'] not in starts: starts[o['w']] = o
-    if nw >= 3:
+    if nw >= 3 and os.environ.get('LW_WORDS', '1') == '1':
         wi = int(rng.integers(1, nw - 1))  # a word in the middle (edges may be cut off in the clip anyway)
         if wi in starts and wi + 1 in starts:
             a, b = starts[wi], starts[wi + 1]; y = cut(w, a['s0'], b['s0'])
@@ -299,6 +302,7 @@ def lev(a, b):
 def hear(ws, refs):
     with torch.no_grad(): return [o.phonemes.text for o in mu(ws, refs, sampling_rate=16000)]
 
+os.environ.setdefault('LW_WORDS', '0')  # run 2: words were settled in run 1 (97 % caught), letters only
 model.eval(); pool = cf.ThreadPoolExecutor(16); rng = np.random.default_rng(11)
 rows = [r for r in val + train if r.get('i') is not None][:int(os.environ.get('LW_N', '700'))]
 log('measure rows', len(rows))
@@ -330,5 +334,5 @@ for k in range(0, len(rows), 32):
     log('progress', k + len(ch), {kk: f"{v['flagged']}/{v['n']}" for kk, v in res.items()}, round(time.time() - T0))
 pct = lambda a, b: round(100 * a / b, 1) if b else None
 summary = {kk: dict(v, flagged_pct=pct(v['flagged'], v['n']), heard_edit_pct=pct(v['heard_edit'], v['n']), new_flag_pct=pct(v['new_flags'], v['words'])) for kk, v in res.items()}
-json.dump({'summary': summary, 'items': items}, open(f'{W}/measure_lw.json', 'w'), ensure_ascii=False)
+json.dump({'summary': summary, 'items': items}, open(f'{W}/measure_lw2.json', 'w'), ensure_ascii=False)
 log('SUMMARY', json.dumps(summary, ensure_ascii=False), round(time.time() - T0))
