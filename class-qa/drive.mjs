@@ -180,7 +180,7 @@ if (want('teach')) {
   });
   await step('15-again-row', async () => { await go('#/class'); await tap(N.l, { wait: 3000 }); await tap(T('cl.part'), { wait: 3000, ms: 6000 }); shot(cur); await back(); });
   await step('17-give', async () => {
-    await go('#/class'); await tap(T('cl.give'), { first: true, wait: 3500 }); shot(cur); const n0 = ops('portion').length; await tap(AR ? 'إعطاء لـ' : 'Give to ', { part: true, wait: 4000 }); shot(`${cur}-after`);
+    await go('#/class'); await tap(T('cl.give'), { first: true, scroll: true, wait: 3500 }); shot(cur); const n0 = ops('portion').length; await tap(AR ? 'إعطاء لـ' : 'Give to ', { part: true, wait: 4000 }); shot(`${cur}-after`);
     check('one portion for several students at once', ops('portion').length > n0 + 1, `${ops('portion').length - n0} portions`);
   });
   await step('18-look', async () => { await go('#/class'); await tap(N.m, { wait: 3000 }); await tap(T('cl.rename'), { wait: 2500 }); shot(cur); await tap(T('cl.look'), { wait: 4000 }); shot(`${cur}-pick`); await back(); });
