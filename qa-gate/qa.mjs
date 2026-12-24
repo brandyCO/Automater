@@ -2780,15 +2780,25 @@ if (ONLY.includes(phase) && !over()) {
     await run(`localStorage.setItem('uiLang', '${lang}')`); await sleep(9000);
     await start(1, 12000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups(`st-${lang}-clear`);
     const grab = (name) => { const f = `${OUT}/store/${lang}/${name}.png`; try { fs.writeFileSync(f, execSync('adb exec-out screencap -p', { maxBuffer: 64 << 20, timeout: 30000 })); log(`store ${lang}/${name}`); } catch (e) { log(`!! store ${lang}/${name}: ${e}`); } };
-    const go = async (name, act, wait = 5000) => { await step(`st-${lang}-${name}`, act.tab ? 'tap' : 'route', act, { wait }); await clearPopups(`st-${lang}-${name}-clear`); await sleep(1500); grab(name); };
-    await go('goals', tab('goals'));
-    await go('learn', tab('learn'));
-    await go('ranks', tab('ranks'), 7000);
-    await go('me', tab('me'));
+    // Routes, not tab taps (a tap can land on the wrong tab while a moment slides away); popups cleared until none is
+    // left; a nearly blank frame (a moment's burst) is taken again.
+    const busy = () => { try { const b = execSync('adb exec-out screencap -p', { maxBuffer: 64 << 20, timeout: 30000 }); const st = execSync("python3 -c \"import sys,io;from PIL import Image,ImageStat;im=Image.open(io.BytesIO(sys.stdin.buffer.read())).convert('L').resize((108,240));print(sum(ImageStat.Stat(im).stddev))\"", { input: b }).toString(); return parseFloat(st) || 0; } catch { return 99; } };
+    const go = async (name, act, wait = 5000, before) => {
+      await step(`st-${lang}-${name}`, act.tab ? 'tap' : 'route', act, { wait });
+      for (let i = 0; i < 3; i++) { await clearPopups(`st-${lang}-${name}-clear${i}`); await sleep(1200); }
+      if (before) await before();
+      for (let i = 0; i < 3 && busy() < 18; i++) { log(`store ${lang}/${name}: frame looks blank, waiting`); await clearPopups(`st-${lang}-${name}-blank${i}`); await sleep(2500); }
+      grab(name);
+    };
+    await go('goals', route('#/goals'), 6000);
+    await go('learn', route('#/learn'), 6000);
+    await go('ranks', route('#/ranks'), 8000);
+    await go('me', route('#/me'), 6000);
     await go('mushaf', route('#/s/18'), 7000);
     await go('mushaf-bars', async () => { shq('adb shell input tap 540 1250'); return {}; }, 3000);
     await go('hadith', route('#/hadith'), 6000);
-    await go('tasbih', route('#/me/tasbih'), 5000);
+    // a round under way: 21 taps paint part of the picture and show the count moving
+    await go('tasbih', route('#/me/tasbih'), 5000, async () => { for (let i = 0; i < 21; i++) { shq('adb shell input tap 540 1480'); await sleep(350); } await sleep(2500); });
     shq('adb shell input keyevent KEYCODE_BACK'); await sleep(2000);
   }
   await run(`localStorage.setItem('uiLang', 'en'); localStorage.removeItem('qaStore')`); await sleep(9000);
