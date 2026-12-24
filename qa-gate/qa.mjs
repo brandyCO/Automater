@@ -588,7 +588,7 @@ fs.writeFileSync(`${OUT}/geometry.json`, JSON.stringify({ geo, off, TAB, BACK },
 rate = RATE; await send('Emulation.setCPUThrottlingRate', { rate });
 // The shared QA account brings back cleared pop-up flags from other runs: mark today's gifts and this year's teaser as
 // shown, unless this run tests them (runs 128/138 lost taps to the Ramadan teaser).
-if (!ONLY.some((p) => ['popups', 'fresh', 'welcome'].includes(p))) { await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(9000); await start(rate, 6000); log('pop-up flags set to shown (week gifts today, season teaser)'); }
+if (!ONLY.some((p) => ['popups', 'fresh', 'welcome', 'obnotes'].includes(p))) { await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(9000); await start(rate, 6000); log('pop-up flags set to shown (week gifts today, season teaser)'); }
 // exactdeny (named, API 34+): exact alarms off, the default for a new install there. The app must stay in front:
 // no "Alarms & reminders" page opened by itself at a start or on a tab (run 260: it opened at every start).
 if (ONLY.includes('exactdeny') && !over()) { phase = 'exactdeny';
@@ -1901,6 +1901,40 @@ if (ONLY.includes(phase) && !over()) {
   check('fresh-no-permission-ask', !/permissioncontroller|GrantPermissions/i.test(f3 + f12), `focus at 3 s: ${f3.trim()}; at 12 s: ${f12.trim()}`);
   check('fresh-no-popup-first', !calPop(w) && !laterPop(w) && !find(w, 'Seven'), 'no week gifts or season teaser on a new install');
   check('fresh-onboarding-first', !!(find(w, 'started') || find(w, 'STARTED') || find(w, 'already')), 'the first screen (Get started / I already have an account) comes first');
+}
+// obnotes (named, onboarding thread 24 Dec): the reminders step of the onboarding on a new install (notification
+// permission still 'prompt'): Arabic, then English, each resumed at the step from obProgress; English then taps
+// REMIND ME (the phone's prompt must follow), Allow, and the flow goes on to the next step.
+phase = 'obnotes';
+if (ONLY.includes(phase) && !over()) {
+  const prog = JSON.stringify({ at: 0, asked: true, screens: ['hi', 'pages', 'pagesSay', 'tasbih', 'tasbihSay', 'hifz', 'notes', 'heard', 'heardSay', 'done'], i: 6, picked: ['read'], pagesN: 2, tasbihN: 33, heard: null });
+  for (const lang of ['ar', 'en']) {
+    if (over()) break;
+    shq(`adb shell am force-stop ${PKG}`); shq(`adb shell pm clear ${PKG}`); exactAlarms('allow'); await sleep(2000);
+    shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`); await attach(rate); unblock(); await sleep(6000);
+    await run(`(() => { const p = ${prog}; p.at = Date.now(); localStorage.setItem('obProgress', JSON.stringify(p)); localStorage.setItem('uiLang', '${lang}'); return 1; })()`);
+    await sleep(9000);
+    cur = `obnotes-${lang}-open`; const r = recStart(cur);
+    await start(rate, 0); await sleep(7000);
+    const f = shot(`obnotes-${lang}`), w = ocr(`obnotes-${lang}`, f); await recStop(r);
+    steps.push({ name: cur, phase, kind: 'launch', rate }); save();
+    log(`obnotes ${lang} permission: ${await run(`window.Capacitor.Plugins.LocalNotifications.checkPermissions().then((p) => p.display)`)}; hash ${await run('location.hash')}`);
+    if (lang === 'ar') { check('obnotes-ar-shows', !!(find(w, 'ذكرني') || find(w, 'ذكّرني') || find(w, 'الآن')), 'the Arabic reminders step is on screen (shot obnotes-ar)'); continue; }
+    check('obnotes-en-shows', !!(find(w, 'REMIND') && (find(w, 'NOW') || find(w, 'Not'))), 'REMIND ME and NOT NOW on screen');
+    check('obnotes-en-line', !!(find(w, 'place') || find(w, 'reminder')), 'the line and the sample reminder are on screen');
+    const btn = greenBtn('obnotes-en-btn', 1900, 2340, 'green') || greenBtn('obnotes-en-btn2', 1900, 2340, 'accent');
+    if (!btn) { check('obnotes-en-button', false, 'no main button found'); continue; }
+    cur = 'obnotes-en-yes'; const r2 = recStart(cur);
+    shq(`adb shell input tap ${btn[0]} ${btn[1]}`); await sleep(2500);
+    const foc = shq('adb shell dumpsys window | grep mCurrentFocus'); shot('obnotes-en-prompt');
+    check('obnotes-phone-prompt', /permissioncontroller|GrantPermissions/i.test(foc), `after REMIND ME: ${foc.trim()}`);
+    const wp = ocr('obnotes-en-prompt', `${OUT}/shots/obnotes-en-prompt.png`), allow = find(wp, 'Allow');
+    if (allow) shq(`adb shell input tap ${allow[0]} ${allow[1]}`); await sleep(3500);
+    const w2 = ocr('obnotes-en-after', shot('obnotes-en-after')); await recStop(r2);
+    steps.push({ name: cur, phase, kind: 'tap', rate }); save();
+    log(`obnotes after: permission ${await run(`window.Capacitor.Plugins.LocalNotifications.checkPermissions().then((p) => p.display)`)}; notesAsk ${await run(`localStorage.getItem('notesAsk')`)}`);
+    check('obnotes-goes-on', !find(w2, 'REMIND') && !!(find(w2, 'hear') || find(w2, 'Where') || find(w2, 'CONTINUE')), 'after Allow the onboarding goes on to the next step');
+  }
 }
 // Page errors over the whole run (Sentry AYAH-STUDIO-F, 8 Dec: 'dialog:modal' threw "is not a valid selector" on old WebViews).
 { const bad = shq('adb logcat -d -v time | grep -E "is not a valid selector|Uncaught (Syntax|Type|Reference)Error" | tail -20');
