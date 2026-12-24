@@ -1,0 +1,62 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:07] origin https://localhost
+[0:28] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:21] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:21] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:40] pop-up flags set to shown (week gifts today, season teaser)
+[1:40] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:20] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:28] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:28] PASS console console-no-page-errors: 0 lines
+[2:28] native lines ([nbar], goals slow, card times): 2 (native-lines.txt)
+[2:55] studio st-open-6x: ui - ms, show 577 ms
+[2:55] studio 6x: ready after 15437 ms, time label "00:01 / 00:14"
+[2:55] PASS studio st-6x-loads: reel loaded in 15.4 s (00:01 / 00:14)
+[2:57] PASS studio st-6x-native-bars: studio .nbars true; NativeUi calls 28
+[2:57] studio 6x state: {"kitFull":false,"cls":"studio nbars","dialogs":[],"overlay":true,"inner":[360,734],"ui":[["show","ranks",0,null,0],["hide","ranks",null,null,null],["gone","top-1",null,null,null],["show","me",0,null,0],["hide","me",null,null,null],["art",null,null,null,22],["art",null,null,null,22],["art",null,null,null,26],["art",null,null,null,26],["art",null,null,null,26],["art",null,null,null,26],["art",null,null,null,26],["art",null,null,null,26],["art",null,null,null,26],["art",null,null,null,14],["art",null,null,null,28],["show","st-tools",746,null,79],["art",null,null,null,22],["art",null,null,null,22],["move","st-tools",655,null,null],["art",null,null,null,22],["art",null,null,null,16],["art",null,null,null,22],["show","st-top",-72,null,60],["show","st-trn",746,null,48],["move","st-top",0,null,null],["move","st-trn",421.76043701171875,null,null],["update","st-trn",421.76043701171875,null,48]],"studio":[["ready",null,null,null,null],["timelineOpen",null,470.76043701171875,false,181],["timelineView",null,null,null,null],["timelinePeaks",null,null,null,null],["timelineSpec",null,null,null,null],["previewOpen",null,62,true,357.76043701171875],["previewMove",null,62,false,357.76043701171875],["previewSeek",null,null,null,null]],"fonts":["loaded","unloaded"],"errs":[]}
+[2:57] PASS studio st-6x-native-preview-open: Studio.previewOpen x1; calls: ["ready","timelineOpen","timelineView","timelinePeaks","timelineSpec","previewOpen","previewMove","previewSeek"]
+[2:57] PASS studio st-6x-native-timeline-open: Studio.timelineOpen x1, timelineSpec x1, peaks x1
+[2:57] studio: tap play at 606,1337
+[3:06] studio st-6x-play: ui - ms, show - ms
+[3:10] FAIL studio st-6x-plays-native: previewPlay x0; time 1 -> 1 s (clock from the phone's player)
+[3:11] FAIL studio st-6x-picture-moves: stage 604x1073: mean change 0 between two playing frames 1.5 s apart; paused frame detail 25.6
+[3:11] PASS studio st-6x-picture-not-blank: paused stage std 25.6 (blank/black < 4)
+[3:11] studio: tap pause at 606,1337
+[3:15] FAIL studio st-6x-pauses: paused at 1 s, 2 s later 1 s; previewPause x0
+[3:19] PASS studio st-6x-timeline-swipe: time 1 -> 5 s; timelineView +7, previewSeek +7
+[3:19] PASS studio st-6x-timeline-drawn: timeline area changed by 13.48 after the swipe (the phone draws it)
+[3:19] PASS studio st-6x-preview-follows-seek: previewSeek +7
+[3:19] PASS studio st-6x-no-native-handback: no native part handed back to the web Studio
+[3:19] studio: tap export at 954,90
+[3:35] studio st-premiere-export: ui - ms, show - ms
+[3:35] studio export 16 s: − + 5% Keep this screen open while the video is made on your device. MP4 · H.264 · AAC Cancel Quran text exact (KFGQ
+[4:01] studio export 42 s: − + 30% Keep this screen open while the video is made on your device. MP4 · H.264 · AAC Cancel Quran text exact (KFG
+[4:24] studio export 65 s: − + 53% Keep this screen open while the video is made on your device. MP4 · H.264 · AAC Cancel Quran text exact (KFG
+[4:48] studio export 89 s: − + 76% Keep this screen open while the video is made on your device. MP4 · H.264 · AAC Cancel Quran text exact (KFG
+[5:11] studio export 112 s: − + 98% Keep this screen open while the video is made on your device. MP4 · H.264 · AAC Cancel Quran text exact (KFG
+[5:14] studio export: {"size":2517429,"type":"video/mp4","dur":14.549333,"w":1080,"h":1920} in 113 s, Studio.export x1
+[5:14] PASS studio st-export-native: Studio.export x1 (0 = the web engine made it)
+[5:14] PASS studio st-export-file: 2.52 MB video/mp4, 1080x1920, 14.55 s, made in 113 s
+[5:14] PASS studio st-export-no-handback: none
+[5:30] studio st-result-play: ui - ms, show - ms
+[6:03] studio st-open-12x: ui - ms, show 2351 ms
+[6:03] studio 12x: ready after 18097 ms, time label "00:01 / 00:14"
+[6:03] PASS studio st-12x-loads: reel loaded in 18.1 s (00:01 / 00:14)
+[6:17] PASS studio st-12x-native-bars: studio .nbars true; NativeUi calls 17
+[6:17] studio 12x state: {"kitFull":false,"cls":"studio nbars","dialogs":[],"overlay":true,"inner":[360,734],"ui":[["update","top-1",-184,null,172],["move","top-1",-184,null,null],["gone","top-1",null,null,null],["show","st-tools",746,null,79],["show","st-top",-72,null,60],["show","st-trn",746,null,48],["move","st-tools",655,null,null],["move","st-top",0,null,null],["move","st-trn",421.76043701171875,null,null],["update","st-trn",421.76043701171875,null,48],["show","course-path",0,null,0],["hide","course-path",null,null,null],["show","ranks",0,null,0],["hide","ranks",null,null,null],["show","me",0,null,0],["hide","me",null,null,null],["art",null,null,null,48]],"studio":[["ready",null,null,null,null],["timelineOpen",null,470.76043701171875,false,181],["timelineView",null,null,null,null],["timelinePeaks",null,null,null,null],["timelineSpec",null,null,null,null],["previewOpen",null,62,true,357.76043701171875],["previewMove",null,62,false,357.76043701171875],["previewSeek",null,null,null,null]],"fonts":["loaded","unloaded"],"errs":[]}
+[6:17] PASS studio st-12x-native-preview-open: Studio.previewOpen x1; calls: ["ready","timelineOpen","timelineView","timelinePeaks","timelineSpec","previewOpen","previewMove","previewSeek"]
+[6:17] PASS studio st-12x-native-timeline-open: Studio.timelineOpen x1, timelineSpec x1, peaks x1
+[6:17] studio: tap play at 606,1337
+[6:26] studio st-12x-play: ui - ms, show - ms
+[6:30] FAIL studio st-12x-plays-native: previewPlay x0; time 1 -> 1 s (clock from the phone's player)
+[6:31] FAIL studio st-12x-picture-moves: stage 604x1073: mean change 0 between two playing frames 1.5 s apart; paused frame detail 25.6
+[6:31] PASS studio st-12x-picture-not-blank: paused stage std 25.6 (blank/black < 4)
+[6:31] studio: tap pause at 606,1337
+[6:35] FAIL studio st-12x-pauses: paused at 1 s, 2 s later 1 s; previewPause x0
+[6:38] PASS studio st-12x-timeline-swipe: time 1 -> 5 s; timelineView +3, previewSeek +3
+[6:39] PASS studio st-12x-timeline-drawn: timeline area changed by 13.42 after the swipe (the phone draws it)
+[6:39] PASS studio st-12x-preview-follows-seek: previewSeek +3
+[6:39] PASS studio st-12x-no-native-handback: no native part handed back to the web Studio
+[7:26] studio st-classic-open: ui - ms, show 8642 ms
+[7:26] PASS studio st-classic-switch: flag:nativeStudio=0 -> previewOpen x0
+[7:36] done
