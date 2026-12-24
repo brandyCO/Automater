@@ -903,8 +903,11 @@ if (ONLY.includes('finish') && !over()) { phase = 'finish'; await step('fin-open
   phase = 'lesson'; }
 // coursekeys: an old-shape courseSeen (the lesson log as it was before PR 445) must not break the course path.
 if (ONLY.includes('coursekeys') && !over()) { phase = 'coursekeys';
-  await run(`localStorage.setItem('courseSeen', JSON.stringify({ arbain: { n: 3, s: {} } })); localStorage.setItem('courseNow', 'arbain')`);
-  await start(rate, 9000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(1500); await clearPopups('ck-clear');
+  // Seeded after the start's sync settles (a seed before the start was replaced by the account's synced copy: run 412).
+  await start(rate, 9000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(12000); await clearPopups('ck-clear');
+  await step('ck-away', 'route', route('#/me'), { wait: 4000 });
+  await run(`localStorage.setItem('courseSeen', JSON.stringify({ arbain: { n: 3, s: {} } })); localStorage.setItem('courseNow', 'arbain')`); await sleep(1500);
+  log(`ck: seeded courseSeen ${await run("localStorage.getItem('courseSeen')")}; courseNow ${await run("localStorage.getItem('courseNow')")}`);
   await step('ck-path', 'route', route('#/learn'), { wait: 8000 }); await clearPopups('ck-path-clear');
   const w = ocr('ck-path'), sf = screenFails();
   check('ck-path-opens-old-courseSeen', w.length > 8 && !sf.some((l) => /course-path|not iterable/i.test(l)), `course path with an old courseSeen: ${w.length} words read; ${sf.join(' | ').slice(0, 200) || 'no screen failure'}`);
