@@ -2,22 +2,22 @@ qdat ref قَالُوا۟ لَا عِلْمَ لَنَآ إِنَّكَ أَن
 train by source {'tarteel': 1214} hours {'tarteel': 2.14}
 clean 1314 train 1214 incl. open sets 0 val 100
 measure rows 700
-smoke ok 19676 41
+smoke ok 19676 30
 skip 15657 OverflowError('Python integer 182 out of bounds for int8')
 skip 21495 OverflowError('Python integer 180 out of bounds for int8')
-progress 32 {'letter_drop': '23/30', 'letter_swap': '1/16', 'word_drop': '29/30', 'word_swap': '28/30', 'control_same_letter': '0/30', 'control_join': '2/29'} 86
+progress 32 {'letter_drop': '22/26', 'letter_swap': '2/16', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '3/29', 'control_join': '2/30'} 58
 skip 13610 OverflowError('Python integer 146 out of bounds for int8')
 skip 14854 OverflowError('Python integer 146 out of bounds for int8')
 skip 17978 OverflowError('Python integer 144 out of bounds for int8')
 skip 21770 OverflowError('Python integer 152 out of bounds for int8')
 skip 11860 OverflowError('Python integer 210 out of bounds for int8')
-progress 64 {'letter_drop': '43/56', 'letter_swap': '1/29', 'word_drop': '53/54', 'word_swap': '50/54', 'control_same_letter': '4/54', 'control_join': '4/55'} 126
+progress 64 {'letter_drop': '39/49', 'letter_swap': '4/26', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '6/49', 'control_join': '5/57'} 85
 skip 21446 OverflowError('Python integer 232 out of bounds for int8')
 skip 17964 OverflowError('Python integer 174 out of bounds for int8')
 skip 17640 OverflowError('Python integer 228 out of bounds for int8')
 skip 13742 OverflowError('Python integer 230 out of bounds for int8')
 skip 12932 OverflowError('Python integer 158 out of bounds for int8')
-progress 96 {'letter_drop': '62/83', 'letter_swap': '1/46', 'word_drop': '77/80', 'word_swap': '74/80', 'control_same_letter': '5/78', 'control_join': '7/82'} 165
+progress 96 {'letter_drop': '57/73', 'letter_swap': '9/43', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '9/71', 'control_join': '5/84'} 113
 skip 19369 OverflowError('Python integer 154 out of bounds for int8')
 skip 912 OverflowError('Python integer 170 out of bounds for int8')
 skip 21319 OverflowError('Python integer 232 out of bounds for int8')
@@ -25,23 +25,23 @@ skip 16870 OverflowError('Python integer 132 out of bounds for int8')
 skip 8308 OverflowError('Python integer 182 out of bounds for int8')
 skip 19323 OverflowError('Python integer 140 out of bounds for int8')
 skip 2232 OverflowError('Python integer 152 out of bounds for int8')
-progress 128 {'letter_drop': '78/108', 'letter_swap': '1/57', 'word_drop': '99/104', 'word_swap': '98/104', 'control_same_letter': '6/102', 'control_join': '7/107'} 204
+progress 128 {'letter_drop': '73/94', 'letter_swap': '12/54', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '12/92', 'control_join': '6/107'} 140
 skip 20225 OverflowError('Python integer 134 out of bounds for int8')
 skip 18605 OverflowError('Python integer 158 out of bounds for int8')
 skip 20682 OverflowError('Python integer 266 out of bounds for int8')
-progress 160 {'letter_drop': '98/136', 'letter_swap': '2/78', 'word_drop': '126/133', 'word_swap': '127/133', 'control_same_letter': '7/127', 'control_join': '9/136'} 248
+progress 160 {'letter_drop': '91/122', 'letter_swap': '19/75', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '16/117', 'control_join': '9/136'} 173
 skip 20560 OverflowError('Python integer 194 out of bounds for int8')
 skip 16780 OverflowError('Python integer 162 out of bounds for int8')
 skip 12920 OverflowError('Python integer 146 out of bounds for int8')
 skip 19265 OverflowError('Python integer 140 out of bounds for int8')
 skip 21546 OverflowError('Python integer 172 out of bounds for int8')
-progress 192 {'letter_drop': '119/163', 'letter_swap': '2/92', 'word_drop': '152/159', 'word_swap': '153/159', 'control_same_letter': '8/151', 'control_join': '9/163'} 282
+progress 192 {'letter_drop': '111/145', 'letter_swap': '22/86', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '18/139', 'control_join': '11/163'} 197
 skip 15214 OverflowError('Python integer 156 out of bounds for int8')
 skip 14776 OverflowError('Python integer 180 out of bounds for int8')
 skip 18611 OverflowError('Python integer 148 out of bounds for int8')
 skip 21680 OverflowError('Python integer 142 out of bounds for int8')
 skip 10216 OverflowError('Python integer 180 out of bounds for int8')
-progress 224 {'letter_drop': '138/189', 'letter_swap': '2/109', 'word_drop': '177/186', 'word_swap': '178/185', 'control_same_letter': '9/175', 'control_join': '11/190'} 322
+progress 224 {'letter_drop': '131/168', 'letter_swap': '26/100', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '20/161', 'control_join': '13/190'} 224
 skip 21786 OverflowError('Python integer 152 out of bounds for int8')
 skip 11052 OverflowError('Python integer 170 out of bounds for int8')
 skip 21205 OverflowError('Python integer 130 out of bounds for int8')
@@ -49,17 +49,17 @@ skip 15185 OverflowError('Python integer 148 out of bounds for int8')
 skip 19663 OverflowError('Python integer 140 out of bounds for int8')
 skip 19512 OverflowError('Python integer 154 out of bounds for int8')
 skip 11924 OverflowError('Python integer 160 out of bounds for int8')
-progress 256 {'letter_drop': '157/214', 'letter_swap': '2/126', 'word_drop': '200/210', 'word_swap': '201/209', 'control_same_letter': '10/199', 'control_join': '13/215'} 360
+progress 256 {'letter_drop': '148/190', 'letter_swap': '31/117', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '22/184', 'control_join': '17/215'} 251
 skip 21530 OverflowError('Python integer 172 out of bounds for int8')
 skip 4740 OverflowError('Python integer 170 out of bounds for int8')
 skip 12524 OverflowError('Python integer 136 out of bounds for int8')
-progress 288 {'letter_drop': '183/243', 'letter_swap': '3/144', 'word_drop': '226/237', 'word_swap': '226/236', 'control_same_letter': '10/226', 'control_join': '15/244'} 401
+progress 288 {'letter_drop': '167/214', 'letter_swap': '39/135', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '26/211', 'control_join': '19/244'} 281
 skip 5248 OverflowError('Python integer 146 out of bounds for int8')
 skip 13833 OverflowError('Python integer 132 out of bounds for int8')
 skip 21870 OverflowError('Python integer 142 out of bounds for int8')
 skip 980 OverflowError('Python integer 170 out of bounds for int8')
 skip 17681 OverflowError('Python integer 144 out of bounds for int8')
-progress 320 {'letter_drop': '202/270', 'letter_swap': '5/161', 'word_drop': '249/260', 'word_swap': '249/259', 'control_same_letter': '11/252', 'control_join': '15/271'} 442
+progress 320 {'letter_drop': '186/239', 'letter_swap': '43/150', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '33/234', 'control_join': '20/271'} 311
 skip 2384 OverflowError('Python integer 190 out of bounds for int8')
 skip 4244 OverflowError('Python integer 178 out of bounds for int8')
 skip 13729 OverflowError('Python integer 158 out of bounds for int8')
@@ -67,7 +67,7 @@ skip 6288 OverflowError('Python integer 140 out of bounds for int8')
 skip 12604 OverflowError('Python integer 162 out of bounds for int8')
 skip 3796 OverflowError('Python integer 170 out of bounds for int8')
 skip 12300 OverflowError('Python integer 158 out of bounds for int8')
-progress 352 {'letter_drop': '218/293', 'letter_swap': '7/173', 'word_drop': '272/284', 'word_swap': '273/283', 'control_same_letter': '11/274', 'control_join': '17/296'} 476
+progress 352 {'letter_drop': '203/262', 'letter_swap': '47/163', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '34/255', 'control_join': '22/296'} 336
 skip 21738 OverflowError('Python integer 152 out of bounds for int8')
 skip 18671 OverflowError('Python integer 128 out of bounds for int8')
 skip 14831 OverflowError('Python integer 132 out of bounds for int8')
@@ -75,31 +75,31 @@ skip 21824 OverflowError('Python integer 142 out of bounds for int8')
 skip 14394 OverflowError('Python integer 206 out of bounds for int8')
 skip 6228 OverflowError('Python integer 150 out of bounds for int8')
 skip 11268 OverflowError('Python integer 170 out of bounds for int8')
-progress 384 {'letter_drop': '234/318', 'letter_swap': '9/182', 'word_drop': '297/309', 'word_swap': '297/308', 'control_same_letter': '13/295', 'control_join': '21/321'} 514
+progress 384 {'letter_drop': '221/284', 'letter_swap': '49/170', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '39/274', 'control_join': '25/321'} 362
 skip 14522 OverflowError('Python integer 162 out of bounds for int8')
 skip 10836 OverflowError('Python integer 170 out of bounds for int8')
-progress 416 {'letter_drop': '256/347', 'letter_swap': '9/198', 'word_drop': '324/336', 'word_swap': '323/334', 'control_same_letter': '13/321', 'control_join': '22/351'} 551
+progress 416 {'letter_drop': '244/312', 'letter_swap': '52/187', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '39/297', 'control_join': '26/351'} 389
 skip 16898 OverflowError('Python integer 212 out of bounds for int8')
 skip 11568 OverflowError('Python integer 188 out of bounds for int8')
 skip 18092 OverflowError('Python integer 148 out of bounds for int8')
-progress 448 {'letter_drop': '281/375', 'letter_swap': '10/214', 'word_drop': '350/364', 'word_swap': '350/362', 'control_same_letter': '14/347', 'control_join': '25/380'} 590
+progress 448 {'letter_drop': '265/337', 'letter_swap': '58/202', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '45/323', 'control_join': '26/380'} 417
 skip 15594 OverflowError('Python integer 156 out of bounds for int8')
 skip 1888 OverflowError('Python integer 170 out of bounds for int8')
 skip 14273 OverflowError('Python integer 146 out of bounds for int8')
-progress 480 {'letter_drop': '304/404', 'letter_swap': '11/229', 'word_drop': '377/393', 'word_swap': '377/391', 'control_same_letter': '15/369', 'control_join': '29/409'} 633
+progress 480 {'letter_drop': '281/364', 'letter_swap': '61/213', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '47/344', 'control_join': '30/409'} 446
 skip 13760 OverflowError('Python integer 174 out of bounds for int8')
 skip 13681 OverflowError('Python integer 136 out of bounds for int8')
 skip 6836 OverflowError('Python integer 194 out of bounds for int8')
 skip 21045 OverflowError('Python integer 130 out of bounds for int8')
 skip 1400 OverflowError('Python integer 170 out of bounds for int8')
-progress 512 {'letter_drop': '325/431', 'letter_swap': '12/246', 'word_drop': '403/420', 'word_swap': '403/418', 'control_same_letter': '16/391', 'control_join': '30/436'} 674
+progress 512 {'letter_drop': '298/388', 'letter_swap': '67/231', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '51/365', 'control_join': '34/436'} 475
 skip 4268 OverflowError('Python integer 170 out of bounds for int8')
 skip 5956 OverflowError('Python integer 136 out of bounds for int8')
 skip 13828 OverflowError('Python integer 146 out of bounds for int8')
 skip 16924 OverflowError('Python integer 190 out of bounds for int8')
 skip 20058 OverflowError('Python integer 166 out of bounds for int8')
 skip 14701 OverflowError('Python integer 158 out of bounds for int8')
-progress 544 {'letter_drop': '342/457', 'letter_swap': '13/262', 'word_drop': '429/446', 'word_swap': '429/444', 'control_same_letter': '18/414', 'control_join': '33/462'} 718
+progress 544 {'letter_drop': '316/413', 'letter_swap': '70/247', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '54/386', 'control_join': '36/462'} 506
 skip 21125 OverflowError('Python integer 130 out of bounds for int8')
 skip 14675 OverflowError('Python integer 150 out of bounds for int8')
 skip 16086 OverflowError('Python integer 172 out of bounds for int8')
@@ -108,14 +108,14 @@ skip 8420 OverflowError('Python integer 164 out of bounds for int8')
 skip 15938 OverflowError('Python integer 148 out of bounds for int8')
 skip 14057 OverflowError('Python integer 150 out of bounds for int8')
 skip 13527 OverflowError('Python integer 160 out of bounds for int8')
-progress 576 {'letter_drop': '363/481', 'letter_swap': '14/276', 'word_drop': '451/468', 'word_swap': '450/466', 'control_same_letter': '20/436', 'control_join': '33/486'} 758
+progress 576 {'letter_drop': '330/434', 'letter_swap': '79/261', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '57/405', 'control_join': '37/486'} 534
 skip 15596 OverflowError('Python integer 190 out of bounds for int8')
 skip 20626 OverflowError('Python integer 194 out of bounds for int8')
 skip 14767 OverflowError('Python integer 150 out of bounds for int8')
 skip 13678 OverflowError('Python integer 158 out of bounds for int8')
 skip 21027 OverflowError('Python integer 224 out of bounds for int8')
 skip 15056 OverflowError('Python integer 200 out of bounds for int8')
-progress 608 {'letter_drop': '387/507', 'letter_swap': '17/290', 'word_drop': '476/493', 'word_swap': '475/491', 'control_same_letter': '20/460', 'control_join': '34/512'} 795
+progress 608 {'letter_drop': '346/454', 'letter_swap': '85/273', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '63/427', 'control_join': '38/512'} 560
 skip 13709 OverflowError('Python integer 174 out of bounds for int8')
 skip 14828 OverflowError('Python integer 148 out of bounds for int8')
 skip 15259 OverflowError('Python integer 172 out of bounds for int8')
@@ -123,12 +123,12 @@ skip 15386 OverflowError('Python integer 156 out of bounds for int8')
 skip 14362 OverflowError('Python integer 132 out of bounds for int8')
 skip 13783 OverflowError('Python integer 136 out of bounds for int8')
 skip 15607 OverflowError('Python integer 148 out of bounds for int8')
-progress 640 {'letter_drop': '411/532', 'letter_swap': '17/299', 'word_drop': '500/517', 'word_swap': '499/515', 'control_same_letter': '20/483', 'control_join': '37/537'} 827
+progress 640 {'letter_drop': '364/475', 'letter_swap': '86/282', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '67/447', 'control_join': '42/537'} 582
 skip 14703 OverflowError('Python integer 170 out of bounds for int8')
 skip 21804 OverflowError('Python integer 182 out of bounds for int8')
-progress 672 {'letter_drop': '436/561', 'letter_swap': '19/317', 'word_drop': '529/546', 'word_swap': '528/544', 'control_same_letter': '24/509', 'control_join': '41/567'} 870
+progress 672 {'letter_drop': '384/502', 'letter_swap': '91/298', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '70/473', 'control_join': '47/566'} 612
 skip 6224 OverflowError('Python integer 170 out of bounds for int8')
 skip 10384 OverflowError('Python integer 164 out of bounds for int8')
 skip 16100 OverflowError('Python integer 132 out of bounds for int8')
-progress 700 {'letter_drop': '457/586', 'letter_swap': '21/329', 'word_drop': '553/571', 'word_swap': '550/569', 'control_same_letter': '24/533', 'control_join': '41/592'} 906
-SUMMARY {"letter_drop": {"n": 586, "flagged": 457, "heard_edit": 381, "heard_orig": 118, "new_flags": 124, "words": 2019, "flagged_pct": 78.0, "heard_edit_pct": 65.0, "new_flag_pct": 6.1}, "letter_swap": {"n": 329, "flagged": 21, "heard_edit": 6, "heard_orig": 317, "new_flags": 5, "words": 1271, "flagged_pct": 6.4, "heard_edit_pct": 1.8, "new_flag_pct": 0.4}, "word_drop": {"n": 571, "flagged": 553, "heard_edit": 556, "heard_orig": 9, "new_flags": 404, "words": 1965, "flagged_pct": 96.8, "heard_edit_pct": 97.4, "new_flag_pct": 20.6}, "word_swap": {"n": 569, "flagged": 550, "heard_edit": 553, "heard_orig": 5, "new_flags": 456, "words": 1959, "flagged_pct": 96.7, "heard_edit_pct": 97.2, "new_flag_pct": 23.3}, "control_same_letter": {"n": 533, "flagged": 24, "heard_edit": 0, "heard_orig": 0, "new_flags": 25, "words": 2445, "flagged_pct": 4.5, "heard_edit_pct": 0.0, "new_flag_pct": 1.0}, "control_join": {"n": 592, "flagged": 41, "heard_edit": 0, "heard_orig": 0, "new_flags": 42, "words": 2634, "flagged_pct": 6.9, "heard_edit_pct": 0.0, "new_flag_pct": 1.6}} 906
+progress 700 {'letter_drop': '400/524', 'letter_swap': '93/309', 'word_drop': '0/0', 'word_swap': '0/0', 'control_same_letter': '73/494', 'control_join': '48/591'} 637
+SUMMARY {"letter_drop": {"n": 524, "flagged": 400, "heard_edit": 392, "heard_orig": 81, "new_flags": 144, "words": 1830, "flagged_pct": 76.3, "heard_edit_pct": 74.8, "new_flag_pct": 7.9}, "letter_swap": {"n": 309, "flagged": 93, "heard_edit": 50, "heard_orig": 239, "new_flags": 25, "words": 1203, "flagged_pct": 30.1, "heard_edit_pct": 16.2, "new_flag_pct": 2.1}, "word_drop": {"n": 0, "flagged": 0, "heard_edit": 0, "heard_orig": 0, "new_flags": 0, "words": 0, "flagged_pct": null, "heard_edit_pct": null, "new_flag_pct": null}, "word_swap": {"n": 0, "flagged": 0, "heard_edit": 0, "heard_orig": 0, "new_flags": 0, "words": 0, "flagged_pct": null, "heard_edit_pct": null, "new_flag_pct": null}, "control_same_letter": {"n": 494, "flagged": 73, "heard_edit": 0, "heard_orig": 0, "new_flags": 82, "words": 2269, "flagged_pct": 14.8, "heard_edit_pct": 0.0, "new_flag_pct": 3.6}, "control_join": {"n": 591, "flagged": 48, "heard_edit": 0, "heard_orig": 0, "new_flags": 49, "words": 2628, "flagged_pct": 8.1, "heard_edit_pct": 0.0, "new_flag_pct": 1.9}} 637
