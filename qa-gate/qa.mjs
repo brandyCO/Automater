@@ -796,20 +796,26 @@ await tapText('path-course-jump', ['Jump', 'JUMP'], { ymin: 300 });
 await step('path-course-jump-back', 'key', key('KEYCODE_BACK'));
 await tapText('path-jump-leave', ['Quit', 'Leave', 'End', 'QUIT', 'LEAVE', 'END'], { ymin: 1000 });
 await step('path-memorise', 'route', async () => { await run(`localStorage.setItem('courseNow', 'memorise'); dispatchEvent(new Event('course-changed')); location.hash = '#/goals'; setTimeout(() => { location.hash = '#/learn'; }, 400)`); return { route: 'memorise path' }; }, { wait: 3500 });
-await guidebook('path-memorise-guidebook');
-await picker('path-memorise-picker', false);
-// 5de1b200: the Memorise path's START bubble opens the current step's "Start lesson" card, like its coin.
-if (!ONLY.length || ONLY.includes(phase)) { const w = ocr('path-memorise-start-find'), b = find(w, 'START', { ymin: 300, ymax: 1700 });
-  if (b) { const h0 = await run('location.hash'); await step('path-memorise-start', 'tap', tap(b[0], b[1]), { wait: 3000 }); const w2 = ocr('path-memorise-start-after'), h1 = await run('location.hash');
-    // The step's card ("Ayah 1 ... Meaning, listen, repeat ... START LESSON"; OCR misses the white-on-green button text).
-    const ok = h1 !== h0 || !!(find(w2, 'Meaning,', { ymin: 1300 }) || find(w2, 'Meaning', { ymin: 1300 }) || find(w2, 'LESSON', { ymin: 1300 }));
-    check('path-memorise-start-bubble-opens', ok, `START bubble at ${b[0]},${b[1]}: ${h0} -> ${h1}; ${ok ? 'the Start lesson card / step opened' : 'nothing opened'}`);
-    if (h1 !== h0) { shq('adb shell input keyevent KEYCODE_BACK'); await sleep(2000); } else if (ok) { shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1500); } }
-  else steps.push({ name: 'path-memorise-start', phase, kind: 'missing', want: ['START'] }); }
-await step('path-memorise-scroll', 'swipe', async () => { for (let i = 0; i < 6; i++) { swipe(540, 1900, 540, 1150, 700); await sleep(1300); } return {}; }, { wait: 1000 });
-await tapText('path-memorise-jump', ['Jump', 'JUMP'], { ymin: 300 });
-await step('path-memorise-jump-back', 'key', key('KEYCODE_BACK'));
-await tapText('path-memorise-jump-leave', ['Quit', 'Leave', 'End', 'QUIT', 'LEAVE', 'END'], { ymin: 1000 });
+// 24 Dec: while courses.ts FOCUS keeps the app on the Forty Hadith (22 Dec build), courseNow=memorise has no effect and
+// the path stays on Arbain (runs 418: "Memorise shows a Topics row", START bubble under a path tip): skip, noted.
+const memoOn = !(ONLY.length && !ONLY.includes(phase)) && await run(`localStorage.getItem('courseNow')`) === 'memorise' && !find(ocr('path-memorise-which'), 'intentions', { ymax: 700 });
+if (!memoOn && (!ONLY.length || ONLY.includes(phase))) log('path-memorise: the app stays on the Forty Hadith (course FOCUS), Memorise checks skipped');
+if (memoOn) {
+  await guidebook('path-memorise-guidebook');
+  await picker('path-memorise-picker', false);
+  // 5de1b200: the Memorise path's START bubble opens the current step's "Start lesson" card, like its coin.
+  if (!ONLY.length || ONLY.includes(phase)) { const w = ocr('path-memorise-start-find'), b = find(w, 'START', { ymin: 300, ymax: 1700 });
+    if (b) { const h0 = await run('location.hash'); await step('path-memorise-start', 'tap', tap(b[0], b[1]), { wait: 3000 }); const w2 = ocr('path-memorise-start-after'), h1 = await run('location.hash');
+      // The step's card ("Ayah 1 ... Meaning, listen, repeat ... START LESSON"; OCR misses the white-on-green button text).
+      const ok = h1 !== h0 || !!(find(w2, 'Meaning,', { ymin: 1300 }) || find(w2, 'Meaning', { ymin: 1300 }) || find(w2, 'LESSON', { ymin: 1300 }));
+      check('path-memorise-start-bubble-opens', ok, `START bubble at ${b[0]},${b[1]}: ${h0} -> ${h1}; ${ok ? 'the Start lesson card / step opened' : 'nothing opened'}`);
+      if (h1 !== h0) { shq('adb shell input keyevent KEYCODE_BACK'); await sleep(2000); } else if (ok) { shq('adb shell input keyevent KEYCODE_BACK'); await sleep(1500); } }
+    else steps.push({ name: 'path-memorise-start', phase, kind: 'missing', want: ['START'] }); }
+  await step('path-memorise-scroll', 'swipe', async () => { for (let i = 0; i < 6; i++) { swipe(540, 1900, 540, 1150, 700); await sleep(1300); } return {}; }, { wait: 1000 });
+  await tapText('path-memorise-jump', ['Jump', 'JUMP'], { ymin: 300 });
+  await step('path-memorise-jump-back', 'key', key('KEYCODE_BACK'));
+  await tapText('path-memorise-jump-leave', ['Quit', 'Leave', 'End', 'QUIT', 'LEAVE', 'END'], { ymin: 1000 });
+}
 if (!ONLY.length || ONLY.includes(phase)) await run(`localStorage.setItem('courseNow', 'arbain'); dispatchEvent(new Event('course-changed'))`);
 
 // 7. A lesson while the player is on (Continue above the player bar), its answers and feedback.
@@ -1684,6 +1690,7 @@ if (ONLY.includes(phase)) {
   for (const lv of ['RUNNING_CRITICAL', 'COMPLETE']) shq(`adb shell am send-trim-memory ${PKG} ${lv}`);
   await sleep(3000); shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`); await sleep(4000);
   for (const t of ['goals', 'me', 'ranks', 'learn']) {
+    if (over()) break; // run 417: past the budget the step is skipped, no shot, contrast read as 0 (a false blank page)
     await step(`rg-trim-${t}`, 'tap', tab(t), { wait: 3000 });
     const c = std(`${OUT}/shots/rg-trim-${t}.png`); check(`rg-trim-${t}-repaints`, c > 8, `after trim memory + back: ${t} page contrast ${c}`);
   }
