@@ -1,0 +1,20 @@
+# Puts the results of an earlier Family QA run into this branch (family-qa/results). Started by a push of family-qa/publish.env.
+name: Family QA results
+on:
+  push:
+    branches: ['claude/project-thread-crm7vn']
+    paths: ['family-qa/publish.env']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat family-qa/publish.env >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with: { run-id: '${{ env.RUN }}', github-token: '${{ github.token }}', pattern: 'family-*', path: got }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: ls got; for d in got/family-*; do n=$(basename "$d"); n=${n#family-}; case " $NAMES " in *" $n "*) bash family-qa/publish.sh "$d" "$n" "$GITHUB_REF_NAME";; esac; done

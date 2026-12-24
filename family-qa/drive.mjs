@@ -178,6 +178,10 @@ if (want('goal')) await step('17-goal', async () => { await tap(N.b, { scroll: t
 if (want('recite')) {
   await step('20-recite-real-mic', async () => {
     await go('#/me/family'); await tap(T('fy.recite')); await sleep(1500); shot(`${cur}-pick`);
+    if (words['fy.recSettings']) { // refused: said why, with the way to the phone's settings
+      await tap(T('fy.recStart'), { wait: 3000 }); const no = dump('mic-no').find((n) => /^(don.t allow|عدم السماح|رفض)/i.test(n.t)); check('refusing the microphone', !!no); if (no) { press(no); await sleep(2500); } shot(`${cur}-refused`);
+      if (await tap(T('fy.recSettings'), { wait: 3000 })) { check('the phone settings open', /settings/i.test(shq('adb shell dumpsys activity activities | grep -m1 -i ResumedActivity'))); shot(`${cur}-settings`); await back(2500); }
+    }
     await tap(T('fy.recStart'), { wait: 3000 }); shot(`${cur}-asks`); const ns = dump('mic'); const al = ns.find((n) => /While using the app|أثناء استخدام/i.test(n.t)); check('the phone asks for the microphone', !!al); if (al) { press(al); await sleep(5000); }
     shot(`${cur}-recording`); await tap(T('fy.recStop'), { wait: 3500 }); shot(`${cur}-heard`); await back(1500); shot(`${cur}-left`); await back(1500);
   });

@@ -9,7 +9,7 @@ on:
     paths: ['family-qa/trigger.env']
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: family-qa
@@ -108,3 +108,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'family-${{ matrix.lane.name }}', path: out, retention-days: 14 }
+      - name: Results into this branch (family-qa/results), where they can be read
+        if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash qa/family-qa/publish.sh out '${{ matrix.lane.name }}' "$GITHUB_REF_NAME"
