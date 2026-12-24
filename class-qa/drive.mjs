@@ -66,8 +66,13 @@ async function start(rate = RATE, wait = 6000) {
 const shot = (name) => { try { fs.writeFileSync(`${OUT}/shots/${name}.png`, execSync('adb exec-out screencap -p', { maxBuffer: 64 << 20, timeout: 30000 })); } catch { log(`(no picture for ${name})`); } };
 const unesc = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 function dump(name = 'last') {
-  shq('adb shell rm -f /sdcard/u.xml; adb shell uiautomator dump /sdcard/u.xml', 40000);
-  let xml = shq('adb shell cat /sdcard/u.xml');
+  let xml = '';
+  // a reader left over from a screen that never rested (a recording's clock) keeps the next one out: put away, asked once more
+  for (let k = 0; k < 2 && !xml.includes('<node'); k++) {
+    if (k) { shq('adb shell pkill -f uiautomator'); shq('sleep 1'); }
+    const said = shq('adb shell rm -f /sdcard/u.xml; adb shell uiautomator dump /sdcard/u.xml 2>&1', 40000); xml = shq('adb shell cat /sdcard/u.xml 2>/dev/null');
+    if (!xml.includes('<node')) log(`(the screen could not be read: ${said.trim().split('\n').pop()?.slice(0, 120) || 'no answer'})`);
+  }
   // the phone's own launcher giving up under the load is not the app: put away, then looked at again
   if (/isn.t responding|keeps stopping/.test(xml)) { const b = /text="(?:Close app|Wait)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(xml); log('(a system message put away)'); if (b) shq(`adb shell input tap ${(+b[1] + +b[3]) >> 1} ${(+b[2] + +b[4]) >> 1}`); shq('sleep 1; adb shell uiautomator dump /sdcard/u.xml', 40000); xml = shq('adb shell cat /sdcard/u.xml'); }
   fs.writeFileSync(`${OUT}/xml/${name}.xml`, xml);
@@ -75,7 +80,7 @@ function dump(name = 'last') {
     return { t: g('text'), d: g('content-desc'), c: g('class'), tap: g('clickable') === 'true', b: b ? b.slice(1).map(Number) : [0, 0, 0, 0] }; });
 }
 const clean = (s) => s.replace(/[\u200e\u200f\u2066-\u2069]/g, '').trim().toLowerCase();
-const hit = (ns, label, o = {}) => { const w = clean(label); const ok = ns.filter((n) => n.b[3] - n.b[1] > 8 && n.b[2] - n.b[0] > 8 && [n.d, n.t].some((x) => { const v = clean(x); return v === w || (v.startsWith(w) && /^[.,،]/.test(v.slice(w.length))) || (o.part && v.includes(w)); })); return ok[o.first ? 0 : ok.length - 1] ?? null; };
+const hit = (ns, label, o = {}) => { const w = clean(label); const ok = ns.filter((n) => n.b[3] - n.b[1] > 8 && n.b[2] - n.b[0] > 8 && (!o.dock || dock(n)) && [n.d, n.t].some((x) => { const v = clean(x); return v === w || (v.startsWith(w) && /^[.,،]/.test(v.slice(w.length))) || (o.part && v.includes(w)); })); return ok[o.first ? 0 : ok.length - 1] ?? null; };
 /** The full-width button at the very bottom is the page's own. */
 const dock = (n) => n.b[1] > 2080 && n.b[2] - n.b[0] > 900;
 /** Waits for a name on the screen (≤ `ms`), scrolling down for it when asked. */
@@ -160,34 +165,35 @@ if (want('make')) {
     await tap(T('cl.addKept'), { wait: 3000 }); shot(cur); await type(0, 'Yusuf', true); await type(0, 'Maryam', true); await type(0, 'Omar', true); shot(`${cur}-three`); await hideKeys(); shot(`${cur}-closed`);
     await tap(T('cl.done')); await sleep(2500); shot(`${cur}-home`); check('three students kept', ops('kept').length === 3, ops('kept').map((o) => o.name).join(', '));
   });
-  await step('04-invite', async () => { await tap(T('cl.addTitle')); shot(`${cur}-sheet`); await tap(T('cl.invite'), { wait: 4000 }); shot(cur); check('a code shows', sent('class_invite').length > 0); await back(); });
+  await step('04-invite', async () => { await tap(T('cl.addTitle')); shot(`${cur}-sheet`); await tap(T('cl.invite'), { wait: 4000 }); shot(cur); check('a code shows', dump(cur).some((x) => /^\d{3} \d{3}$/.test(clean(x.t || x.d)))); await back(); });
   await step('05-first', async () => {
-    await go('#/class'); await tap('Yusuf', { wait: 3000 }); shot(cur); await tap(T('cl.set'), { wait: 3000, ms: 8000 }); shot(`${cur}-set`); await tap(T('cl.set'), { wait: 3500 }); shot(`${cur}-after`); check('a portion set', ops('portion').length > 0, JSON.stringify(ops('portion')[0]));
+    await go('#/class'); await tap('Yusuf', { wait: 3000 }); shot(cur); await tap(T('cl.set'), { wait: 3000, ms: 8000 }); shot(`${cur}-set`); await tap(T('cl.set'), { dock: true, wait: 3500 }); shot(`${cur}-after`); check('a portion set', ops('portion').length > 0, JSON.stringify(ops('portion')[0]));
   });
 }
 let c = null; const N = AR ? { y: 'يوسف', m: 'مريم', l: 'ليلى' } : { y: 'Yusuf', m: 'Maryam', l: 'Layla' };
 if (want('teach') || want('offline') || want('goals')) { c = seed(AR); got.length = 0; await as('T'); }
 if (want('teach')) {
-  await step('10-home', async () => { await timed('#/class', 'the class of ten'); shot(cur); await fps('scrolling the class', async () => { await down(2); }); shot(`${cur}-2`); shq('adb shell input swipe 540 700 540 2100 300'); await sleep(1500); });
-  await step('11-student', async () => { await tap(N.y, { wait: 3500 }); shot(cur); await down(); shot(`${cur}-2`); await down(); shot(`${cur}-3`); for (let i = 0; i < 3; i++) shq('adb shell input swipe 540 700 540 2100 300'); await sleep(1500); });
+  await step('10-home', async () => { await timed('#/class', 'the class of ten'); shot(cur); await fps('scrolling the class', async () => { await down(2); }); shot(`${cur}-2`); shq('adb shell input swipe 540 700 540 2100 300'); await sleep(1500);
+    await go('#/goals', 6000); await down(1); await fps('scrolling Goals, to compare', async () => { await down(2); }); });
+  await step('11-student', async () => { await go('#/class'); await tap(N.y, { wait: 3500 }); if (!(await see(T('cl.good'), { ms: 8000 }))) { check('the tap opened the student', false); await go('#/class/kstudent000', 5000); } shot(cur); await down(); shot(`${cur}-2`); await down(); shot(`${cur}-3`); for (let i = 0; i < 3; i++) shq('adb shell input swipe 540 700 540 2100 300'); await sleep(1500); });
   await step('12-good', async () => {
     const r = rec('good'); await sleep(1200); await tap(T('cl.good'), { wait: 1200 }); shot(cur); await sleep(1500); await tap(T('cl.g0'), { wait: 2000 }); shot(`${cur}-word`); await recEnd(r); check('marked Good', ops('heard').some((o) => o.good), JSON.stringify(ops('heard').at(-1)));
   });
-  await step('13-next', async () => { await tap(T('cl.nextChange'), { scroll: true, wait: 3000 }); shot(cur); await tap(T('cl.set'), { wait: 3500 }); shot(`${cur}-after`); check('next portion set', ops('portion').length > 0, JSON.stringify(ops('portion').at(-1))); });
+  await step('13-next', async () => { await tap(T('cl.nextChange'), { scroll: true, wait: 3000 }); shot(cur); await tap(T('cl.set'), { dock: true, wait: 3500 }); shot(`${cur}-after`); check('next portion set', ops('portion').length > 0, JSON.stringify(ops('portion').at(-1))); });
   await step('14-surah', async () => {
-    await tap(T('cl.hearOther'), { scroll: true, wait: 3000 }); shot(cur); const s = dump(cur).find((x) => x.tap && /(Mulk|الملك)/.test(`${x.d}${x.t}`)); if (s) { press(s); await sleep(3000); shot(`${cur}-pick`); await type(0, 'kahf'); await sleep(1500); shot(`${cur}-found`); await tap(AR ? 'الكهف' : 'Al-Kahf', { part: true, wait: 3000 }); await hideKeys(); shot(`${cur}-set`); } else check('the surah row', false);
+    await tap(T('cl.hearOther'), { scroll: true, wait: 3000 }); shot(cur); const h = await see(T('cl.surah'), { ms: 6000 }), s = h && { b: [400, h.b[3] + 50, 680, h.b[3] + 120] }; // the row under its heading if (s) { press(s); await sleep(3000); shot(`${cur}-pick`); await type(0, 'kahf'); await sleep(1500); shot(`${cur}-found`); await tap(AR ? 'الكهف' : 'Al-Kahf', { part: true, wait: 3000 }); await hideKeys(); shot(`${cur}-set`); } else check('the surah row', false);
     await tap(T('cl.again'), { wait: 3000 }); shot(`${cur}-again`); check('marked Again', ops('heard').some((o) => !o.good && o.s === 18), JSON.stringify(ops('heard').at(-1)));
   });
-  await step('15-again-row', async () => { await go('#/class'); await tap(N.l, { wait: 3000 }); await tap(T('cl.part'), { wait: 3000, ms: 6000 }); shot(cur); await back(); });
+  await step('15-again-row', async () => { await go('#/class'); await tap(N.l, { scroll: true, wait: 3000 }); await tap(T('cl.part'), { wait: 3000, ms: 6000 }); shot(cur); await back(); });
   await step('17-give', async () => {
     await go('#/class'); await tap(T('cl.give'), { first: true, scroll: true, wait: 3500 }); shot(cur); const n0 = ops('portion').length; await tap(AR ? 'إعطاء لـ' : 'Give to ', { part: true, wait: 4000 }); shot(`${cur}-after`);
     check('one portion for several students at once', ops('portion').length > n0 + 1, `${ops('portion').length - n0} portions`);
   });
-  await step('18-look', async () => { await go('#/class'); await tap(N.m, { wait: 3000 }); await tap(T('cl.rename'), { wait: 2500 }); shot(cur); await tap(T('cl.look'), { wait: 4000 }); shot(`${cur}-pick`); await back(); });
+  await step('18-look', async () => { await go('#/class'); await tap(N.m, { scroll: true, wait: 3000 }); await tap(T('cl.rename'), { wait: 2500 }); shot(cur); await tap(T('cl.look'), { wait: 4000 }); shot(`${cur}-pick`); await back(); });
   await step('16-settings', async () => { await go('#/class'); await tap(AR ? 'الإعدادات' : 'Settings', { wait: 3000 }); shot(cur); await down(); shot(`${cur}-2`); await tap(T('cl.close'), { scroll: true, wait: 2500, ms: 9000 }); shot(`${cur}-close`); await back(); await back(); });
 }
 if (want('offline')) {
-  await step('20-offline', async () => { await go('#/class'); await net(false); await start(); await timed('#/class', 'the class, offline, cold'); shot(cur); await tap(N.m, { wait: 3000 }); await tap(T('cl.good'), { wait: 2500 }); shot(`${cur}-marked`); await back(); await sleep(1500); shot(`${cur}-waits`); check('nothing went out offline', !ops('heard').some((o) => o.who === c.who[1])); });
+  await step('20-offline', async () => { await go('#/class'); await net(false); await start(); await timed('#/class', 'the class, offline, cold'); shot(cur); await tap(N.m, { scroll: true, wait: 3000 }); await tap(T('cl.good'), { wait: 2500 }); shot(`${cur}-marked`); await back(); await sleep(1500); shot(`${cur}-waits`); check('nothing went out offline', !ops('heard').some((o) => o.who === c.who[1])); });
   await step('21-killed', async () => { await start(); await go('#/class'); shot(cur); await net(true); for (let i = 0; i < 16 && !ops('heard').some((o) => o.who === c.who[1]); i++) await sleep(2500); check('the mark made offline goes out after the app was closed', ops('heard').some((o) => o.who === c.who[1])); await sleep(2500); shot(`${cur}-online`); });
 }
 if (want('goals')) await step('22-goals', async () => { await go('#/goals', 9000); shot(cur); await down(); shot(`${cur}-2`); });
@@ -221,7 +227,7 @@ if (want('student') || want('recite') || want('record')) {
       await tap(sendTo, { wait: 5000 }); shot(`${cur}-sent`); const a = sent('class_recording_add').at(-1)?.[1]; check('a recording sent', files.size === 1 && !!a, JSON.stringify({ ...a, bytes: [...files.values()].map((f) => f.length) })); await tap(T('cl.done'), { wait: 2500 }); shot(`${cur}-after`);
     });
     await step('41-record-offline', async () => {
-      await net(false); await tap(T('cl.rc.again'), { scroll: true, wait: 3000 }); await tap(T('cl.rc.start'), { wait: 5000 }); await tap(T('cl.rc.stop'), { wait: 2500 }); await tap(sendTo, { wait: 3500 }); shot(cur); check('said to be kept', !!(await see(T('cl.rc.kept'), { ms: 6000 }))); await start(); await go('#/class/study'); shot(`${cur}-waits`);
+      await net(false); await tap(T('cl.rc.again'), { scroll: true, wait: 3000 }); await tap(T('cl.rc.start'), { wait: 5000 }); shq('adb shell input tap 540 2200'); await sleep(3000); /* Stop: the clock never rests, so its place, not its name */ await tap(sendTo, { wait: 3500 }); shot(cur); check('said to be kept', !!(await see(T('cl.rc.kept'), { ms: 6000 }))); await start(); await go('#/class/study'); shot(`${cur}-waits`);
       await net(true); for (let i = 0; i < 16 && files.size < 2; i++) await sleep(2500); check('a recording made offline goes out after the app was closed', files.size === 2 && roster().recs.length === 2, `${files.size} files, ${roster().recs.length} on the class`); check('only the newer one waits for the teacher', roster().recs.filter((x) => x.new).length === 1);
     });
     await as('T');
