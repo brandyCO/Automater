@@ -1,0 +1,501 @@
+[
+ {
+  "name": "hd-goals",
+  "phase": "hadith",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 1873,
+  "showMs": 786,
+  "alive": true,
+  "a": {
+   "frames": 215,
+   "reactMs": 0,
+   "switchMs": 1167,
+   "settleMs": 1733,
+   "blank": "35 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "hd-card-shows",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "the hadith of the day card is on Goals (title at y 1603)"
+ },
+ {
+  "name": "hd-open",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1791,
+  "uiMs": 3283,
+  "showMs": 817,
+  "alive": true,
+  "a": {
+   "frames": 274,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 1133,
+   "settleMs": 2467,
+   "blank": "24 frames, first at +1133 ms",
+   "dark": "dark flash at +1133 ms"
+  }
+ },
+ {
+  "name": "hd-opens",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "Read on the card -> #/hadith/3714 (show 817 ms)"
+ },
+ {
+  "name": "hd-save",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 289,
+  "y": 2063,
+  "uiMs": 1924,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 120,
+   "finger": true,
+   "reactMs": 533,
+   "switchMs": null,
+   "settleMs": 633
+  }
+ },
+ {
+  "name": "hd-save-works",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "Save -> Saved / \"Saved to My hadiths\""
+ },
+ {
+  "name": "hd-mine",
+  "phase": "hadith",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/hadith",
+  "uiMs": 1110,
+  "showMs": 536,
+  "alive": true,
+  "a": {
+   "frames": 111,
+   "reactMs": 0,
+   "switchMs": 800,
+   "settleMs": 1400,
+   "blank": "14 frames, first at +333 ms"
+  }
+ },
+ {
+  "name": "hd-mine-lists-it",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "My hadiths lists the saved hadith (not the empty line)"
+ },
+ {
+  "name": "hd-mine-back",
+  "phase": "hadith",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1147,
+  "showMs": 300,
+  "alive": true,
+  "a": {
+   "frames": 116,
+   "reactMs": 0,
+   "switchMs": 1167,
+   "settleMs": 1633
+  }
+ },
+ {
+  "name": "hd-copy",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 793,
+  "y": 1989,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "hd-copy-works",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": false,
+  "note": "Copy -> \"Copied\""
+ },
+ {
+  "name": "hd-both-link-share",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 1809,
+  "uiMs": 0,
+  "showMs": 947,
+  "alive": true,
+  "a": {
+   "frames": 213,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 1333,
+   "settleMs": 2000
+  }
+ },
+ {
+  "name": "hd-both-link-sheet-opens",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "Share -> the \"Share this hadith\" sheet"
+ },
+ {
+  "name": "hd-both-link-sheet-share",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2209,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 399,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4833
+  }
+ },
+ {
+  "name": "hd-both-link-chooser",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "Android's share sheet: mCurrentFocus=Window{cd17e59 u0 android/com.android.internal.app.ChooserActivity}"
+ },
+ {
+  "name": "hd-both-link-image",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "the hadith picture (cards/hd-both-link.png): 1080x1350 1248 KB"
+ },
+ {
+  "name": "hd-both-link-chooser-back",
+  "phase": "hadith",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 126,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 133
+  }
+ },
+ {
+  "name": "hd-both-link-back-on-hadith",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "after the share sheet: #/hadith/3714"
+ },
+ {
+  "name": "hd-ar-card-share",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 2031,
+  "uiMs": 0,
+  "showMs": 692,
+  "alive": true,
+  "a": {
+   "frames": 165,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1067,
+   "settleMs": 1067
+  }
+ },
+ {
+  "name": "hd-ar-card-sheet-opens",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "Share -> the \"Share this hadith\" sheet"
+ },
+ {
+  "name": "hd-ar-card-pick-arabic",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 476,
+  "y": 1888,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 131,
+   "finger": true,
+   "reactMs": 1100,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-ar-card-pick-card",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 722,
+  "y": 2032,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 130,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-ar-card-sheet-share",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2209,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 407,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4900
+  }
+ },
+ {
+  "name": "hd-ar-card-chooser",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "Android's share sheet: mCurrentFocus=Window{f71e560 u0 android/com.android.internal.app.ChooserActivity}"
+ },
+ {
+  "name": "hd-ar-card-image",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "the hadith picture (cards/hd-ar-card.png): 1080x1350 1177 KB"
+ },
+ {
+  "name": "hd-ar-card-chooser-back",
+  "phase": "hadith",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 120,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-ar-card-back-on-hadith",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "after the share sheet: #/hadith/3714"
+ },
+ {
+  "name": "hd-tr-card-share",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 541,
+  "y": 1759,
+  "uiMs": 0,
+  "showMs": 592,
+  "alive": true,
+  "a": {
+   "frames": 161,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 400,
+   "settleMs": 400
+  }
+ },
+ {
+  "name": "hd-tr-card-sheet-opens",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "Share -> the \"Share this hadith\" sheet"
+ },
+ {
+  "name": "hd-tr-card-pick-translation",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 760,
+  "y": 1888,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 143,
+   "finger": true,
+   "reactMs": 1200,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-tr-card-sheet-share",
+  "phase": "hadith",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2209,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 334,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5300
+  }
+ },
+ {
+  "name": "hd-tr-card-chooser",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "Android's share sheet: mCurrentFocus=Window{ab4de32 u0 android/com.android.internal.app.ChooserActivity}"
+ },
+ {
+  "name": "hd-tr-card-image",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "the hadith picture (cards/hd-tr-card.png): 1080x1350 1191 KB"
+ },
+ {
+  "name": "hd-tr-card-chooser-back",
+  "phase": "hadith",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 272,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-tr-card-back-on-hadith",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "after the share sheet: #/hadith/3714"
+ },
+ {
+  "name": "hd-back",
+  "phase": "hadith",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1002,
+  "showMs": 201,
+  "alive": true,
+  "a": {
+   "frames": 191,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "hd-back-to-goals",
+  "phase": "hadith",
+  "kind": "check",
+  "ok": true,
+  "note": "hadith + Back -> #/goals"
+ },
+ {
+  "name": "hdar-goals",
+  "phase": "hadithar",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 3826,
+  "showMs": 2096,
+  "alive": true,
+  "a": {
+   "frames": 295,
+   "reactMs": 0,
+   "switchMs": 1800,
+   "settleMs": 5400,
+   "blank": "54 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "hdar-card-shows",
+  "phase": "hadithar",
+  "kind": "check",
+  "ok": false,
+  "note": "no HADITH OF THE DAY card found on Goals after 10 swipes"
+ },
+ {
+  "name": "hdar-both-link-image",
+  "phase": "hadithar",
+  "kind": "check",
+  "ok": false,
+  "note": "no hadith-4309.png in the app cache"
+ },
+ {
+  "name": "hdar-back-to-goals",
+  "phase": "hadithar",
+  "kind": "check",
+  "ok": false,
+  "note": "hadith + Back -> #/s/1/1"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]

@@ -1,0 +1,65 @@
+[0:03] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:14] origin https://localhost
+[0:39] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:46] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:46] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:07] pop-up flags set to shown (week gifts today, season teaser)
+[2:07] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:59] lesson: 4 path tips still up after the taps; rig marks them seen
+[3:15] hd: today's hadith 3714
+[3:26] hadith hd-goals: ui 1873 ms, show 786 ms
+[14:55] PASS hadith hd-card-shows: the hadith of the day card is on Goals (title at y 1603)
+[17:02] hadith hd-open: ui 3283 ms, show 817 ms
+[17:02] PASS hadith hd-opens: Read on the card -> #/hadith/3714 (show 817 ms)
+[17:02] hd: hadith 3714
+[17:21] ?? hadith hd-mode-Arabic: no pill
+[17:25] ?? hadith hd-mode-Translation: no pill
+[17:29] ?? hadith hd-mode-Both: no pill
+[18:02] hadith hd-save: ui 1924 ms, show - ms
+[18:05] PASS hadith hd-save-works: Save -> Saved / "Saved to My hadiths"
+[18:13] hadith hd-mine: ui 1110 ms, show 536 ms
+[18:17] PASS hadith hd-mine-lists-it: My hadiths lists the saved hadith (not the empty line)
+[18:24] hadith hd-mine-back: ui 1147 ms, show 300 ms
+[19:15] hadith hd-copy: ui - ms, show - ms
+[19:20] FAIL hadith hd-copy-works: Copy -> "Copied"
+[20:36] hadith hd-both-link-share: ui - ms, show 947 ms
+[20:40] PASS hadith hd-both-link-sheet-opens: Share -> the "Share this hadith" sheet
+[20:40] ?? hadith hd-both-link: no "Both" in the sheet
+[20:40] ?? hadith hd-both-link: no "With" in the sheet
+[21:03] hadith hd-both-link-sheet-share: ui - ms, show - ms
+[21:03] PASS hadith hd-both-link-chooser: Android's share sheet: mCurrentFocus=Window{cd17e59 u0 android/com.android.internal.app.ChooserActivity}
+[21:03] PASS hadith hd-both-link-image: the hadith picture (cards/hd-both-link.png): 1080x1350 1248 KB
+[21:13] hadith hd-both-link-chooser-back: ui - ms, show - ms
+[21:19] PASS hadith hd-both-link-back-on-hadith: after the share sheet: #/hadith/3714
+[22:14] hadith hd-ar-card-share: ui - ms, show 692 ms
+[22:19] PASS hadith hd-ar-card-sheet-opens: Share -> the "Share this hadith" sheet
+[22:29] hadith hd-ar-card-pick-arabic: ui - ms, show - ms
+[22:39] hadith hd-ar-card-pick-card: ui - ms, show - ms
+[23:01] hadith hd-ar-card-sheet-share: ui - ms, show - ms
+[23:01] PASS hadith hd-ar-card-chooser: Android's share sheet: mCurrentFocus=Window{f71e560 u0 android/com.android.internal.app.ChooserActivity}
+[23:02] PASS hadith hd-ar-card-image: the hadith picture (cards/hd-ar-card.png): 1080x1350 1177 KB
+[23:11] hadith hd-ar-card-chooser-back: ui - ms, show - ms
+[23:15] PASS hadith hd-ar-card-back-on-hadith: after the share sheet: #/hadith/3714
+[24:00] hadith hd-tr-card-share: ui - ms, show 592 ms
+[24:04] PASS hadith hd-tr-card-sheet-opens: Share -> the "Share this hadith" sheet
+[24:15] hadith hd-tr-card-pick-translation: ui - ms, show - ms
+[24:15] ?? hadith hd-tr-card: no "Card" in the sheet
+[24:35] hadith hd-tr-card-sheet-share: ui - ms, show - ms
+[24:35] PASS hadith hd-tr-card-chooser: Android's share sheet: mCurrentFocus=Window{ab4de32 u0 android/com.android.internal.app.ChooserActivity}
+[24:36] PASS hadith hd-tr-card-image: the hadith picture (cards/hd-tr-card.png): 1080x1350 1191 KB
+[24:46] hadith hd-tr-card-chooser-back: ui - ms, show - ms
+[24:54] PASS hadith hd-tr-card-back-on-hadith: after the share sheet: #/hadith/3714
+[25:03] hadith hd-back: ui 1002 ms, show 201 ms
+[25:04] PASS hadith hd-back-to-goals: hadith + Back -> #/goals
+[26:42] ?? hadith hd-warm-card: no Read on the card after Back
+[27:20] hdar: today's hadith 4309
+[27:34] hadithar hdar-goals: ui 3826 ms, show 2096 ms
+[47:35] FAIL hadithar hdar-card-shows: no HADITH OF THE DAY card found on Goals after 10 swipes
+[47:40] hdar: hadith 4309
+[48:37] hdar: no Share read on the Arabic page; making the picture through the share code
+[48:45] FAIL hadithar hdar-both-link-image: no hadith-4309.png in the app cache
+[48:48] FAIL hadithar hdar-back-to-goals: hadith + Back -> #/s/1/1
+[49:16] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[49:17] PASS console console-no-page-errors: 0 lines
+[49:17] native lines ([nbar], goals slow, card times): 25 (native-lines.txt)
+[49:18] done
