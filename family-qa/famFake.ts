@@ -96,7 +96,7 @@ if (kept) {
     if (p.startsWith('/auth/')) return json({});
     const fn = /\/rpc\/([a-z_]+)/.exec(p)?.[1];
     if (fn) {
-      if (!fn.startsWith('fam_')) return json(null);
+      if (!fn.startsWith('fam_')) return json(/friends|feats|news|social/.test(fn) ? { friends: [], mine: [], near: [], asks: [], sent: [], followers: [], following: [] } : null);
       let a: any = {}; try { a = JSON.parse(init?.body ?? (typeof input === 'object' ? await input.clone().text() : '') ?? '{}'); } catch { /* none */ }
       log.push([fn, a]);
       const out = answer(fn, a); save(); return json(out);

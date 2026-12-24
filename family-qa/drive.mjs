@@ -45,7 +45,7 @@ async function attach(rate) {
     if (d.id && waiting.has(d.id)) { waiting.get(d.id)(d); waiting.delete(d.id); return; }
     let line = '';
     if (d.method === 'Runtime.exceptionThrown') { const e = d.params.exceptionDetails; line = `[exception] ${e.exception?.description ?? e.text}`; } else if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') line = `[error] ${d.params.args.map((x) => x.value ?? x.description ?? x.type).join(' ')}`;
-    if (line && !/Failed to load resource|net::ERR|status of 40|favicon/.test(line)) fs.appendFileSync(`${OUT}/errors.txt`, `${cur}: ${line.slice(0, 700)}\n`);
+    if (line && !/safe area CSS|Failed to load resource|net::ERR|status of 40|favicon/.test(line)) fs.appendFileSync(`${OUT}/errors.txt`, `${cur}: ${line.slice(0, 700)}\n`);
   };
   await send('Runtime.enable'); await send('Emulation.setCPUThrottlingRate', { rate });
   return true;
@@ -63,7 +63,16 @@ async function start(rate = RATE, wait = 6000) {
 // —— the phone ——
 const shot = (name) => { try { fs.writeFileSync(`${OUT}/shots/${name}.png`, execSync('adb exec-out screencap -p', { maxBuffer: 64 << 20, timeout: 30000 })); } catch { log(`(no picture for ${name})`); } };
 const unesc = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+/** Android's own "… isn't responding" about something else on the slow emulator covers the app: Wait, and look again. */
 function dump(name = 'last') {
+  const ns = dumpOnce(name);
+  if (!ns.some((n) => /isn.t responding|keeps stopping|has stopped|لا يستجيب|لا تستجيب|توقف/.test(n.t) && !n.d)) return ns;
+  log(`  (a system message over the app: ${ns.map((n) => n.t).filter(Boolean).slice(0, 3).join(' | ')})`);
+  const w = ns.find((n) => /^(wait|انتظار|انتظر)$/i.test(n.t.trim())) ?? ns.find((n) => /^(close app|ok|إغلاق|حسنًا)/i.test(n.t.trim()));
+  if (w) press(w); else shq('adb shell input keyevent KEYCODE_BACK');
+  execSync('sleep 2'); return dumpOnce(name);
+}
+function dumpOnce(name) {
   shq('adb shell rm -f /sdcard/u.xml; adb shell uiautomator dump /sdcard/u.xml', 40000);
   const xml = shq('adb shell cat /sdcard/u.xml'); fs.writeFileSync(`${OUT}/xml/${name}.xml`, xml);
   return [...xml.matchAll(/<node [^>]*>/g)].map((m) => { const g = (k) => unesc(new RegExp(` ${k}="([^"]*)"`).exec(m[0])?.[1] ?? ''), b = /bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"/.exec(m[0]);
@@ -92,6 +101,8 @@ async function tap(label, o = {}) {
   log(`  ${cur}: tapped "${label}" → ${c ? `${c[0]} ${c[3] ?? ''} sent ${c[1]} ms, drawn ${c[2]} ms` : 'nothing drawn'}`);
   return true;
 }
+/** The big button at the bottom, by its place: while it records the wave never rests, so the names can't be read then. */
+const stopRec = () => shq('adb shell input tap 540 2200');
 const back = async (w = 1800) => { shq('adb shell input keyevent KEYCODE_BACK'); await sleep(w); };
 const rec = (name) => { const f = `/sdcard/${name}.mp4`; return { f, name, p: spawn('adb', ['shell', 'screenrecord', '--size', '720x1600', '--bit-rate', '8000000', '--time-limit', '60', f]) }; };
 const recEnd = async (r) => { await sleep(300); shq('adb shell pkill -INT screenrecord'); await new Promise((ok) => { const t = setTimeout(ok, 6000); r.p.on('exit', () => { clearTimeout(t); ok(); }); }); await sleep(800); shq(`adb pull ${r.f} ${OUT}/clips/${r.name}.mp4`); shq(`adb shell rm ${r.f}`); };
@@ -103,6 +114,12 @@ async function fps(name, f) {
 }
 const calls = async () => JSON.parse((await run('JSON.stringify(window.__fam ? window.__fam.calls.filter((c) => /cheer|back|goal|recording_add|storage|join|create|share|week/.test(c[0])) : [])')) || '[]');
 const go = async (h, wait = 3500) => { await run(`location.hash = ${JSON.stringify(h)}`); await sleep(wait); };
+/** Family's own page with nothing over it: every part starts here, so one that failed never takes the next with it. */
+async function home() {
+  if ((await run('location.hash')) !== '#/me/family') await go('#/me/family', 3000);
+  for (let i = 0; i < 4; i++) { if (hit(dump('home'), T('fy.recite'))) return true; await back(1500); if ((await run('location.hash')) !== '#/me/family') await go('#/me/family', 3000); }
+  log(`  (${cur}: Family's page is not on the screen)`); return false;
+}
 const heroes = async () => JSON.stringify(await run(`(window.__calls || []).filter((c) => c[1] === 'hero').map((c) => c[5])`));
 const step = async (name, f) => { cur = name; try { await f(); } catch (e) { check(name, false, String(e?.stack ?? e).slice(0, 300)); shot(`${name}-error`); } if (!shq(`adb shell pidof ${PKG}`)) { check(`${name} alive`, false, 'the app closed'); fs.appendFileSync(`${OUT}/crashes.txt`, `${name}\n${shq('adb logcat -d -s AndroidRuntime:E DEBUG:F | tail -60')}\n`); await start(); } };
 const net = async (on) => { shq(`adb shell cmd connectivity airplane-mode ${on ? 'disable' : 'enable'}`); await sleep(on ? 6000 : 3000); };
@@ -119,7 +136,8 @@ for (let k = 0; k < 3; k++) {
   const st = await run(`[localStorage.getItem('onboarded'), localStorage.getItem('qaFam'), localStorage.getItem('uiLang'), !!window.__fam].join('|')`);
   log(`flags: ${st}`); if (st === `1|none|${LANG}|true`) break;
 }
-await sleep(20000); await start(); shot('00-start');
+await run(`Capacitor.nativePromise('NativeUi', 'appearance', { mode: '${DARK ? 'dark' : 'light'}', hash: location.hash }).then(() => 1, (e) => String(e))`);
+await sleep(20000); await start(); shot('00-start'); log(`dark: ${await run("matchMedia('(prefers-color-scheme: dark)').matches")}`);
 const ONLY = (process.env.QA_ONLY || '').split(',').filter(Boolean), want = (p) => !ONLY.length || ONLY.includes(p);
 
 if (want('make')) {
@@ -127,13 +145,14 @@ if (want('make')) {
   await step('02-intro', async () => { if ((await run('location.hash')) !== '#/me/family') await go('#/me/family'); check('intro shows', !!(await see(T('fy.make')))); shot(cur); });
   await step('03-make', async () => {
     await tap(T('fy.make')); shot(`${cur}-form`);
+    const f = dump(cur).find((n) => /EditText/.test(n.c)); if (f) { press(f); await sleep(1500); } shot(`${cur}-keyboard`);
     shq('adb shell input text "Hassan"'); await sleep(1500); shot(`${cur}-typed`);
     if (/mInputShown=true/.test(shq('adb shell dumpsys input_method | grep mInputShown'))) await back(1200);
     await tap(T('fy.a18'), { scroll: true }); shot(`${cur}-ready`); await tap(T('fy.makeBtn'), { wait: 4500 }); shot(`${cur}-share`);
     check('family made', (await calls()).some((c) => c[0] === 'fam_create'), JSON.stringify((await calls()).filter((c) => c[0] === 'fam_create')).slice(0, 160));
   });
   await step('04-share', async () => { const n = await see(T('fy.shareBtn')); if (n) { press(n); await sleep(3000); } check('sharing turned on by hand only', (await calls()).some((c) => c[0] === 'fam_set_share' && c[1].p_on)); shot(cur); });
-  await step('05-invite', async () => { if (!(await see(T('fy.share'), { ms: 3000 }))) await tap(T('fy.inviteBtn')); check('the code shows', !!(await see('482615', { part: true, ms: 6000 }) ?? await see('4 8 2 6 1 5', { part: true, ms: 2000 })), 'by its name'); shot(cur); await back(); shot(`${cur}-after`); });
+  await step('05-invite', async () => { if (!(await see(T('fy.share'), { ms: 3000 }))) await tap(T('fy.inviteBtn')); check('the code shows', !!(await see('4 8 2 6 1 5', { part: true, ms: 6000 })), 'by its name'); shot(cur); await back(); shot(`${cur}-after`); });
 }
 if (want('join')) {
   await step('06-join', async () => {
@@ -151,10 +170,11 @@ if (want('join')) {
 await family('full'); await start();
 if (want('board')) {
   await step('10-board', async () => { await run('window.__calls = []'); const t = await run('performance.now()'); await go('#/me/family', 4500); const c = await run(`(() => { const h = (window.__calls || []).find((c) => c[1] === 'show' && /family/.test(c[4])); return h ? Math.round(h[3] - ${t}) : 0; })()`); log(`  board drawn ${c} ms after it was asked for`); shot(cur); shq('adb shell input swipe 540 1800 540 700 500'); await sleep(1500); shot(`${cur}-2`); shq('adb shell input swipe 540 1800 540 700 500'); await sleep(1500); shot(`${cur}-3`); shq('adb shell input swipe 540 700 540 2100 300'); shq('adb shell input swipe 540 700 540 2100 300'); await sleep(1200); });
-  await step('11-goal-yes', async () => { await tap(T('fy.accept')); shot(cur); check('goal accepted', (await calls()).some((c) => c[0] === 'fam_goal_set')); });
+  await step('11-goal-yes', async () => { await home(); await tap(T('fy.accept')); shot(cur); check('goal accepted', (await calls()).some((c) => c[0] === 'fam_goal_set')); });
   await step('12-member', async () => { await tap(N.a); shot(cur); shq('adb shell input swipe 540 1800 540 900 500'); await sleep(1200); shot(`${cur}-2`); await back(); });
 }
 if (want('cheer')) {
+  await home();
   await step('13-cheer', async () => {
     await tap(T('fy.cheerFor', { name: N.a }), { scroll: true }); await sleep(1500); shot(`${cur}-pick`);
     const r = rec('cheer'); await sleep(1500);
@@ -164,37 +184,37 @@ if (want('cheer')) {
     check('cheer sent', (await calls()).some((c) => c[0] === 'fam_cheer' && c[1].p_kind === 'cheer'), JSON.stringify((await calls()).filter((c) => c[0] === 'fam_cheer')).slice(0, 160)); await tap(T('fy.continue')); shot(`${cur}-after`);
   });
   await step('14-dua', async () => {
-    await tap(N.a, { scroll: true }); await tap(T('fy.dua')); await sleep(1500); shot(`${cur}-pick`); const r = rec('dua'); await sleep(1500);
+    await home(); await tap(N.a, { scroll: true }); await tap(T('fy.dua')); await sleep(1500); shot(`${cur}-pick`); const r = rec('dua'); await sleep(1500);
     await tap(T('fy.send'), { wait: 900 }); shot(`${cur}-flying`); await sleep(3200); log(`  the light's flight: ${await heroes()}`); shot(`${cur}-sent`); await recEnd(r); await tap(T('fy.continue')); await back();
   });
   await step('15-received', async () => {
-    await run(`window.__fam.cheer('dua', 2)`); await sleep(5000); shot(`${cur}-waiting`); const r = rec('received'); await sleep(1500);
+    await home(); await run(`window.__fam.cheer('dua', 2)`); await sleep(5000); shot(`${cur}-waiting`); const r = rec('received'); await sleep(1500);
     await tap(T('fy.waiting'), { wait: 3500 }); shot(`${cur}-open`); await fps('answering', async () => { await tap(T('fy.ameen'), { wait: 900 }); shot(`${cur}-ameen`); await sleep(2500); }); await recEnd(r); shot(`${cur}-after`);
     check('Ameen sent', (await calls()).some((c) => c[0] === 'fam_back'));
   });
-  await step('16-got-cheer', async () => { await run(`window.__fam.cheer('cheer', 7)`); await sleep(5000); const r = rec('got-cheer'); await sleep(1200); await tap(T('fy.waiting'), { wait: 3500 }); shot(`${cur}-open`); await tap(T('fy.heart'), { wait: 900 }); shot(`${cur}-heart`); await sleep(2500); await recEnd(r); });
+  await step('16-got-cheer', async () => { await home(); await run(`window.__fam.cheer('cheer', 7)`); await sleep(5000); const r = rec('got-cheer'); await sleep(1200); await tap(T('fy.waiting'), { wait: 3500 }); shot(`${cur}-open`); await tap(T('fy.heart'), { wait: 900 }); shot(`${cur}-heart`); await sleep(2500); await recEnd(r); });
 }
-if (want('goal')) await step('17-goal', async () => { await tap(N.b, { scroll: true }); await tap(T('fy.goal')); shot(cur); await tap(T('fy.sendGoal'), { scroll: true, wait: 3000 }); shot(`${cur}-sent`); check('goal offered', (await calls()).some((c) => c[0] === 'fam_goal_offer')); await back(); });
+if (want('goal')) await step('17-goal', async () => { await home(); await tap(N.b, { scroll: true }); await tap(T('fy.goal')); shot(cur); await tap(T('fy.sendGoal'), { scroll: true, wait: 3000 }); shot(`${cur}-sent`); check('goal offered', (await calls()).some((c) => c[0] === 'fam_goal_offer')); await back(); });
 if (want('recite')) {
   await step('20-recite-real-mic', async () => {
-    await go('#/me/family'); await tap(T('fy.recite')); await sleep(1500); shot(`${cur}-pick`);
+    await home(); await tap(T('fy.recite')); await sleep(1500); shot(`${cur}-pick`);
     if (words['fy.recSettings']) { // refused: said why, with the way to the phone's settings
       await tap(T('fy.recStart'), { wait: 3000 }); const no = dump('mic-no').find((n) => /^(don.t allow|عدم السماح|رفض)/i.test(n.t)); check('refusing the microphone', !!no); if (no) { press(no); await sleep(2500); } shot(`${cur}-refused`);
       if (await tap(T('fy.recSettings'), { wait: 3000 })) { check('the phone settings open', /settings/i.test(shq('adb shell dumpsys activity activities | grep -m1 -i ResumedActivity'))); shot(`${cur}-settings`); await back(2500); }
     }
     await tap(T('fy.recStart'), { wait: 3000 }); shot(`${cur}-asks`); const ns = dump('mic'); const al = ns.find((n) => /While using the app|أثناء استخدام/i.test(n.t)); check('the phone asks for the microphone', !!al); if (al) { press(al); await sleep(5000); }
-    shot(`${cur}-recording`); await tap(T('fy.recStop'), { wait: 3500 }); shot(`${cur}-heard`); await back(1500); shot(`${cur}-left`); await back(1500);
+    shot(`${cur}-recording`); stopRec(); await sleep(3500); shot(`${cur}-heard`); await back(1500); shot(`${cur}-left`); await back(1500);
   });
   await step('21-recite', async () => {
     await run(`localStorage.setItem('qaMic', 'tone')`); await sleep(9000); await start(); await go('#/me/family'); await tap(T('fy.recite')); await sleep(1200);
-    await tap(T('fy.recStart'), { wait: 7000 }); shot(`${cur}-recording`); await tap(T('fy.recStop'), { wait: 4000 }); shot(`${cur}-hear`);
+    await tap(T('fy.recStart'), { wait: 7000 }); shot(`${cur}-recording`); stopRec(); await sleep(4500); shot(`${cur}-hear`);
     const r = rec('recite-sent'); await sleep(1500); await fps('sent to the family', async () => { await tap(T('fy.recSend'), { wait: 1500 }); shot(`${cur}-sending`); await sleep(4000); }); shot(`${cur}-sent`); await recEnd(r);
     const c = await calls(); check('recitation uploaded and added', c.some((x) => x[0] === 'storage') && c.some((x) => x[0] === 'fam_recording_add'), JSON.stringify(c.filter((x) => /storage|recording_add/.test(x[0]))).slice(0, 260)); await tap(T('fy.continue'));
   });
-  await step('22-album', async () => { await tap(T('fy.seeAll'), { scroll: true }); shot(cur); const ns = dump(cur); const p = ns.filter((n) => n.tap && n.b[2] - n.b[0] > 100 && n.b[2] - n.b[0] < 200 && n.b[1] > 500)[0]; if (p) { press(p); await sleep(2500); shot(`${cur}-playing`); } await back(); });
+  await step('22-album', async () => { await home(); await tap(T('fy.seeAll'), { scroll: true }); shot(cur); const ns = dump(cur); const p = ns.filter((n) => n.tap && n.b[2] - n.b[0] > 100 && n.b[2] - n.b[0] < 200 && n.b[1] > 500)[0]; if (p) { press(p); await sleep(2500); shot(`${cur}-playing`); } await back(); });
 }
-if (want('report')) await step('23-report', async () => { await go('#/me/family'); await tap(T('fy.repReady'), { scroll: true, wait: 3500 }); shot(cur); for (const k of [2, 3]) { shq('adb shell input swipe 540 1800 540 700 500'); await sleep(1300); shot(`${cur}-${k}`); } await back(); });
-if (want('settings')) await step('24-settings', async () => { await tap(T('fy.settings')); shot(cur); shq('adb shell input swipe 540 1800 540 700 500'); await sleep(1300); shot(`${cur}-2`); await back(); });
+if (want('report')) await step('23-report', async () => { await home(); await tap(T('fy.repReady'), { scroll: true, wait: 3500 }); shot(cur); for (const k of [2, 3]) { shq('adb shell input swipe 540 1800 540 700 500'); await sleep(1300); shot(`${cur}-${k}`); } await back(); });
+if (want('settings')) await step('24-settings', async () => { await home(); await tap(T('fy.settings')); shot(cur); shq('adb shell input swipe 540 1800 540 700 500'); await sleep(1300); shot(`${cur}-2`); await back(); });
 if (want('offline')) {
   await step('30-offline', async () => {
     await net(false); await start(); await go('#/me/family', 4500); check('the board opens offline', !!(await see(N.a, { ms: 8000, scroll: true }))); shot(cur);
