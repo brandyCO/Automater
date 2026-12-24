@@ -1,0 +1,47 @@
+[0:33] flags: 1|T|en|true
+[1:22] — as S|true —
+[1:29] PASS Settings offers to join
+[1:53]   30-join: tapped "18 or older" → update class-join sent 549 ms, drawn 836 ms
+[1:58]   30-join: tapped "Join the class" → update class-join sent 473 ms, drawn 814 ms
+[1:59] PASS sharing is asked, not assumed
+[2:09]   30-join: tapped "Yes, share it" → update class-join sent 522 ms, drawn 703 ms
+[2:16]   30-join: tapped "Join the class" → update class-join sent 495 ms, drawn 778 ms
+[2:16] PASS joined: {"p":"731935","p_name":"Sara","p_age":"18+","p_eu":false,"p_share":true}
+[2:43] PASS Goals shows the teacher's portion
+[2:50]   my class drawn 1088 ms after it was asked for
+[3:03]   33-lesson: tapped "Start" → show hifz-lesson sent 1262 ms, drawn 1384 ms
+[3:03] PASS the lesson opens on the portion: #/learn/108/m1-3
+[3:19]   34-recite: tapped "Recite it from memory" → show hifz-lesson sent 917 ms, drawn 965 ms
+[3:25]   34-recite: tapped "Show the text" → update hifz-lesson sent 567 ms, drawn 908 ms
+[3:37]   34-recite: tapped "I had it" → update hifz-lesson sent 585 ms, drawn 1537 ms
+[4:04]   34-recite: tapped "Back to my class" → show class-study sent 666 ms, drawn 828 ms
+[4:04] PASS back in the class: #/class/study
+[4:29]   35-ready-offline: tapped "I am ready to recite" → update class-study sent 442 ms, drawn 806 ms
+[4:35] PASS "I am ready", said offline, reaches the teacher
+[4:40]   36-settings: tapped "Settings" → show kit-scrim-1 sent 450 ms, drawn 734 ms
+[4:45]   36-settings: tapped "Leave the class" → show kit-scrim-2 sent 545 ms, drawn 775 ms
+[5:04]   40-record: tapped "Record and send" → show class-rec-1 sent 537 ms, drawn 683 ms
+[5:09]   40-record: tapped "Start recording" → update class-rec-1 sent 1377 ms, drawn 1392 ms
+[5:15]   recording: 5 frames/s, middle 400 ms, slowest tenth 500 ms (software graphics: slower than a phone)
+[5:23] PASS Android's back while recording keeps the recitation
+[5:29] PASS and is asked before it is thrown away
+[5:37]   40-record: tapped "Send to Ustadh Bilal" → update class-rec-1 sent 655 ms, drawn 880 ms
+[5:37] PASS a recording sent: {"p_path":"c3c3c3c3-0000-0000-0000-000000000003/c5d1a7f6-70eb-4bd2-8129-a17f06b19d30/8e3c494e3c794ebbb828083de4e7c733.webm","p_surah":112,"p_from":1,"p_to":4,"p_secs":10,"p_portion":"ppppppppppp2","bytes":[13619]}
+[5:41]   40-record: tapped "Done" → update class-study sent 567 ms, drawn 888 ms
+[5:50]   41-record-offline: tapped "Record again" → show class-rec-2 sent 535 ms, drawn 750 ms
+[5:57]   41-record-offline: tapped "Start recording" → update class-rec-2 sent 1240 ms, drawn 1255 ms
+[6:06]   41-record-offline: tapped "Send to Ustadh Bilal" → update class-rec-2 sent 557 ms, drawn 869 ms
+[6:08] PASS said to be kept
+[6:29] PASS a recording made offline goes out after the app was closed: 2 files, 2 on the class
+[6:29] PASS only the newer one waits for the teacher
+[6:48] — as T|true —
+[6:59]   42-listen: tapped "Sara" → show class-p8p77gcy sent 950 ms, drawn 1212 ms
+[7:14] FAIL 42-listen tap "Play": not on the screen
+[7:15] FAIL its sound came to the teacher's phone
+[7:30] FAIL 42-listen tap "Good": not on the screen
+[7:30] FAIL marked with the recording
+[7:30] FAIL nothing new to hear
+[7:50] — as S|true —
+[7:56] FAIL no page or screen errors: : [error] Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style') |     at <anonymous>:2:28 | : [error] Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style') |     at <anonymous>:2:28
+[7:56] class calls: 28
+[7:56] done: 6 failed

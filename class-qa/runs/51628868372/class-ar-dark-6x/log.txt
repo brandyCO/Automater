@@ -1,0 +1,53 @@
+[0:40] flags: 1|T|ar|true
+[1:34] — as T|true —
+[1:40]   the class of ten drawn 1992 ms after it was asked for
+[1:41]   the class of ten, with its students, 6418 ms after it was asked for
+[1:49]   scrolling the class: 4 frames/s, middle 250 ms, slowest tenth 500 ms (software graphics: slower than a phone)
+[2:05]   scrolling Goals, to compare: 4 frames/s, middle 550 ms, slowest tenth 750 ms (software graphics: slower than a phone)
+[2:23]   the class, the app just started drawn 474 ms after it was asked for
+[2:23]   the class, the app just started, with its students, 1003 ms after it was asked for
+[2:36]   11-student: tapped "يوسف" → show class-kstudent000 sent 1203 ms, drawn 1375 ms
+[3:13]   12-good: tapped "متقن" → update class-kstudent000 sent 708 ms, drawn 1682 ms
+[3:36]   12-good: tapped "ما شاء الله، تلاوة جميلة" → update class-kstudent000 sent 720 ms, drawn 1547 ms
+[3:40] PASS marked Good: {"t":"heard","id":"d6xucv6ii1vv","who":"kstudent000","kind":"new","s":67,"a":6,"b":10,"good":true,"line":null,"rec":null,"por":"p4r000000000","at":1798131833144}
+[3:54]   13-next: tapped "تغيير" → show class-range-1 sent 378 ms, drawn 755 ms
+[4:01]   13-next: tapped "تحديد المقرر" → update class-kstudent000 sent 976 ms, drawn 1743 ms
+[4:02] PASS next portion set: {"t":"portion","id":"5fbollsops2u","who":"kstudent000","kind":"new","s":67,"a":11,"b":17,"due":"2026-12-31","at":1798131879279}
+[4:19] FAIL 14-surah tap "سمّع شيئًا آخر": not on the screen
+[4:48] FAIL 14-surah tap "يُعاد": not on the screen
+[4:51] FAIL marked Again: {"t":"heard","id":"d6xucv6ii1vv","who":"kstudent000","kind":"new","s":67,"a":6,"b":10,"good":true,"line":null,"rec":null,"por":"p4r000000000","at":1798131833144}
+[5:01]   15-again-row: tapped "ليلى" → show class-kstudent003 sent 871 ms, drawn 1182 ms
+[5:14]   15-again-row: tapped "سمّع جزءًا منه" → show class-range-2 sent 301 ms, drawn 723 ms
+[5:32]   17-give: tapped "إعطاء مقرر" → show class-range-3 sent 753 ms, drawn 1198 ms
+[5:40]   17-give: tapped "إعطاء لـ" → update kit-note sent 880 ms, drawn 1318 ms
+[5:42] PASS no raw words on the screen
+[5:42] PASS one portion for several students at once: 5 portions
+[5:59]   18-look: tapped "مريم" → show class-kstudent001 sent 995 ms, drawn 1100 ms
+[6:10]   18-look: tapped "تغيير الاسم" → show kit-scrim-1 sent 330 ms, drawn 924 ms
+[6:17]   18-look: tapped "تغيير الشخصية" → show kit-scrim-2 sent 567 ms, drawn 964 ms
+[6:29]   16-settings: tapped "الإعدادات" → show class-set-4 sent 625 ms, drawn 919 ms
+[6:36]   16-settings: tapped "إغلاق هذه الحلقة" → show kit-scrim-3 sent 506 ms, drawn 860 ms
+[7:03] — as S|true —
+[7:09] PASS Settings offers to join
+[7:36]   30-join: tapped "18 أو أكثر" → update class-join sent 640 ms, drawn 878 ms
+[7:41]   30-join: tapped "انضم إلى الحلقة" → update class-join sent 564 ms, drawn 934 ms
+[7:41] PASS sharing is asked, not assumed
+[7:52]   30-join: tapped "نعم، أشاركه" → update class-join sent 398 ms, drawn 812 ms
+[7:59]   30-join: tapped "انضم إلى الحلقة" → update class-join sent 558 ms, drawn 1061 ms
+[7:59] PASS joined: {"p":"102752","p_name":"Sara","p_age":"18+","p_eu":false,"p_share":true}
+[8:28] PASS Goals shows the teacher's portion
+[8:36]   my class drawn 1639 ms after it was asked for
+[8:50]   33-lesson: tapped "ابدأ" → show hifz-lesson sent 1666 ms, drawn 1850 ms
+[8:50] PASS the lesson opens on the portion: #/learn/108/m1-3
+[9:06]   34-recite: tapped "التسميع من الحفظ" → show hifz-lesson sent 986 ms, drawn 1255 ms
+[9:12]   34-recite: tapped "أظهر النص" → update hifz-lesson sent 803 ms, drawn 1187 ms
+[9:25]   34-recite: tapped "أتقنته" → update hifz-lesson sent 886 ms, drawn 2273 ms
+[9:47]   34-recite: tapped "العودة إلى حلقتي" → show class-study sent 932 ms, drawn 1120 ms
+[9:47] PASS back in the class: #/class/study
+[10:13]   35-ready-offline: tapped "أنا جاهز للتسميع" → show ranks sent 553 ms, drawn 1018 ms
+[10:19] PASS "I am ready", said offline, reaches the teacher
+[10:24]   36-settings: tapped "الإعدادات" → show kit-scrim-1 sent 535 ms, drawn 1008 ms
+[10:30]   36-settings: tapped "مغادرة الحلقة" → show kit-scrim-2 sent 677 ms, drawn 1400 ms
+[10:40] FAIL no page or screen errors: : [error] Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style') |     at <anonymous>:2:28 | : [error] Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style') |     at <anonymous>:2:28
+[10:40] class calls: 16
+[10:41] done: 4 failed

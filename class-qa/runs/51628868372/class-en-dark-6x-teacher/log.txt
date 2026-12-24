@@ -1,0 +1,51 @@
+[0:35] flags: 1|T|en|true
+[1:12] PASS Settings offers a class
+[1:59]   02-form: tapped "I am 18 or older and I teach this class" → update class sent 559 ms, drawn 925 ms
+[2:06]   02-form: tapped "Make my class" → update class sent 534 ms, drawn 864 ms
+[2:06] PASS class made: {"p_name":"Saturday halaqah","p_by":"Ustadh Bilal","p_adult":true}
+[2:12]   03-add: tapped "Add by name" → show class-add-1 sent 574 ms, drawn 746 ms
+[2:45]   03-add: tapped "Done" → update class sent 398 ms, drawn 561 ms
+[2:48] PASS three students kept: Yusuf, Maryam, Omar
+[2:53]   04-invite: tapped "Add students" → show kit-scrim-1 sent 498 ms, drawn 779 ms
+[2:59]   04-invite: tapped "Invite with a code" → show kit-scrim-2 sent 497 ms, drawn 821 ms
+[3:01] PASS a code shows
+[3:12]   05-first: tapped "Yusuf" → show class-k3g5y9qgnew sent 914 ms, drawn 1106 ms
+[3:17]   05-first: tapped "Set portion" → show class-range-2 sent 461 ms, drawn 750 ms
+[3:23]   05-first: tapped "Set portion" → update class-k3g5y9qgnew sent 961 ms, drawn 1260 ms
+[3:24] PASS a portion set: {"t":"portion","id":"wp6kbdcgzw3i","who":"k3g5y9qgnew","kind":"new","s":114,"a":1,"b":6,"due":"2026-12-31","at":1798131810300}
+[3:44] — as T|true —
+[3:49]   the class of ten drawn 526 ms after it was asked for
+[3:49]   the class of ten, with its students, 1996 ms after it was asked for
+[3:57]   scrolling the class: 3 frames/s, middle 200 ms, slowest tenth 400 ms (software graphics: slower than a phone)
+[4:13]   scrolling Goals, to compare: 5 frames/s, middle 450 ms, slowest tenth 600 ms (software graphics: slower than a phone)
+[4:29]   the class, the app just started drawn 639 ms after it was asked for
+[4:29]   the class, the app just started, with its students, 553 ms after it was asked for
+[4:39]   11-student: tapped "Yusuf" → show class-kstudent000 sent 906 ms, drawn 1151 ms
+[5:12]   12-good: tapped "Good" → update class-kstudent000 sent 618 ms, drawn -54019 ms
+[5:30]   12-good: tapped "Masha’Allah, beautiful" → update class-kstudent000 sent 483 ms, drawn 1184 ms
+[5:34] PASS marked Good: {"t":"heard","id":"lg1lb3c8kbei","who":"kstudent000","kind":"new","s":67,"a":6,"b":10,"good":true,"line":null,"rec":null,"por":"p4r000000000","at":1798131920062}
+[5:45]   13-next: tapped "Change" → show class-range-1 sent 381 ms, drawn 649 ms
+[5:51]   13-next: tapped "Set portion" → update class-kstudent000 sent 971 ms, drawn 1535 ms
+[5:53] PASS next portion set: {"t":"portion","id":"6922dmf7wx00","who":"kstudent000","kind":"new","s":67,"a":11,"b":17,"due":"2026-12-31","at":1798131958062}
+[6:10] FAIL 14-surah tap "Heard something else": not on the screen
+[6:40] FAIL 14-surah tap "Again": not on the screen
+[6:43] FAIL marked Again: {"t":"heard","id":"lg1lb3c8kbei","who":"kstudent000","kind":"new","s":67,"a":6,"b":10,"good":true,"line":null,"rec":null,"por":"p4r000000000","at":1798131920062}
+[6:53]   15-again-row: tapped "Layla" → show class-kstudent003 sent 775 ms, drawn 1181 ms
+[7:05]   15-again-row: tapped "Heard part of it" → show class-range-2 sent 373 ms, drawn 725 ms
+[7:27]   17-give: tapped "Give a portion" → show class-range-3 sent 525 ms, drawn 975 ms
+[7:34]   17-give: tapped "Give to " → update kit-note sent 739 ms, drawn 1144 ms
+[7:36] PASS no raw words on the screen
+[7:36] PASS one portion for several students at once: 5 portions
+[7:46]   18-look: tapped "Maryam" → show class-kstudent001 sent 834 ms, drawn 1097 ms
+[7:57]   18-look: tapped "Change the name" → show kit-scrim-1 sent 86 ms, drawn 464 ms
+[8:04]   18-look: tapped "Change their character" → show kit-scrim-2 sent 530 ms, drawn 968 ms
+[8:16]   16-settings: tapped "Settings" → show class-set-4 sent 518 ms, drawn 784 ms
+[8:23]   16-settings: tapped "Close this class" → show kit-scrim-3 sent 525 ms, drawn 853 ms
+[8:50]   the class, offline, cold drawn 618 ms after it was asked for
+[9:02]   20-offline: tapped "Maryam" → show class-kstudent001 sent 778 ms, drawn 1139 ms
+[9:22] FAIL 20-offline tap "Good": not on the screen
+[9:29] PASS nothing went out offline
+[10:31] FAIL the mark made offline goes out after the app was closed
+[10:49] FAIL no page or screen errors: : [error] Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style') |     at <anonymous>:2:28 | : [error] Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style') |     at <anonymous>:2:28
+[10:49] class calls: 24
+[10:50] done: 6 failed
