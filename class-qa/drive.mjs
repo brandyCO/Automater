@@ -85,7 +85,8 @@ const hit = (ns, label, o = {}) => { const w = clean(label); const ok = ns.filte
 const dock = (n) => n.b[1] > 2080 && n.b[2] - n.b[0] > 900;
 /** Waits for a name on the screen (≤ `ms`), scrolling down for it when asked. */
 async function see(label, o = {}) {
-  const until = Date.now() + (o.ms ?? 14000);
+  // reading the screen takes seconds while someone on it moves: scrolling gets the time for a whole page
+  const until = Date.now() + (o.ms ?? (o.scroll ? 60000 : 20000));
   for (let k = 0; ; k++) {
     const n = hit(dump(cur || 'last'), label, o);
     // looked for by scrolling: not where the page's bottom button lies over it
@@ -145,7 +146,7 @@ async function timed(h, name, wait = 4500, word = '') {
 // —— set up: signed in, past the first screens, the language, dark or light ——
 for (const s of ['system show_touches 1', 'global hide_error_dialogs 1', 'global anr_show_background 0']) shq(`adb shell settings put ${s}`);
 shq('adb shell svc power stayon true'); shq(`adb shell cmd uimode night ${DARK ? 'yes' : 'no'}`); shq(`adb shell appops set ${PKG} SCHEDULE_EXACT_ALARM allow`);
-const flags = { onboarded: '1', guideSeen: '1', tourSeen: '1', seasonTeaser: '1', seasonTeaserYear: '9999', mushafAsked: '1', mushafHint: '1', welcomed: '1', welcomeSeen: '1', obDone: '1', whyHere: '[]', comebackSeen: '9999-12-31', liteMode: LITE ? 'on' : 'off', uiLang: LANG, appearance: DARK ? 'dark' : 'light', rankFigure: '"01020300100000"', qaWho: 'T', 'flag:class': 'on', weekGiftPopped: new Date().toDateString() };
+const flags = { onboarded: '1', guideSeen: '1', tourSeen: '1', seasonTeaser: '1', seasonTeaserYear: '9999', mushafAsked: '1', mushafHint: '1', welcomed: '1', welcomeSeen: '1', obDone: '1', whyHere: '[]', comebackSeen: '9999-12-31', liteMode: LITE ? 'on' : 'off', uiLang: LANG, appearance: DARK ? 'dark' : 'light', rankFigure: '01101000060002', qaWho: 'T', 'flag:class': 'on', weekGiftPopped: new Date().toDateString() };
 fresh(); await start(1, 4000);
 for (let k = 0; k < 3; k++) {
   await run(`(() => { for (const [k, v] of Object.entries(${JSON.stringify(flags)})) localStorage.setItem(k, v); localStorage.removeItem('obProgress'); return 1; })()`);
@@ -185,7 +186,8 @@ if (want('teach')) {
   });
   await step('13-next', async () => { await tap(T('cl.nextChange'), { scroll: true, wait: 3000 }); shot(cur); await tap(T('cl.set'), { dock: true, wait: 3500 }); shot(`${cur}-after`); check('next portion set', ops('portion').length > 0, JSON.stringify(ops('portion').at(-1))); });
   await step('14-surah', async () => {
-    await tap(T('cl.hearOther'), { scroll: true, wait: 3000 }); shot(cur); const h = await see(T('cl.surah'), { ms: 6000 }), s = h && { b: [400, h.b[3] + 50, 680, h.b[3] + 120] }; // the row under its heading if (s) { press(s); await sleep(3000); shot(`${cur}-pick`); await type(0, 'kahf'); await sleep(1500); shot(`${cur}-found`); await tap(AR ? 'الكهف' : 'Al-Kahf', { part: true, wait: 3000 }); await hideKeys(); shot(`${cur}-set`); } else check('the surah row', false);
+    await tap(T('cl.hearOther'), { scroll: true, wait: 3000 }); shot(cur); const h = await see(T('cl.surah'), { ms: 6000 }), s = h && { b: [400, h.b[3] + 50, 680, h.b[3] + 120] }; // the row under its heading
+    if (s) { press(s); await sleep(3000); shot(`${cur}-pick`); await type(0, 'kahf'); await sleep(1500); shot(`${cur}-found`); await tap(AR ? 'الكهف' : 'Al-Kahf', { part: true, wait: 3000 }); await hideKeys(); shot(`${cur}-set`); } else check('the surah row', false);
     await tap(T('cl.again'), { wait: 3000 }); shot(`${cur}-again`); check('marked Again', ops('heard').some((o) => !o.good && o.s === 18), JSON.stringify(ops('heard').at(-1)));
   });
   await step('15-again-row', async () => { await go('#/class'); await tap(N.l, { scroll: true, wait: 3000 }); await tap(T('cl.part'), { wait: 3000, ms: 6000 }); shot(cur); await back(); });
@@ -197,7 +199,7 @@ if (want('teach')) {
   await step('16-settings', async () => { await go('#/class'); await tap(AR ? 'الإعدادات' : 'Settings', { wait: 3000 }); shot(cur); await down(); shot(`${cur}-2`); await tap(T('cl.close'), { scroll: true, wait: 2500, ms: 9000 }); shot(`${cur}-close`); await back(); await back(); });
 }
 if (want('offline')) {
-  await step('20-offline', async () => { await go('#/class'); await net(false); await start(); await timed('#/class', 'the class, offline, cold'); shot(cur); await tap(N.m, { scroll: true, wait: 3000 }); await tap(T('cl.good'), { wait: 2500 }); shot(`${cur}-marked`); await back(); await sleep(1500); shot(`${cur}-waits`); check('nothing went out offline', !ops('heard').some((o) => o.who === c.who[1])); });
+  await step('20-offline', async () => { await go('#/class'); await net(false); await start(); await timed('#/class', 'the class, offline, cold'); shot(cur); await tap(N.m, { scroll: true, wait: 3000 }); { const e = hit(dump(cur), T('cl.hearNow')); if (e) { press(e); await sleep(2500); } } /* its lesson is another day */ await tap(T('cl.good'), { scroll: true, wait: 2500 }); shot(`${cur}-marked`); await back(); await sleep(1500); shot(`${cur}-waits`); check('nothing went out offline', !ops('heard').some((o) => o.who === c.who[1])); });
   await step('21-killed', async () => { await start(); await go('#/class'); shot(cur); await net(true); for (let i = 0; i < 16 && !ops('heard').some((o) => o.who === c.who[1]); i++) await sleep(2500); check('the mark made offline goes out after the app was closed', ops('heard').some((o) => o.who === c.who[1])); await sleep(2500); shot(`${cur}-online`); });
 }
 if (want('goals')) await step('22-goals', async () => { await go('#/goals', 9000); shot(cur); await down(); shot(`${cur}-2`); });
@@ -236,16 +238,16 @@ if (want('student') || want('recite') || want('record')) {
     });
     await as('T');
     await step('42-listen', async () => {
-      await go('#/class', 5000); shot(cur); await tap(roster().name, { wait: 3500 }); shot(`${cur}-student`); await tap(T('cl.rc.play'), { part: true, first: true, wait: 1200 }); shot(`${cur}-plays`); check('its sound came to the teacher\'s phone', Number(await run("(window.__cls.calls || []).filter((c) => c[0] === 'storage GET').length")) > 0);
-      await tap(T('cl.good'), { wait: 3500 }); shot(`${cur}-good`); check('marked with the recording', ops('heard').some((o) => o.rec), JSON.stringify(ops('heard').at(-1))); check('nothing new to hear', !roster().recs.some((x) => x.new));
+      await go('#/class', 5000); shot(cur); await tap(roster().name, { wait: 3500 }); shot(`${cur}-student`); await tap(T('cl.rc.play'), { part: true, first: true, scroll: true, wait: 1200 }); shot(`${cur}-plays`); check('its sound came to the teacher\'s phone', Number(await run("(window.__cls.calls || []).filter((c) => c[0] === 'storage GET').length")) > 0);
+      await tap(T('cl.good'), { scroll: true, wait: 3500 }); shot(`${cur}-good`); check('marked with the recording', ops('heard').some((o) => o.rec), JSON.stringify(ops('heard').at(-1))); check('nothing new to hear', !roster().recs.some((x) => x.new));
     });
     await as('S');
   }
   await step('37-bell', async () => { await go('#/notifications', 5000); shot(cur); });
 }
 shq('adb shell cmd connectivity airplane-mode disable');
-// (Ranks' own calls are not answered here: what its screens say about that is not the class's)
-const errs = fs.existsSync(`${OUT}/errors.txt`) ? fs.readFileSync(`${OUT}/errors.txt`, 'utf8').trim().split('\n').filter((x) => x && !/reading 'friends'/.test(x)) : [];
+// (Ranks' own calls are not answered here, and Capacitor's safe-area note comes before its page exists: neither is the class's)
+const errs = fs.existsSync(`${OUT}/errors.txt`) ? fs.readFileSync(`${OUT}/errors.txt`, 'utf8').trim().split('\n').filter((x) => x && !/reading 'friends'|safe area CSS/.test(x)) : [];
 check('no page or screen errors', !errs.length, errs.slice(0, 4).join(' | ').slice(0, 600));
 const refused = got.length; log(`class calls: ${refused}`);
 fs.writeFileSync(`${OUT}/logcat.txt`, shq('adb logcat -d -v time | grep -E "AndroidRuntime|NativeUi|Stage|Capacitor/Console.*(rror|\\[qa\\])" | tail -400'));
