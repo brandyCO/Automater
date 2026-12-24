@@ -10,9 +10,11 @@ const [BASE = 'http://127.0.0.1:5199/', OUT = 'out', ROUNDS = '8'] = process.arg
 fs.mkdirSync(OUT, { recursive: true });
 const rows = [], log = (s) => { console.log(s); fs.appendFileSync(`${OUT}/log.txt`, s + '\n'); };
 const ENG = (process.env.ENGINES || 'webkit,chromium').split(',');
+// worker1 = one worker instead of two (less CPU taken from the page while it paints)
+const ROUTES = (process.env.ROUTES || 'none,worker,worker+webp,slices').split(',');
 for (const [name, type, dev] of [['webkit', webkit, devices['iPhone 13']], ['chromium', chromium, devices['Pixel 7']]].filter((x) => ENG.includes(x[0]))) {
   const b = await type.launch();
-  for (const how of ['none', 'worker', 'worker+webp', 'slices']) {
+  for (const how of ROUTES) {
     for (let r = 0; r < +ROUNDS; r++) {
       const ctx = await b.newContext({ ...dev }); const p = await ctx.newPage();
       const ev = { crash: false, errors: [] };
@@ -24,7 +26,7 @@ for (const [name, type, dev] of [['webkit', webkit, devices['iPhone 13']], ['chr
         await p.goto(`${BASE}bench/daytest.html?auto=0`, { timeout: 60000 });
         await p.waitForFunction(() => typeof window.__dayTest === 'function', null, { timeout: 60000 });
         res = await Promise.race([
-          p.evaluate((h) => window.__dayTest({ how: h.split('+')[0], webp: h.includes('webp') }), how),
+          p.evaluate((h) => window.__dayTest({ how: h.split('+')[0].replace(/\d/g, ''), webp: h.includes('webp'), workers: /^worker1/.test(h) ? 1 : 2 }), how),
           new Promise((_, no) => setTimeout(() => no(new Error('hang: no result in 70 s')), 70000)),
         ]);
         // the page still answers after the workers are gone
@@ -41,11 +43,11 @@ for (const [name, type, dev] of [['webkit', webkit, devices['iPhone 13']], ['chr
 }
 fs.writeFileSync(`${OUT}/results.json`, JSON.stringify(rows, null, 1));
 // summary per engine and route
-const sum = ['| engine | route | rounds | crashes / hangs | shown (median) | worst frame (max) | webp |', '|---|---|---|---|---|---|---|'];
-for (const e of ENG) for (const h of ['none', 'worker', 'worker+webp', 'slices']) {
+const sum = ['| engine | route | rounds | crashes / hangs | shown (median) | worst frame (max) | frames > 20 ms | webp |', '|---|---|---|---|---|---|---|---|'];
+for (const e of ENG) for (const h of ROUTES) {
   const g = rows.filter((x) => x.engine === e && x.how === h), ok = g.filter((x) => !x.fail);
   const med = (a) => (a.length ? a.sort((x, y) => x - y)[a.length >> 1] : '-');
-  sum.push(`| ${e} | ${h} | ${g.length} | ${g.length - ok.length}${g.filter((x) => x.fail).map((x) => ' ' + x.fail).slice(0, 2).join(';')} | ${med(ok.map((x) => x.shownMs))} ms | ${ok.length ? Math.max(...ok.map((x) => x.worstFrame)) : '-'} ms | ${h.includes('webp') ? ok.map((x) => `${x.webp}/${x.n}`).join(' ') : ''} |`);
+  sum.push(`| ${e} | ${h} | ${g.length} | ${g.length - ok.length}${g.filter((x) => x.fail).map((x) => ' ' + x.fail).slice(0, 2).join(';')} | ${med(ok.map((x) => x.shownMs))} ms | ${ok.length ? Math.max(...ok.map((x) => x.worstFrame)) : '-'} ms | ${ok.length ? Math.round(100 * ok.reduce((a, x) => a + x.slowFrames, 0) / Math.max(1, ok.reduce((a, x) => a + x.frames, 0))) + ' %' : '-'} | ${h.includes('webp') ? ok.map((x) => `${x.webp}/${x.n}`).join(' ') : ''} |`);
 }
 fs.writeFileSync(`${OUT}/summary.md`, sum.join('\n') + '\n');
 log(sum.join('\n'));
