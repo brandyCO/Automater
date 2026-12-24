@@ -1,0 +1,86 @@
+[
+ {
+  "name": "nf-home",
+  "phase": "nullfriends",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_HOME",
+  "uiMs": 0,
+  "showMs": 1264,
+  "alive": true,
+  "a": {
+   "frames": 334,
+   "reactMs": 0,
+   "switchMs": 367,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "nf-ranks-friends",
+  "phase": "nullfriends",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/ranks",
+  "uiMs": 1015,
+  "showMs": 361,
+  "alive": true,
+  "a": {
+   "frames": 321,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1467
+  }
+ },
+ {
+  "name": "nf-news",
+  "phase": "nullfriends",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1863,
+  "showMs": 1064,
+  "alive": true,
+  "a": {
+   "frames": 376,
+   "reactMs": 0,
+   "switchMs": 4633,
+   "settleMs": 4967,
+   "dark": "dark flash at +4400 ms"
+  }
+ },
+ {
+  "name": "nf-ranks-friends-shows",
+  "phase": "nullfriends",
+  "kind": "check",
+  "ok": true,
+  "note": "Ranks on the Friends view with a null friends answer: 10 words read"
+ },
+ {
+  "name": "nf-news-shows",
+  "phase": "nullfriends",
+  "kind": "check",
+  "ok": true,
+  "note": "News with a null friends answer: 126 words read"
+ },
+ {
+  "name": "nf-no-friends-error",
+  "phase": "nullfriends",
+  "kind": "check",
+  "ok": false,
+  "note": "2 lines (null-friends.txt): nullfriends/: [error] Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "console-no-screen-failed",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no native screen failed"
+ }
+]
