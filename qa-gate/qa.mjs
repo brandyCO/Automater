@@ -313,6 +313,10 @@ async function lessonRun(p) {
     const cont = find(words, 'Continue', { ymin: 1500 }) || find(words, 'CONTINUE', { ymin: 1500 }) || find(words, 'Got', { ymin: 1500 });
     const chk = find(words, 'Check', { ymin: 1500 }) || find(words, 'CHECK', { ymin: 1500 });
     if (cont) { picked = false; await step(`${p}-${k}-continue`, 'tap', tap(...cont)); continue; }
+    // Any answer panel (24 Dec: "We'll learn it together", "Let's find out!"): its Report link sits ~260 px above the panel's
+    // own Continue (white on green, OCR misses it). The green-band tap used to land on Report (runs 413/416: 50 min looping).
+    const repLink = reported && !chk ? find(words, 'Report', { ymin: 1700 }) : null;
+    if (repLink && !/What went wrong/i.test(all)) { picked = false; rightPick = null; await step(`${p}-${k}-panel-continue`, 'tap', tap(540, Math.min(repLink[1] + 262, 2232)), { wait: 2000 }); continue; }
     const gbtn = !chk && picked ? greenBtn(`${p}-${k}-btn`, 1500) : null;
     if (gbtn) { picked = false; await step(`${p}-${k}-green-button`, 'tap', tap(...gbtn), { wait: 2000 }); continue; }
     if (chk && picked) { picked = false; await step(`${p}-${k}-check`, 'tap', tap(...chk), { wait: 2000 }); continue; }
