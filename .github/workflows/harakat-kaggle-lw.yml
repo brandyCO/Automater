@@ -1,0 +1,39 @@
+name: Measure edited word and letter mistakes (Kaggle GPU, private kernel)
+# Runs harakat-model/kaggle_lw/kaggle_lw.py in the private kernel monaya-harakat-ft3. Only json/log/csv come back
+# (never audio: the edited recitations stay inside the kernel) -> harakat-results/mu_lw/.
+# Start: push a change to harakat-model/kaggle_lw/trigger.
+permissions:
+  contents: write
+on:
+  push:
+    branches: [claude/project-thread-6abf09]
+    paths: [harakat-model/kaggle_lw/trigger]
+jobs:
+  mu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 720
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Train + exams on Kaggle
+        run: |
+          pip install -q "kaggle>=1.8.0" six
+          U="$KAGGLE_USERNAME"; cd harakat-model/kaggle_lw && sed -i "s/KAGGLE_USER/$U/g" kernel-metadata.json
+          kaggle kernels push -p . 2>&1 | tee push.txt; if grep -qi error push.txt; then exit 1; fi
+          K="$U/monaya-harakat-ft3"
+          for i in $(seq 1 140); do
+            sleep 300; s=$(kaggle kernels status "$K" 2>&1 | tail -1); echo "$(date -u +%H:%M) $s"
+            case "$s" in *complete*|*COMPLETE*) break;; *error*|*ERROR*|*cancel*|*CANCEL*) break;; esac
+          done
+          mkdir -p out && kaggle kernels output "$K" -p out --file-pattern '.*(json|log|csv)$' || kaggle kernels output "$K" -p out || true
+          ls -la out; tail -40 out/train.log || tail -80 out/*.log || true
+      - env: { TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir /tmp/r && cd /tmp/r && git init -q && git remote add o "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          git fetch -q o harakat-results && git checkout -q -b harakat-results FETCH_HEAD && mkdir -p mu_lw
+          cp $GITHUB_WORKSPACE/harakat-model/kaggle_lw/out/*.json $GITHUB_WORKSPACE/harakat-model/kaggle_lw/out/*.log $GITHUB_WORKSPACE/harakat-model/kaggle_lw/out/*.csv mu_lw/ 2>/dev/null || true
+          git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "mu_lw $GITHUB_RUN_ID" && git push -q o harakat-results
