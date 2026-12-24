@@ -1,0 +1,296 @@
+[{"stream_name":"stdout","time":1.322400379,"data":"$ pip install -q \"transformers\u003e=4.55,\u003c5\" quran-transcript diff-match-patch rich soundfile pandas pyarrow \u0026\u0026 pip install -q --no-deps quran-muaalem\n"}
+,{"stream_name":"stderr","time":32.055290361,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":32.055355302,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":32.055362927,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.5.5 which is incompatible.\n"}
+,{"stream_name":"stderr","time":32.055367792,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":32.055372272,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":32.055376604,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":32.055380999,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.5.5 which is incompatible.\n"}
+,{"stream_name":"stderr","time":32.055385507,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":32.055395382,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":32.055398717,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":32.055401722,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":33.501156466,"data":"/usr/bin/ffmpeg\n"}
+,{"stream_name":"stderr","time":70.995956063,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":70.995991657,"data":"I0000 00:00:1798112598.510218       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":692.340815036,"data":"exams {'tags': 378, 'ikhlas': 299, 'qdat': 31, 'sobolev': 451, 'quranvoice': 686} extra train 1560 615\n"}
+,{"stream_name":"stdout","time":692.411197763,"data":"qdat ref قَالُوا۟ لَا عِلْمَ لَنَآ إِنَّكَ أَنتَ عَلَّـٰمُ ٱلْغُيُوبِ\n"}
+,{"stream_name":"stdout","time":692.670139173,"data":"base exams kept from the earlier run\n"}
+,{"stream_name":"stdout","time":692.954214417,"data":"train by source {'qdat': 646, 'qdat_bench': 384, 'tarteel': 1214, 'ikhlas': 530} hours {'qdat': 1.97, 'qdat_bench': 0.97, 'tarteel': 2.14, 'ikhlas': 0.49}\n"}
+,{"stream_name":"stdout","time":692.956355912,"data":"clean 1314 train 2774 incl. open sets 1560 val 100\n"}
+,{"stream_name":"stdout","time":700.035974527,"data":"align skip OverflowError('Python integer 144 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":700.797543304,"data":"align skip OverflowError('Python integer 156 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":702.294524758,"data":"align skip OverflowError('Python integer 194 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":702.695884242,"data":"align skip OverflowError('Python integer 150 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":706.915703177,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":707.114281148,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":707.756738702,"data":"align skip OverflowError('Python integer 136 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":708.207506363,"data":"align skip OverflowError('Python integer 172 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":708.421449526,"data":"align skip OverflowError('Python integer 200 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":711.26443753,"data":"align skip OverflowError('Python integer 128 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":712.979612443,"data":"align skip OverflowError('Python integer 198 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":713.371337232,"data":"align skip OverflowError('Python integer 156 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":713.577952809,"data":"align skip OverflowError('Python integer 156 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":715.813488016,"data":"align skip OverflowError('Python integer 230 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":718.495059064,"data":"align skip OverflowError('Python integer 144 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":719.327550147,"data":"align skip OverflowError('Python integer 178 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":725.537439288,"data":"align skip OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":728.365069183,"data":"align skip OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":736.959720768,"data":"align skip OverflowError('Python integer 194 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":745.327726999,"data":"align skip OverflowError('Python integer 164 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":746.16479191,"data":"align skip OverflowError('Python integer 182 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":748.012332814,"data":"align skip OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":748.175500414,"data":"align skip OverflowError('Python integer 146 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":753.340245969,"data":"align skip OverflowError('Python integer 212 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":754.906500733,"data":"align skip OverflowError('Python integer 142 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":758.684549375,"data":"align skip OverflowError('Python integer 154 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":760.101612284,"data":"align skip OverflowError('Python integer 134 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":761.643830209,"data":"align skip OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":763.535452771,"data":"align skip OverflowError('Python integer 162 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":767.993744719,"data":"align skip OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":768.927835084,"data":"align skip OverflowError('Python integer 140 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":771.040577193,"data":"align skip OverflowError('Python integer 164 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":773.816145971,"data":"align skip OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":775.984533545,"data":"align skip OverflowError('Python integer 136 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":776.733870001,"data":"align skip OverflowError('Python integer 172 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":777.307505065,"data":"align skip OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":777.674049895,"data":"align skip OverflowError('Python integer 212 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":782.080427369,"data":"align skip OverflowError('Python integer 152 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":782.35368721,"data":"align skip OverflowError('Python integer 138 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":783.562065235,"data":"align skip OverflowError('Python integer 188 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":784.310381113,"data":"align skip OverflowError('Python integer 180 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":788.476705468,"data":"align skip OverflowError('Python integer 172 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":788.702108244,"data":"align skip OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":792.207518576,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":792.590640176,"data":"align skip OverflowError('Python integer 194 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":794.918236249,"data":"align skip OverflowError('Python integer 266 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":799.662542404,"data":"align skip OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":803.100582585,"data":"align skip OverflowError('Python integer 200 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":808.403208331,"data":"align skip OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":808.995945501,"data":"align skip OverflowError('Python integer 172 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":809.620385564,"data":"align skip OverflowError('Python integer 162 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":809.908516492,"data":"align skip OverflowError('Python integer 166 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":810.584352377,"data":"align skip OverflowError('Python integer 184 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":816.107899953,"data":"align skip OverflowError('Python integer 206 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":824.386270414,"data":"align skip OverflowError('Python integer 130 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":824.760100078,"data":"align skip OverflowError('Python integer 142 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":828.438626115,"data":"align skip OverflowError('Python integer 198 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":829.843248555,"data":"align skip OverflowError('Python integer 136 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":831.215215285,"data":"align skip OverflowError('Python integer 162 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":833.841809608,"data":"align skip OverflowError('Python integer 198 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":836.880804441,"data":"align skip OverflowError('Python integer 130 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":838.154072374,"data":"align skip OverflowError('Python integer 212 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":838.344117188,"data":"align skip OverflowError('Python integer 142 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":840.695896491,"data":"align skip OverflowError('Python integer 146 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":841.307026679,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":842.210222465,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":842.668856155,"data":"align skip OverflowError('Python integer 130 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":844.051932369,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":844.701282045,"data":"align skip OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":846.167820956,"data":"align skip OverflowError('Python integer 194 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":847.906834845,"data":"align skip OverflowError('Python integer 206 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":849.165670099,"data":"align skip OverflowError('Python integer 144 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":852.757175346,"data":"align skip OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":854.63846323,"data":"align skip OverflowError('Python integer 224 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":854.755630274,"data":"align skip OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":855.297891931,"data":"align skip OverflowError('Python integer 146 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":855.459810388,"data":"align skip OverflowError('Python integer 172 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":857.267220619,"data":"align skip OverflowError('Python integer 142 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":860.726746042,"data":"align skip OverflowError('Python integer 176 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":862.904000641,"data":"align skip OverflowError('Python integer 134 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":865.104702468,"data":"align skip OverflowError('Python integer 204 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":869.517574655,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":870.368414424,"data":"align skip OverflowError('Python integer 158 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":871.157132242,"data":"align skip OverflowError('Python integer 140 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":871.748317667,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":874.719493208,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":876.851079963,"data":"align skip OverflowError('Python integer 136 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":879.812134866,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":882.077738723,"data":"align skip OverflowError('Python integer 184 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":885.534462488,"data":"align skip OverflowError('Python integer 180 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":890.336160332,"data":"align skip OverflowError('Python integer 200 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":892.352174214,"data":"align skip OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":892.706275825,"data":"align skip OverflowError('Python integer 178 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":894.357552106,"data":"align skip OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":899.886737482,"data":"align skip OverflowError('Python integer 142 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":901.160285358,"data":"align skip OverflowError('Python integer 150 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":901.710066387,"data":"align skip OverflowError('Python integer 128 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":905.68247958,"data":"align skip OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":906.57065597,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":907.415914727,"data":"align skip OverflowError('Python integer 140 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":907.605502369,"data":"align skip OverflowError('Python integer 172 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":907.769964955,"data":"align skip OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":909.455788454,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":912.38906253,"data":"align skip OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":912.73799936,"data":"align skip OverflowError('Python integer 166 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":915.059825681,"data":"align skip OverflowError('Python integer 162 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":916.029385765,"data":"align skip OverflowError('Python integer 152 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":923.211327132,"data":"align skip OverflowError('Python integer 166 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":926.723497452,"data":"align skip OverflowError('Python integer 172 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":928.347708048,"data":"align skip OverflowError('Python integer 162 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":928.902726039,"data":"align skip OverflowError('Python integer 190 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":931.613634059,"data":"align skip OverflowError('Python integer 190 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":932.334614486,"data":"align skip OverflowError('Python integer 144 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":932.776386417,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":932.935613394,"data":"align skip OverflowError('Python integer 144 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":933.702655054,"data":"align skip OverflowError('Python integer 140 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":934.276313032,"data":"align skip OverflowError('Python integer 182 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":936.349373077,"data":"align skip OverflowError('Python integer 152 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":938.770094058,"data":"align skip OverflowError('Python integer 182 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":942.01007198,"data":"align skip OverflowError('Python integer 156 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":944.111606897,"data":"align skip OverflowError('Python integer 178 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":949.61096169,"data":"align skip OverflowError('Python integer 158 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":952.566320589,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":953.45508246,"data":"align skip OverflowError('Python integer 250 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":954.081211232,"data":"align skip OverflowError('Python integer 242 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":955.057575026,"data":"align skip OverflowError('Python integer 164 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":955.202315526,"data":"align skip OverflowError('Python integer 150 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":958.141787619,"data":"align skip OverflowError('Python integer 152 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":960.06502102,"data":"align skip OverflowError('Python integer 190 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":964.031098242,"data":"align skip OverflowError('Python integer 150 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":964.222193009,"data":"align skip OverflowError('Python integer 154 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":965.94905564,"data":"align skip OverflowError('Python integer 130 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":970.267576698,"data":"align skip OverflowError('Python integer 145 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":971.379489118,"data":"align skip OverflowError('Python integer 146 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":972.964303997,"data":"align skip OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":975.255351067,"data":"align skip OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":983.876124738,"data":"align skip OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":984.387133949,"data":"align skip OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":988.138060217,"data":"align skip OverflowError('Python integer 146 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":989.27228925,"data":"align skip OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":991.459322915,"data":"align skip OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":994.038044563,"data":"align skip OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":994.359698069,"data":"align skip OverflowError('Python integer 154 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":995.379570336,"data":"align skip OverflowError('Python integer 144 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":995.566537679,"data":"align skip OverflowError('Python integer 152 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":997.625329566,"data":"align skip OverflowError('Python integer 140 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1001.564489353,"data":"align skip OverflowError('Python integer 146 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1004.242073537,"data":"align skip OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1005.702705581,"data":"align skip OverflowError('Python integer 190 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1006.594026521,"data":"align skip OverflowError('Python integer 150 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1007.971972884,"data":"align skip OverflowError('Python integer 232 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1010.091958046,"data":"align skip OverflowError('Python integer 178 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1010.626262916,"data":"align skip OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1010.846134047,"data":"align skip OverflowError('Python integer 190 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1012.104777509,"data":"align skip OverflowError('Python integer 160 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1012.356487424,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1012.598021636,"data":"align skip OverflowError('Python integer 140 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1016.436620405,"data":"align skip OverflowError('Python integer 162 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1017.580557905,"data":"align skip OverflowError('Python integer 142 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1017.794519281,"data":"align skip OverflowError('Python integer 150 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1019.36545358,"data":"align skip OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1021.244556316,"data":"align skip OverflowError('Python integer 158 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1022.915702589,"data":"align skip OverflowError('Python integer 252 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1023.508570003,"data":"align skip OverflowError('Python integer 172 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1024.112139514,"data":"align skip OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1026.225020062,"data":"align skip OverflowError('Python integer 158 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1029.241179179,"data":"align skip OverflowError('Python integer 160 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1031.779923821,"data":"align skip OverflowError('Python integer 134 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1032.941573366,"data":"align skip OverflowError('Python integer 178 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1033.716503301,"data":"align skip OverflowError('Python integer 140 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1034.488631039,"data":"align skip OverflowError('Python integer 138 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1035.897519359,"data":"align skip OverflowError('Python integer 166 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1036.402564672,"data":"align skip OverflowError('Python integer 160 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1038.234796937,"data":"align skip OverflowError('Python integer 172 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1039.29888235,"data":"align skip OverflowError('Python integer 150 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1043.043076509,"data":"align skip OverflowError('Python integer 162 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1043.869646819,"data":"align skip OverflowError('Python integer 156 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1046.489435798,"data":"align skip OverflowError('Python integer 206 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1048.578948098,"data":"align skip OverflowError('Python integer 172 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1052.051432661,"data":"align skip OverflowError('Python integer 158 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1054.379342904,"data":"align skip OverflowError('Python integer 162 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1055.476601882,"data":"align skip OverflowError('Python integer 194 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1055.672521231,"data":"align skip OverflowError('Python integer 130 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1057.701479489,"data":"align skip OverflowError('Python integer 156 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1057.869273057,"data":"align skip OverflowError('Python integer 128 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1059.727093925,"data":"align skip OverflowError('Python integer 146 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1060.816298304,"data":"align skip OverflowError('Python integer 136 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1061.175813928,"data":"align skip OverflowError('Python integer 174 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1063.22490582,"data":"align skip OverflowError('Python integer 152 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1064.187241677,"data":"align skip OverflowError('Python integer 174 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1066.874861773,"data":"align skip OverflowError('Python integer 148 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1066.978467382,"data":"align skip OverflowError('Python integer 132 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1068.147834864,"data":"align skip OverflowError('Python integer 158 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1070.182490237,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1075.50729908,"data":"align skip OverflowError('Python integer 166 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1084.857905411,"data":"align skip OverflowError('Python integer 166 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1085.298065506,"data":"align skip OverflowError('Python integer 150 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1086.393023786,"data":"align skip OverflowError('Python integer 140 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1087.095664874,"data":"align skip OverflowError('Python integer 136 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1087.423465183,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1088.758374022,"data":"align skip OverflowError('Python integer 164 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1089.234572297,"data":"align skip OverflowError('Python integer 146 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1090.793817282,"data":"align skip OverflowError('Python integer 130 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1092.412355561,"data":"align skip OverflowError('Python integer 232 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1094.165966947,"data":"align skip OverflowError('Python integer 170 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1099.909725649,"data":"align skip OverflowError('Python integer 178 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1101.34421948,"data":"align skip OverflowError('Python integer 164 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1101.468882629,"data":"align skip OverflowError('Python integer 140 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1101.877003531,"data":"align skip OverflowError('Python integer 172 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1102.32589949,"data":"align skip OverflowError('Python integer 160 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1102.663152334,"data":"align skip OverflowError('Python integer 182 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1107.136887527,"data":"align skip OverflowError('Python integer 180 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1107.996686584,"data":"align skip OverflowError('Python integer 146 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1108.850267154,"data":"align skip OverflowError('Python integer 146 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1112.392570445,"data":"align skip OverflowError('Python integer 144 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1113.196934747,"data":"align skip OverflowError('Python integer 152 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1113.706483623,"data":"align skip OverflowError('Python integer 210 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1114.593274302,"data":"align skip OverflowError('Python integer 232 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1114.917418518,"data":"align skip OverflowError('Python integer 174 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1116.876295365,"data":"align skip OverflowError('Python integer 228 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1117.509610675,"data":"align skip OverflowError('Python integer 230 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1119.145792297,"data":"align skip OverflowError('Python integer 158 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1119.570825405,"data":"align skip OverflowError('Python integer 154 out of bounds for int8')\n"}
+,{"stream_name":"stdout","time":1119.676421844,"data":"aligned 2490 clips; places {'madd': 7230, 'ghunnah': 1934, 'shadda': 2159} clips with none 223 1043\n"}
+,{"stream_name":"stdout","time":1194.642374147,"data":"measure base_val {'madd': '11/82', 'ghunnah': '23/37', 'shadda': '18/59'} controls 87 text changed 11 new word flags 6/400 1118\n"}
+,{"stream_name":"stdout","time":1369.244650785,"data":"measure base_train {'madd': '30/191', 'ghunnah': '44/83', 'shadda': '38/130'} controls 197 text changed 22 new word flags 9/864 1292\n"}
+,{"stream_name":"stdout","time":1369.25119308,"data":"layers 24 training from 12 params 290240331\n"}
+,{"stream_name":"stderr","time":1369.252073183,"data":"/kaggle/src/script.py:377: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":1369.252097394,"data":"  opt = torch.optim.AdamW(params, lr=1e-5, weight_decay=0.01); scaler = torch.cuda.amp.GradScaler()\n"}
+,{"stream_name":"stdout","time":1369.254027439,"data":"gradient checkpointing on\n"}
+,{"stream_name":"stdout","time":1391.581998298,"data":"labels ok 2774 of 2774\n"}
+,{"stream_name":"stderr","time":1394.242332012,"data":"/kaggle/src/script.py:398: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":1394.242397056,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":1394.242405976,"data":"  scaler.scale(loss).backward(); loss_sum += float(loss); done += 1; del out, loss, b\n"}
+,{"stream_name":"stdout","time":1398.570540997,"data":"smoke ok 4475 MB\n"}
+,{"stream_name":"stderr","time":1398.570705855,"data":"/kaggle/src/script.py:430: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":1398.570746468,"data":"  log('smoke ok', torch.cuda.max_memory_allocated() // 2**20, 'MB'); scaler = torch.cuda.amp.GradScaler()\n"}
+,{"stream_name":"stdout","time":1416.098262621,"data":"val loss before 0.0628 1339\n"}
+,{"stream_name":"stdout","time":1547.613079472,"data":"step 50 694 loss 0.0827 peak 7103 1470\n"}
+,{"stream_name":"stdout","time":1673.864633326,"data":"step 100 694 loss 0.0661 peak 7103 1597\n"}
+,{"stream_name":"stdout","time":1804.420167429,"data":"step 150 694 loss 0.0382 peak 7103 1727\n"}
+,{"stream_name":"stdout","time":1929.253476064,"data":"step 200 694 loss 0.0225 peak 7103 1852\n"}
+,{"stream_name":"stdout","time":2063.090973405,"data":"step 250 694 loss 0.0243 peak 7103 1986\n"}
+,{"stream_name":"stdout","time":2079.209614515,"data":"val 250 0.0273 best 0.0273 250\n"}
+,{"stream_name":"stdout","time":2204.192006885,"data":"step 300 694 loss 0.0927 peak 7103 2127\n"}
+,{"stream_name":"stdout","time":2329.123847788,"data":"step 350 694 loss 0.0779 peak 7103 2252\n"}
+,{"stream_name":"stdout","time":2451.336430369,"data":"step 400 694 loss 0.0088 peak 7103 2374\n"}
+,{"stream_name":"stdout","time":2585.380665956,"data":"step 450 694 loss 0.0825 peak 7537 2508\n"}
+,{"stream_name":"stdout","time":2717.585571865,"data":"step 500 694 loss 0.0139 peak 7537 2640\n"}
+,{"stream_name":"stdout","time":2733.244247272,"data":"val 500 0.0202 best 0.0202 500\n"}
+,{"stream_name":"stdout","time":2859.731475957,"data":"step 550 694 loss 0.0086 peak 7537 2783\n"}
+,{"stream_name":"stdout","time":2987.647978691,"data":"step 600 694 loss 0.0068 peak 7537 2911\n"}
+,{"stream_name":"stdout","time":3117.559392,"data":"step 650 694 loss 0.0163 peak 7537 3040\n"}
+,{"stream_name":"stdout","time":3259.160472098,"data":"val loss after 0.0187 3182\n"}
+,{"stream_name":"stdout","time":3333.368998527,"data":"measure aug_val {'madd': '27/83', 'ghunnah': '25/37', 'shadda': '35/52'} controls 87 text changed 6 new word flags 1/400 3256\n"}
+,{"stream_name":"stdout","time":3461.800182098,"data":"exam tags aug 378 0 3385\n"}
+,{"stream_name":"stdout","time":3499.853921673,"data":"exam ikhlas aug 299 0 3423\n"}
+,{"stream_name":"stdout","time":3511.490037083,"data":"exam qdat aug 31 0 3434\n"}
+,{"stream_name":"stdout","time":3644.025326236,"data":"exam sobolev aug 451 0 3567\n"}
+,{"stream_name":"stdout","time":3759.018778868,"data":"exam quranvoice aug 686 0 3682\n"}
+,{"stream_name":"stderr","time":3759.729160314,"data":"/kaggle/src/script.py:464: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. \n"}
+,{"stream_name":"stderr","time":3759.72919978,"data":"For migrations of users: \n"}
+,{"stream_name":"stderr","time":3759.729203993,"data":"1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead \n"}
+,{"stream_name":"stderr","time":3759.72920853,"data":"2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) \n"}
+,{"stream_name":"stderr","time":3759.729229235,"data":"3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) \n"}
+,{"stream_name":"stderr","time":3759.72923453,"data":"see https://github.com/pytorch/ao/issues/2259 for more details\n"}
+,{"stream_name":"stderr","time":3759.729239684,"data":"  q = torch.quantization.quantize_dynamic(model.float().cpu(), {torch.nn.Linear}, dtype=torch.qint8)\n"}
+,{"stream_name":"stdout","time":4958.627434812,"data":"exam tags aug_int8 378 0 4881\n"}
+,{"stream_name":"stdout","time":4959.259641394,"data":"saved (private kernel output only) 4882\n"}
+,{"stream_name":"stderr","time":4970.0429994,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4970.043040202,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4970.299878853,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4970.299927867,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4971.21736457,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4971.935073988,"data":"[NbConvertApp] Writing 484066 bytes to __results__.html\n"}
+]
