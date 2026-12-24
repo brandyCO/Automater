@@ -42,13 +42,13 @@ public final class Main extends Activity {
     }
     @Override protected void onDraw(Canvas g) {
       float w = getWidth(), h = getHeight();
-      if (still) { float k = w / 3 / 340; float[] T = { 0.8f, 3.55f, 3.9f, 5.2f, 6.35f, 7f, 7.7f, 8.4f, 9.4f }; for (int i = 0; i < 9; i++) { rig.to(T[i]); g.save(); g.translate(w / 3 * (i % 3 + 0.53f), k * (150 + i / 3 * 390)); g.scale(k, k); rig.draw(g); g.restore(); } return; }
+      if (still) { float k = w / 3 / 450; float[] T = { 0.3f, 1.55f, 2.2f, 3.1f, 3.75f, 4.2f, 5.2f, 5.9f, 6.9f }; for (int i = 0; i < 9; i++) { rig.to(T[i]); g.save(); g.translate(w / 3 * (i % 3 + 0.48f), k * (200 + i / 3 * 430)); g.scale(k, k); rig.draw(g); g.restore(); } return; }
       if (n >= frames) return;
-      long a = System.nanoTime(); float t = n / 60f, k = count == 1 ? w / 380 : w / 3 / 340;
+      long a = System.nanoTime(); float t = n / 60f, k = count == 1 ? w / 480 : w / 3 / 450;
       for (int r = 0; r < times; r++) {
         // (the drawing of the extra rounds is recorded too, on a canvas nobody sees)
         Canvas q = g; Picture spare = null; if (r > 0) { spare = new Picture(); q = spare.beginRecording((int) w, (int) h); }
-        for (int i = 0; i < count; i++) { rig.to(t + i * 3.1f); q.save(); if (count == 1) q.translate(w * 0.5f, h * 0.35f); else q.translate(w / 3 * (i % 3 + 0.53f), k * (150 + i / 3 * 390)); q.scale(k, k); rig.draw(q); q.restore(); }
+        for (int i = 0; i < count; i++) { rig.to(t + i * 3.1f); q.save(); if (count == 1) q.translate(w * 0.47f, h * 0.35f); else q.translate(w / 3 * (i % 3 + 0.48f), k * (200 + i / 3 * 430)); q.scale(k, k); rig.draw(q); q.restore(); }
         if (spare != null) spare.endRecording();
       }
       own[n] = (System.nanoTime() - a) / 1e6; if (n == 0) cold = own[0]; n++;

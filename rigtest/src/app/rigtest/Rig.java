@@ -28,7 +28,7 @@ final class Rig {
     String name; boolean skin; int cols, rows, points; float bx, by, bw, bh; Bitmap pic, other; int when = -1; float is; Morph[] morph;
     float[] xy; int[] tone, tone2; boolean both;
     float[] rest, share; int[] bone; int keysBy = -1; float[] keysAt; float[][] keysRest;
-    int line; float[] at; float round; float[] shade; Paint paint;
+    int line; float[] at; float round; float[] shade; int shadeOn = -1; Paint paint;
   }
   private final Part[] parts; private final int moments, fps, bones, channels, params; private final int[] lineAt, lineN, step; private final float[] film, now;
   private final float[] C = new float[256], D = new float[256]; private final Paint plain = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
@@ -59,7 +59,7 @@ final class Rig {
         for (int k = 0; k < L.length(); k++) if (L.getJSONArray(k).getString(0).equals(q.getString("line"))) p.line = k;
         p.at = floats(q.getJSONArray("at")); p.round = (float) q.getDouble("round"); if (q.has("other")) { p.other = pic(assets, dir, pics, q.getInt("other")); p.tone2 = new int[p.points]; }
         JSONObject h = q.optJSONObject("shade");
-        if (h != null) { JSONArray by = h.getJSONArray("by"), x = h.getJSONArray("x"), y = h.getJSONArray("y"), u = h.getJSONArray("u"), t = h.getJSONArray("tint"); p.tone = new int[p.points]; p.shade = new float[] { (float) by.getDouble(0), (float) by.getDouble(1), (float) h.getDouble("op"), (float) x.getDouble(0), (float) x.getDouble(1), (float) y.getDouble(0), (float) y.getDouble(1), (float) u.getDouble(0), (float) u.getDouble(1) };
+        if (h != null) { JSONArray by = h.getJSONArray("by"), x = h.getJSONArray("x"), y = h.getJSONArray("y"), u = h.getJSONArray("u"), t = h.getJSONArray("tint"); p.tone = new int[p.points]; p.shade = new float[] { (float) by.getDouble(0), (float) by.getDouble(1), (float) h.getDouble("op"), (float) x.getDouble(0), (float) x.getDouble(1), (float) x.getDouble(2), (float) y.getDouble(0), (float) y.getDouble(1), (float) u.getDouble(0), (float) u.getDouble(1) }; if (h.has("on")) p.shadeOn = param(P, h.getString("on"));
           p.pic = tinted(p.pic, 0xFF000000 | (int) (t.getDouble(0) * 255) << 16 | (int) (t.getDouble(1) * 255) << 8 | (int) (t.getDouble(2) * 255)); }
       }
     }
@@ -98,12 +98,12 @@ final class Rig {
     for (int k = 0; k < m; k++) { float x = C[k * 2 + 4] - C[k * 2], y = C[k * 2 + 5] - C[k * 2 + 1], l = (float) Math.sqrt(x * x + y * y); if (l == 0) l = 1; D[k * 2] = x / l; D[k * 2 + 1] = y / l; }
     for (int k = 0; k < m; k++) {
       float u = p.bx + du * k, x = C[k * 2 + 2], y = C[k * 2 + 3], tx = D[k * 2], ty = D[k * 2 + 1]; int a = Math.max(0, k - 1) * 2, b = Math.min(m - 1, k + 1) * 2;
-      float turn = D[a] * D[b + 1] - D[a + 1] * D[b], far = 0.8f * du * (b - a) / 2 / Math.max(1e-4f, Math.abs(turn)), dark = soft(0.5f - (-ty * 0.6f + tx * 0.8f) * 1.5f); int side = p.other == null ? 0 : tone(dark); if (side != 0) p.both = true;
+      float rx = C[b + 2] - C[a + 2], ry = C[b + 3] - C[a + 3], run = (float) Math.sqrt(rx * rx + ry * ry), turn = D[a] * D[b + 1] - D[a + 1] * D[b], far = 1.35f * run / Math.max(1e-4f, Math.abs(turn)), flat = h == null ? 0 : h[2] * (p.shadeOn < 0 ? 1 : now[p.shadeOn]) * soft((run / (du * (b - a) / 2) - 0.3f) / 0.35f), dark = soft(0.5f - (-ty * 0.6f + tx * 0.8f) * 1.5f); int side = p.other == null ? 0 : tone(dark); if (side != 0) p.both = true;
       for (int j = 0; j <= p.rows; j++) {
         int i = j * m + k; float w = p.by + p.bh * j / p.rows, e = 0;
         for (Morph q : p.morph) { float v = now[q.by]; if (v != 0) { e += q.d[i * 2] * v; w += q.d[i * 2 + 1] * v; } }
         if (turn > 0 ? w > far : w < -far) w = turn > 0 ? far : -far;
-        float X = x + tx * e - ty * w, Y = y + ty * e + tx * w; if (h != null) { X += h[0]; Y += h[1]; p.tone[i] = tone(h[2] * soft((h[3] - Math.abs(X)) / h[4]) * soft((h[5] - Y) / h[6]) * soft((h[7] - u) / h[8])); }
+        float X = x + tx * e - ty * w, Y = y + ty * e + tx * w; if (h != null) { X += h[0]; Y += h[1]; p.tone[i] = tone(flat * soft((X - h[3]) / h[5]) * soft((h[4] - X) / h[5]) * soft((h[6] - Y) / h[7]) * soft((h[8] - u) / h[9])); }
         p.xy[i * 2] = X; p.xy[i * 2 + 1] = Y; if (p.other != null) p.tone2[i] = side;
       }
     }
