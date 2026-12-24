@@ -1,0 +1,275 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "console-no-screen-failed",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no native screen failed"
+ },
+ {
+  "name": "st-en-goals",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/goals",
+  "uiMs": 201,
+  "showMs": 17,
+  "alive": true,
+  "a": {
+   "frames": 248,
+   "reactMs": 0,
+   "switchMs": 233,
+   "settleMs": 233
+  }
+ },
+ {
+  "name": "st-en-learn",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/learn",
+  "uiMs": 995,
+  "showMs": 105,
+  "alive": true,
+  "a": {
+   "frames": 272,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "st-en-ranks",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/ranks",
+  "uiMs": 1455,
+  "showMs": 102,
+  "alive": true,
+  "a": {
+   "frames": 373,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5667
+  }
+ },
+ {
+  "name": "st-en-me",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/me",
+  "uiMs": 1504,
+  "showMs": 86,
+  "alive": true,
+  "a": {
+   "frames": 290,
+   "reactMs": 0,
+   "switchMs": 1967,
+   "settleMs": 4300
+  }
+ },
+ {
+  "name": "st-en-mushaf",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/s/18",
+  "uiMs": 0,
+  "showMs": 1096,
+  "alive": true,
+  "a": {
+   "frames": 186,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2567,
+   "blank": "15 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "st-en-mushaf-bars",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 75,
+   "reactMs": 0,
+   "switchMs": 467,
+   "settleMs": 267
+  }
+ },
+ {
+  "name": "st-en-hadith",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/hadith",
+  "uiMs": 214,
+  "showMs": 43,
+  "alive": true,
+  "a": {
+   "frames": 75,
+   "reactMs": 0,
+   "switchMs": 167,
+   "settleMs": 767,
+   "blank": "8 frames, first at +167 ms"
+  }
+ },
+ {
+  "name": "st-en-tasbih",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/me/tasbih",
+  "uiMs": 396,
+  "showMs": 66,
+  "alive": true,
+  "a": {
+   "frames": 227,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4400
+  }
+ },
+ {
+  "name": "st-ar-goals",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/goals",
+  "uiMs": 557,
+  "showMs": 20,
+  "alive": true,
+  "a": {
+   "frames": 269,
+   "reactMs": 0,
+   "switchMs": 200,
+   "settleMs": 200
+  }
+ },
+ {
+  "name": "st-ar-learn",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/learn",
+  "uiMs": 818,
+  "showMs": 100,
+  "alive": true,
+  "a": {
+   "frames": 275,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "st-ar-ranks",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/ranks",
+  "uiMs": 919,
+  "showMs": 112,
+  "alive": true,
+  "a": {
+   "frames": 340,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "st-ar-me",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/me",
+  "uiMs": 883,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 273,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2067
+  }
+ },
+ {
+  "name": "st-ar-mushaf",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/s/18",
+  "uiMs": 0,
+  "showMs": 460,
+  "alive": true,
+  "a": {
+   "frames": 133,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1200,
+   "blank": "6 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "st-ar-mushaf-bars",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 69,
+   "reactMs": 0,
+   "switchMs": 167,
+   "settleMs": 67
+  }
+ },
+ {
+  "name": "st-ar-hadith",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/hadith",
+  "uiMs": 270,
+  "showMs": 39,
+  "alive": true,
+  "a": {
+   "frames": 76,
+   "reactMs": 0,
+   "switchMs": 100,
+   "settleMs": 600,
+   "blank": "9 frames, first at +100 ms"
+  }
+ },
+ {
+  "name": "st-ar-tasbih",
+  "phase": "store",
+  "kind": "route",
+  "rate": 1,
+  "route": "#/me/tasbih",
+  "uiMs": 917,
+  "showMs": 73,
+  "alive": true,
+  "a": {
+   "frames": 273,
+   "reactMs": 0,
+   "switchMs": 400,
+   "settleMs": 4633
+  }
+ }
+]
