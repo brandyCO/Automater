@@ -236,7 +236,9 @@ if (want('me')) await step('32-me', async () => { await go('#/me', 4000); const 
 if (want('bell')) await step('33-bell', async () => { await run(`window.__fam.cheer('cheer', 0)`); await sleep(4000); await go('#/notifications', 4500); shot(cur); });
 shq('adb shell cmd connectivity airplane-mode disable');
 const errs = fs.existsSync(`${OUT}/errors.txt`) ? fs.readFileSync(`${OUT}/errors.txt`, 'utf8').trim().split('\n').filter(Boolean) : [];
-check('no page or screen errors', !errs.length, errs.slice(0, 4).join(' | ').slice(0, 600));
+// (a text box placed on a page that closed the same moment: the app expects it, Capacitor's test builds print it anyway)
+const real = errs.filter((e) => !/\{message: no surface\}/.test(e));
+check('no page or screen errors', !real.length, real.slice(0, 4).join(' | ').slice(0, 600));
 fs.writeFileSync(`${OUT}/logcat.txt`, shq('adb logcat -d -v time | grep -E "AndroidRuntime|NativeUi|Stage|Capacitor/Console.*(rror|\\[qa\\])" | tail -400'));
 log(`done: ${bad} failed`);
 process.exit(0);
