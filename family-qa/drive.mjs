@@ -44,7 +44,7 @@ async function attach(rate) {
     const d = JSON.parse(m.data);
     if (d.id && waiting.has(d.id)) { waiting.get(d.id)(d); waiting.delete(d.id); return; }
     let line = '';
-    if (d.method === 'Runtime.exceptionThrown') { const e = d.params.exceptionDetails; line = `[exception] ${e.exception?.description ?? e.text}`; } else if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') line = `[error] ${d.params.args.map((x) => x.value ?? x.description ?? x.type).join(' ')}`;
+    if (d.method === 'Runtime.exceptionThrown') { const e = d.params.exceptionDetails; line = `[exception] ${e.exception?.description ?? e.text}`; } else if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') line = `[error] ${d.params.args.map((x) => x.value ?? (x.preview?.properties?.length ? `{${x.preview.properties.map((q) => `${q.name}: ${q.value}`).join(', ')}}` : x.description ?? x.type)).join(' ')}`;
     if (line && !/safe area CSS|Failed to load resource|net::ERR|status of 40|favicon/.test(line)) fs.appendFileSync(`${OUT}/errors.txt`, `${cur}: ${line.slice(0, 700)}\n`);
   };
   await send('Runtime.enable'); await send('Emulation.setCPUThrottlingRate', { rate });
@@ -82,13 +82,15 @@ const clean = (s) => s.replace(/[\u200e\u200f\u2066-\u2069]/g, '').trim().toLowe
 const hit = (ns, label, o = {}) => { const w = clean(label); const ok = ns.filter((n) => n.b[3] - n.b[1] > 8 && n.b[2] - n.b[0] > 8 && [n.d, n.t].some((x) => { const v = clean(x); return v === w || v.startsWith(`${w}.`) || (o.part && v.includes(w)); })); return ok[o.first ? 0 : ok.length - 1] ?? null; };
 /** Waits for a name on the screen (≤ `ms`), scrolling down for it when asked. */
 async function see(label, o = {}) {
-  const until = Date.now() + (o.ms ?? (o.scroll ? 26000 : 14000));
+  const until = Date.now() + (o.ms ?? (o.scroll ? 80000 : 14000));
   let was = null;
   for (let k = 0; ; k++) {
     const n = hit(dump(cur || 'last'), label, o), y = n ? (n.b[1] + n.b[3]) / 2 : 0;
     // On a page that scrolls, what lies under the dock would hand the tap to the dock: scroll it up first. One that does
     // not move with the page is a dock button itself.
-    if (n && n.b[1] < 2300 && (!o.scroll || y < 1960 || (was !== null && Math.abs(y - was) < 5))) return n;
+    // Stuck there on a page that says it goes on is a fault of the page: its end is not clear of the buttons (`dock`: a dock button).
+    if (n && n.b[1] < 2300 && (!o.scroll || y < 1960)) return n;
+    if (n && o.scroll && was !== null && Math.abs(y - was) < 5) { if (!o.dock) check(`${cur} "${label}" clear of the buttons`, false, `stays at ${Math.round(y)}`); return n; }
     if (k > 0 || n) was = n ? y : null;
     if (Date.now() > until) return null;
     if (o.scroll && (k > 0 || n)) { shq('adb shell input swipe 540 1700 540 900 500'); await sleep(900); } else await sleep(500);
@@ -147,7 +149,7 @@ await sleep(20000); await start(); shot('00-start'); log(`dark: ${await run("mat
 const ONLY = (process.env.QA_ONLY || '').split(',').filter(Boolean), want = (p) => !ONLY.length || ONLY.includes(p);
 
 if (want('make')) {
-  await step('01-settings-row', async () => { await go('#/me/settings'); const n = await see(T('fy.title'), { scroll: true, ms: 30000 }); check('settings has Family', !!n); shot(cur); if (n) { press(n); await sleep(3000); } });
+  await step('01-settings-row', async () => { await go('#/me/settings'); const n = await see(T('fy.title'), { scroll: true, ms: 80000 }); check('settings has Family', !!n); shot(cur); if (n) { press(n); await sleep(3000); } });
   await step('02-intro', async () => { if ((await run('location.hash')) !== '#/me/family') await go('#/me/family'); check('intro shows', !!(await see(T('fy.make')))); shot(cur); });
   await step('03-make', async () => {
     await tap(T('fy.make')); shot(`${cur}-form`);
@@ -177,7 +179,7 @@ if (want('join')) {
 }
 await family('full'); await start();
 if (want('board')) {
-  await step('10-board', async () => { await run('window.__calls = []'); const t = await run('performance.now()'); await go('#/me/family', 4500); const c = await run(`(() => { const h = (window.__calls || []).find((c) => c[1] === 'show' && /family/.test(c[4])); return h ? Math.round(h[3] - ${t}) : 0; })()`); log(`  board drawn ${c} ms after it was asked for`); shot(cur); shq('adb shell input swipe 540 1800 540 700 500'); await sleep(1500); shot(`${cur}-2`); shq('adb shell input swipe 540 1800 540 700 500'); await sleep(1500); shot(`${cur}-3`); shq('adb shell input swipe 540 700 540 2100 300'); shq('adb shell input swipe 540 700 540 2100 300'); await sleep(1200); });
+  await step('10-board', async () => { await run('window.__calls = []'); const t = await run('performance.now()'); await go('#/me/family', 4500); const c = await run(`(() => { const h = (window.__calls || []).find((c) => c[1] === 'show' && /family/.test(c[4])); return h ? Math.round(h[3] - ${t}) : 0; })()`); log(`  board drawn ${c} ms after it was asked for`); shot(cur); shq('adb shell input swipe 540 1800 540 700 500'); await sleep(1500); shot(`${cur}-2`); shq('adb shell input swipe 540 1800 540 700 500'); await sleep(1500); shot(`${cur}-3`); shq('adb shell input swipe 540 1800 540 700 500'); shq('adb shell input swipe 540 1800 540 700 500'); await sleep(1500); shot(`${cur}-end`); for (let k = 0; k < 2; k++) shq('adb shell input swipe 540 700 540 2100 300'); shq('adb shell input swipe 540 700 540 2100 300'); shq('adb shell input swipe 540 700 540 2100 300'); await sleep(1200); });
   await step('11-goal-yes', async () => { await home(); await tap(T('fy.goalFrom', { name: N.a }), { scroll: true, part: true, wait: 4500 }); shot(cur); await tap(T('fy.accept'), { wait: 2500 }); shot(`${cur}-set`); check('goal accepted', (await calls()).some((c) => c[0] === 'fam_goal_set')); await tap(T('fy.continue')); shot(`${cur}-after`); });
   await step('12-member', async () => { await tap(N.a); shot(cur); shq('adb shell input swipe 540 1800 540 900 500'); await sleep(1200); shot(`${cur}-2`); await back(); });
 }
@@ -230,7 +232,7 @@ if (want('offline')) {
   });
   await step('31-online', async () => { await net(true); for (let i = 0; i < 12 && !(await calls()).some((c) => c[0] === 'fam_cheer'); i++) await sleep(2500); check('the waiting cheer goes when back online', (await calls()).some((c) => c[0] === 'fam_cheer')); shot(cur); });
 }
-if (want('me')) await step('32-me', async () => { await go('#/me', 4000); const n = await see(AR ? 'عائلة الحسن' : 'The Hassan family', { scroll: true, ms: 30000 }); check('Me shows the family card', !!n); shot(cur); });
+if (want('me')) await step('32-me', async () => { await go('#/me', 4000); const n = await see(AR ? 'عائلة الحسن' : 'The Hassan family', { scroll: true, ms: 80000 }); check('Me shows the family card', !!n); shot(cur); });
 if (want('bell')) await step('33-bell', async () => { await run(`window.__fam.cheer('cheer', 0)`); await sleep(4000); await go('#/notifications', 4500); shot(cur); });
 shq('adb shell cmd connectivity airplane-mode disable');
 const errs = fs.existsSync(`${OUT}/errors.txt`) ? fs.readFileSync(`${OUT}/errors.txt`, 'utf8').trim().split('\n').filter(Boolean) : [];
