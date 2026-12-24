@@ -2584,6 +2584,120 @@ if (ONLY.includes(phase) && !over()) {
   shq('adb shell settings put system font_scale 1.0');
 }
 
+// Native Studio (24 Dec, Marwan: the native Studio goes through the emulator; built with VITE_NATIVE_STUDIO=1).
+// A reel of Al-Ikhlas: the phone's preview (picture + its own sound clock), its bars, its timeline, one full export,
+// at QA_RATE (6x) and again at 12x for play + timeline. Native failures the app hands back to the web Studio
+// (console 'native studio <part>', also sent to Sentry) fail the matching check.
+if (ONLY.includes('studio') && !over()) { phase = 'studio';
+  const ST = (k) => `(() => { const s = window.__nst || (window.__nst = { warn: [] }); ${k} })()`;
+  const calls = async (p, m) => (await run(`JSON.stringify((window.__calls || []).filter((c) => c[0] === ${JSON.stringify(p)}${m ? ` && c[1] === ${JSON.stringify(m)}` : ''}).map((c) => c[1]))`)) ?? '[]';
+  const ncall = async (p, m) => JSON.parse(await calls(p, m)).length;
+  const time = async () => (await run(`(document.querySelector('.studio .time') || {}).textContent || ''`)) ?? '';
+  const secs = (s) => { const m = /(\d+):(\d+)(?:\.(\d))?/.exec(s || ''); return m ? +m[1] * 60 + +m[2] + (m[3] ? +m[3] / 10 : 0) : -1; };
+  const rectOf = async (sel) => { try { return JSON.parse(await run(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return 'null'; const r = e.getBoundingClientRect(), d = devicePixelRatio, top = (screen.height - innerHeight) > 0 ? 0 : 0; return JSON.stringify({ x: (r.left + r.width / 2) * d, y: (r.top + r.height / 2) * d + top, w: r.width * d, h: r.height * d, l: r.left * d, t: r.top * d }); })()`)); } catch { return null; } };
+  const warns = async () => JSON.parse((await run(ST(`return JSON.stringify(s.warn);`))) ?? '[]');
+  const diff = (a, b, r) => Number(shq(`python3 -c "import numpy as n;from PIL import Image as I;A=n.asarray(I.open('${a}').convert('L'),dtype=n.float32);B=n.asarray(I.open('${b}').convert('L'),dtype=n.float32);y0,y1,x0,x1=${Math.round(r.t)},${Math.round(r.t + r.h)},${Math.round(r.l)},${Math.round(r.l + r.w)};a=A[y0:y1,x0:x1];b=B[y0:y1,x0:x1];print(round(float(abs(a-b).mean()),2),round(float(a.std()),1))"`).split(' ')[0]);
+  const stdv = (a, r) => Number(shq(`python3 -c "import numpy as n;from PIL import Image as I;A=n.asarray(I.open('${a}').convert('L'),dtype=n.float32);print(round(float(A[${Math.round(r.t)}:${Math.round(r.t + r.h)},${Math.round(r.l)}:${Math.round(r.l + r.w)}].std()),1))"`));
+  const realTap = async (name, sel, fallback) => { const r = await rectOf(sel); if (!r) { log(`studio: ${sel} not found`); await run(fallback); return 'js (no element)'; } shq(`adb shell input tap ${Math.round(r.x)} ${Math.round(r.y)}`); log(`studio: tap ${name} at ${Math.round(r.x)},${Math.round(r.y)}`); return `tap ${Math.round(r.x)},${Math.round(r.y)}`; };
+
+  const openReel = async (r, tag) => {
+    await start(r, 8000);
+    // Plain reel: Alafasy (Quran.com word timings), no premiere by itself, the console watched for native hand-backs.
+    await run(`(() => { localStorage.setItem('reelReciter', '7'); localStorage.setItem('studioSeen', '1'); localStorage.removeItem('flag:nativeStudio'); return 1; })()`);
+    await run(ST(`if (!s.hooked) { s.hooked = 1; const w = console.warn.bind(console); console.warn = (...a) => { const t = a.map((x) => x && x.message ? x.message : String(x)).join(' '); if (/native studio|Native export/i.test(t)) s.warn.push(t.slice(0, 300)); w(...a); }; } return 1;`));
+    const t0 = Date.now();
+    await step(`st-open-${tag}`, 'route', route('#/reel/112/1-4'), { wait: 3000 });
+    let ready = 0, tl = '';
+    for (let i = 0; i < 120 && !over(); i++) { tl = await time(); if (secs(tl.split('/')[1]) > 1) { ready = Date.now() - t0; break; } await sleep(500); }
+    log(`studio ${tag}: ready after ${ready} ms, time label "${tl}"`);
+    check(`st-${tag}-loads`, ready > 0, ready ? `reel loaded in ${(ready / 1000).toFixed(1)} s (${tl})` : `never loaded: "${tl}"`);
+    await clearPopups(`st-${tag}-clear`);
+    return ready > 0;
+  };
+
+  const playCheck = async (tag) => {
+    const stage = await rectOf('.studio .stage');
+    const nb = await run(`document.querySelector('.studio') && document.querySelector('.studio').classList.contains('nbars')`);
+    const nui = JSON.parse(await calls('NativeUi')).length;
+    check(`st-${tag}-native-bars`, !!nb && nui > 0, `studio .nbars ${!!nb}; NativeUi calls ${nui}`);
+    const opened = await ncall('Studio', 'previewOpen'), tlo = await ncall('Studio', 'timelineOpen');
+    check(`st-${tag}-native-preview-open`, opened > 0, `Studio.previewOpen x${opened}; calls: ${(await calls('Studio')).slice(0, 300)}`);
+    check(`st-${tag}-native-timeline-open`, tlo > 0, `Studio.timelineOpen x${tlo}, timelineSpec x${await ncall('Studio', 'timelineSpec')}, peaks x${await ncall('Studio', 'timelinePeaks')}`);
+    const a = shot(`st-${tag}-paused`);
+    // Play from the play bar with a real tap (the phone's bar sits where the page's hidden one is).
+    const t1 = secs((await time()).split('/')[0]);
+    const how = await realTap('play', '.studio .ctl.play', `document.querySelector('.studio .ctl.play').click()`);
+    await step(`st-${tag}-play`, 'hook', () => ({ how }), { wait: 2500 });
+    const b = shot(`st-${tag}-playing-1`); await sleep(1500); const c = shot(`st-${tag}-playing-2`);
+    await sleep(2000);
+    const t2 = secs((await time()).split('/')[0]);
+    const np = await ncall('Studio', 'previewPlay');
+    check(`st-${tag}-plays-native`, np > 0 && t2 > t1 + 1, `previewPlay x${np}; time ${t1} -> ${t2} s (clock from the phone's player)`);
+    if (stage) {
+      const d1 = diff(b, c, stage), s0 = stdv(a, stage);
+      check(`st-${tag}-picture-moves`, d1 > 0.3, `stage ${Math.round(stage.w)}x${Math.round(stage.h)}: mean change ${d1} between two playing frames 1.5 s apart; paused frame detail ${s0}`);
+      check(`st-${tag}-picture-not-blank`, s0 > 4, `paused stage std ${s0} (blank/black < 4)`);
+    }
+    // Pause with the bar again.
+    await realTap('pause', '.studio .ctl.play', `document.querySelector('.studio .ctl.play').click()`); await sleep(2000);
+    const p1 = secs((await time()).split('/')[0]); await sleep(2000); const p2 = secs((await time()).split('/')[0]);
+    check(`st-${tag}-pauses`, p1 >= 0 && Math.abs(p2 - p1) < 0.2 && (await ncall('Studio', 'previewPause')) > 0, `paused at ${p1} s, 2 s later ${p2} s; previewPause x${await ncall('Studio', 'previewPause')}`);
+    // Timeline: swipe the tracks (the page's canvas under the phone's drawing takes the finger) -> new time, phone told.
+    const spine = await rectOf('.studio .spine canvas') || await rectOf('.studio canvas.spine') || await rectOf('.studio .timeline canvas');
+    if (spine) {
+      const v0 = await ncall('Studio', 'timelineView'), s0 = await ncall('Studio', 'previewSeek'), q0 = secs((await time()).split('/')[0]);
+      const ts = shot(`st-${tag}-tl-before`);
+      swipe(Math.round(spine.l + spine.w * 0.75), Math.round(spine.y), Math.round(spine.l + spine.w * 0.3), Math.round(spine.y), 500); await sleep(2500);
+      const te = shot(`st-${tag}-tl-after`);
+      const q1 = secs((await time()).split('/')[0]), v1 = await ncall('Studio', 'timelineView'), s1 = await ncall('Studio', 'previewSeek');
+      check(`st-${tag}-timeline-swipe`, q1 !== q0 && v1 > v0, `time ${q0} -> ${q1} s; timelineView +${v1 - v0}, previewSeek +${s1 - s0}`);
+      check(`st-${tag}-timeline-drawn`, diff(ts, te, spine) > 0.5, `timeline area changed by ${diff(ts, te, spine)} after the swipe (the phone draws it)`);
+      check(`st-${tag}-preview-follows-seek`, s1 > s0, `previewSeek +${s1 - s0}`);
+    } else log('studio: no timeline canvas found');
+    const w = await warns();
+    check(`st-${tag}-no-native-handback`, !w.length, w.length ? w.join(' | ') : 'no native part handed back to the web Studio');
+  };
+
+  if (await openReel(rate, `${rate}x`)) {
+    await playCheck(`${rate}x`);
+    // One full export: Export (top bar) -> the first export plays the reel as a premiere -> its Export -> the file.
+    const e0 = Date.now();
+    await realTap('export', '.studio .export-open', `document.querySelector('.studio .export-open').click()`);
+    await sleep(2500); shot('st-premiere');
+    await step('st-premiere-export', 'hook', () => { void run(`(document.querySelector('.premiere-bar .primary') || document.querySelector('.studio .export-open')).click()`); return { js: 'premiere export' }; }, { wait: 3000 });
+    let done = '', last = '';
+    for (let i = 0; i < 360 && !over(); i++) {
+      done = (await run(`(() => { const v = document.querySelector('.result-video'); return v && v.src ? v.src : ''; })()`)) ?? '';
+      if (done) break;
+      if (i % 20 === 0) { last = (await run(`(document.querySelector('.export-overlay:not([hidden]) .export-progress, .studio') || {}).innerText?.slice(0, 120) || ''`)) ?? ''; log(`studio export ${Math.round((Date.now() - e0) / 1000)} s: ${last.replace(/\s+/g, ' ')}`); }
+      await sleep(1000);
+    }
+    const secsE = Math.round((Date.now() - e0) / 1000);
+    shot('st-export-result');
+    const nx = await ncall('Studio', 'export');
+    const info = done ? (await run(`(async () => { const v = document.querySelector('.result-video'); const b = await (await fetch(v.src)).blob(); await new Promise((ok) => { if (v.readyState >= 1) ok(); else { v.onloadedmetadata = ok; setTimeout(ok, 5000); } }); return JSON.stringify({ size: b.size, type: b.type, dur: v.duration, w: v.videoWidth, h: v.videoHeight }); })()`)) : null;
+    log(`studio export: ${info} in ${secsE} s, Studio.export x${nx}`);
+    let I = {}; try { I = JSON.parse(info || '{}'); } catch { /* none */ }
+    check('st-export-native', nx > 0, `Studio.export x${nx} (0 = the web engine made it)`);
+    check('st-export-file', !!done && I.size > 200000 && I.dur > 5 && I.h >= 1080, done ? `${(I.size / 1e6).toFixed(2)} MB ${I.type}, ${I.w}x${I.h}, ${I.dur?.toFixed?.(2)} s, made in ${secsE} s` : `no file after ${secsE} s (${last.replace(/\s+/g, ' ')})`);
+    const w = await warns();
+    check('st-export-no-handback', !w.some((x) => /export/i.test(x)), w.join(' | ') || 'none');
+    if (done) { await step('st-result-play', 'hook', () => { void run(`document.querySelector('.result-video').play()`); return { js: 'play result' }; }, { wait: 4000 }); }
+    key('KEYCODE_BACK')(); await sleep(2000);
+  }
+  // 12x: play + timeline again (Marwan's floor is slower phones than his).
+  if (!over() && process.env.QA_STUDIO12 !== '0' && await openReel(12, '12x')) await playCheck('12x');
+  // The classic Studio switch (1080P menu): flag off -> no native preview.
+  if (!over()) {
+    await run(`localStorage.setItem('flag:nativeStudio', '0')`); await sleep(9000);
+    await start(rate, 8000); await step('st-classic-open', 'route', route('#/reel/112/1-4'), { wait: 12000 });
+    check('st-classic-switch', (await ncall('Studio', 'previewOpen')) === 0 && !(await run(`document.querySelector('.studio') && document.querySelector('.studio').classList.contains('nbars')`)), `flag:nativeStudio=0 -> previewOpen x${await ncall('Studio', 'previewOpen')}`);
+    shot('st-classic');
+    await run(`localStorage.removeItem('flag:nativeStudio')`); await sleep(9000);
+  }
+  phase = 'studio-done';
+}
+
 // 11. Speed budgets (12 Dec): fail when a measure is more than 10% worse than the last green run of its phase
 // (perf-baseline.json). Cold start to first screen (the app's own clock, also sent to Sentry), tab to screen shown,
 // and moment fps median. A small floor keeps emulator noise from failing: 100 ms (start), 40 ms (screens), 1.5 fps.
