@@ -1,0 +1,252 @@
+[
+ {
+  "name": "dlist-en-fajr-locked",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 274,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-en-fajr-locked",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"Fajr\" on screen (shot dlist-en-fajr-locked)"
+ },
+ {
+  "name": "dlist-en-fajr-ready",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 187,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-en-fajr-ready",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"Open\" on screen (shot dlist-en-fajr-ready)"
+ },
+ {
+  "name": "dlist-en-widget-offer",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 129,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-en-widget-offer",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"sight\" on screen (shot dlist-en-widget-offer)"
+ },
+ {
+  "name": "dlist-en-badge-sheet",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 30,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-en-badge-sheet",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"Share\" on screen (shot dlist-en-badge-sheet)"
+ },
+ {
+  "name": "dlist-en-badge-card",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 28,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-en-badge-card",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"BADGE\" on screen (shot dlist-en-badge-card)"
+ },
+ {
+  "name": "dlist-en-first-friend",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "dlist-en-first-friend",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"friends\" on screen (shot dlist-en-first-friend)"
+ },
+ {
+  "name": "dlist-ar-fajr-locked",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 1378,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-ar-fajr-locked",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"\u0627\u0644\u0641\u062c\u0631\" on screen (shot dlist-ar-fajr-locked)"
+ },
+ {
+  "name": "dlist-ar-fajr-ready",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 24,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-ar-fajr-ready",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"\u0627\u0641\u062a\u062d\u0647\" on screen (shot dlist-ar-fajr-ready)"
+ },
+ {
+  "name": "dlist-ar-widget-offer",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 25,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-ar-widget-offer",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"\u0623\u0645\u0627\u0645\" on screen (shot dlist-ar-widget-offer)"
+ },
+ {
+  "name": "dlist-ar-badge-sheet",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 462,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-ar-badge-sheet",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"\u0634\u0627\u0631\u0643\" on screen (shot dlist-ar-badge-sheet)"
+ },
+ {
+  "name": "dlist-ar-badge-card",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 30,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-ar-badge-card",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"\u0648\u0633\u0627\u0645\" on screen (shot dlist-ar-badge-card)"
+ },
+ {
+  "name": "dlist-ar-first-friend",
+  "phase": "dlist",
+  "kind": "hook",
+  "rate": 6,
+  "a": {
+   "frames": 15,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "dlist-ar-first-friend",
+  "phase": "dlist",
+  "kind": "check",
+  "ok": false,
+  "note": "\"\u0635\u062f\u064a\u0642\u0627\u0646\" on screen (shot dlist-ar-first-friend)"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "console-no-screen-failed",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no native screen failed"
+ }
+]
