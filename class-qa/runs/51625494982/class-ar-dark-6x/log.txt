@@ -1,0 +1,28 @@
+[0:38] flags: 1|T|ar|true
+[1:29] — as T|true —
+[1:35]   the class of ten drawn 426 ms after it was asked for
+[1:42]   scrolling the class: 4 frames/s, middle 250 ms, slowest tenth 650 ms (software graphics: slower than a phone)
+[1:53]   11-student: tapped "يوسف" → show ranks sent -776 ms, drawn 80 ms
+[2:25]   12-good: tapped "متقن" → update class-kstudent000 sent 404 ms, drawn 1256 ms
+[2:48]   12-good: tapped "ما شاء الله، تلاوة جميلة" → update class-kstudent000 sent 401 ms, drawn 1235 ms
+[2:57] PASS marked Good: {"t":"heard","id":"mx8c0u3km727","who":"kstudent000","kind":"new","s":67,"a":6,"b":10,"good":true,"line":null,"rec":null,"por":"p4r000000000","at":1798130441930}
+[3:12]   13-next: tapped "تغيير" → show class-range-1 sent 461 ms, drawn 799 ms
+[3:18]   13-next: tapped "تحديد المقرر" → update class-kstudent000 sent 877 ms, drawn 1464 ms
+[3:19] PASS next portion set: {"t":"portion","id":"g8s1qf1snf1r","who":"kstudent000","kind":"new","s":67,"a":11,"b":17,"due":"2026-12-31","at":1798130493723}
+[3:35]   14-surah: tapped "سمّع شيئًا آخر" → nothing drawn
+[4:00] FAIL 14-surah field 0: 0 fields on the screen
+[4:29] FAIL 14-surah tap "الكهف": not on the screen
+[4:57] FAIL 14-surah tap "يُعاد": not on the screen
+[4:59] FAIL marked Again: {"t":"heard","id":"mx8c0u3km727","who":"kstudent000","kind":"new","s":67,"a":6,"b":10,"good":true,"line":null,"rec":null,"por":"p4r000000000","at":1798130441930}
+[5:18] FAIL 15-again-row tap "ليلى": not on the screen
+[5:25] FAIL 15-again-row tap "سمّع جزءًا منه": not on the screen
+[5:37]   17-give: tapped "إعطاء مقرر" → show class-range-2 sent 689 ms, drawn 1019 ms
+[5:44]   17-give: tapped "إعطاء لـ" → update kit-note sent 819 ms, drawn 1154 ms
+[5:44] PASS one portion for several students at once: 5 portions
+[6:03] FAIL 18-look tap "مريم": not on the screen
+[6:18] FAIL 18-look tap "تغيير الاسم": not on the screen
+[6:34] FAIL 18-look tap "تغيير الشخصية": not on the screen
+[6:45]   16-settings: tapped "الإعدادات" → show class-set-3 sent 526 ms, drawn 961 ms
+[6:52]   16-settings: tapped "إغلاق هذه الحلقة" → show kit-scrim-1 sent 554 ms, drawn 906 ms
+[7:19] — as S|true —
+[7:25] PASS Settings offers to join

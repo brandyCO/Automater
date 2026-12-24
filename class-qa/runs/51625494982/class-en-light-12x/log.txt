@@ -1,0 +1,27 @@
+[0:34] flags: 1|T|en|true
+[1:30] — as T|true —
+[1:38]   the class of ten drawn 526 ms after it was asked for
+[1:42]   scrolling the class: 2 frames/s, middle 150 ms, slowest tenth 450 ms (software graphics: slower than a phone)
+[1:52]   11-student: tapped "Yusuf" → nothing drawn
+[2:19] FAIL 12-good tap "Good": not on the screen
+[2:40] FAIL 12-good tap "Masha’Allah, beautiful": not on the screen
+[2:43] FAIL marked Good
+[2:59] FAIL 13-next tap "Change": not on the screen
+[3:16] FAIL 13-next tap "Set portion": not on the screen
+[3:17] FAIL next portion set
+[3:33] FAIL 14-surah tap "Heard something else": not on the screen
+[3:36] FAIL the surah row
+[3:52] FAIL 14-surah tap "Again": not on the screen
+[3:53] FAIL marked Again
+[4:12] FAIL 15-again-row tap "Layla": not on the screen
+[4:19] FAIL 15-again-row tap "Heard part of it": not on the screen
+[4:32]   17-give: tapped "Give a portion" → show class-range-1 sent 1100 ms, drawn 1364 ms
+[4:40]   17-give: tapped "Give to " → update class sent 954 ms, drawn 1609 ms
+[4:40] PASS one portion for several students at once: 5 portions
+[4:59] FAIL 18-look tap "Maryam": not on the screen
+[5:15] FAIL 18-look tap "Change the name": not on the screen
+[5:30] FAIL 18-look tap "Change their character": not on the screen
+[5:42]   16-settings: tapped "Settings" → show class-set-2 sent 557 ms, drawn 1013 ms
+[5:49]   16-settings: tapped "Close this class" → show kit-scrim-1 sent 465 ms, drawn 980 ms
+[6:19] — as S|true —
+[7:02] PASS Goals shows the teacher's portion
