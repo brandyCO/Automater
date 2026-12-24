@@ -2197,6 +2197,39 @@ if (ONLY.includes('howmonth') && !over()) { phase = 'howmonth';
   else check('hm-goals-month-card', !!mc && /Meet\s*\d+\s*goals\s*in\s*Rajab/i.test(mw) && /days?\s*left/i.test(mw), `month card ${mc ? 'found' : 'not found'}; ${(/(Monthly|Rajab|Meet).{0,200}/i.exec(mw) || [mw.slice(0, 200)])[0]}`);
   if (har) globalThis.OCR_LANG = '';
 }
+// devsale (Devoted thread, 24 Dec, test APK built with VITE_DEVOTED_SALE=1): Goals "This month's set" card with lit days
+// 15-23 Dec (Day 1/3/5 TAKE, Day 7 Devoted tag, TAKE Day 3 = +25 Light), then #/me/support "Not open yet" and the
+// thank-you (window.__spThanks, supportTest=1) shot every ~0.7 s. Flag devlight = light appearance.
+if (ONLY.includes('devsale') && !over()) { phase = 'devsale';
+  const text = (w) => w.map((z) => z.t).join(' ');
+  await run(`(() => { const j = JSON.parse(localStorage.getItem('journey') || '{}'); j.days = j.days || {};
+    for (let d = 15; d <= 23; d++) { const k = '2026-12-' + d; j.days[k] = Object.assign({}, j.days[k], { o: 1, f: 1 }); }
+    localStorage.setItem('journey', JSON.stringify(j)); localStorage.setItem('supportTest', '1'); })()`);
+  await run(`globalThis.__check.run('qa:pace')`); await sleep(9000);
+  await start(rate, 9000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(4000); await clearPopups('ds-clear');
+  if (ONLY.includes('devlight')) { void run(`window.Capacitor.nativePromise('NativeUi', 'appearance', { mode: 'light', hash: location.hash })`); await sleep(6000); await attach(rate); await run(HOOK); }
+  log(`ds: journey lit 15-23: ${await run("(() => { const d = (JSON.parse(localStorage.getItem('journey') || '{}').days) || {}; return Object.keys(d).filter((k) => k >= '2026-12-15' && k <= '2026-12-23' && d[k].f).length; })()")}; goals set ${await run("localStorage.getItem('goals') !== null")}; clock ${await run('new Date().toString()')}`);
+  await step('ds-goals', 'tap', tab('goals'), { wait: 6000 });
+  const at = await scrollFind('ds-pass', ['set', 'SET', 'Devoted', 'TAKE'], { swipes: 7, ymin: 250, ymax: 1900 });
+  if (at && at[1] > 1100) { swipe(540, 1700, 540, 1000, 700); await sleep(2500); }
+  shot('ds-pass-card'); const w = ocr('ds-pass-read'), t = text(w);
+  log(`ds: pass card text: ${t.slice(0, 500)}`);
+  check('ds-pass-card-shows', !!at && /month.?s set/i.test(t), `card ${at ? 'found' : 'not found'}`);
+  check('ds-pass-free-line', /free gifts are yours/i.test(t), `${(/The free gifts.{0,90}/i.exec(t) || ['(line not read)'])[0]}`);
+  check('ds-pass-day7-devoted', /Devoted/.test(t), 'a Devoted tag read on the card (Day 7)');
+  // TAKE on Day 3: the pill under the "Day 3" label (white on violet: OCR may miss the TAKE word itself).
+  let d3 = null; for (let i = 0; i < w.length - 1; i++) if (/^Day$/i.test(w[i].t) && w[i + 1].t === '3' && Math.abs(w[i + 1].y - w[i].y) < 30) { d3 = [w[i].x + w[i].w + 6, w[i].y + w[i].h / 2]; break; }
+  log(`ds: Day 3 label at ${d3}; top bar before: ${text(w.filter((z) => z.y < 200))}`);
+  if (d3) { await step('ds-take-day3', 'tap', tap(d3[0], d3[1] + 62), { wait: 4000, gfx: true }); shot('ds-after-take'); const w2 = ocr('ds-after-take-read'); log(`ds: after TAKE: top bar ${text(w2.filter((z) => z.y < 200))}; card ${text(w2).slice(0, 300)}`); }
+  // Support page and its thank-you.
+  await step('ds-support', 'route', route('#/me/support'), { wait: 6000 });
+  const sw = text(ocr('ds-support-read')); log(`ds: support page: ${sw.slice(0, 400)}`);
+  check('ds-support-not-open', /Not open yet/i.test(sw), `${(/Not open yet.{0,60}/i.exec(sw) || ['("Not open yet" not read)'])[0]}`);
+  log(`ds: __spThanks is ${await run('typeof window.__spThanks')}`);
+  await step('ds-thanks', 'run', async () => { void run('window.__spThanks && window.__spThanks()'); for (let i = 0; i < 8; i++) { await sleep(500); shot(`ds-thanks-${i}`); } return {}; }, { wait: 1500, gfx: true });
+  const tw = text(ocr('ds-thanks-read')); log(`ds: during thanks: ${tw.slice(0, 300)}`);
+  await sleep(3000); shot('ds-thanks-after');
+}
 if (ONLY.includes('hadlevel') && !over()) { phase = 'hadlevel';
   const light = ONLY.includes('hllight'), ar = ONLY.includes('hlar'), en = !ar;
   const text = (w) => w.map((z) => z.t).join(' ');

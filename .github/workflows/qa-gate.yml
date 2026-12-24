@@ -33,6 +33,7 @@ jobs:
           echo "gpu=${QA_GPU:-swangle_indirect}" >> "$GITHUB_OUTPUT"
           echo "api=${QA_API:-33}" >> "$GITHUB_OUTPUT"
           echo "minutes=${QA_MINUTES:-40}" >> "$GITHUB_OUTPUT"
+          echo "vite=${QA_VITE:-}" >> "$GITHUB_OUTPUT"
           # The driver ends itself at its budget; the emulator action's own "emu kill" then hangs until the step times out
           # (runs 141-146 each sat ~50 min there): give the step only budget + 12 min.
           echo "drive=$(( ${QA_MINUTES:-40} + 12 ))" >> "$GITHUB_OUTPUT"
@@ -64,7 +65,7 @@ jobs:
       - run: bash qa/qa-gate/patch.sh app
       - run: npm ci
         working-directory: app
-      - run: npm run build && rm -rf dist/data/words && npx cap sync android
+      - run: env ${{ steps.t.outputs.vite }} npm run build && rm -rf dist/data/words && npx cap sync android
         working-directory: app
       - name: Build the APK (retries, Maven Central sometimes answers 429)
         working-directory: app/android
