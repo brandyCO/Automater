@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Nunito;src:url('file:///home/user/ayah-studio/public/fonts/Nunito-latin.woff2');font-weight:200 1000}
+
+body{margin:0;background:#0b0f14;font-family:Nunito,system-ui,sans-serif;color:#eef2f5;display:flex;gap:28px;padding:28px}
+.ph{width:360px;height:740px;background:#131a21;border-radius:34px;overflow:hidden;border:2px solid #222c36;position:relative}
+.top{padding:18px 18px 8px;display:flex;align-items:center;gap:10px}.top h1{font-size:22px;margin:0;font-weight:900}
+.k{font-size:12px;font-weight:900;letter-spacing:.6px;color:#7fd3b8;text-transform:uppercase}
+.hero{margin:6px 16px 10px;padding:14px;border-radius:18px;background:#1b2a24;border:2px solid #2b6a55;box-shadow:0 4px 0 #1f4d3e}
+.hero b{font-size:28px}.bar{height:12px;border-radius:6px;background:#22303a;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:#3dd1ad;border-radius:6px}
+.chips{display:flex;gap:8px;margin:0 16px 8px}.chip{padding:6px 12px;border-radius:99px;background:#1d2630;font-weight:800;font-size:13px;border:1.5px solid #2c3844}.chip.on{background:#3dd1ad;color:#06231a;border-color:#2aa386}
+.row{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #1e2730}
+.av{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;font-size:17px;color:#fff}
+.nm{font-weight:900;font-size:15px}.sub{font-size:12px;color:#93a1ad;font-weight:700}
+.dots{display:flex;gap:3px;margin-top:4px}.dots i{width:9px;height:9px;border-radius:50%;background:#2a3540}.dots i.on{background:#3dd1ad}
+.r{margin-left:auto;text-align:right}.ok{color:#3dd1ad;font-weight:900;font-size:13px}.no{color:#ff8a65;font-weight:900;font-size:13px}
+.red{width:9px;height:9px;border-radius:50%;background:#ff5a5a;display:inline-block;margin-right:4px}
+.btn{margin:14px 16px;padding:14px;border-radius:16px;text-align:center;font-weight:900;font-size:16px;background:#3dd1ad;color:#06231a;box-shadow:0 4px 0 #23977b}
+.btn.g{background:#1d2630;color:#eef2f5;box-shadow:0 4px 0 #0e1419;border:1.5px solid #2c3844}
+.card{margin:8px 16px;padding:12px 14px;border-radius:16px;background:#1a222a;border:1.5px solid #27323d}
+.play{width:38px;height:38px;border-radius:50%;background:#3dd1ad;display:grid;place-items:center;color:#06231a;font-weight:900}
+.wave{flex:1;height:26px;background:repeating-linear-gradient(90deg,#3dd1ad 0 3px,transparent 3px 6px);mask:linear-gradient(#000,#000);opacity:.6;border-radius:4px}
+.sm{display:flex;gap:6px;margin-top:8px}.sm span{padding:6px 12px;border-radius:12px;font-weight:900;font-size:13px;background:#1d3a2f;color:#7fe0c3}.sm span.a{background:#3a2a1d;color:#ffb27a}
+.cap{position:absolute;bottom:0;left:0;right:0;padding:10px;text-align:center;font-weight:900;font-size:13px;color:#93a1ad;background:#0f151b}
+ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.6;font-weight:700;color:#c9d3db}
+</style></head><body>
+<div class="ph"><div class="top"><h1>My class</h1><span class="sub" style="margin-left:auto">Sat halaqah</span></div>
+<div class="hero"><div class="k">Today</div><b>18 of 24</b> <span class="sub">revised today</span><div class="bar"><i style="width:75%"></i></div></div>
+<div class="chips"><span class="chip on">Needs me first</span><span class="chip">A to Z</span><span class="chip">Recordings 3</span></div>
+<div id="rows"></div><div class="cap">1 · The teacher's main screen</div></div>
+<div class="ph"><div class="top"><h1>Yusuf</h1><span class="sub" style="margin-left:auto">‹ My class</span></div>
+<div class="card"><div class="k">This week</div><div class="dots" style="gap:6px;margin-top:8px"><i class="on" style="width:22px;height:22px"></i><i class="on" style="width:22px;height:22px"></i><i style="width:22px;height:22px"></i><i class="on" style="width:22px;height:22px"></i><i class="on" style="width:22px;height:22px"></i><i style="width:22px;height:22px"></i><i style="width:22px;height:22px"></i></div><div class="sub" style="margin-top:6px">Sa Su Mo Tu We Th Fr · 4 days</div></div>
+<div class="card"><div class="k">Portion · due Thursday</div><div class="nm" style="margin-top:4px">Al-Mulk 1–10</div><div class="bar"><i style="width:60%"></i></div><div class="sub" style="margin-top:4px">6 of 10 ayat memorised</div></div>
+<div class="card"><div class="k">Held by heart</div><div class="nm" style="margin-top:4px">Juz 'Amma · 31 surahs</div><div class="sub"><span class="red"></span>An-Naba review is 4 days late</div></div>
+<div class="card"><div class="k">New recording</div><div style="display:flex;gap:10px;align-items:center;margin-top:8px"><div class="play">▶</div><div class="wave"></div><span class="sub">0:48</span></div><div class="sub" style="margin-top:6px">Al-Mulk 1–6 · yesterday</div><div class="sm"><span>Good</span><span class="a">Again</span><span style="background:#1d2630;color:#c9d3db">Note…</span></div></div>
+<div class="btn">Set portion</div><div class="btn g">Send a cheer</div><div class="cap">2 · One student</div></div>
+<div class="ph"><div class="top"><h1>Join a class</h1></div>
+<div class="card" style="text-align:center;padding:18px"><div class="k">Class code</div><div style="font-size:34px;font-weight:900;letter-spacing:6px;margin-top:6px">QX7-42M</div><div class="sub" style="margin-top:6px">Ustadh Bilal · Sat halaqah</div></div>
+<div class="card"><div class="nm">Your teacher will see</div><ul><li>the days you open the Quran</li><li>the portions your teacher sets</li><li>the surahs you have memorised</li><li>recordings you choose to send</li></ul><div class="sub" style="margin-top:8px">Nothing else. Leave the class any time.</div></div>
+<div class="btn">Join the class</div>
+<div class="card" style="margin-top:22px;border-color:#2b6a55;background:#1b2a24"><div class="k">From your teacher</div><div class="nm" style="margin-top:4px">Al-Mulk 1–10 · due Thursday</div><div class="sm"><span>Start</span><span style="background:#1d2630;color:#c9d3db">● Record for my teacher</span></div></div>
+<div class="cap">3 · The student joins, then sees the portion on Goals</div></div>
+<script>
+const S=[['Yusuf','#7c4dff',4,'Al-Mulk 6/10',0,1],['Maryam','#e0559f',2,'An-Naba ✓',0,1],['Omar','#e9964a',1,'Quiet 3 days',0,1],['Layla','#1ba7c9',6,'Al-Qalam 12/52',1,0],['Adam','#2a9d8f',7,'Al-Mulk ✓',1,0],['Huda','#8f56d9',5,'Al-Haqqah 20/52',1,0],['Khalid','#e76f51',6,'An-Nazi‘at ✓',1,0]];
+document.getElementById('rows').innerHTML=S.map(([n,c,d,s,ok,red])=>`<div class="row"><div class="av" style="background:${c}">${n[0]}</div><div><div class="nm">${red?'<span class="red"></span>':''}${n}</div><div class="sub">${s}</div><div class="dots">${[...Array(7)].map((_,i)=>`<i class="${i<d?'on':''}"></i>`).join('')}</div></div><div class="r">${ok?'<span class="ok">✓ today</span>':'<span class="no">not yet</span>'}</div></div>`).join('');
+</script></body></html>
