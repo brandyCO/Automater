@@ -1,0 +1,53 @@
+# How fast the everyday people's moments play on Android (the camel's rigtest/, several people at once), on an emulator.
+# Starts when momenttest/ changes; the numbers are in the log and in the artifact.
+name: Moment speed on Android
+
+on:
+  push:
+    branches: ['claude/project-thread-9hapu0']
+    paths: ['momenttest/**', '!momenttest/results/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write # the results go back to this branch
+
+jobs:
+  speed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [26, 33]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: momenttest
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: bash momenttest/build.sh "$GITHUB_WORKSPACE/rig.apk"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 40
+        with:
+          api-level: ${{ matrix.api }}
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 3072M
+          cores: 4
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash momenttest/run.sh rig.apk out
+      - name: Keep the results on this branch
+        if: always()
+        run: |
+          mkdir -p "momenttest/results/api${{ matrix.api }}" && cp out/* "momenttest/results/api${{ matrix.api }}/"
+          git config user.name github-actions && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add momenttest/results && git commit -qm "Moment speed on Android ${{ matrix.api }}"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i * 3)); done
