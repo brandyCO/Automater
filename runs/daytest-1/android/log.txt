@@ -1,0 +1,32 @@
+[  23s] start#0 worker 1x: shown 11069 ms, long 24 (4530 ms, max 1018), worst frame 983, slow 47/49, dpr 3
+[  37s] start#1 worker 1x: shown 7182 ms, long 16 (4631 ms, max 1726), worst frame 1650, slow 41/53, dpr 3
+[  53s] start#2 worker 1x: shown 9817 ms, long 32 (6012 ms, max 1028), worst frame 950, slow 45/50, dpr 3
+[  97s] settled#0 worker 1x: DevTools link closed
+[ 118s] settled#1 worker 1x: shown 4313 ms, long 4 (3002 ms, max 2723), worst frame 2617, slow 15/18, dpr 3
+[ 135s] settled#0 worker+webp 1x: shown 12368 ms, long 29 (7886 ms, max 3284), worst frame 3067, slow 46/50, dpr 3, webp 17/17 in 12863 ms
+[ 149s] settled#1 worker+webp 1x: shown 9234 ms, long 6 (976 ms, max 461), worst frame 833, slow 62/65, dpr 3, webp 17/17 in 9730 ms
+[ 195s] settled#0 slices 1x: shown 42823 ms, long 37 (10751 ms, max 555), worst frame 1083, slow 271/277, dpr 3
+[ 239s] settled#1 slices 1x: shown 41220 ms, long 26 (8476 ms, max 621), worst frame 2567, slow 259/262, dpr 3
+[ 252s] settled#0 worker 6x: shown 7697 ms, long 8 (1035 ms, max 312), worst frame 2700, slow 35/37, dpr 3
+[ 266s] settled#1 worker 6x: shown 6204 ms, long 15 (1416 ms, max 173), worst frame 500, slow 38/40, dpr 3
+[ 280s] settled#0 worker+webp 6x: shown 9497 ms, long 10 (1040 ms, max 304), worst frame 567, slow 59/62, dpr 3, webp 17/17 in 10168 ms
+[ 296s] settled#1 worker+webp 6x: shown 10992 ms, long 7 (728 ms, max 282), worst frame 950, slow 67/70, dpr 3, webp 17/17 in 11208 ms
+[ 359s] settled#0 slices 6x: shown -1 ms, long 72 (22534 ms, max 1169), worst frame 1333, slow 297/302, dpr 3
+[ 421s] settled#1 slices 6x: shown -1 ms, long 69 (15976 ms, max 983), worst frame 3350, slow 305/310, dpr 3
+[ 435s] settled#0 worker 12x: shown 7956 ms, long 11 (1364 ms, max 246), worst frame 2667, slow 37/39, dpr 3
+[ 449s] settled#1 worker 12x: shown 5886 ms, long 15 (1661 ms, max 276), worst frame 567, slow 35/37, dpr 3
+[ 463s] settled#0 worker+webp 12x: shown 10383 ms, long 17 (1950 ms, max 327), worst frame 400, slow 65/68, dpr 3, webp 17/17 in 10789 ms
+[ 481s] settled#1 worker+webp 12x: shown 11845 ms, long 16 (1716 ms, max 295), worst frame 1017, slow 72/74, dpr 3, webp 17/17 in 12164 ms
+[ 543s] settled#0 slices 12x: shown -1 ms, long 127 (24275 ms, max 832), worst frame 1467, slow 304/308, dpr 3
+[ 606s] settled#1 slices 12x: shown -1 ms, long 107 (20098 ms, max 824), worst frame 3100, slow 312/314, dpr 3
+[ 606s] | when | route | CPU | runs | failures | shown (median) | worst frame (max) | long tasks (max) |
+|---|---|---|---|---|---|---|---|
+| start | worker×2 | 1x | 3 | 0 | 9817 ms | 1650 ms | 1726 ms |
+| settled | worker | 1x | 1 | 1 DevTools link closed | - ms | - ms | - ms |
+| settled | worker×2 | 1x | 3 | 0 | 9234 ms | 3067 ms | 3284 ms |
+| settled | slices | 1x | 2 | 0 | 42823 ms | 2567 ms | 621 ms |
+| settled | worker×2 | 6x | 4 | 0 | 9497 ms | 2700 ms | 312 ms |
+| settled | slices | 6x | 2 | 0 | -1 ms | 3350 ms | 1169 ms |
+| settled | worker×2 | 12x | 4 | 0 | 10383 ms | 2667 ms | 327 ms |
+| settled | slices | 12x | 2 | 0 | -1 ms | 3100 ms | 832 ms |
+[2700s] !! watchdog: 45 min
