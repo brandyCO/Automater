@@ -1,0 +1,147 @@
+[
+ {
+  "name": "x12-cold-start",
+  "phase": "x12",
+  "kind": "launch",
+  "rate": 12,
+  "a": {
+   "frames": 463,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4600,
+   "blank": "138 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "x12-tab-goals",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2296,
+  "showMs": 404,
+  "alive": true,
+  "a": {
+   "frames": 373,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 4867,
+   "settleMs": 4967,
+   "blank": "28 frames, first at +3933 ms"
+  }
+ },
+ {
+  "name": "x12-tab-learn",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1945,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 310,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "x12-tab-ranks",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1696,
+  "showMs": 391,
+  "alive": true,
+  "a": {
+   "frames": 275,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "x12-tab-me",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 3181,
+  "showMs": 70,
+  "alive": true,
+  "a": {
+   "frames": 260,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 433,
+   "settleMs": 1367
+  }
+ },
+ {
+  "name": "x12-tab-read",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 2079,
+  "showMs": 311,
+  "alive": true,
+  "a": {
+   "frames": 189,
+   "finger": true,
+   "reactMs": 1400,
+   "switchMs": null,
+   "settleMs": 1500
+  }
+ },
+ {
+  "name": "x12-shop",
+  "phase": "x12",
+  "kind": "hook",
+  "rate": 12,
+  "hook": "sheet:shop",
+  "uiMs": 2408,
+  "showMs": 1546,
+  "alive": true,
+  "a": {
+   "frames": 223,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 633
+  }
+ },
+ {
+  "name": "x12-shop-back",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 108,
+  "y": 218,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 177,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 500
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
