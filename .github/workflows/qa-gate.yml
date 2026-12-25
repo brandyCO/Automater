@@ -39,7 +39,7 @@ jobs:
           echo "build=${QA_BUILD:-release}" >> "$GITHUB_OUTPUT"
           # Build switches of the app (24 Dec: test APKs set VITE_NATIVE_STUDIO=1 / VITE_VOICE_CHECK=1); set in trigger.env
           # to drive the build Marwan holds. Unset = the public look.
-          for v in VITE_NATIVE_STUDIO VITE_VOICE_CHECK; do [ -n "${!v:-}" ] && echo "$v=${!v}" >> "$GITHUB_ENV"; done; true
+          for v in VITE_NATIVE_STUDIO VITE_VOICE_CHECK VITE_FAMILY VITE_CLASS; do [ -n "${!v:-}" ] && echo "$v=${!v}" >> "$GITHUB_ENV"; done; true
       - uses: actions/checkout@v4
         with:
           repository: brandyCO/ayah-studio

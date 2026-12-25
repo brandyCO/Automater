@@ -1458,13 +1458,28 @@ if (!ONLY.length || ONLY.includes(phase)) {
   await run(`localStorage.setItem('liteMode', 'off')`); await sleep(9000);
 }
 
+// 12c. Screens changed on 25 Dec (screens upgrade + badges, Family, the teacher class): each opened, scrolled, back.
+phase = 'screens';
+if (!ONLY.length || ONLY.includes(phase)) {
+  await start(rate, 12000);
+  for (const [n, h, sc] of [['me', '#/me', 3], ['badges', '#/me/badges', 3], ['goals', '#/goals', 3], ['ranks', '#/ranks', 2], ['family', '#/me/family', 2], ['settings', '#/me/settings', 4], ['class', '#/class', 2], ['class-join', '#/class/join', 1], ['streak', '#/me/streak', 1], ['level', '#/me/level', 1]]) {
+    await step(`sc-${n}`, 'route', route(h), { wait: 3500 });
+    if (over()) break;
+    for (let i = 1; i <= sc; i++) { swipe(540, 1850, 540, 950, 500); await sleep(1300); shot(`sc-${n}-scrolled-${i}`); }
+    await step(`sc-${n}-back`, 'key', key('KEYCODE_BACK'));
+  }
+  await start(rate, 3000);
+  await step('sc-cold-me', 'route', route('#/me'), { wait: 3000 });
+  await step('sc-cold-badges', 'route', route('#/me/badges'), { wait: 3000 });
+}
+
 // 13. Arabic: every main screen (cut text is logged by the kit: logcat NativeUiCheck "cut").
 phase = 'arabic';
 if (!ONLY.length || ONLY.includes(phase)) {
   await start(rate, 3000);
   await run(`localStorage.setItem('uiLang', 'ar')`); await sleep(9000);
   await start(rate, 20000);
-  for (const [n, h] of [['goals', '#/goals'], ['learn', '#/learn'], ['ranks', '#/ranks'], ['me', '#/me'], ['news', '#/news'], ['notifications', '#/notifications'], ['read', '#/s/2'], ['room', '#/me/room'], ['wardrobe', '#/me/wardrobe'], ['streak', '#/me/streak'], ['stats', '#/me/stats'], ['level', '#/me/level'], ['badges', '#/me/badges'], ['path', '#/learn']]) await step(`ar-${n}`, 'route', route(h));
+  for (const [n, h] of [['goals', '#/goals'], ['learn', '#/learn'], ['ranks', '#/ranks'], ['me', '#/me'], ['news', '#/news'], ['notifications', '#/notifications'], ['read', '#/s/2'], ['room', '#/me/room'], ['wardrobe', '#/me/wardrobe'], ['streak', '#/me/streak'], ['stats', '#/me/stats'], ['level', '#/me/level'], ['badges', '#/me/badges'], ['family', '#/me/family'], ['settings', '#/me/settings'], ['class', '#/class'], ['path', '#/learn']]) await step(`ar-${n}`, 'route', route(h));
   await step('ar-shop', 'hook', hook('sheet:shop'));
   await step('ar-note', 'hook', hook('qa:toast'));
   await run(`localStorage.setItem('uiLang', 'en')`); await sleep(9000);
