@@ -128,7 +128,7 @@ async function home() {
   log(`  (${cur}: Family's page is not on the screen)`); return false;
 }
 const heroes = async () => JSON.stringify(await run(`(window.__calls || []).filter((c) => c[1] === 'hero').map((c) => c[5])`));
-const step = async (name, f) => { cur = name; try { await f(); } catch (e) { check(name, false, String(e?.stack ?? e).slice(0, 300)); shot(`${name}-error`); } if (!shq(`adb shell pidof ${PKG}`)) { check(`${name} alive`, false, 'the app closed'); fs.appendFileSync(`${OUT}/crashes.txt`, `${name}\n${shq('adb logcat -d -s AndroidRuntime:E DEBUG:F | tail -60')}\n`); await start(); } };
+const step = async (name, f) => { cur = name; try { await f(); } catch (e) { check(name, false, String(e?.stack ?? e).slice(0, 300)); shot(`${name}-error`); } if (!shq(`adb shell pidof ${PKG}`)) { check(`${name} alive`, false, 'the app closed'); fs.appendFileSync(`${OUT}/crashes.txt`, `${name}\n${shq('adb logcat -d -s AndroidRuntime:E DEBUG:F | tail -60')}\n${shq(`adb shell dumpsys activity exit-info ${PKG} | head -60`)}\n${shq(`adb logcat -b events -d | grep -E 'am_kill|am_proc_died|am_crash|am_anr|am_low_memory|lmk' | tail -30`)}\n`); await start(); } };
 const net = async (on) => { shq(`adb shell cmd connectivity airplane-mode ${on ? 'disable' : 'enable'}`); await sleep(on ? 6000 : 3000); };
 /** Starts over as someone without a family (and, with `look` off, without a character yet) or in a full one. */
 const family = async (kind, look = true) => { await run(`localStorage.setItem('qaFam', '${kind}'); ${look ? "localStorage.setItem('rankFigure', '02010110000000')" : "localStorage.removeItem('rankFigure')"}; localStorage.removeItem('qaFamState'); for (const k of Object.keys(localStorage)) if (/^fam[A-Z]/.test(k)) localStorage.removeItem(k); 1`); await sleep(9000); };
@@ -232,7 +232,7 @@ if (want('offline')) {
   });
   await step('31-online', async () => { await net(true); for (let i = 0; i < 12 && !(await calls()).some((c) => c[0] === 'fam_cheer'); i++) await sleep(2500); check('the waiting cheer goes when back online', (await calls()).some((c) => c[0] === 'fam_cheer')); shot(cur); });
 }
-if (want('me')) await step('32-me', async () => { await start(); await go('#/me', 2500); shot(`${cur}-cold`); await sleep(4000); shot(`${cur}-cold-2`); await sleep(5000); const n = await see(AR ? 'عائلة الحسن' : 'The Hassan family', { scroll: true, ms: 80000 }); check('Me shows the family card', !!n); shot(cur); });
+if (want('me')) await step('32-me', async () => { await start(); await go('#/me', 2500); for (let i = 0; i < 8; i++) { shot(`${cur}-cold-${i}`); await sleep(4000); } const n = await see(AR ? 'عائلة الحسن' : 'The Hassan family', { scroll: true, ms: 80000 }); check('Me shows the family card', !!n); shot(cur); });
 if (want('bell')) await step('33-bell', async () => { await run(`window.__fam.cheer('cheer', 0)`); await sleep(4000); await go('#/notifications', 4500); shot(cur); });
 shq('adb shell cmd connectivity airplane-mode disable');
 const errs = fs.existsSync(`${OUT}/errors.txt`) ? fs.readFileSync(`${OUT}/errors.txt`, 'utf8').trim().split('\n').filter(Boolean) : [];
