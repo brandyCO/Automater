@@ -150,7 +150,7 @@ async function step(name, kind, act, o = {}) {
   const ui = await waitUi(t0, o.uiWait ?? 3000);
   const show = p0 != null ? await run(`(() => { const h = (window.__calls || []).find((c) => c[2] >= ${p0} && ((c[0] === 'NativeUi' && c[1] === 'show') || (c[0] === 'Moment' && c[1] === 'play'))); return h ? Math.max(1, Math.round(h[2] - ${from})) : 0; })()`) : 0;
   // A main tab tap must land on that tab (12 Dec, run 140: the native bar went away and tab taps hit Goals' rival card).
-  if (act.tab && act.tab !== 'read') { await sleep(600); const lh = (await run('location.hash')) ?? ''; if (!new RegExp(`^#/${act.tab}`).test(lh)) { log(`!! ${name}: the ${act.tab} tap landed on ${lh || '(no page)'}: tab bar probe`); await barProbe(name); } }
+  if (act.tab && act.tab !== 'read') { await sleep(600); const lh = (await run('location.hash')) ?? ''; if (!new RegExp(`^#/${act.tab}`).test(lh)) { log(`!! ${name}: the ${act.tab} tap landed on ${lh || '(no page)'}: tab bar probe`); await barProbe(name); await clearPopups(`${name}-cover`); } }
   await sleep(o.wait ?? 2500);
   if (o.during) await o.during();
   let fx = {};
@@ -390,8 +390,12 @@ async function clearPopups(name) {
   for (let i = 0; i < 3; i++) {
     const w = ocr(`${name}-${i}`);
     const later = laterPop(w); const seven = calPop(w);
+    // The Ranks week reveal ("Last week's league … Continue") stays until Continue: a real person taps it; the rig did not, and
+    // every tab tap after it landed on the reveal (run 492, 473).
+    const reveal = find(w, 'LEAGUE') && (find(w, 'Continue', { ymin: 1300 }) || find(w, 'CONTINUE', { ymin: 1300 }));
     const slow = find(w, 'loading...') || find(w, 'Still'); const cont = slow && (find(w, 'CONTINUE', { ymin: 1900 }) || find(w, 'Continue', { ymin: 1900 }));
     if (cont) await step(`${name}-toast-${i}`, 'tap', tap(...cont), { wait: 1500 });
+    else if (reveal) await step(`${name}-reveal-${i}`, 'tap', tap(...reveal), { wait: 2000 });
     else if (later) await step(`${name}-later-${i}`, 'tap', tap(...later), { wait: 2000 });
     else if (seven) await step(`${name}-x-${i}`, 'tap', tap(964, Math.max(150, Math.round(seven[1] - 124))), { wait: 2000 });
     else return;
