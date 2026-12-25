@@ -1,0 +1,1521 @@
+[
+ {
+  "name": "cold-start-1",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 6,
+  "attachMs": 2075,
+  "firstScreenMs": 4236,
+  "displayedMs": 2069,
+  "a": {
+   "frames": 381,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5967,
+   "blank": "154 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "cold-start-2",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 6,
+  "attachMs": 2998,
+  "firstScreenMs": 4581,
+  "displayedMs": 1921,
+  "a": {
+   "frames": 400,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5833,
+   "blank": "169 frames, first at +200 ms"
+  }
+ },
+ {
+  "name": "cold-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1373,
+  "showMs": 142,
+  "alive": true,
+  "a": {
+   "frames": 340,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2633,
+   "settleMs": 3267
+  }
+ },
+ {
+  "name": "cold-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2911,
+  "showMs": 79,
+  "alive": true,
+  "a": {
+   "frames": 286,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cold-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1574,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 260,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cold-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 2930,
+  "showMs": 69,
+  "alive": true,
+  "a": {
+   "frames": 300,
+   "finger": true,
+   "reactMs": 167,
+   "switchMs": 167,
+   "settleMs": 167
+  }
+ },
+ {
+  "name": "cold-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 414,
+  "alive": true,
+  "a": {
+   "frames": 313,
+   "finger": true,
+   "reactMs": 1467,
+   "switchMs": null,
+   "settleMs": 1567
+  }
+ },
+ {
+  "name": "warm-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 655,
+  "showMs": 154,
+  "alive": true,
+  "a": {
+   "frames": 283,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2033,
+   "settleMs": 2133
+  }
+ },
+ {
+  "name": "warm-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1826,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 259,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1481,
+  "showMs": 90,
+  "alive": true,
+  "a": {
+   "frames": 235,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1787,
+  "showMs": 132,
+  "alive": true,
+  "a": {
+   "frames": 235,
+   "finger": true,
+   "reactMs": 500,
+   "switchMs": null,
+   "settleMs": 500
+  }
+ },
+ {
+  "name": "warm-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 134,
+  "alive": true,
+  "a": {
+   "frames": 199,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 833
+  }
+ },
+ {
+  "name": "goals-open",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 867,
+  "showMs": 124,
+  "alive": true,
+  "a": {
+   "frames": 299,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2033,
+   "settleMs": 2167
+  }
+ },
+ {
+  "name": "goals-top-read",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 612,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2058,
+  "uiMs": 0,
+  "showMs": 1334,
+  "alive": true,
+  "a": {
+   "frames": 210,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1400,
+   "blank": "9 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "goals-read-goes",
+  "phase": "goals",
+  "kind": "check",
+  "ok": true,
+  "note": "read: #/goals -> #/s/1/1 [NativeUi.update Stage.barCheck NativeUi.update NativeUi.update Stage.barCheck NativeUi.update Stage.barCheck NativeUi.update Stage.barCheck Stage.barCheck Nativ]"
+ },
+ {
+  "name": "goals-read-back",
+  "phase": "goals",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 551,
+  "showMs": 122,
+  "alive": true,
+  "a": {
+   "frames": 129,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "goals-read-back-to-goals",
+  "phase": "goals",
+  "kind": "check",
+  "ok": true,
+  "note": "read + back -> #/goals"
+ },
+ {
+  "name": "goals-top-go",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 13353,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 511,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-open",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1511,
+  "showMs": 96,
+  "alive": true,
+  "a": {
+   "frames": 233,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-tab-friends",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 363,
+  "y": 361,
+  "uiMs": 1962,
+  "showMs": 0,
+  "alive": true,
+  "text": "Friends",
+  "a": {
+   "frames": 176,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-tab-global",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 565,
+  "y": 361,
+  "uiMs": 1452,
+  "showMs": 0,
+  "alive": true,
+  "text": "Global",
+  "a": {
+   "frames": 184,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1967,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-tab-boards",
+  "phase": "ranks",
+  "kind": "missing",
+  "want": [
+   "Boards",
+   "Groups",
+   "Circles"
+  ]
+ },
+ {
+  "name": "ranks-tab-league",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 149,
+  "y": 365,
+  "uiMs": 1240,
+  "showMs": 0,
+  "alive": true,
+  "text": "League",
+  "a": {
+   "frames": 191,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-own-row",
+  "phase": "ranks",
+  "kind": "missing",
+  "want": [
+   "Amina"
+  ]
+ },
+ {
+  "name": "ranks-own-back",
+  "phase": "ranks",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 1032,
+  "alive": true,
+  "a": {
+   "frames": 358,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2667,
+   "blank": "8 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "me-open",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 987,
+  "showMs": 145,
+  "alive": true,
+  "a": {
+   "frames": 287,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2033,
+   "settleMs": 2800
+  }
+ },
+ {
+  "name": "me-room",
+  "phase": "me",
+  "kind": "missing",
+  "want": [
+   "Room",
+   "room"
+  ]
+ },
+ {
+  "name": "me-room-route",
+  "phase": "me",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 1115,
+  "showMs": 558,
+  "alive": true,
+  "a": {
+   "frames": 103,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0,
+   "blank": "21 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "me-room-back",
+  "phase": "me",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 312,
+  "showMs": 154,
+  "alive": true,
+  "a": {
+   "frames": 150,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "me-open-w",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 601,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "me-wardrobe",
+  "phase": "me",
+  "kind": "missing",
+  "want": [
+   "Wardrobe",
+   "wardrobe",
+   "Outfits"
+  ]
+ },
+ {
+  "name": "me-wardrobe-route",
+  "phase": "me",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/wardrobe",
+  "uiMs": 1779,
+  "showMs": 1200,
+  "alive": true,
+  "a": {
+   "frames": 203,
+   "reactMs": 0,
+   "switchMs": 633,
+   "settleMs": 1200,
+   "blank": "19 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "me-wardrobe-back",
+  "phase": "me",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1287,
+  "showMs": 300,
+  "alive": true,
+  "a": {
+   "frames": 188,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "news-open",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1669,
+  "showMs": 675,
+  "alive": true,
+  "a": {
+   "frames": 203,
+   "reactMs": 0,
+   "switchMs": 200,
+   "settleMs": 600,
+   "blank": "6 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "notifications-open",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/notifications",
+  "uiMs": 1977,
+  "showMs": 1594,
+  "alive": true,
+  "a": {
+   "frames": 164,
+   "reactMs": 0,
+   "switchMs": 767,
+   "settleMs": 2200,
+   "blank": "20 frames, first at +1033 ms"
+  }
+ },
+ {
+  "name": "notifications-back",
+  "phase": "news",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 890,
+  "showMs": 176,
+  "alive": true,
+  "a": {
+   "frames": 121,
+   "reactMs": 0,
+   "switchMs": 633,
+   "settleMs": 633
+  }
+ },
+ {
+  "name": "notifications-cold",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/notifications",
+  "uiMs": 1559,
+  "showMs": 932,
+  "alive": true,
+  "a": {
+   "frames": 149,
+   "reactMs": 0,
+   "switchMs": 1000,
+   "settleMs": 3267,
+   "blank": "56 frames, first at +400 ms"
+  }
+ },
+ {
+  "name": "news-cold",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1309,
+  "showMs": 41,
+  "alive": true,
+  "a": {
+   "frames": 165,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "offline-cold-start",
+  "phase": "offline",
+  "kind": "launch",
+  "rate": 6,
+  "a": {
+   "frames": 485,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 200,
+   "blank": "183 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "offline-tab-goals",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 740,
+  "showMs": 62,
+  "alive": true,
+  "a": {
+   "frames": 267,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2700,
+   "settleMs": 2900,
+   "blank": "15 frames, first at +2200 ms"
+  }
+ },
+ {
+  "name": "offline-tab-learn",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2700,
+  "showMs": 54,
+  "alive": true,
+  "a": {
+   "frames": 290,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "offline-tab-ranks",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2043,
+  "showMs": 75,
+  "alive": true,
+  "a": {
+   "frames": 287,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "offline-tab-me",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1739,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 243,
+   "finger": true,
+   "reactMs": 567,
+   "switchMs": null,
+   "settleMs": 567
+  }
+ },
+ {
+  "name": "offline-tab-read",
+  "phase": "offline",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 122,
+  "alive": true,
+  "a": {
+   "frames": 175,
+   "finger": true,
+   "reactMs": 833,
+   "switchMs": null,
+   "settleMs": 900
+  }
+ },
+ {
+  "name": "offline-news",
+  "phase": "offline",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 923,
+  "showMs": 201,
+  "alive": true,
+  "a": {
+   "frames": 100,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 333
+  }
+ },
+ {
+  "name": "offline-shop",
+  "phase": "offline",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 3571,
+  "showMs": 536,
+  "alive": true,
+  "a": {
+   "frames": 262,
+   "reactMs": 0,
+   "switchMs": 67,
+   "settleMs": 2800
+  }
+ },
+ {
+  "name": "offline-shop-back",
+  "phase": "offline",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 110,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 500
+  }
+ },
+ {
+  "name": "sc-me",
+  "phase": "screens",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me",
+  "uiMs": 1138,
+  "showMs": 504,
+  "alive": true,
+  "a": {
+   "frames": 199,
+   "reactMs": 0,
+   "switchMs": 933,
+   "settleMs": 2133,
+   "blank": "28 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "sc-me-back",
+  "phase": "screens",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 159,
+  "alive": true,
+  "a": {
+   "frames": 162,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 867
+  }
+ },
+ {
+  "name": "sc-badges",
+  "phase": "screens",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/badges",
+  "uiMs": 1447,
+  "showMs": 860,
+  "alive": true,
+  "a": {
+   "frames": 208,
+   "reactMs": 0,
+   "switchMs": 267,
+   "settleMs": 567,
+   "blank": "8 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "sc-badges-back",
+  "phase": "screens",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 401,
+  "alive": true,
+  "a": {
+   "frames": 158,
+   "reactMs": 0,
+   "switchMs": 1200,
+   "settleMs": 1300
+  }
+ },
+ {
+  "name": "sc-goals",
+  "phase": "screens",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 901,
+  "showMs": 109,
+  "alive": true,
+  "a": {
+   "frames": 207,
+   "reactMs": 0,
+   "switchMs": 1100,
+   "settleMs": 1100
+  }
+ },
+ {
+  "name": "sc-goals-back",
+  "phase": "screens",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 362,
+  "alive": true,
+  "a": {
+   "frames": 436,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 933
+  }
+ },
+ {
+  "name": "sc-ranks",
+  "phase": "screens",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/ranks",
+  "uiMs": 780,
+  "showMs": 56,
+  "alive": true,
+  "a": {
+   "frames": 193,
+   "reactMs": 0,
+   "switchMs": 267,
+   "settleMs": 267
+  }
+ },
+ {
+  "name": "sc-ranks-back",
+  "phase": "screens",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 393,
+  "alive": true,
+  "a": {
+   "frames": 217,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1067
+  }
+ },
+ {
+  "name": "sc-family",
+  "phase": "screens",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/family",
+  "uiMs": 1236,
+  "showMs": 648,
+  "alive": true,
+  "a": {
+   "frames": 224,
+   "reactMs": 0,
+   "switchMs": 533,
+   "settleMs": 533
+  }
+ },
+ {
+  "name": "sc-family-back",
+  "phase": "screens",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 101,
+  "alive": true,
+  "a": {
+   "frames": 375,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 900
+  }
+ },
+ {
+  "name": "sc-settings",
+  "phase": "screens",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/settings",
+  "uiMs": 1895,
+  "showMs": 786,
+  "alive": true,
+  "a": {
+   "frames": 126,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 833,
+   "blank": "9 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "sc-settings-back",
+  "phase": "screens",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 831,
+  "alive": true,
+  "a": {
+   "frames": 150,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1567,
+   "blank": "8 frames, first at +467 ms"
+  }
+ },
+ {
+  "name": "sc-class",
+  "phase": "screens",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/class",
+  "uiMs": 805,
+  "showMs": 434,
+  "alive": true,
+  "a": {
+   "frames": 98,
+   "reactMs": 0,
+   "switchMs": 867,
+   "settleMs": 1300,
+   "blank": "26 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "sc-class-back",
+  "phase": "screens",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 783,
+  "alive": true,
+  "a": {
+   "frames": 151,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 1533,
+   "blank": "8 frames, first at +400 ms"
+  }
+ },
+ {
+  "name": "sc-class-join",
+  "phase": "screens",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/class/join",
+  "uiMs": 387,
+  "showMs": 275,
+  "alive": true,
+  "a": {
+   "frames": 182,
+   "reactMs": 0,
+   "switchMs": 1733,
+   "settleMs": 1900,
+   "blank": "11 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "sc-class-join-back",
+  "phase": "screens",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 273,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "sc-streak",
+  "phase": "screens",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/streak",
+  "uiMs": 1393,
+  "showMs": 841,
+  "alive": true,
+  "frames": 26,
+  "fps": 4.4,
+  "jankPct": 100,
+  "p50": 350,
+  "p90": 650,
+  "p99": 700,
+  "over50": 26,
+  "a": {
+   "frames": 227,
+   "reactMs": 0,
+   "switchMs": 1733,
+   "settleMs": 1833,
+   "blank": "19 frames, first at +1100 ms"
+  }
+ },
+ {
+  "name": "sc-streak-back",
+  "phase": "screens",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1992,
+  "showMs": 78,
+  "alive": true,
+  "a": {
+   "frames": 204,
+   "reactMs": 0,
+   "switchMs": 567,
+   "settleMs": 800
+  }
+ },
+ {
+  "name": "sc-level",
+  "phase": "screens",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/level",
+  "uiMs": 1387,
+  "showMs": 491,
+  "alive": true,
+  "a": {
+   "frames": 150,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2600
+  }
+ },
+ {
+  "name": "sc-level-back",
+  "phase": "screens",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1018,
+  "showMs": 251,
+  "alive": true,
+  "a": {
+   "frames": 164,
+   "reactMs": 0,
+   "switchMs": 1633,
+   "settleMs": 1800
+  }
+ },
+ {
+  "name": "sc-cold-me",
+  "phase": "screens",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me",
+  "uiMs": 2295,
+  "showMs": 1520,
+  "alive": true,
+  "a": {
+   "frames": 197,
+   "reactMs": 0,
+   "switchMs": 1200,
+   "settleMs": 3567,
+   "blank": "36 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "sc-cold-badges",
+  "phase": "screens",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/badges",
+  "uiMs": 2660,
+  "showMs": 2543,
+  "alive": true,
+  "a": {
+   "frames": 225,
+   "reactMs": 0,
+   "switchMs": 300,
+   "settleMs": 2667,
+   "blank": "51 frames, first at +467 ms"
+  }
+ },
+ {
+  "name": "ar-goals",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 1795,
+  "showMs": 410,
+  "alive": true,
+  "a": {
+   "frames": 261,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1100
+  }
+ },
+ {
+  "name": "ar-learn",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 1432,
+  "showMs": 241,
+  "alive": true,
+  "a": {
+   "frames": 237,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ar-ranks",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/ranks",
+  "uiMs": 2247,
+  "showMs": 102,
+  "alive": true,
+  "a": {
+   "frames": 237,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ar-me",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me",
+  "uiMs": 2546,
+  "showMs": 253,
+  "alive": true,
+  "a": {
+   "frames": 182,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2267,
+   "blank": "8 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "ar-news",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 9360,
+  "showMs": 7498,
+  "alive": true,
+  "a": {
+   "frames": 428,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5600,
+   "blank": "165 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "ar-notifications",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/notifications",
+  "uiMs": 1642,
+  "showMs": 1457,
+  "alive": true,
+  "a": {
+   "frames": 188,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 1500,
+   "blank": "26 frames, first at +133 ms"
+  }
+ },
+ {
+  "name": "ar-read",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/s/2",
+  "uiMs": 0,
+  "showMs": 1590,
+  "alive": true,
+  "a": {
+   "frames": 200,
+   "reactMs": 0,
+   "switchMs": 2433,
+   "settleMs": 2533,
+   "blank": "12 frames, first at +367 ms"
+  }
+ },
+ {
+  "name": "ar-room",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 641,
+  "showMs": 310,
+  "alive": true,
+  "a": {
+   "frames": 90,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0,
+   "blank": "17 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "ar-wardrobe",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/wardrobe",
+  "uiMs": 1140,
+  "showMs": 673,
+  "alive": true,
+  "a": {
+   "frames": 171,
+   "reactMs": 0,
+   "switchMs": 1133,
+   "settleMs": 1633,
+   "blank": "24 frames, first at +333 ms"
+  }
+ },
+ {
+  "name": "ar-streak",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/streak",
+  "uiMs": 1592,
+  "showMs": 881,
+  "alive": true,
+  "frames": 23,
+  "fps": 4.4,
+  "jankPct": 100,
+  "p50": 350,
+  "p90": 600,
+  "p99": 700,
+  "over50": 23,
+  "a": {
+   "frames": 205,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1667,
+   "blank": "27 frames, first at +267 ms"
+  }
+ },
+ {
+  "name": "ar-stats",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/stats",
+  "uiMs": 1996,
+  "showMs": 1628,
+  "alive": true,
+  "a": {
+   "frames": 208,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1233,
+   "blank": "20 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "ar-level",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/level",
+  "uiMs": 1006,
+  "showMs": 377,
+  "alive": true,
+  "a": {
+   "frames": 108,
+   "reactMs": 0,
+   "switchMs": 1367,
+   "settleMs": 1367
+  }
+ },
+ {
+  "name": "ar-badges",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/badges",
+  "uiMs": 1278,
+  "showMs": 830,
+  "alive": true,
+  "a": {
+   "frames": 172,
+   "reactMs": 0,
+   "switchMs": 967,
+   "settleMs": 1667,
+   "blank": "14 frames, first at +1133 ms"
+  }
+ },
+ {
+  "name": "ar-family",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/family",
+  "uiMs": 1646,
+  "showMs": 757,
+  "alive": true,
+  "a": {
+   "frames": 182,
+   "reactMs": 0,
+   "switchMs": 1433,
+   "settleMs": 2700
+  }
+ },
+ {
+  "name": "ar-settings",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/settings",
+  "uiMs": 2281,
+  "showMs": 1239,
+  "alive": true,
+  "a": {
+   "frames": 140,
+   "reactMs": 0,
+   "switchMs": 900,
+   "settleMs": 1467,
+   "blank": "14 frames, first at +900 ms"
+  }
+ },
+ {
+  "name": "ar-class",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/class",
+  "uiMs": 942,
+  "showMs": 363,
+  "alive": true,
+  "a": {
+   "frames": 118,
+   "reactMs": 0,
+   "switchMs": 1067,
+   "settleMs": 1400
+  }
+ },
+ {
+  "name": "ar-path",
+  "phase": "arabic",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn",
+  "uiMs": 728,
+  "showMs": 147,
+  "alive": true,
+  "a": {
+   "frames": 151,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ar-shop",
+  "phase": "arabic",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 17064,
+  "showMs": 538,
+  "alive": true,
+  "a": {
+   "frames": 658,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 433
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "budget-start-first-screen",
+  "phase": "budget",
+  "kind": "check",
+  "ok": false,
+  "note": "4581 ms vs baseline 3748 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-cold-tab-learn",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "79 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-cold-tab-ranks",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "1 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-cold-tab-me",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "69 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-warm-tab-goals",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "154 ms vs baseline 154 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-warm-tab-learn",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "1 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-warm-tab-ranks",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "90 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-warm-tab-me",
+  "phase": "budget",
+  "kind": "check",
+  "ok": false,
+  "note": "132 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ }
+]
