@@ -981,6 +981,8 @@ if (ONLY.includes('fastmoves') && !over()) { phase = 'fastmoves';
   // 5. A move and Home in the same moment, 8 rounds (front() brings the app back).
   for (let i = 0; i < 8 && !over(); i++) { const a = TAB[order[i % 4]]; shq(`adb shell "input tap ${a[0]} ${a[1]}; input keyevent KEYCODE_HOME"`); await sleep(2500); await front(`tap + Home ${i}`); }
   const fl = fatal(); fs.writeFileSync(`${OUT}/fast-moves.txt`, [...gone.map((g) => `closed after ${g.why}`), ...fl].join('\n'));
+  const npe = fl.filter((l) => /ShellPlugin\.lambda\$play/.test(l));
+  check('fm-no-move-npe', npe.length === 0, npe.length ? `a move's frame ran on a dropped picture (row 76): ${npe[0].slice(0, 200)}` : 'no ShellPlugin play-frame crash (row 76)');
   check('fm-app-stays-open', gone.length === 0 && fl.length === 0, gone.length || fl.length ? `${gone.length} closes (first after ${gone[0]?.why ?? '?'}); ${fl[0]?.slice(0, 220) ?? ''}` : `same app (pid ${pid0}) through 58 fast moves: same-frame end, double tab taps, redirects, open + back, move + Home; no FATAL in logcat`);
 }
 
