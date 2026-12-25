@@ -1,0 +1,125 @@
+--------- beginning of main
+12-25 19:06:20.417 W/NativeUiCheck( 5525): stage page start: stage=false figures=0
+12-25 19:06:20.417 W/NativeUiCheck( 5525): moment page start: view=false scenes=0
+12-25 19:06:42.447 W/NativeUiCheck( 6071): stage page start: stage=false figures=0
+12-25 19:06:42.447 W/NativeUiCheck( 6071): moment page start: view=false scenes=0
+12-25 19:07:05.078 W/NativeUiCheck( 6071): cut 85px: Khadija Bint Khuwaylid
+12-25 19:07:05.084 W/NativeUiCheck( 6071): cut 110px: Yusuf Abdullah-Rahman
+12-25 19:07:05.093 W/NativeUiCheck( 6071): cut 110px: 25 XP to pass Yusuf Abdullah-Rahman · about 3 pages
+12-25 19:07:29.324 W/NativeUiCheck( 6071): cut 100px: Ayah of the day
+12-25 19:08:02.226 W/NativeUiCheck( 7866): stage page start: stage=false figures=0
+12-25 19:08:02.226 W/NativeUiCheck( 7866): moment page start: view=false scenes=0
+12-25 19:08:35.012 W/NativeUiCheck( 7866): cut 85px: Khadija Bint Khuwaylid
+12-25 19:08:35.014 W/NativeUiCheck( 7866): cut 110px: Yusuf Abdullah-Rahman
+12-25 19:08:35.016 W/NativeUiCheck( 7866): cut 110px: 25 XP to pass Yusuf Abdullah-Rahman · about 3 pages
+12-25 19:10:39.908 W/NativeUiCheck( 9195): stage page start: stage=false figures=0
+12-25 19:10:39.908 W/NativeUiCheck( 9195): moment page start: view=false scenes=0
+12-25 19:11:07.476 W/NativeUiCheck( 9195): cut 85px: Khadija Bint Khuwaylid
+12-25 19:11:07.482 W/NativeUiCheck( 9195): cut 110px: Yusuf Abdullah-Rahman
+12-25 19:11:07.487 W/NativeUiCheck( 9195): cut 110px: 25 XP to pass Yusuf Abdullah-Rahman · about 3 pages
+--------- beginning of crash
+12-25 19:11:10.162 E/AndroidRuntime( 9195): FATAL EXCEPTION: main
+12-25 19:11:10.162 E/AndroidRuntime( 9195): Process: com.brandyco.ayahstudio, PID: 9195
+12-25 19:11:10.162 E/AndroidRuntime( 9195): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.view.View.setAlpha(float)' on a null object reference
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at com.brandyco.ayahstudio.ShellPlugin.lambda$play$8(ShellPlugin.java:225)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at com.brandyco.ayahstudio.ShellPlugin.$r8$lambda$YyTB-aMdxA-JvE_2kRxAvOO8PrQ(ShellPlugin.java:0)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at com.brandyco.ayahstudio.ShellPlugin$$ExternalSyntheticLambda5.onAnimationUpdate(R8$$SyntheticClass:0)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at android.animation.ValueAnimator.animateValue(ValueAnimator.java:1653)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at android.animation.ValueAnimator.setCurrentFraction(ValueAnimator.java:775)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at android.animation.ValueAnimator.setCurrentPlayTime(ValueAnimator.java:738)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at android.animation.ValueAnimator.start(ValueAnimator.java:1170)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at android.animation.ValueAnimator.start(ValueAnimator.java:1189)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at com.brandyco.ayahstudio.ShellPlugin$$ExternalSyntheticLambda7.run(R8$$SyntheticClass:0)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1231)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1239)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at android.view.Choreographer.doCallbacks(Choreographer.java:899)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at android.view.Choreographer.doFrame(Choreographer.java:827)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1214)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at android.os.Looper.loop(Looper.java:288)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at android.app.ActivityThread.main(ActivityThread.java:7924)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-25 19:11:10.162 E/AndroidRuntime( 9195): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-25 19:11:13.796 W/NativeUiCheck( 9487): stage page start: stage=false figures=0
+12-25 19:11:13.797 W/NativeUiCheck( 9487): moment page start: view=false scenes=0
+12-25 19:11:24.203 E/AndroidRuntime( 9487): FATAL EXCEPTION: main
+12-25 19:11:24.203 E/AndroidRuntime( 9487): Process: com.brandyco.ayahstudio, PID: 9487
+12-25 19:11:24.203 E/AndroidRuntime( 9487): java.lang.ClassCastException: android.widget.FrameLayout$LayoutParams cannot be cast to androidx.coordinatorlayout.widget.CoordinatorLayout$LayoutParams
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at androidx.coordinatorlayout.widget.CoordinatorLayout.onChildViewsChanged(CoordinatorLayout.java:1414)
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at androidx.coordinatorlayout.widget.CoordinatorLayout$HierarchyChangeListener.onChildViewRemoved(CoordinatorLayout.java:3439)
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at android.view.ViewGroup.dispatchViewRemoved(ViewGroup.java:5149)
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at android.view.ViewGroup.removeViewInternal(ViewGroup.java:5598)
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at android.view.ViewGroup.removeViewInternal(ViewGroup.java:5544)
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at android.view.ViewGroup.removeView(ViewGroup.java:5475)
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at com.brandyco.ayahstudio.ShellPlugin.end(ShellPlugin.java:59)
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at com.brandyco.ayahstudio.ShellPlugin.lambda$thaw$3(ShellPlugin.java:131)
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at com.brandyco.ayahstudio.ShellPlugin.$r8$lambda$uQPabyB3R5qua9Bypm4VRWOA3E0(ShellPlugin.java:0)
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at com.brandyco.ayahstudio.ShellPlugin$$ExternalSyntheticLambda10.run(R8$$SyntheticClass:0)
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at android.os.Looper.loop(Looper.java:288)
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at android.app.ActivityThread.main(ActivityThread.java:7924)
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-25 19:11:24.203 E/AndroidRuntime( 9487): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-25 19:11:27.916 W/NativeUiCheck( 9732): stage page start: stage=false figures=0
+12-25 19:11:27.916 W/NativeUiCheck( 9732): moment page start: view=false scenes=0
+12-25 19:11:42.943 E/AndroidRuntime( 9732): FATAL EXCEPTION: main
+12-25 19:11:42.943 E/AndroidRuntime( 9732): Process: com.brandyco.ayahstudio, PID: 9732
+12-25 19:11:42.943 E/AndroidRuntime( 9732): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.view.View.setTranslationX(float)' on a null object reference
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at com.brandyco.ayahstudio.ShellPlugin.lambda$play$5(ShellPlugin.java:179)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at com.brandyco.ayahstudio.ShellPlugin.$r8$lambda$-E2oedhlj1GYCJw0nLeFOVVB-G4(ShellPlugin.java:0)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at com.brandyco.ayahstudio.ShellPlugin$$ExternalSyntheticLambda2.onAnimationUpdate(R8$$SyntheticClass:0)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at android.animation.ValueAnimator.animateValue(ValueAnimator.java:1653)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at android.animation.ValueAnimator.setCurrentFraction(ValueAnimator.java:775)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at android.animation.ValueAnimator.setCurrentPlayTime(ValueAnimator.java:738)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at android.animation.ValueAnimator.start(ValueAnimator.java:1170)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at android.animation.ValueAnimator.start(ValueAnimator.java:1189)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at com.brandyco.ayahstudio.ShellPlugin$$ExternalSyntheticLambda7.run(R8$$SyntheticClass:0)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1231)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1239)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at android.view.Choreographer.doCallbacks(Choreographer.java:899)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at android.view.Choreographer.doFrame(Choreographer.java:827)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1214)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at android.os.Looper.loop(Looper.java:288)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at android.app.ActivityThread.main(ActivityThread.java:7924)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-25 19:11:42.943 E/AndroidRuntime( 9732): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-25 19:11:46.570 W/NativeUiCheck( 9985): stage page start: stage=false figures=0
+12-25 19:11:46.570 W/NativeUiCheck( 9985): moment page start: view=false scenes=0
+12-25 19:11:52.964 E/AndroidRuntime( 9985): FATAL EXCEPTION: main
+12-25 19:11:52.964 E/AndroidRuntime( 9985): Process: com.brandyco.ayahstudio, PID: 9985
+12-25 19:11:52.964 E/AndroidRuntime( 9985): java.lang.ClassCastException: android.widget.FrameLayout$LayoutParams cannot be cast to androidx.coordinatorlayout.widget.CoordinatorLayout$LayoutParams
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at androidx.coordinatorlayout.widget.CoordinatorLayout.onChildViewsChanged(CoordinatorLayout.java:1414)
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at androidx.coordinatorlayout.widget.CoordinatorLayout$HierarchyChangeListener.onChildViewRemoved(CoordinatorLayout.java:3439)
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at android.view.ViewGroup.dispatchViewRemoved(ViewGroup.java:5149)
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at android.view.ViewGroup.removeViewInternal(ViewGroup.java:5598)
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at android.view.ViewGroup.removeViewInternal(ViewGroup.java:5544)
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at android.view.ViewGroup.removeView(ViewGroup.java:5475)
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at com.brandyco.ayahstudio.ShellPlugin.end(ShellPlugin.java:59)
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at com.brandyco.ayahstudio.ShellPlugin.lambda$thaw$3(ShellPlugin.java:131)
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at com.brandyco.ayahstudio.ShellPlugin.$r8$lambda$uQPabyB3R5qua9Bypm4VRWOA3E0(ShellPlugin.java:0)
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at com.brandyco.ayahstudio.ShellPlugin$$ExternalSyntheticLambda10.run(R8$$SyntheticClass:0)
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at android.os.Looper.loop(Looper.java:288)
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at android.app.ActivityThread.main(ActivityThread.java:7924)
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-25 19:11:52.964 E/AndroidRuntime( 9985): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-25 19:11:56.586 W/NativeUiCheck(10181): stage page start: stage=false figures=0
+12-25 19:11:56.586 W/NativeUiCheck(10181): moment page start: view=false scenes=0
+12-25 19:12:22.652 W/NativeUiCheck(10181): cut 85px: Khadija Bint Khuwaylid
+12-25 19:12:22.655 W/NativeUiCheck(10181): cut 110px: Yusuf Abdullah-Rahman
+12-25 19:12:22.656 W/NativeUiCheck(10181): cut 110px: 25 XP to pass Yusuf Abdullah-Rahman · about 3 pages
+12-25 19:12:32.382 W/NativeUiCheck(10181): cut 100px: Ayah of the day
+12-25 19:12:40.717 W/NativeUiCheck(10181): cut 136px: Fatima Az-Zahra

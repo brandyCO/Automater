@@ -1,0 +1,23 @@
+[
+ {
+  "name": "fm-app-stays-open",
+  "phase": "fastmoves",
+  "kind": "check",
+  "ok": false,
+  "note": "4 closes (first after direct fade 0); 12-25 19:11:42.943 E/AndroidRuntime( 9732): FATAL EXCEPTION: main"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "console-no-screen-failed",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no native screen failed"
+ }
+]
