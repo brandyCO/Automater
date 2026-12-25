@@ -1,0 +1,31 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:07] origin https://localhost
+[0:30] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:25] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:25] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:44] pop-up flags set to shown (week gifts today, season teaser)
+[1:44] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:21] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:55] (reader bars hidden before the goals tab: page tap to show them)
+[3:06] x12 x12-tab-goals: ui 1531 ms, show 181 ms
+[3:18] x12 x12-tab-learn: ui 2359 ms, show 1 ms
+[3:29] x12 x12-tab-ranks: ui 1320 ms, show 50 ms
+[3:42] x12 x12-tab-me: ui 2392 ms, show 117 ms
+[3:54] x12 x12-tab-read: ui - ms, show 316 ms
+[4:03] x12 x12-shop: ui 2887 ms, show 1235 ms
+[4:14] x12 x12-shop-back: ui - ms, show - ms
+[4:44] (reader bars hidden before the goals tab: page tap to show them)
+[4:54] lite lite-tab-goals: ui 982 ms, show 183 ms
+[5:06] lite lite-tab-learn: ui 2476 ms, show 1 ms
+[5:17] lite lite-tab-ranks: ui 1362 ms, show 146 ms
+[5:28] lite lite-tab-me: ui 1489 ms, show 1 ms
+[5:39] lite lite-tab-read: ui - ms, show 94 ms
+[5:42] (reader bars hidden before the learn tab: page tap to show them)
+[5:51] lite lite-path: ui 850 ms, show 51 ms
+[6:20] lite lite-path-scroll: ui - ms, show - ms
+[6:44] lite lite-chest: ui - ms, show 1882 ms, 5 fps (94 frames, jank 95.74%, p90 600 p99 800 ms, 94 over 50 ms)
+[7:09] lite lite-chest-tap: ui - ms, show - ms, 4.9 fps (98 frames, jank 96.94%, p90 550 p99 650 ms, 98 over 50 ms)
+[7:19] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[7:20] PASS console console-no-page-errors: 0 lines
+[7:20] native lines ([nbar], goals slow, card times): 13 (native-lines.txt)
+[7:20] done
