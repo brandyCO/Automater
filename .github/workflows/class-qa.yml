@@ -50,7 +50,7 @@ jobs:
         working-directory: app
       - run: npm run build && rm -rf dist/data/words && npx cap sync android
         working-directory: app
-        env: { VITE_CLASS: '1' }
+        env: { VITE_CLASS: '1', VITE_FAMILY: '1', VITE_VOICE_CHECK: '0', VITE_NATIVE_STUDIO: '0' }
       - name: Build the APK (the shipped release build, made debuggable so it can be driven)
         working-directory: app/android
         run: |
