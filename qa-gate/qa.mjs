@@ -2647,11 +2647,14 @@ if (ONLY.includes('studio') && !over()) { phase = 'studio';
     const b = shot(`st-${tag}-playing-1`); await sleep(1500); const c = shot(`st-${tag}-playing-2`);
     await sleep(2000);
     const t2 = secs((await time()).split('/')[0]);
+    const d = shot(`st-${tag}-playing-3`); // seconds after the paused frame: another ayah on screen
     const np = await ncall('Studio', 'previewPlay');
     check(`st-${tag}-plays-native`, np > 0 && t2 > t1 + 1, `previewPlay x${np}; time ${t1} -> ${t2} s (clock from the phone's player)`);
     if (stage) {
-      const d1 = diff(b, c, stage), s0 = stdv(a, stage);
-      check(`st-${tag}-picture-moves`, d1 > 0.3, `stage ${Math.round(stage.w)}x${Math.round(stage.h)}: mean change ${d1} between two playing frames 1.5 s apart; paused frame detail ${s0}`);
+      // Run 475: a plain look holds one ayah still for seconds, so two frames 1.5 s apart can match. The picture must
+      // change either between them (motion look) or from the paused frame at t1 to the frame at t2 (another ayah).
+      const d1 = diff(b, c, stage), d2 = diff(a, d, stage), s0 = stdv(a, stage);
+      check(`st-${tag}-picture-moves`, Math.max(d1, d2) > 0.3 && t2 > t1 + 3, `stage ${Math.round(stage.w)}x${Math.round(stage.h)}: mean change ${d1} between two playing frames 1.5 s apart, ${d2} from the paused frame (${t1} s) to the playing one (${t2} s); paused frame detail ${s0}`);
       check(`st-${tag}-picture-not-blank`, s0 > 4, `paused stage std ${s0} (blank/black < 4)`);
     }
     // Pause with the bar again.
