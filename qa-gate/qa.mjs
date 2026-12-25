@@ -2598,25 +2598,28 @@ if (ONLY.includes('studio') && !over()) { phase = 'studio';
   const warns = async () => JSON.parse((await run(ST(`return JSON.stringify(s.warn);`))) ?? '[]');
   const diff = (a, b, r) => Number(shq(`python3 -c "import numpy as n;from PIL import Image as I;A=n.asarray(I.open('${a}').convert('L'),dtype=n.float32);B=n.asarray(I.open('${b}').convert('L'),dtype=n.float32);y0,y1,x0,x1=${Math.round(r.t)},${Math.round(r.t + r.h)},${Math.round(r.l)},${Math.round(r.l + r.w)};a=A[y0:y1,x0:x1];b=B[y0:y1,x0:x1];print(round(float(abs(a-b).mean()),2),round(float(a.std()),1))"`).split(' ')[0]);
   const stdv = (a, r) => Number(shq(`python3 -c "import numpy as n;from PIL import Image as I;A=n.asarray(I.open('${a}').convert('L'),dtype=n.float32);print(round(float(A[${Math.round(r.t)}:${Math.round(r.t + r.h)},${Math.round(r.l)}:${Math.round(r.l + r.w)}].std()),1))"`));
+  let playAt = null; // the phone's Play button, found once per opened reel (a UI dump takes ~20 s at 6x)
   const realTap = async (name, sel, fallback) => { const r = await rectOf(sel);
     // With the phone's play row up, tap the phone's own Play / Pause where it is on screen (its accessibility node):
     // the page's hidden button keeps the web layout's place, ~130 px above it (runs 451-465 tapped the preview's edge).
-    if (r && sel === '.studio .ctl.play' && await run(`!!document.querySelector('.studio.nbars')`)) {
+    if (r && sel === '.studio .ctl.play' && playAt) { r.x = playAt[0]; r.y = playAt[1]; }
+    else if (r && sel === '.studio .ctl.play' && await run(`!!document.querySelector('.studio.nbars')`)) {
       shq(`adb shell uiautomator dump /sdcard/qa-ui.xml >/dev/null 2>&1`);
       const xml = shq(`adb shell cat /sdcard/qa-ui.xml`) || '';
       const m = /content-desc="(?:Play|Pause)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(xml);
-      if (m) { r.x = (+m[1] + +m[3]) / 2; r.y = (+m[2] + +m[4]) / 2; log(`studio: phone's ${name} button at ${r.x},${r.y}`); }
+      if (m) { r.x = (+m[1] + +m[3]) / 2; r.y = (+m[2] + +m[4]) / 2; playAt = [r.x, r.y]; log(`studio: phone's ${name} button at ${r.x},${r.y}`); }
       else log(`studio: no Play/Pause node in the phone's UI dump (${xml.length} chars)`);
     }
     if (!r) { log(`studio: ${sel} not found`); await run(fallback); return 'js (no element)'; } shq(`adb shell input tap ${Math.round(r.x)} ${Math.round(r.y)}`); log(`studio: tap ${name} at ${Math.round(r.x)},${Math.round(r.y)}`); return `tap ${Math.round(r.x)},${Math.round(r.y)}`; };
 
   const openReel = async (r, tag) => {
+    playAt = null;
     await start(r, 8000);
     // Plain reel: Alafasy (Quran.com word timings), no premiere by itself, the console watched for native hand-backs.
     await run(`(() => { localStorage.setItem('reelReciter', '7'); localStorage.setItem('studioSeen', '1'); localStorage.removeItem('flag:nativeStudio'); return 1; })()`);
     await run(ST(`if (!s.hooked) { s.hooked = 1; const w = console.warn.bind(console); console.warn = (...a) => { const t = a.map((x) => x && x.message ? x.message : String(x)).join(' '); if (/native studio|Native export/i.test(t)) s.warn.push(t.slice(0, 300)); w(...a); }; } return 1;`));
     const t0 = Date.now();
-    await step(`st-open-${tag}`, 'route', route('#/reel/112/1-4'), { wait: 3000 });
+    await step(`st-open-${tag}`, 'route', route('#/reel/1/1-7'), { wait: 3000 }); // ~50 s: at 6x the checks after Play take ~20 s (run 472: a 14 s reel had ended)
     let ready = 0, tl = '';
     for (let i = 0; i < 120 && !over(); i++) { tl = await time(); if (secs(tl.split('/')[1]) > 1) { ready = Date.now() - t0; break; } await sleep(500); }
     log(`studio ${tag}: ready after ${ready} ms, time label "${tl}"`);
@@ -2637,6 +2640,7 @@ if (ONLY.includes('studio') && !over()) { phase = 'studio';
     check(`st-${tag}-native-timeline-open`, tlo > 0, `Studio.timelineOpen x${tlo}, timelineSpec x${await ncall('Studio', 'timelineSpec')}, peaks x${await ncall('Studio', 'timelinePeaks')}`);
     const a = shot(`st-${tag}-paused`);
     // Play from the play bar with a real tap (the phone's bar sits where the page's hidden one is).
+    if (!playAt && nb) { shq(`adb shell uiautomator dump /sdcard/qa-ui.xml >/dev/null 2>&1`); const m = /content-desc="(?:Play|Pause)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(shq(`adb shell cat /sdcard/qa-ui.xml`) || ''); if (m) playAt = [(+m[1] + +m[3]) / 2, (+m[2] + +m[4]) / 2]; log(`studio: phone's Play at ${playAt}`); }
     const t1 = secs((await time()).split('/')[0]);
     const how = await realTap('play', '.studio .ctl.play', `document.querySelector('.studio .ctl.play').click()`);
     await step(`st-${tag}-play`, 'hook', () => ({ how }), { wait: 2500 });
