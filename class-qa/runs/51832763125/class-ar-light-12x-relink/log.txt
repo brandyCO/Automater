@@ -1,0 +1,58 @@
+[0:37] flags: 1|T|ar|true
+[1:33] — as T|true —
+[1:41]   the class of ten drawn 16 ms after it was asked for
+[1:44]   the class of ten, with its students, 8982 ms after it was asked for
+[1:51]   scrolling the class: 3 frames/s, middle 350 ms, slowest tenth 500 ms (software graphics: slower than a phone)
+[2:08]   scrolling Goals, to compare: 5 frames/s, middle 450 ms, slowest tenth 600 ms (software graphics: slower than a phone)
+[2:28]   the class, the app just started drawn 1573 ms after it was asked for
+[2:28]   the class, the app just started, with its students, 1436 ms after it was asked for
+[2:39]   11-student: tapped "يوسف" → show ranks sent 2094 ms, drawn 2151 ms
+[3:01]   12-good: tapped "متقن" → update class-kstudent000 sent 1424 ms, drawn -47972 ms
+[3:24]   12-good: tapped "ما شاء الله، تلاوة جميلة" → nothing drawn
+[3:28] PASS marked Good: {"t":"heard","id":"kmbx3ed96ijb","who":"kstudent000","kind":"new","s":67,"a":6,"b":10,"good":true,"line":null,"rec":null,"por":"p4r000000000","at":1798225588377}
+[3:40]   13-next: tapped "تغيير" → show class-range-1 sent 446 ms, drawn 756 ms
+[3:48]   13-next: tapped "تحديد المقرر" → update class-kstudent000 sent 984 ms, drawn 1656 ms
+[3:49] PASS next portion set: {"t":"portion","id":"krvhlitunuyw","who":"kstudent000","kind":"new","s":67,"a":11,"b":17,"due":"2027-01-01","at":1798225632959}
+[4:26]   14-surah: tapped "سمّع غير المقرر" → show class-range-2 sent 398 ms, drawn 653 ms
+[4:49]   14-surah: tapped "الكهف" → update class-range-2 sent 854 ms, drawn 1913 ms
+[4:55]   14-surah: tapped "يُعاد" → update class-kstudent000 sent 949 ms, drawn 1466 ms
+[4:56] PASS marked Again: {"t":"heard","id":"1oqpolb7lvzu","who":"kstudent000","kind":"review","s":18,"a":1,"b":5,"good":false,"line":null,"rec":null,"por":null,"at":1798225700653}
+[5:06]   15-again-row: tapped "ليلى" → show class-kstudent003 sent 880 ms, drawn 1132 ms
+[5:16]   15-again-row: tapped "سمّع بعضه" → show class-range-4 sent 349 ms, drawn 543 ms
+[5:39]   17-give: tapped "إعطاء مقرر" → show class-range-5 sent 811 ms, drawn 1192 ms
+[5:46]   17-give: tapped "إعطاء لـ" → update kit-note sent 805 ms, drawn 1138 ms
+[5:48] PASS no raw words on the screen
+[5:48] PASS one portion for several students at once: 5 portions
+[5:57]   18-look: tapped "مريم" → show class-kstudent001 sent 1035 ms, drawn 1149 ms
+[6:03]   18-look: tapped "تغيير الاسم" → show kit-scrim-1 sent 190 ms, drawn 1301 ms
+[6:11]   18-look: tapped "تغيير الشخصية" → show kit-scrim-2 sent 671 ms, drawn 975 ms
+[6:14]   the look sheet left 1400 ms after back
+[6:14] PASS back closes the look sheet (1): 1400 ms
+[6:34]   18-look: tapped "تغيير الاسم" → show kit-scrim-3 sent 298 ms, drawn 599 ms
+[6:38]   18-look: tapped "تغيير الشخصية" → show kit-scrim-4 sent 494 ms, drawn 916 ms
+[6:42]   the look sheet left 1316 ms after back
+[6:42] PASS back closes the look sheet (2): 1316 ms
+[6:54]   18-look: tapped "تغيير الاسم" → show kit-scrim-5 sent 156 ms, drawn 774 ms
+[6:58]   18-look: tapped "تغيير الشخصية" → show kit-scrim-6 sent 631 ms, drawn 914 ms
+[7:02]   the look sheet left 1473 ms after back
+[7:02] PASS back closes the look sheet (3): 1473 ms
+[7:16]   18-look: tapped "تغيير الاسم" → show kit-scrim-7 sent 411 ms, drawn 623 ms
+[7:18] PASS two quick backs: the sheet, then the page: ["#/class","null"]
+[7:26]   16-settings: tapped "الإعدادات" → show class-set-6 sent 1125 ms, drawn 1249 ms
+[7:51]   16-settings: tapped "إغلاق هذه الحلقة" → show kit-scrim-8 sent 645 ms, drawn 882 ms
+[8:19] — as S|true —
+[8:34] PASS the teacher's link on the join page shows the class: #/cj/hbC8rFHBn3ajiBZK
+[8:42] PASS and back to the code: #/class/join
+[8:51] PASS with no class, sent back to the code: #/class/join
+[8:59] PASS the teacher's link on the join page shows the class: #/cj/hbC8rFHBn3ajiBZK
+[9:07] PASS and back to the code: #/class/join
+[9:15] PASS with no class, sent back to the code: #/class/join
+[9:23] PASS the teacher's link on the join page shows the class: #/cj/hbC8rFHBn3ajiBZK
+[9:31] PASS and back to the code: #/class/join
+[9:39] PASS with no class, sent back to the code: #/class/join
+[10:11] PASS 24 quick page changes, the page still shows: #/class/join
+[10:11] PASS the app never closed: 10785 → 10785
+[10:21] PASS the link tapped outside the app shows the class: #/cj/hbC8rFHBn3ajiBZK
+[10:21] PASS no page or screen errors
+[10:21] class calls: 40
+[10:21] done: 0 failed

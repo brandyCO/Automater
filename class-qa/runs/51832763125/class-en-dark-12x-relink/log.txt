@@ -1,0 +1,58 @@
+[0:35] flags: 1|T|en|true
+[1:31] — as T|true —
+[1:39]   the class of ten drawn 2110 ms after it was asked for
+[1:39]   the class of ten, with its students, 3733 ms after it was asked for
+[1:47]   scrolling the class: 4 frames/s, middle 200 ms, slowest tenth 400 ms (software graphics: slower than a phone)
+[2:02]   scrolling Goals, to compare: 3 frames/s, middle 200 ms, slowest tenth 300 ms (software graphics: slower than a phone)
+[2:20]   the class, the app just started drawn 3352 ms after it was asked for
+[2:21]   the class, the app just started, with its students, 2714 ms after it was asked for
+[2:32]   11-student: tapped "Yusuf" → show class-kstudent000 sent 1949 ms, drawn 2537 ms
+[2:50]   12-good: tapped "Good" → nothing drawn
+[3:07]   12-good: tapped "Masha’Allah, beautiful" → update class-kstudent000 sent -2174 ms, drawn 1148 ms
+[3:10] PASS marked Good: {"t":"heard","id":"b9u9jixjz43y","who":"kstudent000","kind":"new","s":67,"a":6,"b":10,"good":true,"line":null,"rec":null,"por":"p4r000000000","at":1798225579750}
+[3:26]   13-next: tapped "Change" → show class-range-1 sent 1757 ms, drawn 2279 ms
+[3:35]   13-next: tapped "Set portion" → update class-kstudent000 sent 911 ms, drawn 1924 ms
+[3:36] PASS next portion set: {"t":"portion","id":"3denhia6pem8","who":"kstudent000","kind":"new","s":67,"a":11,"b":17,"due":"2027-01-01","at":1798225620683}
+[4:02]   14-surah: tapped "Heard something else" → show class-range-2 sent 360 ms, drawn 699 ms
+[4:25]   14-surah: tapped "Al-Kahf" → update class-range-2 sent 1057 ms, drawn 1412 ms
+[4:31]   14-surah: tapped "Again" → update class-kstudent000 sent 1321 ms, drawn 1599 ms
+[4:32] PASS marked Again: {"t":"heard","id":"lncndh576xo4","who":"kstudent000","kind":"review","s":18,"a":1,"b":5,"good":false,"line":null,"rec":null,"por":null,"at":1798225677989}
+[4:41]   15-again-row: tapped "Layla" → show class-kstudent003 sent 1140 ms, drawn 1374 ms
+[4:48]   15-again-row: tapped "Heard part of it" → show class-range-4 sent 222 ms, drawn 689 ms
+[5:07]   17-give: tapped "Give a portion" → show class-range-5 sent 653 ms, drawn 1004 ms
+[5:14]   17-give: tapped "Give to " → update kit-note sent 747 ms, drawn 1107 ms
+[5:16] PASS no raw words on the screen
+[5:16] PASS one portion for several students at once: 5 portions
+[5:32]   18-look: tapped "Maryam" → show class-kstudent001 sent 1071 ms, drawn 1227 ms
+[5:40]   18-look: tapped "Change the name" → show kit-scrim-1 sent 263 ms, drawn 703 ms
+[5:46]   18-look: tapped "Change their character" → show kit-scrim-2 sent 837 ms, drawn 1250 ms
+[5:50]   the look sheet left 1598 ms after back
+[5:50] PASS back closes the look sheet (1): 1598 ms
+[6:02]   18-look: tapped "Change the name" → show kit-scrim-3 sent 257 ms, drawn 797 ms
+[6:05]   18-look: tapped "Change their character" → show kit-scrim-4 sent 638 ms, drawn 993 ms
+[6:10]   the look sheet left 1908 ms after back
+[6:10] PASS back closes the look sheet (2): 1908 ms
+[6:23]   18-look: tapped "Change the name" → show kit-scrim-5 sent 329 ms, drawn 589 ms
+[6:27]   18-look: tapped "Change their character" → show kit-scrim-6 sent 580 ms, drawn 1016 ms
+[6:30]   the look sheet left 1666 ms after back
+[6:30] PASS back closes the look sheet (3): 1666 ms
+[6:43]   18-look: tapped "Change the name" → show kit-scrim-7 sent 306 ms, drawn 753 ms
+[6:45] PASS two quick backs: the sheet, then the page: ["#/class","null"]
+[6:54]   16-settings: tapped "Settings" → show class-set-6 sent 768 ms, drawn 1179 ms
+[7:18]   16-settings: tapped "Close this class" → show kit-scrim-8 sent 593 ms, drawn 1003 ms
+[7:44] — as S|true —
+[7:59] PASS the teacher's link on the join page shows the class: #/cj/sQtxSeRcpr8uZenR
+[8:07] PASS and back to the code: #/class/join
+[8:15] PASS with no class, sent back to the code: #/class/join
+[8:23] PASS the teacher's link on the join page shows the class: #/cj/sQtxSeRcpr8uZenR
+[8:31] PASS and back to the code: #/class/join
+[8:40] PASS with no class, sent back to the code: #/class/join
+[8:47] PASS the teacher's link on the join page shows the class: #/cj/sQtxSeRcpr8uZenR
+[8:56] PASS and back to the code: #/class/join
+[9:04] PASS with no class, sent back to the code: #/class/join
+[9:34] PASS 24 quick page changes, the page still shows: #/class/join
+[9:34] PASS the app never closed: 11151 → 11151
+[9:44] PASS the link tapped outside the app shows the class: #/cj/sQtxSeRcpr8uZenR
+[9:44] FAIL no page or screen errors: 10-home: [error] [qa] native screen slow goals
+[9:44] class calls: 38
+[9:45] done: 1 failed
