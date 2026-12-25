@@ -210,6 +210,20 @@ if (want('offline')) {
 }
 if (want('goals')) await step('22-goals', async () => { await go('#/goals', 9000); shot(cur); await down(); shot(`${cur}-2`); });
 
+// —— a page opened again while it slides away (Sentry AYAH-STUDIO-2E: the join page went blank): the teacher's link tapped on the
+// join page, from the app and from outside, and the study page sending a student with no class back to it ——
+if (want('relink')) {
+  fresh(); got.length = 0; const by = AR ? 'الأستاذ بلال' : 'Ustadh Bilal', nm = AR ? 'حلقة السبت' : 'Saturday halaqah', k = rpc(TEACHER, 'class_create', { p_name: nm, p_by: by, p_adult: true }).teach[0];
+  const link = `#/cj/${rpc(TEACHER, 'class_invite', { p_class: k.id }).teach[0].token}`; await as('S');
+  const shows = async (what, label) => { await sleep(1500); shot(`${cur}`); check(what, !!(await see(label, { ms: 5000 })), await run('location.hash')); };
+  await go('#/class/join', 6000);
+  for (let i = 1; i <= 3; i++) {
+    await step(`38-link-${i}`, async () => { await go(link, 4000); await shows("the teacher's link on the join page shows the class", nm); });
+    await step(`38-code-${i}`, async () => { await go('#/class/join', 4000); await shows('and back to the code', T('cl.enterCode')); });
+    await step(`38-sent-back-${i}`, async () => { await go('#/class/study', 4000); await shows('with no class, sent back to the code', T('cl.enterCode')); });
+  }
+  await step('38-outside', async () => { shq(`adb shell "am start -a android.intent.action.VIEW -d 'https://ayah-studio.brandlift-888.workers.dev/i/${link}' ${PKG}"`); await sleep(6000); await shows('the link tapped outside the app shows the class', nm); });
+}
 if (want('student') || want('recite') || want('record')) {
   fresh(); got.length = 0; const k = rpc(TEACHER, 'class_create', { p_name: AR ? 'حلقة السبت' : 'Saturday halaqah', p_by: AR ? 'الأستاذ بلال' : 'Ustadh Bilal', p_adult: true }).teach[0];
   const inv = rpc(TEACHER, 'class_invite', { p_class: k.id }).teach[0], code = String(inv.code).replace(/\D/g, ''); await as('S');
