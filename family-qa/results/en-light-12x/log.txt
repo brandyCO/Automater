@@ -1,28 +1,24 @@
-[0:31] flags: 1|none|en|true
-[1:06] dark: false
-[1:50]   13-cheer: tapped "A cheer for Maryam" → show course-path sent 3118 ms, drawn -28811 ms
-[2:01]   13-cheer: tapped "I'm proud of you" → update fam-cheer-1 sent 1081 ms, drawn 3179 ms
-[2:10]   13-cheer: tapped "Send" → update fam-cheer-1 sent 2508 ms, drawn -49757 ms
-[2:15]   sending a cheer: 2 frames/s, middle 200 ms, slowest tenth 550 ms (software graphics: slower than a phone)
-[2:19]   the heart's flight: ["null"]
-[2:25] PASS cheer sent: [["fam_cheer",{"p_to":"m2","p_kind":"cheer","p_line":1}]]
-[2:32]   13-cheer: tapped "Continue" → nothing drawn
-[2:56]   14-dua: tapped "Maryam" → show fam-member-2 sent 749 ms, drawn 962 ms
-[3:06]   14-dua: tapped "Du'a" → show fam-cheer-3 sent 322 ms, drawn 668 ms
-[3:28]   14-dua: tapped "Send" → update fam-cheer-3 sent 415 ms, drawn -128652 ms
-[3:33]   the light's flight: ["null"]
-[3:48]   14-dua: tapped "Continue" → update fam-member-2 sent 559 ms, drawn 1020 ms
-[4:17]   15-received: tapped "New from your family" → show fam-got-4 sent 706 ms, drawn 988 ms
-[4:36]   15-received: tapped "Ameen" → update fam-got-4 sent 580 ms, drawn -196384 ms
-[4:40]   answering: 5 frames/s, middle 450 ms, slowest tenth 600 ms (software graphics: slower than a phone)
-[4:44] PASS Ameen sent
-[5:09]   16-got-cheer: tapped "New from your family" → show fam-got-5 sent 694 ms, drawn 897 ms
-[5:17]   16-got-cheer: tapped "Send a heart back" → update fam-got-5 sent 223 ms, drawn 1575 ms
-[5:45]   17-goal: tapped "Yusuf" → show fam-member-6 sent 369 ms, drawn 760 ms
-[5:54]   17-goal: tapped "Goal" → show fam-goal-7 sent 446 ms, drawn 727 ms
-[6:02]   17-goal: tapped "Send the goal" → update fam-goal-7 sent 620 ms, drawn 864 ms
-[6:04] PASS goal offered
-[6:14]   17-goal: tapped "Continue" → update fam-member-6 sent 497 ms, drawn 964 ms
-[6:22] PASS Me shows the family card
-[6:24] PASS no page or screen errors
-[6:25] done: 0 failed
+[0:39] flags: 1|none|en|true
+[1:15] dark: false
+[1:48]   (a system message over the app: Pixel Launcher isn't responding | Close app | Wait)
+[2:14]   13-cheer: tapped "A cheer for Maryam" → update family sent -146 ms, drawn 1986 ms
+[2:46]   13-cheer: tapped "I'm proud of you" → update fam-cheer-1 sent 1070 ms, drawn 5677 ms
+[2:58]   13-cheer: tapped "Send" → update fam-cheer-1 sent 2981 ms, drawn -86647 ms
+[3:02]   sending a cheer: 1 frames/s, middle 150 ms, slowest tenth 650 ms (software graphics: slower than a phone)
+[3:03]   the heart's flight: ["null"]
+[3:09] PASS cheer sent: [["fam_cheer",{"p_to":"m2","p_kind":"cheer","p_line":1}]]
+[3:16]   13-cheer: tapped "Continue" → nothing drawn
+[3:56]   14-dua: tapped "Maryam" → show fam-member-2 sent 2813 ms, drawn -144014 ms
+[4:08]   14-dua: tapped "Du'a" → update fam-member-2 sent -677 ms, drawn 239 ms
+[4:35]   14-dua: tapped "Send" → update fam-cheer-3 sent 438 ms, drawn -184490 ms
+[4:40]   the light's flight: ["null"]
+[4:57]   14-dua: tapped "Continue" → update fam-member-2 sent 379 ms, drawn 859 ms
+[5:28]   15-received: tapped "New from your family" → show fam-got-4 sent 505 ms, drawn 648 ms
+[5:35]   15-received: tapped "Ameen" → update fam-got-4 sent 8 ms, drawn 1499 ms
+[5:40]   answering: 4 frames/s, middle 350 ms, slowest tenth 700 ms (software graphics: slower than a phone)
+[5:43] PASS Ameen sent
+[6:12]   16-got-cheer: tapped "New from your family" → show fam-got-5 sent 1004 ms, drawn 1365 ms
+[6:20]   16-got-cheer: tapped "Send a heart back" → update fam-got-5 sent 536 ms, drawn 2500 ms
+[6:54] PASS Me shows the family card
+[6:54] FAIL no page or screen errors: : [error] [qa] native screen slow family
+[6:55] done: 1 failed
