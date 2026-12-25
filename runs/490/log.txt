@@ -1,0 +1,25 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:06] origin https://localhost
+[0:28] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:21] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:21] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:40] pop-up flags set to shown (week gifts today, season teaser)
+[1:40] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:19] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:59] fm: direct fade: sent
+[3:01] fm: direct push: sent
+[3:02] fm: direct pop: sent
+[3:04] fm: direct up: sent
+[3:05] fm: direct down: sent
+[3:07] fm: direct fade: sent
+[3:09] fm: direct fade: sent
+[3:10] fm: direct push: sent
+[3:12] fm: direct pop: sent
+[3:13] fm: direct up: sent
+[3:15] fm: direct down: sent
+[3:17] fm: direct fade: sent
+[6:29] PASS fastmoves fm-app-stays-open: same app (pid 7953) through 58 fast moves: same-frame end, double tab taps, redirects, open + back, move + Home; no FATAL in logcat
+[6:29] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[6:29] PASS console console-no-page-errors: 0 lines
+[6:29] native lines ([nbar], goals slow, card times): 4 (native-lines.txt)
+[6:29] done
