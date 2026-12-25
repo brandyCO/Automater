@@ -190,7 +190,7 @@ if (want('teach')) {
   await step('12-good', async () => {
     const r = rec('good'); await sleep(1200); await tap(T('cl.good'), { wait: 1200 }); shot(cur); await sleep(1500); await tap(T('cl.g0'), { wait: 2000 }); shot(`${cur}-word`); await recEnd(r); check('marked Good', ops('heard').some((o) => o.good), JSON.stringify(ops('heard').at(-1)));
   });
-  await step('13-next', async () => { await tap(T('cl.nextChange'), { scroll: true, wait: 3000 }); shot(cur); await tap(T('cl.set'), { dock: true, wait: 3500 }); shot(`${cur}-after`); check('next portion set', ops('portion').length > 0, JSON.stringify(ops('portion').at(-1))); });
+  await step('13-next', async () => { await tap(T('cl.nextChange'), { scroll: true, wait: 3000 }); shot(cur); await tap(T('cl.set'), { dock: true, wait: 3500 }); shot(`${cur}-after`); for (let i = 0; i < 24 && !ops('portion').length; i++) await sleep(500); /* at 12x the page answers after ~3 s */ check('next portion set', ops('portion').length > 0, JSON.stringify(ops('portion').at(-1))); });
   await step('14-surah', async () => {
     await tap(T('cl.hearOther'), { scroll: true, wait: 3000 }); shot(cur); const h = await see(T('cl.surah'), { ms: 6000 }), s = h && { b: [400, h.b[3] + 50, 680, h.b[3] + 120] }; // the row under its heading
     if (s) { press(s); await sleep(3000); shot(`${cur}-pick`); await type(-1, 'kahf'); await sleep(1500); shot(`${cur}-found`); await tap(AR ? 'الكهف' : 'Al-Kahf', { part: true, wait: 3000 }); await hideKeys(); shot(`${cur}-set`); } else check('the surah row', false);
@@ -211,6 +211,9 @@ if (want('teach')) {
       for (let k = 0; k < 40 && !(ms = await run(left)); k++) await sleep(300);
       log(`  the look sheet left ${ms || 'more than 12000'} ms after back`); check(`back closes the look sheet (${i})`, ms > 0 && ms < 3000, `${ms} ms`); await sleep(1500);
     }
+    // Back twice, quickly, from the names sheet: the sheet, then the student's page behind it; the class is left on the screen.
+    await tap(T('cl.rename'), { wait: 2500 }); await back(0); await back(0);
+    let at = null; for (let k = 0; k < 24 && at?.[0] !== '#/class'; k++) { await sleep(500); at = await run('[location.hash, JSON.stringify(history.state)]'); } shot(`${cur}-back-twice`); check('two quick backs: the sheet, then the page', at?.[0] === '#/class', JSON.stringify(at));
   });
   await step('16-settings', async () => { await go('#/class'); await tap(AR ? 'الإعدادات' : 'Settings', { wait: 3000 }); shot(cur); await down(); shot(`${cur}-2`); await tap(T('cl.close'), { scroll: true, wait: 2500 }); shot(`${cur}-close`); await back(); await back(); });
 }
