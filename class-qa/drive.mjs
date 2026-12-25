@@ -235,6 +235,14 @@ if (want('relink')) {
     await step(`38-code-${i}`, async () => { await go('#/class/join', 4000); await shows('and back to the code', T('cl.enterCode')); });
     await step(`38-sent-back-${i}`, async () => { await go('#/class/study', 4000); await shows('with no class, sent back to the code', T('cl.enterCode')); });
   }
+  // One page opened on another before its slide's first frame (the app closed: ShellPlugin's animation started on pictures already put
+  // away, run 51776426344): 24 quick changes at uneven gaps, then the app must still be there.
+  await step('39-quick', async () => {
+    const pid = shq(`adb shell pidof ${PKG}`);
+    for (let i = 0; i < 24; i++) await go(['#/class/study', '#/class/join', link][i % 3], [0, 30, 60, 120, 250, 500, 900, 1500][i % 8]);
+    await sleep(6000); await go('#/class/join', 5000); await shows('24 quick page changes, the page still shows', T('cl.enterCode'));
+    const now = shq(`adb shell pidof ${PKG}`); check('the app never closed', !!pid && pid === now, `${pid} → ${now}`);
+  });
   await step('38-outside', async () => { shq(`adb shell "am start -a android.intent.action.VIEW -d 'https://ayah-studio.brandlift-888.workers.dev/i/${link}' ${PKG}"`); await sleep(6000); await shows('the link tapped outside the app shows the class', nm); });
 }
 if (want('student') || want('recite') || want('record')) {
