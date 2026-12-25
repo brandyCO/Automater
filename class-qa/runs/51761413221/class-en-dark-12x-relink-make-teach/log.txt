@@ -1,0 +1,58 @@
+[0:37] flags: 1|T|en|true
+[1:22] PASS Settings offers a class
+[2:11]   02-form: tapped "I am 18 or older and I teach this class" → update class sent 178 ms, drawn 2734 ms
+[2:25]   02-form: tapped "Make my class" → update class sent 2068 ms, drawn 5009 ms
+[2:25] PASS class made: {"p_name":"Saturday halaqah","p_by":"Ustadh Bilal","p_adult":true}
+[2:41]   03-add: tapped "Add by name" → update class sent 190 ms, drawn 1462 ms
+[3:16]   03-add: tapped "Done" → update class sent 880 ms, drawn 1467 ms
+[3:19] PASS three students kept: Yusuf, Maryam, Omar
+[3:24]   04-invite: tapped "Add students" → show kit-scrim-1 sent 537 ms, drawn 922 ms
+[3:31]   04-invite: tapped "Invite with a code" → show kit-scrim-2 sent 511 ms, drawn 1015 ms
+[3:33] PASS a code shows
+[3:44]   05-first: tapped "Yusuf" → show class-k4wlrn83h7n sent 1431 ms, drawn 1768 ms
+[3:50]   05-first: tapped "Set portion" → show class-range-2 sent 873 ms, drawn 1189 ms
+[3:56]   05-first: tapped "Set portion" → update class-k4wlrn83h7n sent 1138 ms, drawn 1456 ms
+[3:56] PASS a portion set: {"t":"portion","id":"diwq8es875wu","who":"k4wlrn83h7n","kind":"new","s":114,"a":1,"b":6,"due":"2027-01-01","at":1798190791123}
+[4:19] — as T|true —
+[4:25]   the class of ten drawn 4350 ms after it was asked for
+[4:29]   the class of ten, with its students, 9449 ms after it was asked for
+[4:36]   scrolling the class: 4 frames/s, middle 200 ms, slowest tenth 400 ms (software graphics: slower than a phone)
+[4:51]   scrolling Goals, to compare: 4 frames/s, middle 400 ms, slowest tenth 550 ms (software graphics: slower than a phone)
+[5:09]   the class, the app just started drawn 308 ms after it was asked for
+[5:09]   the class, the app just started, with its students, 4785 ms after it was asked for
+[5:20]   11-student: tapped "Yusuf" → show course-path sent 2311 ms, drawn 2549 ms
+[5:52]   12-good: tapped "Good" → update class-kstudent000 sent 1015 ms, drawn -55538 ms
+[6:10]   12-good: tapped "Masha’Allah, beautiful" → update class-kstudent000 sent 553 ms, drawn 1716 ms
+[6:14] PASS marked Good: {"t":"heard","id":"8evafexg9z0x","who":"kstudent000","kind":"new","s":67,"a":6,"b":10,"good":true,"line":null,"rec":null,"por":"p4r000000000","at":1798190908113}
+[6:26]   13-next: tapped "Change" → show class-range-1 sent 354 ms, drawn 839 ms
+[6:32]   13-next: tapped "Set portion" → update class-kstudent000 sent 1250 ms, drawn 1642 ms
+[6:34] PASS next portion set: {"t":"portion","id":"38lxxeve4fh0","who":"kstudent000","kind":"new","s":67,"a":11,"b":17,"due":"2027-01-01","at":1798190947976}
+[6:59]   14-surah: tapped "Heard something else" → show class-range-2 sent 339 ms, drawn 763 ms
+[7:18]   14-surah: tapped "Al-Kahf" → update class-range-2 sent 862 ms, drawn 1467 ms
+[7:25]   14-surah: tapped "Again" → update class-kstudent000 sent 1057 ms, drawn 1832 ms
+[7:26] PASS marked Again: {"t":"heard","id":"pnbwi45i80wv","who":"kstudent000","kind":"review","s":18,"a":1,"b":5,"good":false,"line":null,"rec":null,"por":null,"at":1798191000425}
+[7:35]   15-again-row: tapped "Layla" → show class-kstudent003 sent 1014 ms, drawn 1289 ms
+[7:41]   15-again-row: tapped "Heard part of it" → show class-range-4 sent 848 ms, drawn 1078 ms
+[8:01]   17-give: tapped "Give a portion" → show class-range-5 sent 653 ms, drawn 981 ms
+[8:09]   17-give: tapped "Give to " → update kit-note sent 1068 ms, drawn 2645 ms
+[8:12] PASS no raw words on the screen
+[8:12] PASS one portion for several students at once: 5 portions
+[8:27]   18-look: tapped "Maryam" → show class-kstudent001 sent 1118 ms, drawn 1223 ms
+[8:32]   18-look: tapped "Change the name" → show kit-scrim-1 sent 823 ms, drawn 1017 ms
+[8:41]   18-look: tapped "Change their character" → show kit-scrim-2 sent 875 ms, drawn 1225 ms
+[9:12] FAIL 16-settings tap "Settings": not on the screen
+[10:25] FAIL 16-settings tap "Close this class": not on the screen
+[10:54] — as S|true —
+[11:09] PASS the teacher's link on the join page shows the class: #/cj/3CF7p8U4kih4mY9g
+[11:18] PASS and back to the code: #/class/join
+[11:26] PASS with no class, sent back to the code: #/class/join
+[11:34] PASS the teacher's link on the join page shows the class: #/cj/3CF7p8U4kih4mY9g
+[11:42] PASS and back to the code: #/class/join
+[11:50] PASS with no class, sent back to the code: #/class/join
+[11:58] PASS the teacher's link on the join page shows the class: #/cj/3CF7p8U4kih4mY9g
+[12:07] PASS and back to the code: #/class/join
+[12:15] PASS with no class, sent back to the code: #/class/join
+[12:25] PASS the link tapped outside the app shows the class: #/cj/3CF7p8U4kih4mY9g
+[12:25] FAIL no page or screen errors: 38-sent-back-1: [error] Object | 38-sent-back-2: [error] Object | 38-sent-back-3: [error] Object
+[12:25] class calls: 17
+[12:26] done: 3 failed
