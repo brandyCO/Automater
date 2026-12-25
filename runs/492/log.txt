@@ -1,0 +1,83 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:10] origin https://localhost
+[0:33] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:31] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:31] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:53] pop-up flags set to shown (week gifts today, season teaser)
+[1:53] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:14] cold-start-1: first screen 4929 ms (app's own clock), first frame 1980 ms (Android Displayed), CDP attach 2744 ms
+[2:32] cold-start-2: first screen 4942 ms (app's own clock), first frame 1894 ms (Android Displayed), CDP attach 2298 ms
+[2:35] (reader bars hidden before the goals tab: page tap to show them)
+[2:46] cold cold-tab-goals: ui 1630 ms, show 33 ms
+[2:59] cold cold-tab-learn: ui 2549 ms, show 1 ms
+[3:12] cold cold-tab-ranks: ui 1941 ms, show 1 ms
+[3:27] cold cold-tab-me: ui 2888 ms, show 1 ms
+[4:00] cold cold-tab-read: ui - ms, show - ms
+[4:25] !! warm-tab-goals: the goals tap landed on #/me: tab bar probe
+[4:37] cold warm-tab-goals: ui - ms, show - ms
+[5:02] !! warm-tab-learn: the learn tap landed on #/me: tab bar probe
+[5:15] cold warm-tab-learn: ui - ms, show - ms
+[5:41] !! warm-tab-ranks: the ranks tap landed on #/me: tab bar probe
+[5:53] cold warm-tab-ranks: ui - ms, show - ms
+[6:24] cold warm-tab-me: ui - ms, show - ms
+[6:57] cold warm-tab-read: ui - ms, show - ms
+[7:21] !! back-goals: the goals tap landed on #/me: tab bar probe
+[7:34] back back-goals: ui - ms, show - ms
+[7:45] back back-sheet-open: ui 2711 ms, show 1042 ms
+[11:19] back back-sheet-close: ui 2032 ms, show - ms
+[11:19] FAIL back back-sheet: Goals -> duel sheet -> back -> #/me
+[13:58] ?? back back-tasbih-open: none of ["Count","COUNT"] after scrolling
+[14:01] (reader bars hidden before the goals tab: page tap to show them)
+[14:14] !! back-pushed-from: the goals tap landed on (no page): tab bar probe
+[14:18] back back-pushed-from: ui - ms, show - ms
+[14:27] back back-pushed-open: ui - ms, show - ms
+[14:36] back back-pushed-back: ui - ms, show - ms
+[14:48] (reader bars hidden before the goals tab: page tap to show them)
+[15:01] back back-pushed-back-relaunch: ui 1659 ms, show 566 ms
+[15:01] FAIL back back-pushed: Me -> streak screen -> back -> LEFT THE APP
+[15:12] back back-from-ranks-open: ui 1238 ms, show 93 ms
+[15:21] back back-from-ranks: ui 1739 ms, show 42 ms
+[15:21] PASS back back-from-ranks-home: ranks + back -> #/s/1/1 (expected the home tab)
+[15:23] (reader bars hidden before the me tab: page tap to show them)
+[15:33] back back-from-me-open: ui 1586 ms, show 110 ms
+[15:46] back back-from-me: ui - ms, show 858 ms
+[15:46] PASS back back-from-me-home: me + back -> #/s/1/1 (expected the home tab)
+[15:48] (reader bars hidden before the learn tab: page tap to show them)
+[15:59] back back-from-learn-open: ui 792 ms, show 94 ms
+[16:11] back back-from-learn: ui - ms, show 1 ms
+[16:11] PASS back back-from-learn-home: learn + back -> #/s/1/1 (expected the home tab)
+[16:13] (reader bars hidden before the goals tab: page tap to show them)
+[16:24] back back-from-goals-open: ui 943 ms, show 120 ms
+[16:37] back back-from-goals: ui - ms, show 200 ms
+[16:37] PASS back back-from-goals-home: goals + back -> #/s/1/1 (expected the home tab)
+[16:39] (reader bars hidden before the goals tab: page tap to show them)
+[16:49] back back-switch-goals: ui 877 ms, show 115 ms
+[17:01] back back-switch-ranks: ui 1114 ms, show 1 ms
+[17:11] back back-switch-me: ui 1670 ms, show 1 ms
+[17:22] back back-switch-learn: ui 1687 ms, show 9 ms
+[17:33] back back-switch-ranks: ui 1327 ms, show 1 ms
+[17:46] back back-after-switches: ui - ms, show 379 ms
+[17:46] PASS back back-no-walk-through-tabs: 5 tab switches + back -> #/s/1/1
+[17:55] PASS back back-home-first-stays: home + 1 back -> focus mCurrentFocus=Window{60d4ca2 u0 android/com.android.internal.app.ChooserActivity}
+  mCurrentFocus=Window{7c9168 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity} (one back must never leave)
+[17:55] FAIL back back-home-says-again: "Press back again to exit" after the first back
+[17:55] PASS back back-home-second-leaves: home + back + back -> focus mCurrentFocus=Window{60d4ca2 u0 android/com.android.internal.app.ChooserActivity}
+  mCurrentFocus=Window{65d1245 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+[18:34] lesson: 4 path tips still up after the taps; rig marks them seen
+[19:04] (reader bars hidden before the goals tab: page tap to show them)
+[19:17] x12 x12-tab-goals: ui 2623 ms, show 1117 ms
+[19:30] x12 x12-tab-learn: ui 1112 ms, show 1 ms
+[19:43] x12 x12-tab-ranks: ui 1582 ms, show 79 ms
+[19:55] x12 x12-tab-me: ui 2238 ms, show 1 ms
+[20:08] x12 x12-tab-read: ui - ms, show 1026 ms
+[20:17] x12 x12-shop: ui 2311 ms, show 1638 ms
+[20:28] x12 x12-shop-back: ui - ms, show - ms
+[20:28] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[20:28] PASS console console-no-page-errors: 0 lines
+[20:28] native lines ([nbar], goals slow, card times): 31 (native-lines.txt)
+[20:28] FAIL budget start:first-screen: 4942 vs 3748
+[20:28] budget screen:cold-tab-goals: 33 (no baseline yet: this run sets it)
+[20:28] PASS budget screen:cold-tab-learn: 1 vs 80
+[20:28] PASS budget screen:cold-tab-ranks: 1 vs 80
+[20:28] PASS budget screen:cold-tab-me: 1 vs 80
+[20:28] done
