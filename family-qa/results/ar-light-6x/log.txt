@@ -1,29 +1,29 @@
-[0:32] flags: 1|none|ar|true
-[1:05] dark: false
-[1:41]   13-cheer: tapped "تشجيع لـمريم" → show fam-cheer-1 sent 604 ms, drawn 737 ms
-[1:50]   13-cheer: tapped "أفتخر بك" → update fam-cheer-1 sent 1294 ms, drawn 1337 ms
-[1:56]   13-cheer: tapped "أرسل" → update fam-cheer-1 sent 860 ms, drawn -37014 ms
-[2:00]   sending a cheer: 4 frames/s, middle 150 ms, slowest tenth 500 ms (software graphics: slower than a phone)
-[2:01]   the heart's flight: ["null"]
-[2:05] PASS cheer sent: [["fam_cheer",{"p_to":"m2","p_kind":"cheer","p_line":1}]]
-[2:17]   13-cheer: tapped "متابعة" → update family sent 533 ms, drawn 691 ms
-[2:37]   14-dua: tapped "مريم" → show fam-member-2 sent 545 ms, drawn 811 ms
-[2:46]   14-dua: tapped "دعاء" → show fam-cheer-3 sent 433 ms, drawn 733 ms
-[3:07]   14-dua: tapped "أرسل" → update fam-cheer-3 sent 321 ms, drawn -108805 ms
-[3:12]   the light's flight: ["null"]
-[3:26]   14-dua: tapped "متابعة" → update fam-member-2 sent 412 ms, drawn 786 ms
-[3:54]   15-received: tapped "جديد من عائلتك" → show fam-got-4 sent 634 ms, drawn 920 ms
-[4:07]   15-received: tapped "آمين" → update fam-got-4 sent 679 ms, drawn 1095 ms
-[4:11]   answering: 5 frames/s, middle 350 ms, slowest tenth 550 ms (software graphics: slower than a phone)
-[4:14] PASS Ameen sent
-[4:40]   16-got-cheer: tapped "جديد من عائلتك" → show fam-got-5 sent 229 ms, drawn 512 ms
-[4:54]   16-got-cheer: tapped "أرسل قلبًا" → update fam-got-5 sent 910 ms, drawn 2827 ms
-[5:17]   23-report: tapped "أسبوع عائلتك جاهز" → show fam-rep-6 sent 644 ms, drawn 876 ms
-[5:48] PASS the board opens offline
-[6:01]   30-offline: tapped "تشجيع لـيوسف" → show fam-cheer-1 sent 341 ms, drawn 595 ms
-[6:12]   30-offline: tapped "أرسل" → update fam-cheer-1 sent 331 ms, drawn 706 ms
-[6:18] PASS says it waits
-[6:27]   30-offline: tapped "متابعة" → update family sent 432 ms, drawn 793 ms
-[6:34] PASS the waiting cheer goes when back online
-[6:35] PASS no page or screen errors
-[6:35] done: 0 failed
+[0:29] flags: 1|none|ar|true
+[1:04] dark: false
+[1:45]   13-cheer: tapped "تشجيع لـمريم" → nothing drawn
+[1:57]   13-cheer: tapped "أفتخر بك" → update fam-cheer-1 sent 1036 ms, drawn 2207 ms
+[2:09]   13-cheer: tapped "أرسل" → update fam-cheer-1 sent 618 ms, drawn -50913 ms
+[2:14]   sending a cheer: 4 frames/s, middle 400 ms, slowest tenth 600 ms (software graphics: slower than a phone)
+[2:14]   the heart's flight: ["null"]
+[2:18] PASS cheer sent: [["fam_cheer",{"p_to":"m2","p_kind":"cheer","p_line":1}]]
+[2:29]   13-cheer: tapped "متابعة" → update family sent 343 ms, drawn 630 ms
+[2:47]   14-dua: tapped "مريم" → show fam-member-2 sent 442 ms, drawn 652 ms
+[2:58]   14-dua: tapped "دعاء" → show fam-cheer-3 sent 416 ms, drawn 777 ms
+[3:17]   14-dua: tapped "أرسل" → update fam-cheer-3 sent 578 ms, drawn 1288 ms
+[3:22]   the light's flight: ["null"]
+[3:36]   14-dua: tapped "متابعة" → update fam-member-2 sent 401 ms, drawn 795 ms
+[4:05]   15-received: tapped "جديد من عائلتك" → show fam-got-4 sent 248 ms, drawn 566 ms
+[4:18]   15-received: tapped "آمين" → update fam-got-4 sent 551 ms, drawn 1037 ms
+[4:22]   answering: 6 frames/s, middle 350 ms, slowest tenth 550 ms (software graphics: slower than a phone)
+[4:25] PASS Ameen sent
+[4:49]   16-got-cheer: tapped "جديد من عائلتك" → show fam-got-5 sent 455 ms, drawn 711 ms
+[5:01]   16-got-cheer: tapped "أرسل قلبًا" → update fam-got-5 sent 586 ms, drawn 1334 ms
+[5:22]   23-report: tapped "أسبوع عائلتك جاهز" → show fam-rep-6 sent 454 ms, drawn 627 ms
+[5:54] PASS the board opens offline
+[6:07]   30-offline: tapped "تشجيع لـيوسف" → show fam-cheer-1 sent 245 ms, drawn 488 ms
+[6:20]   30-offline: tapped "أرسل" → update fam-cheer-1 sent 241 ms, drawn 704 ms
+[6:28] PASS says it waits
+[6:37]   30-offline: tapped "متابعة" → update family sent 388 ms, drawn 632 ms
+[6:43] PASS the waiting cheer goes when back online
+[6:44] PASS no page or screen errors
+[6:45] done: 0 failed
