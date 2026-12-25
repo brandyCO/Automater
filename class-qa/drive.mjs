@@ -201,7 +201,17 @@ if (want('teach')) {
     await go('#/class'); await tap(T('cl.give'), { first: true, scroll: true, wait: 3500 }); shot(cur); const n0 = ops('portion').length; await tap(AR ? 'إعطاء لـ' : 'Give to ', { part: true, wait: 4000 }); shot(`${cur}-after`); { const raw = dump(cur).filter((x) => /plural|[{}]/.test(x.t + x.d)); check('no raw words on the screen', !raw.length, raw.map((x) => x.t || x.d).join(' | ').slice(0, 160)); }
     check('one portion for several students at once', ops('portion').length > n0 + 1, `${ops('portion').length - n0} portions`);
   });
-  await step('18-look', async () => { await go('#/class'); await tap(N.m, { scroll: true, wait: 3000 }); await tap(T('cl.rename'), { wait: 2500 }); shot(cur); await tap(T('cl.look'), { wait: 4000 }); shot(`${cur}-pick`); await back(); });
+  // The look sheet, closed with Android's back while its faces are still being drawn: how long until it leaves (a person goes on only then).
+  await step('18-look', async () => {
+    await go('#/class'); await tap(N.m, { scroll: true, wait: 3000 });
+    for (let i = 1; i <= 3; i++) {
+      await tap(T('cl.rename'), { wait: 2500 }); if (i === 1) shot(cur); await tap(T('cl.look'), { wait: i === 1 ? 4000 : 1200 }); shot(`${cur}-pick-${i}`);
+      const t = await run('(window.__calls = [], performance.now())'); await back(0); let ms = 0;
+      const left = `(() => { const c = (window.__calls || []).find((c) => c[0] === 'NativeUi' && c[1] === 'gone' && /^kit-/.test(c[4])); return c ? Math.round(c[2] - ${t}) : 0; })()`;
+      for (let k = 0; k < 40 && !(ms = await run(left)); k++) await sleep(300);
+      log(`  the look sheet left ${ms || 'more than 12000'} ms after back`); check(`back closes the look sheet (${i})`, ms > 0 && ms < 3000, `${ms} ms`); await sleep(1500);
+    }
+  });
   await step('16-settings', async () => { await go('#/class'); await tap(AR ? 'الإعدادات' : 'Settings', { wait: 3000 }); shot(cur); await down(); shot(`${cur}-2`); await tap(T('cl.close'), { scroll: true, wait: 2500 }); shot(`${cur}-close`); await back(); await back(); });
 }
 if (want('offline')) {
