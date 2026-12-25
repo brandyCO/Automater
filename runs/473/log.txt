@@ -1,0 +1,78 @@
+[0:02] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:21] origin https://localhost
+[0:45] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:41] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:41] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:02] pop-up flags set to shown (week gifts today, season teaser)
+[2:02] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:28] cold-start-1: first screen 4622 ms (app's own clock), first frame 2544 ms (Android Displayed), CDP attach 3200 ms
+[2:52] cold-start-2: first screen 5151 ms (app's own clock), first frame 2602 ms (Android Displayed), CDP attach 2595 ms
+[2:55] (reader bars hidden before the goals tab: page tap to show them)
+[3:09] cold cold-tab-goals: ui 2686 ms, show 1724 ms
+[3:27] cold cold-tab-learn: ui 4790 ms, show 1 ms
+[3:42] cold cold-tab-ranks: ui 3932 ms, show 809 ms
+[3:58] !! cold-tab-me: the me tap landed on #/ranks: tab bar probe
+[4:12] cold cold-tab-me: ui 9871 ms, show - ms
+[4:27] cold cold-tab-read: ui 2106 ms, show - ms
+[4:35] !! warm-tab-goals: the goals tap landed on #/ranks: tab bar probe
+[4:49] cold warm-tab-goals: ui 2301 ms, show - ms
+[4:57] !! warm-tab-learn: the learn tap landed on #/ranks: tab bar probe
+[5:11] cold warm-tab-learn: ui 2385 ms, show - ms
+[5:27] cold warm-tab-ranks: ui 2038 ms, show - ms
+[5:42] !! warm-tab-me: the me tap landed on #/ranks: tab bar probe
+[5:59] cold warm-tab-me: ui 9712 ms, show - ms
+[6:14] cold warm-tab-read: ui 2714 ms, show - ms
+[6:32] !! goals-open: the goals tap landed on #/ranks: tab bar probe
+[6:53] goals goals-open: ui 12285 ms, show - ms
+[8:42] goals goals-top-read: ui 4306 ms, show 205 ms
+[20:21] ?? goals goals-read: none of ["Read a page"] after scrolling
+[20:34] goals goals-top-go: ui 5213 ms, show - ms
+[29:11] ?? goals goals-go: none of ["New ayat Go"] after scrolling
+[29:30] !! ranks-open: the ranks tap landed on #/goals: tab bar probe
+[29:35] ranks ranks-open: ui 14083 ms, show - ms
+[29:36] ?? ranks ranks-tab-friends: none of ["Friends"] on screen (ocr/ranks-tab-friends.txt)
+[29:38] ?? ranks ranks-tab-global: none of ["Global","World","All"] on screen (ocr/ranks-tab-global.txt)
+[29:39] ?? ranks ranks-tab-boards: none of ["Boards","Groups","Circles"] on screen (ocr/ranks-tab-boards.txt)
+[29:41] ?? ranks ranks-tab-league: none of ["League","Week","Weekly"] on screen (ocr/ranks-tab-league.txt)
+[29:43] ?? ranks ranks-own-row: none of ["Amina"] on screen (ocr/ranks-own-row.txt)
+[30:01] ranks ranks-own-back: ui 9686 ms, show - ms
+[30:23] !! me-open: the me tap landed on #/goals: tab bar probe
+[30:30] me me-open: ui - ms, show - ms
+[39:52] ?? me me-room: none of ["Room","room"] after scrolling
+[40:01] me me-room-route: ui 1516 ms, show 449 ms
+[40:10] me me-room-back: ui 1082 ms, show 329 ms
+[40:21] me me-open-w: ui 2914 ms, show 1 ms
+[41:24] ?? me me-wardrobe: none of ["Wardrobe","wardrobe","Outfits"] after scrolling
+[41:33] me me-wardrobe-route: ui 1937 ms, show 1257 ms
+[41:40] me me-wardrobe-back: ui 859 ms, show 251 ms
+[41:49] news news-open: ui 1861 ms, show 970 ms
+[41:58] news notifications-open: ui 2509 ms, show 2240 ms
+[42:06] news notifications-back: ui 1401 ms, show 493 ms
+[42:24] news notifications-cold: ui 3242 ms, show 2279 ms
+[42:34] news news-cold: ui 2391 ms, show 1477 ms
+[42:36] (on #/news before the goals tab: back to the tabs first)
+[43:06] back back-goals: ui 17076 ms, show - ms
+[43:19] back back-sheet-open: ui 3658 ms, show 1033 ms
+[45:07] back back-sheet-close: ui 4254 ms, show - ms
+[45:07] PASS back back-sheet: Goals -> duel sheet -> back -> #/goals
+[45:19] ?? back back-tasbih-open: none of ["Count","COUNT"] after scrolling
+[45:19] PASS back back-pushed: Me -> streak screen -> back -> #/goals
+[45:20] FAIL back back-from-ranks-home: ranks + back -> #/goals (expected the home tab)
+[45:20] FAIL back back-from-me-home: me + back -> #/goals (expected the home tab)
+[45:21] FAIL back back-from-learn-home: learn + back -> #/goals (expected the home tab)
+[45:21] FAIL back back-from-goals-home: goals + back -> #/goals (expected the home tab)
+[45:22] FAIL back back-no-walk-through-tabs: 5 tab switches + back -> #/goals
+[45:29] PASS back back-home-first-stays: home + 1 back -> focus mCurrentFocus=Window{ba60e9e u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mCurrentFocus=Window{f372397 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity} (one back must never leave)
+[45:29] FAIL back back-home-says-again: "Press back again to exit" after the first back
+[45:29] PASS back back-home-second-leaves: home + back + back -> focus mCurrentFocus=Window{ba60e9e u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mCurrentFocus=Window{49b169e u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+[45:37] lesson: 4 path tips still up after the taps; rig marks them seen
+[46:22] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[46:22] PASS console console-no-page-errors: 0 lines
+[46:22] native lines ([nbar], goals slow, card times): 435 (native-lines.txt)
+[46:22] FAIL budget start:first-screen: 5151 vs 3748
+[46:22] budget screen:cold-tab-goals: 1724 (no baseline yet: this run sets it)
+[46:22] PASS budget screen:cold-tab-learn: 1 vs 80
+[46:22] FAIL budget screen:cold-tab-ranks: 809 vs 80
+[46:22] done

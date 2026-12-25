@@ -1,0 +1,765 @@
+[
+ {
+  "name": "cold-start-1",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 6,
+  "attachMs": 3200,
+  "firstScreenMs": 4622,
+  "displayedMs": 2544,
+  "a": {
+   "frames": 464,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 133,
+   "blank": "192 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "cold-start-2",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 6,
+  "attachMs": 2595,
+  "firstScreenMs": 5151,
+  "displayedMs": 2602,
+  "a": {
+   "frames": 430,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "207 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "cold-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2686,
+  "showMs": 1724,
+  "alive": true,
+  "a": {
+   "frames": 398,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 4233,
+   "settleMs": 5733,
+   "blank": "46 frames, first at +2700 ms"
+  }
+ },
+ {
+  "name": "cold-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 4790,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 405,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cold-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 3932,
+  "showMs": 809,
+  "alive": true,
+  "a": {
+   "frames": 341,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cold-tab-me-landed",
+  "phase": "cold",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/ranks\",\"html\":\"\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"html\",\"html\",\"html\",\"html\",\"html\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me screen-kept\",\" (bar-probe.txt, shots/probe-cold-tab-me.jpg)"
+ },
+ {
+  "name": "cold-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 9871,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 716,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5500
+  }
+ },
+ {
+  "name": "cold-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 2106,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 277,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5267
+  }
+ },
+ {
+  "name": "warm-tab-goals-landed",
+  "phase": "cold",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/ranks\",\"html\":\"\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"html\",\"html\",\"html\",\"html\",\"html\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me screen-kept\",\" (bar-probe.txt, shots/probe-warm-tab-goals.jpg)"
+ },
+ {
+  "name": "warm-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 2301,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 504,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5700
+  }
+ },
+ {
+  "name": "warm-tab-learn-landed",
+  "phase": "cold",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/ranks\",\"html\":\"\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"html\",\"html\",\"html\",\"html\",\"html\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me screen-kept\",\" (bar-probe.txt, shots/probe-warm-tab-learn.jpg)"
+ },
+ {
+  "name": "warm-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2385,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 491,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5800
+  }
+ },
+ {
+  "name": "warm-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2038,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 318,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5867
+  }
+ },
+ {
+  "name": "warm-tab-me-landed",
+  "phase": "cold",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/ranks\",\"html\":\"\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"html\",\"html\",\"html\",\"html\",\"html\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me screen-kept\",\" (bar-probe.txt, shots/probe-warm-tab-me.jpg)"
+ },
+ {
+  "name": "warm-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 9712,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 785,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5333
+  }
+ },
+ {
+  "name": "warm-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 2714,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 263,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5467
+  }
+ },
+ {
+  "name": "goals-open-landed",
+  "phase": "goals",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/ranks\",\"html\":\"\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"html\",\"html\",\"html\",\"html\",\"html\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me screen-kept\",\" (bar-probe.txt, shots/probe-goals-open.jpg)"
+ },
+ {
+  "name": "goals-open",
+  "phase": "goals",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 12285,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 849,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5533
+  }
+ },
+ {
+  "name": "goals-top-read",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 4306,
+  "showMs": 205,
+  "alive": true,
+  "a": {
+   "frames": 725,
+   "reactMs": 0,
+   "switchMs": 20400,
+   "settleMs": 5267
+  }
+ },
+ {
+  "name": "goals-top-go",
+  "phase": "goals",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/goals",
+  "uiMs": 5213,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 304,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "ranks-open-landed",
+  "phase": "ranks",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/goals\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"path\",\"path\",\"rect\",\"path\",\"span.tab-av\"],\"w\":360,\"h\":734,\"cel\":0,\"body\":\"\",\"bars\":[{\"cls\":\"tabbar\",\"screen\":\"screen screen-me scr (bar-probe.txt, shots/probe-ranks-open.jpg)"
+ },
+ {
+  "name": "ranks-open",
+  "phase": "ranks",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 14083,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 502,
+   "finger": true,
+   "reactMs": 933,
+   "switchMs": 10733,
+   "settleMs": 1200
+  }
+ },
+ {
+  "name": "ranks-tab-friends",
+  "phase": "ranks",
+  "kind": "missing",
+  "want": [
+   "Friends"
+  ]
+ },
+ {
+  "name": "ranks-tab-global",
+  "phase": "ranks",
+  "kind": "missing",
+  "want": [
+   "Global",
+   "World",
+   "All"
+  ]
+ },
+ {
+  "name": "ranks-tab-boards",
+  "phase": "ranks",
+  "kind": "missing",
+  "want": [
+   "Boards",
+   "Groups",
+   "Circles"
+  ]
+ },
+ {
+  "name": "ranks-tab-league",
+  "phase": "ranks",
+  "kind": "missing",
+  "want": [
+   "League",
+   "Week",
+   "Weekly"
+  ]
+ },
+ {
+  "name": "ranks-own-row",
+  "phase": "ranks",
+  "kind": "missing",
+  "want": [
+   "Amina"
+  ]
+ },
+ {
+  "name": "ranks-own-back",
+  "phase": "ranks",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 9686,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 424,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3267,
+   "blank": "98 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "me-open",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 755,
+   "finger": true,
+   "reactMs": 1267,
+   "switchMs": 1267,
+   "settleMs": 1267
+  }
+ },
+ {
+  "name": "me-room",
+  "phase": "me",
+  "kind": "missing",
+  "want": [
+   "Room",
+   "room"
+  ]
+ },
+ {
+  "name": "me-room-route",
+  "phase": "me",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 1516,
+  "showMs": 449,
+  "alive": true,
+  "a": {
+   "frames": 120,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "22 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "me-room-back",
+  "phase": "me",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1082,
+  "showMs": 329,
+  "alive": true,
+  "a": {
+   "frames": 157,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1200,
+   "blank": "3 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "me-open-w",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 2914,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 263,
+   "finger": true,
+   "reactMs": 2433,
+   "switchMs": null,
+   "settleMs": 2433
+  }
+ },
+ {
+  "name": "me-wardrobe",
+  "phase": "me",
+  "kind": "missing",
+  "want": [
+   "Wardrobe",
+   "wardrobe",
+   "Outfits"
+  ]
+ },
+ {
+  "name": "me-wardrobe-route",
+  "phase": "me",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/wardrobe",
+  "uiMs": 1937,
+  "showMs": 1257,
+  "alive": true,
+  "a": {
+   "frames": 211,
+   "reactMs": 0,
+   "switchMs": 1433,
+   "settleMs": 2267,
+   "blank": "30 frames, first at +433 ms"
+  }
+ },
+ {
+  "name": "me-wardrobe-back",
+  "phase": "me",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 859,
+  "showMs": 251,
+  "alive": true,
+  "a": {
+   "frames": 151,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "news-open",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 1861,
+  "showMs": 970,
+  "alive": true,
+  "a": {
+   "frames": 207,
+   "reactMs": 0,
+   "switchMs": 1500,
+   "settleMs": 2267,
+   "blank": "36 frames, first at +67 ms"
+  }
+ },
+ {
+  "name": "notifications-open",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/notifications",
+  "uiMs": 2509,
+  "showMs": 2240,
+  "alive": true,
+  "a": {
+   "frames": 215,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 1967,
+   "blank": "28 frames, first at +267 ms"
+  }
+ },
+ {
+  "name": "notifications-back",
+  "phase": "news",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1401,
+  "showMs": 493,
+  "alive": true,
+  "a": {
+   "frames": 146,
+   "reactMs": 0,
+   "switchMs": 733,
+   "settleMs": 2067
+  }
+ },
+ {
+  "name": "notifications-cold",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/notifications",
+  "uiMs": 3242,
+  "showMs": 2279,
+  "alive": true,
+  "a": {
+   "frames": 252,
+   "reactMs": 0,
+   "switchMs": 2000,
+   "settleMs": 2433,
+   "blank": "144 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "news-cold",
+  "phase": "news",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/news",
+  "uiMs": 2391,
+  "showMs": 1477,
+  "alive": true,
+  "a": {
+   "frames": 246,
+   "reactMs": 0,
+   "switchMs": 1000,
+   "settleMs": 1733,
+   "blank": "19 frames, first at +367 ms"
+  }
+ },
+ {
+  "name": "back-goals",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 17076,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 822,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2433
+  }
+ },
+ {
+  "name": "back-sheet-open",
+  "phase": "back",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 3658,
+  "showMs": 1033,
+  "alive": true,
+  "a": {
+   "frames": 259,
+   "reactMs": 0,
+   "switchMs": 1867,
+   "settleMs": 1867
+  }
+ },
+ {
+  "name": "back-sheet-close",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 4254,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 271,
+   "reactMs": 0,
+   "switchMs": 133,
+   "settleMs": 1000
+  }
+ },
+ {
+  "name": "back-sheet",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "Goals -> duel sheet -> back -> #/goals"
+ },
+ {
+  "name": "back-tasbih-open",
+  "phase": "back",
+  "kind": "missing",
+  "want": [
+   "Count",
+   "COUNT"
+  ]
+ },
+ {
+  "name": "back-pushed",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "Me -> streak screen -> back -> #/goals"
+ },
+ {
+  "name": "back-from-ranks-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "ranks + back -> #/goals (expected the home tab)"
+ },
+ {
+  "name": "back-from-me-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "me + back -> #/goals (expected the home tab)"
+ },
+ {
+  "name": "back-from-learn-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "learn + back -> #/goals (expected the home tab)"
+ },
+ {
+  "name": "back-from-goals-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "goals + back -> #/goals (expected the home tab)"
+ },
+ {
+  "name": "back-no-walk-through-tabs",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "5 tab switches + back -> #/goals"
+ },
+ {
+  "name": "back-home-first-stays",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "home + 1 back -> focus mCurrentFocus=Window{ba60e9e u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}\n  mCurrentFocus=Window{f372397 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity} (one back must never leave)"
+ },
+ {
+  "name": "back-home-says-again",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "\"Press back again to exit\" after the first back"
+ },
+ {
+  "name": "back-home-second-leaves",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "home + back + back -> focus mCurrentFocus=Window{ba60e9e u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}\n  mCurrentFocus=Window{49b169e u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}"
+ },
+ {
+  "name": "offline-cold-start",
+  "phase": "offline",
+  "kind": "launch",
+  "rate": 6,
+  "a": {
+   "frames": 437,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 167,
+   "blank": "183 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "budget-start-first-screen",
+  "phase": "budget",
+  "kind": "check",
+  "ok": false,
+  "note": "5151 ms vs baseline 3748 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-cold-tab-learn",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "1 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-cold-tab-ranks",
+  "phase": "budget",
+  "kind": "check",
+  "ok": false,
+  "note": "809 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ }
+]
