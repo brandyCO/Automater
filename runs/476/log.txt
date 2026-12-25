@@ -1,0 +1,153 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:07] origin https://localhost
+[0:27] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:21] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:21] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:41] pop-up flags set to shown (week gifts today, season teaser)
+[1:41] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:00] cold-start-1: first screen 2820 ms (app's own clock), first frame 1486 ms (Android Displayed), CDP attach 2579 ms
+[2:18] cold-start-2: first screen 3373 ms (app's own clock), first frame 1607 ms (Android Displayed), CDP attach 2101 ms
+[2:20] (reader bars hidden before the goals tab: page tap to show them)
+[2:30] cold cold-tab-goals: ui 753 ms, show 124 ms
+[2:40] cold cold-tab-learn: ui 1105 ms, show 1 ms
+[2:51] cold cold-tab-ranks: ui 1656 ms, show 1 ms
+[3:01] cold cold-tab-me: ui 1843 ms, show 1 ms
+[3:13] cold cold-tab-read: ui - ms, show 265 ms
+[3:15] (reader bars hidden before the goals tab: page tap to show them)
+[3:25] cold warm-tab-goals: ui 865 ms, show 91 ms
+[3:35] cold warm-tab-learn: ui 1025 ms, show 1 ms
+[3:45] cold warm-tab-ranks: ui 1128 ms, show 1 ms
+[3:56] cold warm-tab-me: ui 1510 ms, show 176 ms
+[4:08] cold warm-tab-read: ui - ms, show 495 ms
+[4:10] (reader bars hidden before the goals tab: page tap to show them)
+[4:20] goals goals-open: ui 688 ms, show 95 ms
+[5:22] goals goals-top-read: ui 6557 ms, show - ms
+[8:42] goals goals-read: ui - ms, show 715 ms
+[8:42] goals-read: screen changed after 1007 ms
+[8:43] PASS goals goals-read-goes: read: #/goals -> #/s/1/1 [NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.update NativeUi.hide Stage.barState NativeUi.show Mushaf.arm NativeUi.u]
+[8:51] goals goals-read-back: ui 423 ms, show 108 ms
+[8:51] goals-read: Back 1 -> #/goals
+[8:51] PASS goals goals-read-back-to-goals: read + back -> #/goals
+[9:09] goals goals-top-go: ui - ms, show - ms
+[13:31] ?? goals goals-go: none of ["New ayat Go"] after scrolling
+[13:42] ranks ranks-open: ui 1455 ms, show 1 ms
+[14:29] ranks ranks-tab-friends: ui 1538 ms, show - ms
+[14:44] ranks ranks-tab-global: ui 1466 ms, show - ms
+[14:51] ?? ranks ranks-tab-boards: none of ["Boards","Groups","Circles"] on screen (ocr/ranks-tab-boards.txt)
+[15:01] ranks ranks-tab-league: ui 1184 ms, show - ms
+[15:46] ?? ranks ranks-own-row: none of ["Amina"] on screen (ocr/ranks-own-row.txt)
+[15:57] ranks ranks-own-back: ui - ms, show 39 ms
+[15:59] (reader bars hidden before the me tab: page tap to show them)
+[16:09] me me-open: ui 626 ms, show 91 ms
+[18:08] ?? me me-room: none of ["Room","room"] after scrolling
+[18:15] me me-room-route: ui 868 ms, show 378 ms
+[18:23] me me-room-back: ui 446 ms, show 138 ms
+[18:40] me me-open-w: ui - ms, show - ms
+[20:05] ?? me me-wardrobe: none of ["Wardrobe","wardrobe","Outfits"] after scrolling
+[20:13] me me-wardrobe-route: ui 1131 ms, show 885 ms
+[20:21] me me-wardrobe-back: ui 463 ms, show 193 ms
+[20:28] news news-open: ui 947 ms, show 519 ms
+[20:36] news notifications-open: ui 1742 ms, show 1431 ms
+[20:42] news notifications-back: ui 657 ms, show 252 ms
+[20:56] news notifications-cold: ui 923 ms, show 396 ms
+[21:02] news news-cold: ui 360 ms, show 205 ms
+[21:04] (on #/news before the goals tab: back to the tabs first)
+[21:27] back back-goals: ui - ms, show - ms
+[21:37] back back-sheet-open: ui 1701 ms, show 791 ms
+[22:23] back back-sheet-close: ui 1931 ms, show - ms
+[22:23] PASS back back-sheet: Goals -> duel sheet -> back -> #/goals
+[25:03] ?? back back-tasbih-open: none of ["Count","COUNT"] after scrolling
+[25:21] back back-pushed-from: ui - ms, show - ms
+[25:31] back back-pushed-open: ui 1799 ms, show 1489 ms
+[25:40] back back-pushed-back: ui 1369 ms, show 67 ms
+[25:40] PASS back back-pushed: Me -> streak screen -> back -> #/goals
+[25:50] back back-from-ranks-open: ui 954 ms, show 1 ms
+[26:02] back back-from-ranks: ui - ms, show 1 ms
+[26:02] PASS back back-from-ranks-home: ranks + back -> #/s/1/1 (expected the home tab)
+[26:04] (reader bars hidden before the me tab: page tap to show them)
+[26:13] back back-from-me-open: ui 1057 ms, show 119 ms
+[26:23] back back-from-me: ui - ms, show 458 ms
+[26:23] PASS back back-from-me-home: me + back -> #/s/1/1 (expected the home tab)
+[26:25] (reader bars hidden before the learn tab: page tap to show them)
+[26:34] back back-from-learn-open: ui 715 ms, show 47 ms
+[26:45] back back-from-learn: ui - ms, show 548 ms
+[26:45] PASS back back-from-learn-home: learn + back -> #/s/1/1 (expected the home tab)
+[26:47] (reader bars hidden before the goals tab: page tap to show them)
+[26:56] back back-from-goals-open: ui 578 ms, show 101 ms
+[27:07] back back-from-goals: ui - ms, show 206 ms
+[27:07] PASS back back-from-goals-home: goals + back -> #/s/1/1 (expected the home tab)
+[27:09] (reader bars hidden before the goals tab: page tap to show them)
+[27:17] back back-switch-goals: ui 638 ms, show 80 ms
+[27:25] back back-switch-ranks: ui 798 ms, show 28 ms
+[27:33] back back-switch-me: ui 1049 ms, show 1 ms
+[27:41] back back-switch-learn: ui 906 ms, show 1 ms
+[27:50] back back-switch-ranks: ui 881 ms, show 1 ms
+[28:00] back back-after-switches: ui - ms, show 488 ms
+[28:00] PASS back back-no-walk-through-tabs: 5 tab switches + back -> #/s/1/1
+[28:08] PASS back back-home-first-stays: home + 1 back -> focus mCurrentFocus=Window{806ab76 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity} (one back must never leave)
+[28:08] FAIL back back-home-says-again: "Press back again to exit" after the first back
+[28:08] PASS back back-home-second-leaves: home + back + back -> focus mCurrentFocus=Window{dbac286 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+[28:32] lesson: 4 path tips still up after the taps; rig marks them seen
+[28:56] (reader bars hidden before the goals tab: page tap to show them)
+[29:06] offline offline-tab-goals: ui 528 ms, show 128 ms
+[29:17] offline offline-tab-learn: ui 2396 ms, show 76 ms
+[29:27] offline offline-tab-ranks: ui 1954 ms, show 526 ms
+[29:38] offline offline-tab-me: ui 1592 ms, show 148 ms
+[29:49] offline offline-tab-read: ui - ms, show 634 ms
+[29:55] offline offline-news: ui 553 ms, show 177 ms
+[30:03] offline offline-shop: ui 1455 ms, show 286 ms
+[30:13] offline offline-shop-back: ui - ms, show - ms
+[30:41] screens sc-me: ui 1134 ms, show 43 ms
+[31:01] screens sc-me-back: ui - ms, show 322 ms
+[31:09] screens sc-badges: ui 881 ms, show 423 ms
+[31:24] screens sc-badges-back: ui - ms, show 361 ms
+[31:33] screens sc-goals: ui 283 ms, show 57 ms
+[31:52] screens sc-goals-back: ui - ms, show 5 ms
+[32:01] screens sc-ranks: ui 387 ms, show 37 ms
+[32:18] screens sc-ranks-back: ui - ms, show 259 ms
+[32:27] screens sc-family: ui 785 ms, show 480 ms
+[32:43] screens sc-family-back: ui - ms, show 265 ms
+[32:51] screens sc-settings: ui 1177 ms, show 697 ms
+[33:09] screens sc-settings-back: ui - ms, show 188 ms
+[33:16] screens sc-class: ui 639 ms, show 406 ms
+[33:30] screens sc-class-back: ui - ms, show 557 ms
+[33:37] screens sc-class-join: ui 437 ms, show 212 ms
+[33:49] screens sc-class-join-back: ui - ms, show - ms
+[33:58] screens sc-streak: ui 768 ms, show 225 ms, 7 fps (34 frames, jank 97.06%, p90 400 p99 450 ms, 33 over 50 ms)
+[34:09] screens sc-streak-back: ui 1240 ms, show 374 ms
+[34:18] screens sc-level: ui 1260 ms, show 683 ms
+[34:27] screens sc-level-back: ui 1006 ms, show 211 ms
+[34:41] screens sc-cold-me: ui 1257 ms, show 720 ms
+[34:49] screens sc-cold-badges: ui 737 ms, show - ms
+[35:36] arabic ar-goals: ui 531 ms, show 78 ms
+[35:45] arabic ar-learn: ui 1026 ms, show 170 ms
+[35:55] arabic ar-ranks: ui 1865 ms, show 1148 ms
+[36:06] arabic ar-me: ui 3020 ms, show 646 ms
+[36:14] arabic ar-news: ui 1244 ms, show 681 ms
+[36:21] arabic ar-notifications: ui 1264 ms, show 983 ms
+[36:31] arabic ar-read: ui - ms, show 1104 ms
+[36:37] arabic ar-room: ui 232 ms, show 120 ms
+[36:44] arabic ar-wardrobe: ui 938 ms, show 688 ms
+[36:52] arabic ar-streak: ui 966 ms, show 628 ms, 7.6 fps (31 frames, jank 96.77%, p90 300 p99 400 ms, 31 over 50 ms)
+[37:01] arabic ar-stats: ui 1687 ms, show 752 ms
+[37:07] arabic ar-level: ui 1028 ms, show 305 ms
+[37:14] arabic ar-badges: ui 970 ms, show 596 ms
+[37:22] arabic ar-family: ui 1195 ms, show 631 ms
+[37:30] arabic ar-settings: ui 1353 ms, show 873 ms
+[37:36] arabic ar-class: ui 951 ms, show 414 ms
+[37:44] arabic ar-path: ui 472 ms, show 84 ms
+[37:57] arabic ar-shop: ui 5244 ms, show 606 ms
+[38:31] arabic ar-note: ui - ms, show - ms
+[38:43] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[38:43] PASS console console-no-page-errors: 0 lines
+[38:43] native lines ([nbar], goals slow, card times): 32 (native-lines.txt)
+[38:43] PASS budget start:first-screen: 3373 vs 3748
+[38:43] budget screen:cold-tab-goals: 124 (no baseline yet: this run sets it)
+[38:43] PASS budget screen:cold-tab-learn: 1 vs 80
+[38:43] PASS budget screen:cold-tab-ranks: 1 vs 80
+[38:43] PASS budget screen:cold-tab-me: 1 vs 80
+[38:43] PASS budget screen:warm-tab-goals: 91 vs 154
+[38:43] PASS budget screen:warm-tab-learn: 1 vs 80
+[38:43] PASS budget screen:warm-tab-ranks: 1 vs 80
+[38:43] FAIL budget screen:warm-tab-me: 176 vs 80
+[38:43] done
