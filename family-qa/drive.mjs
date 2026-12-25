@@ -232,7 +232,7 @@ if (want('offline')) {
   });
   await step('31-online', async () => { await net(true); for (let i = 0; i < 12 && !(await calls()).some((c) => c[0] === 'fam_cheer'); i++) await sleep(2500); check('the waiting cheer goes when back online', (await calls()).some((c) => c[0] === 'fam_cheer')); shot(cur); });
 }
-if (want('me')) await step('32-me', async () => { await go('#/me', 4000); const n = await see(AR ? 'عائلة الحسن' : 'The Hassan family', { scroll: true, ms: 80000 }); check('Me shows the family card', !!n); shot(cur); });
+if (want('me')) await step('32-me', async () => { await start(); await go('#/me', 2500); shot(`${cur}-cold`); await sleep(4000); shot(`${cur}-cold-2`); await sleep(5000); const n = await see(AR ? 'عائلة الحسن' : 'The Hassan family', { scroll: true, ms: 80000 }); check('Me shows the family card', !!n); shot(cur); });
 if (want('bell')) await step('33-bell', async () => { await run(`window.__fam.cheer('cheer', 0)`); await sleep(4000); await go('#/notifications', 4500); shot(cur); });
 shq('adb shell cmd connectivity airplane-mode disable');
 const errs = fs.existsSync(`${OUT}/errors.txt`) ? fs.readFileSync(`${OUT}/errors.txt`, 'utf8').trim().split('\n').filter(Boolean) : [];
