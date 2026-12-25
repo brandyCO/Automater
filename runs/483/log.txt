@@ -1,0 +1,32 @@
+[0:02] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:24] origin https://localhost
+[0:49] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:02] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[2:02] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:23] pop-up flags set to shown (week gifts today, season teaser)
+[2:23] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[3:48] lesson: 4 path tips still up after the taps; rig marks them seen
+[4:42] (reader bars hidden before the goals tab: page tap to show them)
+[5:00] x12 x12-tab-goals: ui 4731 ms, show 4069 ms
+[5:16] x12 x12-tab-learn: ui 4954 ms, show 312 ms
+[5:42] x12 x12-tab-ranks: ui 13867 ms, show 10802 ms
+[5:52] !! x12-tab-me: the me tap landed on #/ranks: tab bar probe
+[6:05] x12 x12-tab-me: ui 4228 ms, show - ms
+[6:19] x12 x12-tab-read: ui 2888 ms, show - ms
+[6:33] x12 x12-shop: ui 2243 ms, show 1700 ms
+[7:11] x12 x12-shop-back: ui 20036 ms, show - ms
+[7:44] (reader bars hidden before the goals tab: page tap to show them)
+[7:57] lite lite-tab-goals: ui 2202 ms, show 1647 ms
+[8:10] lite lite-tab-learn: ui 2682 ms, show 1 ms
+[8:24] lite lite-tab-ranks: ui 1902 ms, show 245 ms
+[8:37] lite lite-tab-me: ui 2729 ms, show 1 ms
+[8:51] lite lite-tab-read: ui - ms, show 1223 ms
+[8:53] (reader bars hidden before the learn tab: page tap to show them)
+[9:04] lite lite-path: ui 1150 ms, show 87 ms
+[9:40] lite lite-path-scroll: ui - ms, show - ms
+[10:10] lite lite-chest: ui - ms, show 3266 ms, 3.6 fps (93 frames, jank 98.92%, p90 900 p99 1300 ms, 93 over 50 ms)
+[10:43] lite lite-chest-tap: ui - ms, show - ms, 3.4 fps (90 frames, jank 100%, p90 900 p99 1100 ms, 90 over 50 ms)
+[10:53] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[10:54] PASS console console-no-page-errors: 0 lines
+[10:54] native lines ([nbar], goals slow, card times): 28 (native-lines.txt)
+[10:54] done
