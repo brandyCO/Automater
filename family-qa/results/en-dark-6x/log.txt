@@ -1,32 +1,12 @@
-[0:36] flags: 1|none|en|true
-[1:13] dark: true
-[1:41]   (a system message over the app: Pixel Launcher isn't responding | Close app | Wait)
-[1:53] FAIL 06-join tap "Join with a code": not on the screen
-[2:09] FAIL a wrong code says so
-[3:38] FAIL 06-join tap "How do you look? 3": not on the screen
-[5:00] FAIL 06-join tap "18 or older": not on the screen
-[5:17] FAIL 06-join tap "Join the family": not on the screen
-[5:19] FAIL joined
-[5:19] FAIL 06-join alive: the app closed
-[6:03] PASS the link opens the invite: #/me/family
-[6:41]   13-cheer: tapped "A cheer for Maryam" → show fam-cheer-1 sent 578 ms, drawn 1358 ms
-[6:54]   13-cheer: tapped "I'm proud of you" → update fam-cheer-1 sent 2750 ms, drawn -34833 ms
-[7:03]   13-cheer: tapped "Send" → update fam-cheer-1 sent 821 ms, drawn -46101 ms
-[7:07]   sending a cheer: 2 frames/s, middle 300 ms, slowest tenth 650 ms (software graphics: slower than a phone)
-[7:07]   the heart's flight: ["null"]
-[7:10] PASS cheer sent: [["fam_cheer",{"p_to":"m2","p_kind":"cheer","p_line":1}]]
-[7:31]   13-cheer: tapped "Continue" → update family sent 329 ms, drawn 1130 ms
-[7:52]   14-dua: tapped "Maryam" → show fam-member-2 sent 392 ms, drawn 697 ms
-[8:01]   14-dua: tapped "Du'a" → show fam-cheer-3 sent 428 ms, drawn 951 ms
-[8:23]   14-dua: tapped "Send" → update fam-cheer-3 sent 478 ms, drawn 1115 ms
-[8:28]   the light's flight: ["null"]
-[8:46]   14-dua: tapped "Continue" → update fam-member-2 sent 516 ms, drawn 981 ms
-[9:17]   15-received: tapped "New from your family" → show fam-got-4 sent 776 ms, drawn 1345 ms
-[9:30]   15-received: tapped "Ameen" → update fam-got-4 sent 864 ms, drawn -192845 ms
-[9:34]   answering: 4 frames/s, middle 500 ms, slowest tenth 700 ms (software graphics: slower than a phone)
-[9:41] PASS Ameen sent
-[10:07]   16-got-cheer: tapped "New from your family" → show fam-got-5 sent 871 ms, drawn 1216 ms
-[10:20]   16-got-cheer: tapped "Send a heart back" → update fam-got-5 sent 702 ms, drawn 1495 ms
-[10:53] PASS Me shows the family card
-[10:54] PASS no page or screen errors
-[10:54] done: 7 failed
+[0:29] flags: 1|none|en|true
+[1:00] dark: true
+[1:28]   06-join: tapped "Join with a code" → show fam-join-1 sent 628 ms, drawn 781 ms
+[1:34] PASS a wrong code says so
+[1:45]   06-join: tapped "How do you look? 3" → update fam-join-1 sent 516 ms, drawn 799 ms
+[1:59]   06-join: tapped "18 or older" → update fam-join-1 sent 323 ms, drawn 526 ms
+[2:08]   06-join: tapped "Join the family" → update fam-join-1 sent 345 ms, drawn 602 ms
+[2:09] PASS joined
+[2:38] PASS the link opens the invite: #/me/family
+[3:50] PASS Me shows the family card
+[3:51] PASS no page or screen errors
+[3:51] done: 0 failed
