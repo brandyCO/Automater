@@ -1,0 +1,16 @@
+[
+ {
+  "name": "fm-app-stays-open",
+  "phase": "fastmoves",
+  "kind": "check",
+  "ok": true,
+  "note": "same app (pid 8928) through 58 fast moves: same-frame end, double tab taps, redirects, open + back, move + Home; no FATAL in logcat"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
