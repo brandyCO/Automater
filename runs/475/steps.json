@@ -1,0 +1,317 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "st-open-6x",
+  "phase": "studio",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/reel/1/1-7",
+  "uiMs": 0,
+  "showMs": 6975,
+  "alive": true,
+  "a": {
+   "frames": 701,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "st-6x-loads",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "reel loaded in 35.9 s (00:01 / 00:47)"
+ },
+ {
+  "name": "st-6x-native-bars",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "studio .nbars true; NativeUi calls 44"
+ },
+ {
+  "name": "st-6x-native-preview-open",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "Studio.previewOpen x1; calls: [\"ready\",\"timelineOpen\",\"timelineView\",\"timelinePeaks\",\"timelineSpec\",\"previewOpen\",\"previewMove\",\"previewSeek\"]"
+ },
+ {
+  "name": "st-6x-native-timeline-open",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "Studio.timelineOpen x1, timelineSpec x1, peaks x1"
+ },
+ {
+  "name": "st-6x-play",
+  "phase": "studio",
+  "kind": "hook",
+  "rate": 6,
+  "how": "tap 618,1465",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 645,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "st-6x-plays-native",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "previewPlay x1; time 1 -> 27 s (clock from the phone's player)"
+ },
+ {
+  "name": "st-6x-picture-moves",
+  "phase": "studio",
+  "kind": "check",
+  "ok": false,
+  "note": "stage 604x1073: mean change 0 between two playing frames 1.5 s apart; paused frame detail 26.8"
+ },
+ {
+  "name": "st-6x-picture-not-blank",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "paused stage std 26.8 (blank/black < 4)"
+ },
+ {
+  "name": "st-6x-pauses",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "paused at 31 s, 2 s later 31 s; previewPause x1"
+ },
+ {
+  "name": "st-6x-timeline-swipe",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "time 31 -> 36 s; timelineView +4, previewSeek +4"
+ },
+ {
+  "name": "st-6x-timeline-drawn",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "timeline area changed by 7.17 after the swipe (the phone draws it)"
+ },
+ {
+  "name": "st-6x-preview-follows-seek",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "previewSeek +4"
+ },
+ {
+  "name": "st-6x-no-native-handback",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "no native part handed back to the web Studio"
+ },
+ {
+  "name": "st-premiere-export",
+  "phase": "studio",
+  "kind": "hook",
+  "rate": 6,
+  "js": "premiere export",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 385,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 600
+  }
+ },
+ {
+  "name": "st-export-native",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "Studio.export x1 (0 = the web engine made it)"
+ },
+ {
+  "name": "st-export-file",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "8.24 MB video/mp4, 1080x1920, 47.83 s, made in 512 s"
+ },
+ {
+  "name": "st-export-no-handback",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "none"
+ },
+ {
+  "name": "st-result-play",
+  "phase": "studio",
+  "kind": "hook",
+  "rate": 6,
+  "js": "play result",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 433,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "st-open-12x",
+  "phase": "studio",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/reel/1/1-7",
+  "uiMs": 0,
+  "showMs": 5101,
+  "alive": true,
+  "a": {
+   "frames": 1685,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "st-12x-loads",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "reel loaded in 59.0 s (00:01 / 00:47)"
+ },
+ {
+  "name": "st-12x-native-bars",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "studio .nbars true; NativeUi calls 25"
+ },
+ {
+  "name": "st-12x-native-preview-open",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "Studio.previewOpen x1; calls: [\"ready\",\"timelineOpen\",\"timelineView\",\"timelinePeaks\",\"timelineSpec\",\"previewOpen\",\"previewMove\",\"previewSeek\"]"
+ },
+ {
+  "name": "st-12x-native-timeline-open",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "Studio.timelineOpen x1, timelineSpec x1, peaks x1"
+ },
+ {
+  "name": "st-12x-play",
+  "phase": "studio",
+  "kind": "hook",
+  "rate": 12,
+  "how": "tap 618,1465",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 680,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "st-12x-plays-native",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "previewPlay x1; time 1 -> 29 s (clock from the phone's player)"
+ },
+ {
+  "name": "st-12x-picture-moves",
+  "phase": "studio",
+  "kind": "check",
+  "ok": false,
+  "note": "stage 604x1073: mean change 0 between two playing frames 1.5 s apart; paused frame detail 26.8"
+ },
+ {
+  "name": "st-12x-picture-not-blank",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "paused stage std 26.8 (blank/black < 4)"
+ },
+ {
+  "name": "st-12x-pauses",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "paused at 32 s, 2 s later 32 s; previewPause x1"
+ },
+ {
+  "name": "st-12x-timeline-swipe",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "time 32 -> 37 s; timelineView +5, previewSeek +5"
+ },
+ {
+  "name": "st-12x-timeline-drawn",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "timeline area changed by 4.17 after the swipe (the phone draws it)"
+ },
+ {
+  "name": "st-12x-preview-follows-seek",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "previewSeek +5"
+ },
+ {
+  "name": "st-12x-no-native-handback",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "no native part handed back to the web Studio"
+ },
+ {
+  "name": "st-classic-open",
+  "phase": "studio",
+  "kind": "route",
+  "rate": 12,
+  "route": "#/reel/112/1-4",
+  "uiMs": 0,
+  "showMs": 5638,
+  "alive": true,
+  "a": {
+   "frames": 1092,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "st-classic-switch",
+  "phase": "studio",
+  "kind": "check",
+  "ok": true,
+  "note": "flag:nativeStudio=0 -> previewOpen x0"
+ }
+]
