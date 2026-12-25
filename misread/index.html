@@ -61,6 +61,7 @@ const S={en:{
  trT:'This set is for training.',trB:'These recordings will be used to teach the checker to hear wrong letters (about 120 with one letter wrong, the rest read correctly). Your other recordings stay test-only.',trC2:'Used only to train and test our recitation checker, privately. Never shown, shared or used for anyone\'s recitation, streak or points.',
  c1:'You will read short ayat. <b>In most of them you will be asked to make one mistake on purpose</b> (leave out a letter, say a different letter, leave out a word, or say a word twice). The others you read correctly.',
  c2:'This is only to test whether our recitation checker hears mistakes. The recordings are <b>never</b> shown, shared or used for anyone\'s recitation, streak or points.',
+ exC3:'About 70 ayat, ~25 minutes, most with one letter to say wrong. Stop any time and carry on later with the same link on this phone.',
  c3:'About 60 ayat, ~20 minutes. Stop any time and carry on later with the same link on this phone.',
  c4:'No app or account. Kept privately on our server. <b>Delete my recordings</b> removes them all, any time.',
  c5:'If you would rather not make mistakes in the Quran on purpose, please don\'t start.',
@@ -95,6 +96,7 @@ ar:{
  trT:'هذه المجموعة للتدريب.',trB:'ستُستعمل هذه التسجيلات لتعليم المصحّح سماعَ الحروف الخاطئة (نحو ١٢٠ بحرف واحد خاطئ، والباقي قراءة صحيحة). تسجيلاتك الأخرى تبقى للاختبار فقط.',trC2:'تُستعمل فقط لتدريب مصحّح التلاوة واختباره، بخصوصية. لا تُعرض ولا تُشارك ولا تُستعمل في تلاوة أحد ولا سلسلته ولا نقاطه.',
  c1:'ستقرأ آيات قصيرة. <b>في أغلبها سيُطلب منك أن تخطئ خطأً واحدًا عمدًا</b> (ترك حرف، أو قول حرف آخر، أو ترك كلمة، أو تكرار كلمة)، والباقي تقرؤه صحيحًا.',
  c2:'هذا فقط لنختبر هل يسمع مصحّح التلاوة الأخطاء. التسجيلات <b>لا</b> تُعرض ولا تُشارك ولا تُستعمل في تلاوة أحد ولا سلسلته ولا نقاطه.',
+ exC3:'نحو ٧٠ آية، قرابة ٢٥ دقيقة، أكثرها بحرف واحد يُقرأ خطأً. توقّف متى شئت وأكمل لاحقًا بالرابط نفسه على هذا الهاتف.',
  c3:'نحو ٦٠ آية، قرابة ٢٠ دقيقة. توقّف متى شئت وأكمل لاحقًا بالرابط نفسه على هذا الهاتف.',
  c4:'بلا تطبيق ولا حساب. تُحفظ بخصوصية على خادمنا. <b>احذف تسجيلاتي</b> يحذفها كلها في أي وقت.',
  c5:'إن كنت لا ترغب في الخطأ في القرآن عمدًا، فلا تبدأ من فضلك.',
@@ -134,8 +136,8 @@ const inApp=/WhatsApp|FBAN|FBAV|Instagram|Line\/|Snapchat|; wv\)/i.test(navigato
 // a seeded order per link, so the same person always gets the same 60 (and others get others)
 function rng(seed){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%1e9)/1e9}}
 let D=null,me=null,done=new Set(),skipped=new Set(JSON.parse(localStorage.getItem(LS('skip'))||'[]')),plan=[],extra=+localStorage.getItem(LS('extra'))||0;
-const TR=(location.hash.match(/[&#]s=t([12])(&|$)/)||[])[1],SET=TR||/[&#]s=b(&|$)/.test(location.hash),EXTRA={breath:1,quick:1},isOk=k=>k==='correct'||k in EXTRA;
-function makePlan(){if(TR){plan=D.p.filter(p=>p[0]>=4000&&p[0]<4200).slice(TR==='1'?0:120,TR==='1'?120:200);return}if(SET){plan=D.p.filter(p=>p[1] in EXTRA);return}const r=rng(code),by={};for(const p of D.p)(by[p[1]]=by[p[1]]||[]).push(p);
+const TR=(location.hash.match(/[&#]s=t([12])(&|$)/)||[])[1],EX=/[&#]s=l(&|$)/.test(location.hash),SET=TR||EX||/[&#]s=b(&|$)/.test(location.hash),EXTRA={breath:1,quick:1},isOk=k=>k==='correct'||k in EXTRA;
+function makePlan(){if(EX){plan=D.p.filter(p=>p[0]>=4200&&p[0]<4270);return}if(TR){plan=D.p.filter(p=>p[0]>=4000&&p[0]<4200).slice(TR==='1'?0:120,TR==='1'?120:200);return}if(SET){plan=D.p.filter(p=>p[1] in EXTRA);return}const r=rng(code),by={};for(const p of D.p)(by[p[1]]=by[p[1]]||[]).push(p);
  for(const k in by){const a=by[k];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
  const rounds=1+Math.ceil(extra/60);plan=[];
  for(let q=0;q<rounds;q++){const part=[];for(const k in PLAN)part.push(...by[k].slice(q*PLAN[k],(q+1)*PLAN[k]));
@@ -176,7 +178,7 @@ function stopRec(){if(rec&&rec.state!=='inactive')rec.stop()}
 function playBtn(b){if(audio&&!audio.paused){audio.pause();return}audio=new Audio(url);audio.onended=audio.onpause=()=>{b.textContent=T.listen};audio.play();b.textContent=T.pause}
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
 // ---------- screens ----------
-function consent(){screen(topBar()+`<h1>${T.title}</h1>${TR?`<div class="do ok"><strong>${T.trT}</strong> ${T.trB}</div>`:''}<ul><li>${T.c1}</li><li>${TR?T.trC2:T.c2}</li><li>${TR?(TR==='1'?T.trC3a:T.trC3b):T.c3}</li><li>${T.c4}</li></ul><p><b>${T.c5}</b></p>
+function consent(){screen(topBar()+`<h1>${T.title}</h1>${TR?`<div class="do ok"><strong>${T.trT}</strong> ${T.trB}</div>`:''}<ul><li>${T.c1}</li><li>${TR?T.trC2:T.c2}</li><li>${TR?(TR==='1'?T.trC3a:T.trC3b):EX?T.exC3:T.c3}</li><li>${T.c4}</li></ul><p><b>${T.c5}</b></p>
  ${inApp?`<div class="warn">${T.wa}</div>`:''}<label class="agree"><input type="checkbox" id="ag"> <span>${TR?T.trAgree:T.agree}</span></label><div class="grow"></div>
  <div class="err" id="er"></div><button class="btn" id="go" disabled>${T.start}</button><div class="foot"><button class="lnk" id="mt">${T.test2}</button></div>`);
  bindTop(consent);$('#ag').onchange=e=>{$('#go').disabled=!e.target.checked};
