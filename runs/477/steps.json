@@ -1,0 +1,330 @@
+[
+ {
+  "name": "x12-cold-start",
+  "phase": "x12",
+  "kind": "launch",
+  "rate": 12,
+  "a": {
+   "frames": 472,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4633,
+   "blank": "102 frames, first at +333 ms"
+  }
+ },
+ {
+  "name": "x12-tab-goals",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 754,
+  "showMs": 161,
+  "alive": true,
+  "a": {
+   "frames": 261,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1833,
+   "settleMs": 2367
+  }
+ },
+ {
+  "name": "x12-tab-learn",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 968,
+  "showMs": 38,
+  "alive": true,
+  "a": {
+   "frames": 245,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "x12-tab-ranks",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1319,
+  "showMs": 35,
+  "alive": true,
+  "a": {
+   "frames": 234,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "x12-tab-me",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 2613,
+  "showMs": 92,
+  "alive": true,
+  "a": {
+   "frames": 270,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4667
+  }
+ },
+ {
+  "name": "x12-tab-read",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 375,
+  "alive": true,
+  "a": {
+   "frames": 297,
+   "finger": true,
+   "reactMs": 1433,
+   "switchMs": null,
+   "settleMs": 1500
+  }
+ },
+ {
+  "name": "x12-shop",
+  "phase": "x12",
+  "kind": "hook",
+  "rate": 12,
+  "hook": "sheet:shop",
+  "uiMs": 2469,
+  "showMs": 1076,
+  "alive": true,
+  "a": {
+   "frames": 211,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2733
+  }
+ },
+ {
+  "name": "x12-shop-back",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 108,
+  "y": 218,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 111,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 333
+  }
+ },
+ {
+  "name": "lite-cold-start",
+  "phase": "lite",
+  "kind": "launch",
+  "rate": 6,
+  "a": {
+   "frames": 368,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5733,
+   "blank": "136 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "lite-tab-goals",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 669,
+  "showMs": 117,
+  "alive": true,
+  "a": {
+   "frames": 265,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1833,
+   "settleMs": 2133
+  }
+ },
+ {
+  "name": "lite-tab-learn",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1363,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 253,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "lite-tab-ranks",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1599,
+  "showMs": 74,
+  "alive": true,
+  "a": {
+   "frames": 228,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "lite-tab-me",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1527,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 224,
+   "finger": true,
+   "reactMs": 767,
+   "switchMs": null,
+   "settleMs": 767
+  }
+ },
+ {
+  "name": "lite-tab-read",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 297,
+  "alive": true,
+  "a": {
+   "frames": 366,
+   "finger": true,
+   "reactMs": 567,
+   "switchMs": null,
+   "settleMs": 633
+  }
+ },
+ {
+  "name": "lite-path",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 586,
+  "showMs": 99,
+  "alive": true,
+  "a": {
+   "frames": 273,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2067,
+   "settleMs": 2067
+  }
+ },
+ {
+  "name": "lite-path-scroll",
+  "phase": "lite",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 728,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 4967
+  }
+ },
+ {
+  "name": "lite-chest",
+  "phase": "lite",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:chest",
+  "uiMs": 0,
+  "showMs": 1962,
+  "alive": true,
+  "frames": 98,
+  "fps": 5.5,
+  "jankPct": 96.94,
+  "p50": 350,
+  "p90": 500,
+  "p99": 700,
+  "over50": 98,
+  "a": {
+   "frames": 572,
+   "reactMs": 0,
+   "switchMs": 1000,
+   "settleMs": 1333
+  }
+ },
+ {
+  "name": "lite-chest-tap",
+  "phase": "lite",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1300,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 99,
+  "fps": 5.2,
+  "jankPct": 98.99,
+  "p50": 350,
+  "p90": 550,
+  "p99": 700,
+  "over50": 99,
+  "a": {
+   "frames": 623,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ }
+]
