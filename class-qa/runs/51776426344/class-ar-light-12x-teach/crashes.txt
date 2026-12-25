@@ -1,0 +1,39 @@
+38-sent-back-3
+--------- beginning of crash
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: Process: com.brandyco.ayahstudio, PID: 10971
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'void android.view.View.setAlpha(float)' on a null object reference
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at com.brandyco.ayahstudio.ShellPlugin.lambda$play$8(ShellPlugin.java:225)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at com.brandyco.ayahstudio.ShellPlugin.$r8$lambda$YyTB-aMdxA-JvE_2kRxAvOO8PrQ(ShellPlugin.java:0)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at com.brandyco.ayahstudio.ShellPlugin$$ExternalSyntheticLambda5.onAnimationUpdate(R8$$SyntheticClass:0)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at android.animation.ValueAnimator.animateValue(ValueAnimator.java:1653)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at android.animation.ValueAnimator.setCurrentFraction(ValueAnimator.java:775)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at android.animation.ValueAnimator.setCurrentPlayTime(ValueAnimator.java:738)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at android.animation.ValueAnimator.start(ValueAnimator.java:1170)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at android.animation.ValueAnimator.start(ValueAnimator.java:1189)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at com.brandyco.ayahstudio.ShellPlugin$$ExternalSyntheticLambda7.run(R8$$SyntheticClass:0)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1231)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1239)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at android.view.Choreographer.doCallbacks(Choreographer.java:899)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at android.view.Choreographer.doFrame(Choreographer.java:827)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1214)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:942)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7924)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-25 11:32:57.835 10971 10971 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+timestamp=2026-12-25 11:32:57.997 pid=11005 realUid=99005 packageUid=10174 definingUid=10124 user=0
+          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=1 (EXIT_SELF) subreason=17 (ISOLATED NOT NEEDED) status=0
+          importance=300 pss=123MB rss=219MB description=isolated not needed state=empty trace=null
+          timestamp=2026-12-25 11:32:57.864 pid=10971 realUid=10174 packageUid=10174 definingUid=10174 user=0
+          process=com.brandyco.ayahstudio reason=4 (APP CRASH(EXCEPTION)) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=141MB rss=270MB description=crash state=empty trace=null
+          timestamp=2026-12-25 11:31:27.882 pid=8834 realUid=99004 packageUid=10174 definingUid=10124 user=0
+          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+          importance=300 pss=142MB rss=243MB description=isolated not needed state=empty trace=null
+          timestamp=2026-12-25 11:31:27.882 pid=8802 realUid=10174 packageUid=10174 definingUid=10174 user=0
+          process=com.brandyco.ayahstudio reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=167MB rss=303MB description=stop com.brandyco.ayahstudio due to from pid 10948 state=empty trace=null

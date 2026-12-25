@@ -1,0 +1,100 @@
+[0:31] flags: 1|T|en|true
+[1:20] — as T|true —
+[1:25]   the class of ten drawn 815 ms after it was asked for
+[1:25]   the class of ten, with its students, 1759 ms after it was asked for
+[1:32]   scrolling the class: 3 frames/s, middle 150 ms, slowest tenth 300 ms (software graphics: slower than a phone)
+[1:48]   scrolling Goals, to compare: 8 frames/s, middle 250 ms, slowest tenth 350 ms (software graphics: slower than a phone)
+[2:04]   the class, the app just started drawn 550 ms after it was asked for
+[2:04]   the class, the app just started, with its students, 516 ms after it was asked for
+[2:14]   11-student: tapped "Yusuf" → show class-kstudent000 sent 828 ms, drawn 950 ms
+[2:50]   12-good: tapped "Good" → update class-kstudent000 sent 482 ms, drawn 982 ms
+[3:07]   12-good: tapped "Masha’Allah, beautiful" → update class-kstudent000 sent 465 ms, drawn 1264 ms
+[3:10] PASS marked Good: {"t":"heard","id":"36ouwk1gaji2","who":"kstudent000","kind":"new","s":67,"a":6,"b":10,"good":true,"line":null,"rec":null,"por":"p4r000000000","at":1798198040164}
+[3:20]   13-next: tapped "Change" → show class-range-1 sent 346 ms, drawn 631 ms
+[3:26]   13-next: tapped "Set portion" → update class-kstudent000 sent 742 ms, drawn 1129 ms
+[3:27] PASS next portion set: {"t":"portion","id":"381fcnmyrfic","who":"kstudent000","kind":"new","s":67,"a":11,"b":17,"due":"2027-01-01","at":1798198074449}
+[3:37]   14-surah: tapped "Heard something else" → show class-range-2 sent 167 ms, drawn 504 ms
+[3:57]   14-surah: tapped "Al-Kahf" → update class-range-2 sent 674 ms, drawn 1177 ms
+[4:03]   14-surah: tapped "Again" → update class-kstudent000 sent 773 ms, drawn 1237 ms
+[4:04] PASS marked Again: {"t":"heard","id":"0v7a8z5s3tcz","who":"kstudent000","kind":"review","s":18,"a":1,"b":5,"good":false,"line":null,"rec":null,"por":null,"at":1798198111361}
+[4:13]   15-again-row: tapped "Layla" → show class-kstudent003 sent 747 ms, drawn 830 ms
+[4:22]   15-again-row: tapped "Heard part of it" → show class-range-4 sent 253 ms, drawn 633 ms
+[4:39]   17-give: tapped "Give a portion" → show class-range-5 sent 492 ms, drawn 744 ms
+[4:46]   17-give: tapped "Give to " → update kit-note sent 603 ms, drawn 933 ms
+[4:48] PASS no raw words on the screen
+[4:48] PASS one portion for several students at once: 5 portions
+[5:03]   18-look: tapped "Maryam" → show class-kstudent001 sent 646 ms, drawn 862 ms
+[5:13]   18-look: tapped "Change the name" → show kit-scrim-1 sent 254 ms, drawn 570 ms
+[5:19]   18-look: tapped "Change their character" → show kit-scrim-2 sent 280 ms, drawn 565 ms
+[5:20]   the look sheet left 221 ms after back
+[5:20] PASS back closes the look sheet (1): 221 ms
+[5:31]   18-look: tapped "Change the name" → show kit-scrim-3 sent 218 ms, drawn 455 ms
+[5:35]   18-look: tapped "Change their character" → show kit-scrim-4 sent 520 ms, drawn 758 ms
+[5:37]   the look sheet left 758 ms after back
+[5:37] PASS back closes the look sheet (2): 758 ms
+[5:48]   18-look: tapped "Change the name" → show kit-scrim-5 sent 227 ms, drawn 438 ms
+[5:51]   18-look: tapped "Change their character" → show kit-scrim-6 sent 525 ms, drawn 733 ms
+[5:53]   the look sheet left 625 ms after back
+[5:53] PASS back closes the look sheet (3): 625 ms
+[6:05]   18-look: tapped "Change the name" → show kit-scrim-7 sent 163 ms, drawn 508 ms
+[6:07] PASS two quick backs: the sheet, then the page: ["#/class","null"]
+[6:15]   16-settings: tapped "Settings" → show class-set-6 sent 749 ms, drawn 984 ms
+[6:39]   16-settings: tapped "Close this class" → show kit-scrim-8 sent 440 ms, drawn 688 ms
+[7:04] — as S|true —
+[7:18] PASS the teacher's link on the join page shows the class: #/cj/Z4zHeHNs5skDGSKj
+[7:26] PASS and back to the code: #/class/join
+[7:34] PASS with no class, sent back to the code: #/class/join
+[7:41] PASS the teacher's link on the join page shows the class: #/cj/Z4zHeHNs5skDGSKj
+[7:49] PASS and back to the code: #/class/join
+[7:57] PASS with no class, sent back to the code: #/class/join
+[8:05] PASS the teacher's link on the join page shows the class: #/cj/Z4zHeHNs5skDGSKj
+[8:13] PASS and back to the code: #/class/join
+[8:21] PASS with no class, sent back to the code: #/class/join
+[8:31] PASS the link tapped outside the app shows the class: #/cj/Z4zHeHNs5skDGSKj
+[8:52] — as S|true —
+[9:04] PASS Settings offers to join
+[9:26]   30-join: tapped "18 or older" → update class-join sent 471 ms, drawn 740 ms
+[9:31]   30-join: tapped "Join the class" → update class-join sent 479 ms, drawn 839 ms
+[9:31] PASS sharing is asked, not assumed
+[9:42]   30-join: tapped "Yes, share it" → update class-join sent 417 ms, drawn 676 ms
+[9:48]   30-join: tapped "Join the class" → update class-join sent 437 ms, drawn 690 ms
+[9:49] PASS joined: {"p":"165998","p_name":"Sara","p_age":"18+","p_eu":false,"p_share":true}
+[10:15] PASS Goals shows the teacher's portion
+[10:23]   my class drawn 1054 ms after it was asked for
+[10:41]   33-lesson: tapped "Start" → show hifz-lesson sent 1070 ms, drawn 1322 ms
+[10:41] PASS the lesson opens on the portion: #/learn/108/m1-3
+[10:57]   34-recite: tapped "Practise from memory" → show hifz-lesson sent 935 ms, drawn 971 ms
+[11:03]   34-recite: tapped "Show the text" → update hifz-lesson sent 558 ms, drawn 826 ms
+[11:15]   34-recite: tapped "I had it" → update hifz-lesson sent 681 ms, drawn 1167 ms
+[11:39]   34-recite: tapped "Back to my class" → show class-study sent 563 ms, drawn 665 ms
+[11:39] PASS back in the class: #/class/study
+[12:03]   35-ready-offline: tapped "Tell my teacher I am ready" → update class-study sent 567 ms, drawn 775 ms
+[12:09] PASS "I am ready", said offline, reaches the teacher
+[12:15]   36-settings: tapped "Settings" → show kit-scrim-1 sent 460 ms, drawn 758 ms
+[12:19]   36-settings: tapped "Leave the class" → show kit-scrim-2 sent 477 ms, drawn 903 ms
+[12:38]   40-record: tapped "Record for my teacher" → show class-rec-1 sent 482 ms, drawn 745 ms
+[12:43]   40-record: tapped "Start recording" → update class-rec-1 sent 1344 ms, drawn 1356 ms
+[12:49]   recording: 6 frames/s, middle 300 ms, slowest tenth 450 ms (software graphics: slower than a phone)
+[13:00] PASS Android's back while recording keeps the recitation
+[13:10] PASS and is asked before it is thrown away
+[13:20]   40-record: tapped "Send to Ustadh Bilal" → update class-rec-1 sent 312 ms, drawn 825 ms
+[13:21] PASS a recording sent: {"p_path":"c3c3c3c3-0000-0000-0000-000000000003/d9d64f2a-6c3a-4997-9d40-d8cd8c717f62/4c68dc31d6ee473ebdfc9265ed21c893.webm","p_surah":112,"p_from":1,"p_to":4,"p_secs":10,"p_portion":"ppppppppppp2","bytes":[14220]}
+[13:28]   40-record: tapped "Done" → update class-study sent 380 ms, drawn 652 ms
+[13:36]   41-record-offline: tapped "Send a new recording" → show class-rec-2 sent 363 ms, drawn 669 ms
+[13:44]   41-record-offline: tapped "Start recording" → update class-rec-2 sent 1289 ms, drawn 1325 ms
+[13:57]   41-record-offline: tapped "Send to Ustadh Bilal" → update class-rec-2 sent 285 ms, drawn 487 ms
+[14:04] PASS said to be kept
+[14:22] PASS started again without internet, the page still says so
+[14:28] PASS a recording made offline goes out after the app was closed: 2 files, 2 on the class
+[14:28] PASS only the newer one waits for the teacher
+[14:49] — as T|true —
+[15:02]   42-listen: tapped "Sara" → show class-prqpw4pv sent 622 ms, drawn 767 ms
+[15:06]   42-listen: tapped "Play" → update class-prqpw4pv sent 402 ms, drawn 853 ms
+[15:07] PASS its sound came to the teacher's phone
+[15:16]   42-listen: tapped "Good" → update class-prqpw4pv sent 472 ms, drawn 973 ms
+[15:16] PASS marked with the recording: {"t":"heard","id":"3itwnzm90xxa","who":"prqpw4pv","kind":"review","s":112,"a":1,"b":4,"good":true,"line":null,"rec":2,"por":"ppppppppppp2","at":1798198783930}
+[15:16] PASS nothing new to hear
+[15:37] — as S|true —
+[15:42] PASS no page or screen errors
+[15:42] class calls: 33
+[15:42] done: 0 failed
