@@ -1,0 +1,50 @@
+[0:30] flags: |||false
+[0:50] flags: 1|T|ar|true
+[1:42] — as S|true —
+[1:56] PASS Settings offers to join
+[2:20]   30-join: tapped "18 أو أكثر" → update class-join sent 503 ms, drawn 666 ms
+[2:24]   30-join: tapped "انضم إلى الحلقة" → update class-join sent 460 ms, drawn 701 ms
+[2:25] PASS sharing is asked, not assumed
+[2:35]   30-join: tapped "نعم، أشاركه" → update class-join sent 457 ms, drawn 673 ms
+[2:42]   30-join: tapped "انضم إلى الحلقة" → update class-join sent 454 ms, drawn 654 ms
+[2:42] PASS joined: {"p":"972316","p_name":"Sara","p_age":"18+","p_eu":false,"p_share":true}
+[3:27] PASS Goals shows the teacher's portion
+[3:34]   my class drawn 2896 ms after it was asked for
+[3:50]   33-lesson: tapped "ابدأ" → show hifz-lesson sent 2634 ms, drawn 3288 ms
+[3:50] PASS the lesson opens on the portion: #/learn/108/m1-3
+[4:06]   34-recite: tapped "تدرّب على التسميع" → show hifz-lesson sent 1224 ms, drawn 1277 ms
+[4:12]   34-recite: tapped "أظهر النص" → update hifz-lesson sent 550 ms, drawn 943 ms
+[4:24]   34-recite: tapped "أتقنته" → update hifz-lesson sent 723 ms, drawn 1368 ms
+[4:49]   34-recite: tapped "العودة إلى حلقتي" → show class-study sent 580 ms, drawn 835 ms
+[4:49] PASS back in the class: #/class/study
+[5:14]   35-ready-offline: tapped "أخبر معلّمي أني جاهز" → update class-study sent 445 ms, drawn 630 ms
+[5:20] PASS "I am ready", said offline, reaches the teacher
+[5:26]   36-settings: tapped "الإعدادات" → show kit-scrim-1 sent 259 ms, drawn 556 ms
+[5:31]   36-settings: tapped "مغادرة الحلقة" → show kit-scrim-2 sent 530 ms, drawn 858 ms
+[5:49]   40-record: tapped "سجّل لمعلّمي" → show class-rec-1 sent 672 ms, drawn 845 ms
+[5:55]   40-record: tapped "ابدأ التسجيل" → update class-rec-1 sent 1768 ms, drawn 1856 ms
+[6:01]   recording: 7 frames/s, middle 250 ms, slowest tenth 400 ms (software graphics: slower than a phone)
+[6:10] PASS Android's back while recording keeps the recitation
+[6:20] PASS and is asked before it is thrown away
+[6:30]   40-record: tapped "أرسل إلى الأستاذ بلال" → update class-rec-1 sent 427 ms, drawn 599 ms
+[6:31] PASS a recording sent: {"p_path":"c3c3c3c3-0000-0000-0000-000000000003/fb82693b-8c8f-4823-803e-422803b1026f/8d8893facfdd446c92ea691872db2977.webm","p_surah":112,"p_from":1,"p_to":4,"p_secs":9,"p_portion":"ppppppppppp2","bytes":[12155]}
+[6:39]   40-record: tapped "تم" → update class-study sent 258 ms, drawn 507 ms
+[6:47]   41-record-offline: tapped "أرسل تسجيلًا جديدًا" → show class-rec-2 sent 442 ms, drawn 631 ms
+[6:54]   41-record-offline: tapped "ابدأ التسجيل" → update class-rec-2 sent 1294 ms, drawn 1367 ms
+[7:07]   41-record-offline: tapped "أرسل إلى الأستاذ بلال" → update class-rec-2 sent 347 ms, drawn 813 ms
+[7:12] PASS said to be kept
+[7:30] PASS started again without internet, the page still says so
+[7:42] PASS a recording made offline goes out after the app was closed: 2 files, 2 on the class
+[7:42] PASS only the newer one waits for the teacher
+[8:03] — as T|true —
+[8:15]   42-listen: tapped "Sara" → show class-uw3w7d92 sent 3842 ms, drawn -17488 ms
+[8:24]   42-listen: tapped "تشغيل" → update class-uw3w7d92 sent 448 ms, drawn 1542 ms
+[8:27] PASS its sound came to the teacher's phone
+[8:38] (the screen could not be read: ERROR: could not get idle state.)
+[8:45]   42-listen: tapped "متقن" → update class-uw3w7d92 sent 500 ms, drawn 911 ms
+[8:45] PASS marked with the recording: {"t":"heard","id":"iok2auqj3f92","who":"uw3w7d92","kind":"review","s":112,"a":1,"b":4,"good":true,"line":null,"rec":2,"por":"ppppppppppp2","at":1798175289948}
+[8:45] PASS nothing new to hear
+[9:06] — as S|true —
+[9:12] PASS no page or screen errors
+[9:12] class calls: 31
+[9:12] done: 0 failed

@@ -1,0 +1,48 @@
+[0:07]   launch 1 did not come up: process=com.brandyco.ayahstudio reason=12 (DEPENDENCY DIED) subreason=0 (UNKNOWN) status=0 importance=100 pss=0.00 rss=0.00 description=depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000) state=empty trace=null
+[0:35] flags: 1|T|en|true
+[1:17] PASS Settings offers a class
+[1:48]   02-form: tapped "I am 18 or older and I teach this class" → update class sent 519 ms, drawn 798 ms
+[1:55]   02-form: tapped "Make my class" → update class sent 425 ms, drawn 616 ms
+[1:55] PASS class made: {"p_name":"Saturday halaqah","p_by":"Ustadh Bilal","p_adult":true}
+[2:00]   03-add: tapped "Add by name" → show class-add-1 sent 309 ms, drawn 487 ms
+[2:26]   03-add: tapped "Done" → update class sent 564 ms, drawn 756 ms
+[2:29] PASS three students kept: Yusuf, Maryam, Omar
+[2:34]   04-invite: tapped "Add students" → show kit-scrim-1 sent 349 ms, drawn 511 ms
+[2:40]   04-invite: tapped "Invite with a code" → show kit-scrim-2 sent 291 ms, drawn 681 ms
+[2:42] PASS a code shows
+[2:53]   05-first: tapped "Yusuf" → show class-km6yfyq7o7e sent 938 ms, drawn 1087 ms
+[2:58]   05-first: tapped "Set portion" → show class-range-2 sent 674 ms, drawn 933 ms
+[3:04]   05-first: tapped "Set portion" → update class-km6yfyq7o7e sent 925 ms, drawn 1168 ms
+[3:04] PASS a portion set: {"t":"portion","id":"e4jxudp64jxp","who":"km6yfyq7o7e","kind":"new","s":114,"a":1,"b":6,"due":"2027-01-01","at":1798174941130}
+[3:25] — as T|true —
+[3:31]   the class of ten drawn 759 ms after it was asked for
+[3:31]   the class of ten, with its students, 2612 ms after it was asked for
+[3:38]   scrolling the class: 6 frames/s, middle 133 ms, slowest tenth 250 ms (software graphics: slower than a phone)
+[3:53]   scrolling Goals, to compare: 8 frames/s, middle 250 ms, slowest tenth 300 ms (software graphics: slower than a phone)
+[4:10]   the class, the app just started drawn 937 ms after it was asked for
+[4:10]   the class, the app just started, with its students, 885 ms after it was asked for
+[4:21]   11-student: tapped "Yusuf" → show class-kstudent000 sent 987 ms, drawn 1187 ms
+[4:47]   12-good: tapped "Good" → update class-kstudent000 sent 729 ms, drawn 1241 ms
+[5:03]   12-good: tapped "Masha’Allah, beautiful" → update class-kstudent000 sent 428 ms, drawn 1097 ms
+[5:06] PASS marked Good: {"t":"heard","id":"b93fn8xrejct","who":"kstudent000","kind":"new","s":67,"a":6,"b":10,"good":true,"line":null,"rec":null,"por":"p4r000000000","at":1798175045695}
+[5:16]   13-next: tapped "Change" → show class-range-1 sent 493 ms, drawn 842 ms
+[5:22]   13-next: tapped "Set portion" → update class-kstudent000 sent 928 ms, drawn 1326 ms
+[5:23] PASS next portion set: {"t":"portion","id":"jealfszuz5ih","who":"kstudent000","kind":"new","s":67,"a":11,"b":17,"due":"2027-01-01","at":1798175079332}
+[5:46]   14-surah: tapped "Heard something else" → show class-range-2 sent 276 ms, drawn 439 ms
+[6:03]   14-surah: tapped "Al-Kahf" → update class-range-2 sent 661 ms, drawn 1060 ms
+[6:09]   14-surah: tapped "Again" → update class-kstudent000 sent 1062 ms, drawn 1564 ms
+[6:10] PASS marked Again: {"t":"heard","id":"il0um3mkr9pw","who":"kstudent000","kind":"review","s":18,"a":1,"b":5,"good":false,"line":null,"rec":null,"por":null,"at":1798175126413}
+[6:18]   15-again-row: tapped "Layla" → show class-kstudent003 sent 732 ms, drawn 831 ms
+[6:27]   15-again-row: tapped "Heard part of it" → show class-range-4 sent 224 ms, drawn 516 ms
+[6:45]   17-give: tapped "Give a portion" → show class-range-5 sent 391 ms, drawn 542 ms
+[6:52]   17-give: tapped "Give to " → update kit-note sent 587 ms, drawn 1321 ms
+[6:55] PASS no raw words on the screen
+[6:55] PASS one portion for several students at once: 5 portions
+[7:09]   18-look: tapped "Maryam" → show class-kstudent001 sent 693 ms, drawn 769 ms
+[7:18]   18-look: tapped "Change the name" → show kit-scrim-1 sent 343 ms, drawn 536 ms
+[7:25]   18-look: tapped "Change their character" → show kit-scrim-2 sent 491 ms, drawn 752 ms
+[7:36]   16-settings: tapped "Settings" → show class-set-6 sent 802 ms, drawn 952 ms
+[7:59]   16-settings: tapped "Close this class" → show kit-scrim-3 sent 478 ms, drawn 585 ms
+[8:03] PASS no page or screen errors
+[8:03] class calls: 25
+[8:04] done: 0 failed
