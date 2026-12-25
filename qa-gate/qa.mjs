@@ -963,6 +963,44 @@ if (ONLY.includes('coldlesson') && !over()) { phase = 'coldlesson';
 // A whole lesson to its end (named only): the last card's move into the reward (native thread 12 Dec, c7856fef).
 if (ONLY.includes('finish') && !over()) { phase = 'finish'; await step('fin-open', 'route', route(await lessonHash()), { wait: 5000 }); await clearPopups('fin-clear'); await lessonRun('fin'); phase = 'lesson'; }
 
+// fastmoves (Sentry AYAH-STUDIO-18 regressed 25 Dec, PR 453 main 15b30a52): ShellPlugin.play() posted its animator's start
+// for the next frame; when end() ran first (a second move, the app pausing) the posted start ran on a dropped picture:
+// NPE View.setAlpha at ShellPlugin.lambda$play$8, the app closed (Class QA run 25 Dec 11:32Z, a redirect right after a move).
+if (ONLY.includes('fastmoves') && !over()) { phase = 'fastmoves';
+  await start(rate, 9000); await run(`globalThis.__check && globalThis.__check.run('qa:quiet-popups')`); await sleep(6000); await clearPopups('fm-clear');
+  const pid0 = shq(`adb shell pidof ${PKG}`).trim(); const gone = [];
+  const fatal = () => shq(`adb logcat -d -v time | grep -E "FATAL EXCEPTION|ShellPlugin\\.java|AndroidRuntime: Process" | tail -8`).split('\n').filter(Boolean);
+  const front = async (why) => {
+    if (!alive() || shq(`adb shell pidof ${PKG}`).trim() !== (gone.length ? gone[gone.length - 1].pid : pid0)) {
+      gone.push({ why, pid: '' }); log(`fm: the app closed after ${why}`);
+    }
+    if (!shq('adb shell dumpsys window | grep mCurrentFocus').includes(PKG)) { shq(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`); await sleep(7000); }
+    if (gone.length && !gone[gone.length - 1].pid) { gone[gone.length - 1].pid = shq(`adb shell pidof ${PKG}`).trim(); try { ws && ws.close(); } catch { /* gone */ } ws = null; await attach(rate); await run(HOOK); }
+  };
+  const order = ['goals', 'ranks', 'learn', 'me'];
+  // 1. The move itself: freeze, play, and end (thaw) in the same frame, 12 times, each kind.
+  for (let i = 0; i < 12 && !over(); i++) {
+    const kind = ['fade', 'push', 'pop', 'up', 'down', 'fade'][i % 6];
+    log(`fm: direct ${kind}: ${await run(`(async () => { const C = window.Capacitor; if (!C) return 'no Capacitor';
+      try { await C.nativePromise('Shell', 'freeze', {}); } catch (e) { return 'freeze: ' + (e && e.message); }
+      C.nativePromise('Shell', 'play', { kind: '${kind}', ms: 220, top: 300, dpr: devicePixelRatio }).catch(() => {}); C.nativePromise('Shell', 'thaw', {}).catch(() => {});
+      return 'sent'; })()`)}`);
+    await sleep(1500); await front(`direct ${kind} ${i}`);
+  }
+  // 2. Two tab taps in one adb shell (tens of ms apart), 12 rounds.
+  for (let i = 0; i < 12 && !over(); i++) { const a = TAB[order[i % 4]], b = TAB[order[(i + 1) % 4]];
+    shq(`adb shell "input tap ${a[0]} ${a[1]}; input tap ${b[0]} ${b[1]}"`); await sleep(1600); await front(`double tab ${i}`); }
+  // 3. Moves back to back from the page: same tick, next frame (a redirect right after a move), 10 rounds.
+  for (let i = 0; i < 10 && !over(); i++) { await run(`location.hash = '#/ranks'; setTimeout(() => { location.hash = '#/news'; }, 0); requestAnimationFrame(() => requestAnimationFrame(() => { location.hash = '#/goals'; }))`); await sleep(2000); await front(`hash moves ${i}`); }
+  // 4. Open a screen and go back at once: page back in the next frame, and a tab tap + the Back key in one shell, 8 rounds each.
+  for (let i = 0; i < 8 && !over(); i++) { await run(`location.hash = '#/news'; requestAnimationFrame(() => history.back())`); await sleep(1800); await front(`news + back ${i}`); }
+  for (let i = 0; i < 8 && !over(); i++) { const a = TAB[order[(i + 1) % 4]]; shq(`adb shell "input tap ${a[0]} ${a[1]}; input keyevent KEYCODE_BACK"`); await sleep(1800); await front(`tap + Back key ${i}`); }
+  // 5. A move and Home in the same moment, 8 rounds (front() brings the app back).
+  for (let i = 0; i < 8 && !over(); i++) { const a = TAB[order[i % 4]]; shq(`adb shell "input tap ${a[0]} ${a[1]}; input keyevent KEYCODE_HOME"`); await sleep(2500); await front(`tap + Home ${i}`); }
+  const fl = fatal(); fs.writeFileSync(`${OUT}/fast-moves.txt`, [...gone.map((g) => `closed after ${g.why}`), ...fl].join('\n'));
+  check('fm-app-stays-open', gone.length === 0 && fl.length === 0, gone.length || fl.length ? `${gone.length} closes (first after ${gone[0]?.why ?? '?'}); ${fl[0]?.slice(0, 220) ?? ''}` : `same app (pid ${pid0}) through 58 fast moves: same-frame end, double tab taps, redirects, open + back, move + Home; no FATAL in logcat`);
+}
+
 // 8. Notes (the one pop-up that replaced toasts): call to first frame, a long one, Continue.
 phase = 'notes';
 await step('goals-for-notes', 'tap', tab('goals'));
