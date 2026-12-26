@@ -2303,7 +2303,9 @@ if (ONLY.includes('suitmoments') && !over()) { phase = 'suitmoments';
     await sleep(2500); shot('sm-lesson-70');
     await run(`globalThis.__mfk = null; globalThis.__check.run('suit:known')`); await sleep(500); log(`suitmoments: files ${await run('globalThis.__mfk')}`);
     await run(`window.__qaRun.finish()`);
-    for (const [n, ms] of [['0.3', 300], ['0.8', 500], ['1.5', 700]]) { await sleep(ms); shot(`sm-complete-${n}s`); }
+    for (const [n, ms] of [['0.3', 300], ['0.8', 500], ['1.5', 700], ['2.4', 900], ['3.4', 1000], ['4.4', 1000]]) { await sleep(ms); shot(`sm-complete-${n}s`); }
+    // a night lesson finds a Fajr chest: its card waits for the film's opening, then comes up; "Don't remind me" closes it
+    { const w = ocr('sm-complete-fajr'); const no = find(w, 'REMIND') || find(w, 'remind'); log(`suitmoments: Fajr chest card ${no ? 'up after the opening' : 'not up'}`); if (no && no[1] > 1500) await step('sm-fajr-no', 'tap', tap(no[0], no[1]), { wait: 1500 }); }
     await clearPopups('sm-clear4');
     for (const [n, ms] of [['a0.3', 300], ['a0.8', 500], ['a1.5', 700], ['a2.4', 900], ['a3.4', 1000], ['a4.6', 1200]]) { await sleep(ms); shot(`sm-complete-${n}s`); }
     log(`suitmoments: end ${await run('JSON.stringify({ end: !!window.__qaRun.end, pass: window.__qaRun.end && window.__qaRun.end.pass, page: window.__qaRun.endPage })')}`);
