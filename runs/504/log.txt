@@ -1,0 +1,37 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:08] origin https://localhost
+[0:28] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:22] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:22] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:42] pop-up flags set to shown (week gifts today, season teaser)
+[1:42] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:30] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:37] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:37] PASS console console-no-page-errors: 0 lines
+[2:37] native lines ([nbar], goals slow, card times): 2 (native-lines.txt)
+[3:12] suitmoments: complete file /data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-31m32n.suit after 7.1 s
+[3:12] PASS suitmoments sm-complete-file: complete: /data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-31m32n.suit
+[3:16] suitmoments: day7 file /data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-10xmmio.suit after 3.1 s
+[3:16] PASS suitmoments sm-day7-file: day7: /data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-10xmmio.suit
+[3:55] (reader bars hidden before the goals tab: page tap to show them)
+[4:06] suitmoments sm-goals: ui 783 ms, show 182 ms
+[5:46] suitmoments before day 7: player {}
+[5:54] suitmoments sm-day7: ui 1958 ms, show - ms
+[6:12] suitmoments day 7: player {}
+[6:13] suitmoments day 7: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-31m32n.suit","day7":"/data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-10xmmio.suit","loads":[{"key":"day7orig","wall":17903,"phone":14907}]}
+[6:13] suitmoments: day 7 today's scene (player 17903 ms, over 2.5 s)
+[7:01] PASS suitmoments sm-day7-continue: Continue under the film
+[7:22] suitmoments sm-day7-close: ui - ms, show - ms
+[7:24] suitmoments: after Continue none
+[9:21] FAIL suitmoments sm-day7-skip-shows-buttons: no Continue 0.9 s after a tap mid-film
+[9:26] first lesson page: #/learn/c/arbain/h1/0
+[9:47] suitmoments sm-lesson: ui - ms, show - ms
+[10:53] PASS suitmoments sm-lesson-run: the lesson runs
+[10:53] suitmoments: lesson {"n":15,"at":0}
+[10:55] suitmoments lesson 40: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-31m32n.suit","day7":"/data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-10xmmio.suit","loads":[{"key":"day7orig","wall":17903,"phone":14907},{"key":"day7orig","wall":23298,"phone":22712},{"key":"complete4","wall":1129,"phone":1043}]}
+[10:55] suitmoments: lesson film ready in 1129 ms (phone 1043 ms)
+[10:59] suitmoments: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-31m32n.suit","day7":"/data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-10xmmio.suit","loads":[{"key":"day7orig","wall":17903,"phone":14907},{"key":"day7orig","wall":23298,"phone":22712},{"key":"complete4","wall":1129,"phone":1043}]}
+[12:16] suitmoments: end {"end":true,"pass":true,"page":0}
+[12:17] suitmoments lesson complete: player {"frames":432,"avg":0.3197972870370374,"worst":10.023595}
+[12:58] FAIL suitmoments sm-complete-continue: no Continue on the end page
+[12:58] done
