@@ -104,6 +104,9 @@ public final class Main extends Activity {
             double[] warm = Arrays.copyOfRange(own, 60, frames), start = Arrays.copyOf(own, 60), G = Arrays.copyOfRange(gap, 60, frames - 1), W = Arrays.copyOf(whole, seen);
             Arrays.sort(warm); Arrays.sort(start); Arrays.sort(G); Arrays.sort(W); int late = 0; for (double q : G) if (q > 25) late++;
             int over = 0; for (double q : warm) if (q > 16.7) over++;
+            // (when the slow frames fell, in the film's seconds, and how long each took: a stall at a moment says what caused it)
+            StringBuilder slow = new StringBuilder(); int k = 0; for (int i = 60; i < frames && k < 12; i++) if (own[i] > 16.7) { slow.append(k++ == 0 ? "" : ",").append(String.format(java.util.Locale.ROOT, "[%.2f,%.1f]", i / 60.0, own[i])); }
+            Log.i("SUIT", "{\"suit\":\"" + name + "\",\"times\":" + times + ",\"slowAt\":[" + slow + "]}");
             Log.i("SUIT", String.format("{\"suit\":\"" + name + "\",\"api\":%d,\"count\":%d,\"times\":%d,\"ownMid\":%.2f,\"own95\":%.2f,\"ownWorst\":%.2f,\"firstFrame\":%.2f,\"firstSecondMid\":%.2f,\"over16\":%d,\"frames\":%d,\"gapMid\":%.1f,\"gap95\":%.1f,\"lateFrames\":%d,\"wholeMid\":%.1f}",
                 Build.VERSION.SDK_INT, count, times, warm[warm.length / 2], warm[warm.length * 95 / 100], warm[warm.length - 1], cold, start[30], over, warm.length, G[G.length / 2], G[G.length * 95 / 100], late, W.length > 0 ? W[W.length / 2] : -1));
         }
