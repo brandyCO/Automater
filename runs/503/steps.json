@@ -1,0 +1,103 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "sm-complete-file",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": true,
+  "note": "complete: /data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-1sndc86.suit"
+ },
+ {
+  "name": "sm-day7-file",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": true,
+  "note": "day7: /data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-1ybtfol.suit"
+ },
+ {
+  "name": "sm-goals",
+  "phase": "suitmoments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 890,
+  "showMs": 115,
+  "alive": true,
+  "a": {
+   "frames": 285,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1800,
+   "settleMs": 2167
+  }
+ },
+ {
+  "name": "sm-day7",
+  "phase": "suitmoments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:streak7",
+  "uiMs": 1976,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 141,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "sm-day7-continue",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": false,
+  "note": "no Continue on the Day 7 screen 8 s in (see shots)"
+ },
+ {
+  "name": "sm-day7-skip-shows-buttons",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": false,
+  "note": "no Continue 0.9 s after a tap mid-film"
+ },
+ {
+  "name": "sm-lesson",
+  "phase": "suitmoments",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/c/arbain/h1/0",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 587,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "sm-lesson-run",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": true,
+  "note": "the lesson runs"
+ },
+ {
+  "name": "sm-complete-continue",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": false,
+  "note": "no Continue on the end page"
+ }
+]
