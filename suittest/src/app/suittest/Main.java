@@ -38,7 +38,7 @@ public final class Main extends Activity {
             paint = new SuitPainter(suit, px, frames == null); double load = (System.nanoTime() - a) / 1e6;
             // (each costume on screen is its own: its own points and pictures, as in the app)
             paints = new SuitPainter[count]; paints[0] = paint; for (int i = 1; i < count; i++) paints[i] = new SuitPainter(new Suit(file), px, frames == null); load = (System.nanoTime() - a) / 1e6;
-            long open = 0, after = 0; for (SuitPainter q : paints) { open += q.memory(); q.opened(true); after += q.memory(); q.opened(false); }
+            long open = 0, after = 0; for (SuitPainter q : paints) { open += q.memory(); after += q.memoryAfterOpening(); }
             int points = 0; for (Suit.Part p : suit.parts) points += p.points;
             Log.i("SUIT", String.format("{\"suit\":\"%s\",\"kb\":%d,\"read\":%.1f,\"load\":%.1f,\"parts\":%d,\"points\":%d,\"pictures\":%d,\"picMB\":%.2f,\"picMBafterOpening\":%.2f,\"px\":%.3f,\"count\":%d,\"api\":%d}", name, file.length / 1024, read, load, suit.parts.length, points, suit.picAt.length, open / 1048576.0, after / 1048576.0, px, count, Build.VERSION.SDK_INT));
             if (frames != null) { shoot(frames); return; }
