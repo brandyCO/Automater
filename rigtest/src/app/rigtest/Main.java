@@ -44,7 +44,7 @@ public final class Main extends Activity {
     private final SuitPainter[] all; private final boolean still; private final int times, frames; private int n, seen; private long first, last; private final double[] own, gap, whole;
     Stage(Context c, SuitPainter[] all) {
       super(c); this.all = all; still = getIntent().getBooleanExtra("still", false); times = getIntent().getIntExtra("times", 1); frames = getIntent().getIntExtra("secs", 15) * 60; own = new double[frames]; gap = new double[frames]; whole = new double[frames];
-      setBackgroundColor(Color.parseColor(all[0].suit.paper));
+      setBackgroundColor(Color.parseColor("#" + all[0].suit.paper));
       if (still) return;
       getWindow().addOnFrameMetricsAvailableListener((w, m, d) -> { if (seen < frames) whole[seen++] = m.getMetric(FrameMetrics.TOTAL_DURATION) / 1e6; }, new Handler(getMainLooper()));
       Choreographer.getInstance().postFrameCallback(this);
