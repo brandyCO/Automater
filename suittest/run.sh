@@ -7,6 +7,20 @@ adb wait-for-device; adb shell wm size 1080x2400; adb shell wm density 480; API=
 adb install -r "$APK"; adb shell svc power stayon true; sleep 15; adb logcat -c
 go() { adb shell am force-stop app.suittest; adb shell am start -W -n app.suittest/.Main "$@" >/dev/null; }
 wait_for() { for i in $(seq 90); do sleep 2; [ "$(adb logcat -d -s SUIT:I | grep -c "$1")" -ge "$2" ] && return 0; done; return 1; }
+# (a batch: for each costume in batch.txt, "name times": its frames, then one at full width at 1x and 12x)
+if [ -f "$(dirname "$0")/batch.txt" ]; then
+  f=0; k=0
+  while read -r name times; do
+    [ -z "$name" ] && continue
+    adb shell rm -rf /sdcard/Android/data/app.suittest/files/frames
+    go --es suit "$name" --es frames "$times" --ef px 1.15; f=$((f + 1)); wait_for '"frames"' $f
+    adb pull /sdcard/Android/data/app.suittest/files/frames "$OUT/frames-$name" >/dev/null
+    for n in 1 12; do go --es suit "$name" --ei count 1 --ei times $n --ei secs 8; k=$((k + 1)); wait_for ownMid $k; done
+  done < "$(dirname "$0")/batch.txt"
+  adb logcat -d -s SUIT:V | grep -o '{.*}' | tee "$OUT/speed.txt"
+  adb logcat -d -v time AndroidRuntime:E DEBUG:F SUIT:E '*:S' > "$OUT/crashes.txt"; cat "$OUT/crashes.txt"
+  timeout 15 adb emu kill >/dev/null 2>&1; sleep 4; pkill -9 -f qemu-system; exit 0
+fi
 if [ -z "$ONLY3" ]; then
 go --es frames "$T" --ef px 1.15; wait_for '"frames"' 1; adb pull /sdcard/Android/data/app.suittest/files/frames "$OUT/frames" >/dev/null
 for t in 8 16; do go --ef hold $t; sleep 6; adb exec-out screencap -p > "$OUT/hold-$t.png"; done
