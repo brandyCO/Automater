@@ -11,7 +11,7 @@ import android.os.Build;
 /** Draws a costume (Suit) on a canvas with the phone's graphics chip. Make it off the main thread: it decodes the pictures. */
 final class SuitPainter {
   final Suit suit; private final Bitmap[] pics; private final Bitmap[] shades; private boolean opened;
-  private final Paint plain = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG), faint = new Paint(plain); private final Paint[] tints;
+  private final Paint plain = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG); private final Paint[] tints; private int[] fade = new int[0];
 
   SuitPainter(Suit s) {
     suit = s; pics = new Bitmap[s.picAt.length]; shades = new Bitmap[s.parts.length]; tints = new Paint[s.flat == null ? 0 : s.flat.length];
@@ -36,11 +36,14 @@ final class SuitPainter {
     for (int i = 0; i < s.parts.length; i++) {
       Suit.Part p = s.parts[i]; if (!s.shows(p)) continue; boolean clip = !p.plain && !Float.isNaN(cut);
       if (clip != clipped) { if (clip) { g.save(); g.clipRect(-9999, -9999, 9999, cut); } else g.restore(); clipped = clip; }
-      Paint q = p.plain || tint == null ? plain : tint; float a = s.solid(p); if (a < 1) { faint.setAlpha((int) (a * 255 + 0.5f)); faint.setColorFilter(q.getColorFilter()); q = faint; }
-      g.drawBitmapMesh(p.shade != null ? shades[i] : pic(p.pic), p.cols, p.rows, p.xy, 0, p.tone, 0, q); if (p.other >= 0 && p.both) g.drawBitmapMesh(pic(p.other), p.cols, p.rows, p.xy, 0, p.tone2, 0, q);
+      Paint q = p.plain || tint == null ? plain : tint; float a = s.solid(p);
+      // (a part half gone: in its points' colours, as Android 10 and later leave a paint's alpha out of a mesh)
+      g.drawBitmapMesh(p.shade != null ? shades[i] : pic(p.pic), p.cols, p.rows, p.xy, 0, faded(p.tone, p.points, a), 0, q); if (p.other >= 0 && p.both) g.drawBitmapMesh(pic(p.other), p.cols, p.rows, p.xy, 0, faded(p.tone2, p.points, a), 0, q);
     }
     if (clipped) g.restore();
   }
+  /** `tone` (white with an alpha a point; none: solid white) with every alpha times `a`. The drawing copies it at once. */
+  private int[] faded(int[] tone, int n, float a) { if (a >= 1) return tone; if (fade.length < n) fade = new int[n]; int A = (int) (a * 255 + 0.5f); for (int k = 0; k < n; k++) { int t = tone == null ? 0xFFFFFFFF : tone[k]; fade[k] = ((t >>> 24) * A + 127) / 255 << 24 | t & 0xFFFFFF; } return fade; }
   private Bitmap pic(int i) { Bitmap b = pics[i]; if (b == null) b = pics[i] = read(i, true); return b; }
   private Bitmap read(int i, boolean chip) {
     BitmapFactory.Options o = new BitmapFactory.Options(); o.inScaled = false; if (chip && Build.VERSION.SDK_INT >= 26) o.inPreferredConfig = Bitmap.Config.HARDWARE;
