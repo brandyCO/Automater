@@ -87,7 +87,9 @@ public final class Main extends Activity {
             float w = getWidth(), h = getHeight();
             if (hold >= 0) { for (int i = 0; i < count; i++) one(g, hold + i * 3.1f, w, h, i); return; }
             if (n >= frames) return;
-            long a = System.nanoTime(); double t = n / 60.0;
+            // ("again" s: the film from 0 to that moment, played twice by the same painter: a stall seen only the first time is a
+            // first-use cost, one seen both times belongs to that moment's drawing)
+            long a = System.nanoTime(); int again = getIntent().getIntExtra("again", 0); double t = again > 0 ? (n % (again * 60)) / 60.0 : n / 60.0;
             for (int r = 0; r < times; r++) {
                 // (the drawing of the extra rounds is recorded too, on a canvas nobody sees)
                 Canvas q = g; Picture spare = null;

@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       matrix:
         api: [26, 33]
-        shard: [0]
+        shard: [0, 1]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,7 +44,7 @@ jobs:
           ram-size: 3072M
           cores: 4
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: SHARD=${{ matrix.shard }} NSHARD=1 bash suittest/run.sh suit.apk out
+          script: SHARD=${{ matrix.shard }} NSHARD=2 bash suittest/run.sh suit.apk out
       - name: Keep the results on this branch
         if: always()
         run: |

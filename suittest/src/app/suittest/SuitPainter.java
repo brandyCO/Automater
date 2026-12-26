@@ -7,7 +7,6 @@ import android.graphics.ImageDecoder;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
 import android.os.Build;
 import java.nio.ByteBuffer;
 
@@ -20,9 +19,6 @@ import java.nio.ByteBuffer;
 final class SuitPainter {
     final Suit suit; private final Bitmap[] pics; private final Bitmap[] shades; private final float[] want; private final boolean chip; private boolean opened;
     private final Paint plain = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG), faint = new Paint(plain); private final Paint[] tints;
-    // Each picture is drawn once, as an invisible dot, a few a frame in the order they first show, before its part shows: the
-    // first draw of a picture costs the main thread 40-110 ms on the test phones (the opening stalled where a turn shows new ones).
-    private final int[] warmOrder; private int warmed; private final Paint warmPaint = new Paint(); private final RectF dot = new RectF();
 
     /** `chip`: pictures kept by the graphics chip (drawn on the screen); without it plain ones (drawn into a picture file). */
     SuitPainter(Suit s, float px, boolean chip) {
@@ -31,14 +27,6 @@ final class SuitPainter {
         for (Suit.Part p : s.parts) { float w = p.bw * px * 1.15f; want[p.pic] = Math.max(want[p.pic], w); if (p.other >= 0) want[p.other] = Math.max(want[p.other], w); }
         for (int i = 0; i < tints.length; i++) { tints[i] = new Paint(plain); tints[i].setColorFilter(new PorterDuffColorFilter(s.flat[i], PorterDuff.Mode.SRC_IN)); }
         for (int i = 0; i < s.parts.length; i++) { Suit.Part p = s.parts[i]; if (p.shade != null) shades[i] = tinted(p); else pic(p.pic); if (p.other >= 0) pic(p.other); }
-        // (pictures as k >= 0, shades as -1 - part; those showing from the start are drawn on the first frame anyway)
-        int[] first = new int[pics.length + s.parts.length]; java.util.Arrays.fill(first, Integer.MAX_VALUE);
-        for (int i = 0; i < s.parts.length; i++) { Suit.Part p = s.parts[i]; int on = p.on.length == 0 ? Integer.MAX_VALUE : p.on[0];
-            if (p.shade != null) first[pics.length + i] = Math.min(first[pics.length + i], on); else first[p.pic] = Math.min(first[p.pic], on); if (p.other >= 0) first[p.other] = Math.min(first[p.other], on); }
-        Integer[] o = new Integer[first.length]; int n = 0; for (int k = 0; k < first.length; k++) if (first[k] > 0 && first[k] != Integer.MAX_VALUE) o[n++] = k;
-        o = java.util.Arrays.copyOf(o, n); java.util.Arrays.sort(o, (x, y) -> Integer.compare(first[x], first[y]));
-        warmOrder = new int[n]; for (int k = 0; k < n; k++) warmOrder[k] = o[k] < pics.length ? o[k] : -1 - (o[k] - pics.length);
-        warmPaint.setAlpha(1); dot.set(s.view[0], s.view[1], s.view[0] + 0.5f, s.view[1] + 0.5f);
     }
     /** What is seen in the opening only (him turning: a third of a costume's memory) is given back once that is over, read again if it plays again. */
     void opened(boolean over) {
@@ -52,7 +40,6 @@ final class SuitPainter {
 
     /** The canvas's origin is the figure's, one unit of it one of the canvas's. After `suit.to(t)`. */
     void draw(Canvas g) {
-        if (warmed < warmOrder.length) warm(g);
         Suit s = suit;
         if (s.flat == null) { float y = s.cut(); all(g, null, y); return; }
         for (int i = tints.length - 1; i > 0; i--) { float dx = s.echo(i); if (dx != 0) { g.save(); g.translate(dx, 0); all(g, tints[i], Float.NaN); g.restore(); } }
@@ -69,12 +56,6 @@ final class SuitPainter {
             g.drawBitmapMesh(p.shade != null ? shades[i] : pic(p.pic), p.cols, p.rows, p.xy, 0, p.tone, 0, q); if (p.other >= 0 && p.both) g.drawBitmapMesh(pic(p.other), p.cols, p.rows, p.xy, 0, p.tone2, 0, q);
         }
         if (clipped) g.restore();
-    }
-    private void warm(Canvas g) {
-        for (int n = 0; n < 6 && warmed < warmOrder.length; warmed++) {
-            int k = warmOrder[warmed]; Bitmap b = k >= 0 ? pics[k] : shades[-1 - k]; if (b == null || b.isRecycled()) continue;
-            g.drawBitmap(b, null, dot, warmPaint); n++;
-        }
     }
     private Bitmap pic(int i) { Bitmap b = pics[i]; if (b == null) b = pics[i] = read(i, chip); return b; }
 

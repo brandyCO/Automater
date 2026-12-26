@@ -12,12 +12,14 @@ if [ -f "$(dirname "$0")/batch.txt" ]; then
   f=0; k=0; mapfile -t LIST < "$(dirname "$0")/batch.txt"
   # (the whole list read first: something in adb read lines from under a while-read loop; SHARD of NSHARD takes every NSHARD-th)
   for i in "${!LIST[@]}"; do
-    read -r name times <<< "${LIST[$i]}"; [ -z "$name" ] && continue; [ $((i % ${NSHARD:-1})) -ne "${SHARD:-0}" ] && continue
+    read -r name times again <<< "${LIST[$i]}"; [ -z "$name" ] && continue; [ $((i % ${NSHARD:-1})) -ne "${SHARD:-0}" ] && continue
     echo "costume $i $name (shard ${SHARD:-0} of ${NSHARD:-1})"
     adb shell rm -rf /sdcard/Android/data/app.suittest/files/frames
     go --es suit "$name" --es frames "$times" --ef px 1.15; f=$((f + 1)); wait_for '"frames"' $f
     adb pull /sdcard/Android/data/app.suittest/files/frames "$OUT/frames-$name" >/dev/null
     for n in 1 12; do go --es suit "$name" --ei count 1 --ei times $n --ei secs 8; k=$((k + 1)); wait_for ownMid $k; done
+    # (a third field: play its first that-many seconds twice with the same painter)
+    if [ -n "$again" ]; then go --es suit "$name" --ei count 1 --ei times 1 --ei secs 8 --ei again "$again"; k=$((k + 1)); wait_for ownMid $k; fi
   done
   adb logcat -d -s SUIT:V | grep -o '{.*}' | tee "$OUT/speed.txt"
   adb logcat -d -v time AndroidRuntime:E DEBUG:F SUIT:E '*:S' > "$OUT/crashes.txt"; cat "$OUT/crashes.txt"
