@@ -1,0 +1,66 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:09] origin https://localhost
+[0:34] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:29] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:29] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:50] pop-up flags set to shown (week gifts today, season teaser)
+[1:50] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[3:25] lesson: 4 path tips still up after the taps; rig marks them seen
+[3:36] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[3:36] PASS console console-no-page-errors: 0 lines
+[3:36] native lines ([nbar], goals slow, card times): 6 (native-lines.txt)
+[3:52] costumes 1x: seed Light ok
+[4:26] costumes cs-1x-collection: ui 724 ms, show 155 ms, 2.2 fps (12 frames, jank 100%, p90 700 p99 750 ms, 12 over 50 ms)
+[4:40] costumes cs-1x-scroll: ui - ms, show - ms, 2.1 fps (22 frames, jank 100%, p90 500 p99 600 ms, 22 over 50 ms)
+[4:55] costumes cs-1x-open-camel: ui 1028 ms, show 135 ms, 4.8 fps (49 frames, jank 97.96%, p90 600 p99 650 ms, 49 over 50 ms)
+[4:55] costumes 1x camel: {"id":"camel","info":{"ms":1366,"parts":123,"points":15024,"seconds":11.25,"opening":3.6500000953674316,"kb":616,"mb":13.544288635253906},"stat":{"frames":31,"avg":1.3524690000000001,"worst":4.483032}}
+[5:03] costumes cs-1x-back-camel: ui 1758 ms, show 74 ms
+[5:17] costumes cs-1x-open-kurdishMan: ui 480 ms, show 66 ms, 4.9 fps (45 frames, jank 100%, p90 550 p99 650 ms, 45 over 50 ms)
+[5:17] costumes 1x kurdishMan: {"id":"kurdishMan","info":{"ms":1039,"parts":113,"points":16632,"seconds":15.449999809265137,"opening":3.049999952316284,"kb":726,"mb":15.89023208618164},"stat":{"frames":36,"avg":2.299864583333333,"worst":36.031401}}
+[5:26] costumes cs-1x-back-kurdishMan: ui 1944 ms, show 197 ms
+[5:39] costumes cs-1x-open-elephant: ui 293 ms, show 67 ms, 5.2 fps (47 frames, jank 100%, p90 550 p99 600 ms, 47 over 50 ms)
+[5:39] costumes 1x elephant: {"id":"elephant","info":{"ms":792,"parts":63,"points":9857,"seconds":9,"opening":0,"kb":279,"mb":7.330257415771484},"stat":{"frames":38,"avg":0.5369893684210526,"worst":1.975777}}
+[5:47] costumes cs-1x-back-elephant: ui 1673 ms, show 231 ms
+[5:57] costumes cs-1x-collection-again: ui - ms, show - ms
+[6:08] costumes cs-1x-open-oryx: ui 341 ms, show 68 ms
+[6:36] costumes cs-1x-get: ui 1969 ms, show - ms
+[7:16] costumes cs-1x-moment: ui 2615 ms, show - ms, 5.2 fps (74 frames, jank 100%, p90 550 p99 750 ms, 74 over 50 ms)
+[7:16] costumes 1x moment: {"id":"oryx","info":{"ms":2033,"parts":158,"points":15818,"seconds":11.399999618530273,"opening":2.4000000953674316,"kb":597,"mb":14.76224136352539},"stat":{"frames":51,"avg":0.9460735490196076,"worst":7.108585}}
+[7:24] costumes cs-1x-after: ui 1715 ms, show 260 ms
+[7:40] costumes 6x: seed Light ok
+[8:14] costumes cs-6x-collection: ui 943 ms, show 632 ms, 3.2 fps (17 frames, jank 94.12%, p90 500 p99 550 ms, 17 over 50 ms)
+[8:28] costumes cs-6x-scroll: ui - ms, show - ms, 2 fps (21 frames, jank 95.24%, p90 550 p99 650 ms, 21 over 50 ms)
+[8:44] costumes cs-6x-open-nightBlanket: ui 1683 ms, show 369 ms, 4.1 fps (45 frames, jank 100%, p90 750 p99 800 ms, 45 over 50 ms)
+[8:44] costumes 6x nightBlanket: {"id":"nightBlanket","info":{"ms":1619,"parts":123,"points":12686,"seconds":11.300000190734863,"opening":0.5,"kb":451,"mb":31.351123809814453},"stat":{"frames":29,"avg":1.3961887931034482,"worst":17.76523}}
+[8:53] costumes cs-6x-back-nightBlanket: ui 1893 ms, show 218 ms
+[9:07] costumes cs-6x-open-falconer: ui 970 ms, show 241 ms, 4.3 fps (42 frames, jank 97.62%, p90 650 p99 800 ms, 42 over 50 ms)
+[9:07] costumes 6x falconer: {"id":"falconer","info":{"ms":1331,"parts":119,"points":17805,"seconds":14.780000686645508,"opening":3.0999999046325684,"kb":656,"mb":14.068183898925781},"stat":{"frames":30,"avg":1.3514491333333332,"worst":4.787838}}
+[9:15] costumes cs-6x-back-falconer: ui 1986 ms, show 358 ms
+[9:30] costumes cs-6x-open-astronomer: ui 1646 ms, show 190 ms, 4.5 fps (45 frames, jank 100%, p90 700 p99 750 ms, 45 over 50 ms)
+[9:30] costumes 6x astronomer: {"id":"astronomer","info":{"ms":1137,"parts":86,"points":8071,"seconds":11.010000228881836,"opening":0.009999999776482582,"kb":307,"mb":13.415897369384766},"stat":{"frames":33,"avg":3.9280843030303028,"worst":97.28667}}
+[9:39] costumes cs-6x-back-astronomer: ui 2022 ms, show 153 ms
+[9:49] costumes cs-6x-collection-again: ui - ms, show - ms
+[10:01] costumes cs-6x-open-somali: ui 1249 ms, show 368 ms
+[10:58] costumes cs-6x-get: ui 1857 ms, show - ms
+[12:07] costumes cs-6x-moment: ui 2154 ms, show - ms, 4.2 fps (61 frames, jank 100%, p90 700 p99 850 ms, 61 over 50 ms)
+[12:07] costumes 6x moment: {"id":"somali","info":{"ms":1970,"parts":177,"points":17365,"seconds":9.800000190734863,"opening":0,"kb":381,"mb":13.458740234375},"stat":{"frames":38,"avg":0.7647049736842103,"worst":3.850389}}
+[12:15] costumes cs-6x-after: ui 1788 ms, show 503 ms
+[12:32] costumes 12x: seed Light ok
+[13:09] costumes cs-12x-collection: ui 3281 ms, show 2444 ms, 1.7 fps (15 frames, jank 100%, p90 250 p99 650 ms, 13 over 50 ms)
+[13:23] costumes cs-12x-scroll: ui - ms, show 1 ms, 2.1 fps (22 frames, jank 100%, p90 700 p99 750 ms, 22 over 50 ms)
+[13:38] costumes cs-12x-open-kurdishGirl: ui 1424 ms, show 305 ms, 3.9 fps (40 frames, jank 100%, p90 700 p99 800 ms, 40 over 50 ms)
+[13:38] costumes 12x kurdishGirl: {"id":"kurdishGirl","info":{"ms":1600,"parts":164,"points":16899,"seconds":15,"opening":3,"kb":863,"mb":14.896720886230469},"stat":{"frames":27,"avg":1.4442487037037035,"worst":8.143905}}
+[13:48] costumes cs-12x-back-kurdishGirl: ui 2271 ms, show 562 ms
+[14:03] costumes cs-12x-open-honeycomb: ui 1550 ms, show 359 ms, 4.2 fps (44 frames, jank 100%, p90 750 p99 800 ms, 44 over 50 ms)
+[14:03] costumes 12x honeycomb: {"id":"honeycomb","info":{"ms":1064,"parts":111,"points":13617,"seconds":10.5,"opening":0.5,"kb":317,"mb":11.253471374511719},"stat":{"frames":29,"avg":1.6266773793103453,"worst":19.482073}}
+[14:12] costumes cs-12x-back-honeycomb: ui 2348 ms, show 747 ms
+[14:27] costumes cs-12x-open-hedgehog: ui 1656 ms, show 446 ms, 4.2 fps (43 frames, jank 100%, p90 700 p99 800 ms, 43 over 50 ms)
+[14:27] costumes 12x hedgehog: {"id":"hedgehog","info":{"ms":1466,"parts":99,"points":10435,"seconds":14.460000038146973,"opening":0.009999999776482582,"kb":318,"mb":21.043258666992188},"stat":{"frames":30,"avg":0.6131139666666668,"worst":1.585011}}
+[14:37] costumes cs-12x-back-hedgehog: ui 2334 ms, show 717 ms
+[14:46] costumes cs-12x-collection-again: ui - ms, show - ms
+[14:59] costumes cs-12x-open-malayKite: ui 1694 ms, show 277 ms
+[15:42] costumes cs-12x-get: ui 2091 ms, show - ms
+[16:48] costumes cs-12x-moment: ui 3432 ms, show - ms, 4.4 fps (68 frames, jank 100%, p90 650 p99 800 ms, 68 over 50 ms)
+[16:48] costumes 12x moment: {"id":"malayKite","info":{"ms":1756,"parts":66,"points":11323,"seconds":11.200000762939453,"opening":0.6000000238418579,"kb":240,"mb":7.007572174072266},"stat":{"frames":44,"avg":1.226681068181818,"worst":16.139045}}
+[16:57] costumes cs-12x-after: ui 1747 ms, show 300 ms
+[16:57] done
