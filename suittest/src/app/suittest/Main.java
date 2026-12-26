@@ -33,7 +33,7 @@ public final class Main extends Activity {
         int w = getResources().getDisplayMetrics().widthPixels, count = getIntent().getIntExtra("count", 1);
         try {
             long a = System.nanoTime(); byte[] file = bytes(name + ".suit"); suit = new Suit(file); double read = (System.nanoTime() - a) / 1e6;
-            float[] v = suit.view; bgc = 0xFF000000 | Integer.parseInt(suit.paper.substring(1), 16);
+            float[] v = suit.view; bgc = 0xFF000000 | Integer.parseInt(suit.paper.replace("#", ""), 16);
             px = frames != null ? getIntent().getFloatExtra("px", 1.15f) : Math.min(w / (count == 1 ? 1f : 3f) / v[2], w / (count == 1 ? 1f : 3f) / v[3]);
             paint = new SuitPainter(suit, px, frames == null); double load = (System.nanoTime() - a) / 1e6;
             long open = paint.memory(); paint.opened(true); long after = paint.memory(); paint.opened(false);
