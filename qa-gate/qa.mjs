@@ -2682,9 +2682,13 @@ if (ONLY.includes('costumes') && !over()) { phase = 'costumes';
       steps[steps.length - 1].costume = cost; save(); log(`costumes ${r}x ${id}: ${JSON.stringify(cost)}`);
       await step(`cs-${r}x-back-${id}`, 'key', key('KEYCODE_BACK'), { wait: 2500 });
     }
+    await step(`cs-${r}x-collection-again`, 'route', route('#/me/costumes'), { wait: 3000, gfx: true });
     await step(`cs-${r}x-open-${buy}`, 'route', async () => { await run(`sessionStorage.setItem('costumeAt', '${buy}'); location.hash = '#/me/costume'`); return { costume: buy }; }, { wait: 6000 });
-    if (await tapText(`cs-${r}x-get`, ['Get'], { wait: 2500 })) {
-      const w = ocr(`cs-${r}x-confirm`), nn = find(w, 'Not');
+    // the gold button's dark text is not read by the OCR: tap it by its place, just above "All costumes"
+    const wg = ocr(`cs-${r}x-get`), all = find(wg, 'costumes', { ymin: 1000 });
+    if (all) { await step(`cs-${r}x-get`, 'tap', tap(540, all[1] - 170), { wait: 2500 }); } else log(`?? costumes ${r}x: no All costumes under the stage`);
+    if (all) {
+      const w = ocr(`cs-${r}x-confirm`), nn = find(w, 'Not') || find(w, 'now');
       if (nn) {
         let cost = null;
         await step(`cs-${r}x-moment`, 'tap', tap(1080 - nn[0], nn[1]), { wait: 7000, gfx: true, during: async () => { await sleep(2500); cost = await costOf(); } });
