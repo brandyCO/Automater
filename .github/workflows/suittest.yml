@@ -19,6 +19,7 @@ jobs:
       fail-fast: false
       matrix:
         api: [26, 33]
+        shard: [0, 1]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,11 +44,11 @@ jobs:
           ram-size: 3072M
           cores: 4
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: bash suittest/run.sh suit.apk out
+          script: SHARD=${{ matrix.shard }} NSHARD=2 bash suittest/run.sh suit.apk out
       - name: Keep the results on this branch
         if: always()
         run: |
-          D="suittest/results/api${{ matrix.api }}"; rm -rf "$D"; mkdir -p "$D" && cp -r out/* "$D/" 2>/dev/null || true
+          D="suittest/results/api${{ matrix.api }}-${{ matrix.shard }}"; rm -rf "$D"; mkdir -p "$D" && cp -r out/* "$D/" 2>/dev/null || true
           git config user.name github-actions && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add suittest/results && git commit -qm "Costume player on Android ${{ matrix.api }}" || exit 0
+          git add suittest/results && git commit -qm "Costume player on Android ${{ matrix.api }} part ${{ matrix.shard }}" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i * 3)); done
