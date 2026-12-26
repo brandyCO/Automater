@@ -1,0 +1,83 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:07] origin https://localhost
+[0:28] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:20] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:20] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:39] pop-up flags set to shown (week gifts today, season teaser)
+[1:39] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:05] lesson: 4 path tips still up after the taps; rig marks them seen
+[2:12] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[2:30] (reader bars hidden before the goals tab: page tap to show them)
+[2:40] moments goals-before-moments: ui 734 ms, show 185 ms
+[2:50] moments duel-sheet: ui 1878 ms, show 1044 ms
+[3:34] moments duel-quest-listen: ui 2147 ms, show - ms
+[3:34] PASS moments duel-quest-listen-goes: "Listen" (listen): #/goals -> #/s/1/1 [NativeUi.update NativeUi.move Mushaf.paper Mushaf.draw Mushaf.draw Mushaf.draw]
+[3:42] moments duel-reopen: ui 427 ms, show 241 ms
+[3:54] moments duel-quest-lessons: ui - ms, show 1003 ms
+[3:54] FAIL moments duel-quest-lessons-goes: "lessons" (lessons): #/s/1/1 -> #/s/1/1 [NativeUi.update NativeUi.move Mushaf.paper Mushaf.draw Mushaf.draw Mushaf.draw]
+[4:01] moments duel-reopen: ui 334 ms, show 212 ms
+[4:18] moments duel-quest-adhkar: ui - ms, show 819 ms
+[4:18] PASS moments duel-quest-adhkar-goes: "adhkar" (adhkar): #/s/1/1 -> #/s/1/1 [Mushaf.draw Mushaf.arm Mushaf.arm PlaybackService.show NativeUi.update Mushaf.arm]
+[4:26] moments duel-reopen: ui 1255 ms, show 247 ms
+[4:36] moments duel-quest-pages: ui 1928 ms, show - ms
+[4:36] PASS moments duel-quest-pages-goes: "pages" (pages): #/s/1/1 -> #/s/1/1 [NativeUi.update PlaybackService.show Mushaf.arm Mushaf.arm Mushaf.arm Mushaf.arm]
+[4:46] moments duel-reopen: ui 1684 ms, show - ms
+[5:00] moments duel-close: ui - ms, show - ms
+[5:21] moments streak-moment: ui - ms, show 1440 ms, 6 fps (84 frames, jank 97.62%, p90 450 p99 550 ms, 84 over 50 ms)
+[6:15] moments streak-close: ui - ms, show - ms
+[6:41] moments gift-calendar: ui - ms, show 226 ms
+[6:53] moments gift-calendar-close: ui - ms, show - ms
+[7:12] moments harvest-moment: ui - ms, show 2011 ms, 5.4 fps (79 frames, jank 100%, p90 500 p99 650 ms, 79 over 50 ms)
+[7:26] ?? moments harvest-continue: none of ["Continue","CONTINUE","Collect","COLLECT","Claim","CLAIM"] on screen (ocr/harvest-continue.txt)
+[7:55] moments medal-moment: ui - ms, show 2223 ms, 4.7 fps (109 frames, jank 100%, p90 750 p99 900 ms, 109 over 50 ms)
+[8:42] moments streak-moment-2: ui - ms, show 2774 ms, 4 fps (100 frames, jank 100%, p90 800 p99 950 ms, 100 over 50 ms)
+[9:13] moments streak-close-2: ui - ms, show - ms
+[9:49] !! goals-before-chests: the goals tap landed on #/s/2/17: tab bar probe
+[10:12] moments goals-before-chests: ui - ms, show - ms
+[10:34] moments chest-1-show: ui - ms, show 1081 ms, 6 fps (104 frames, jank 100%, p90 450 p99 550 ms, 103 over 50 ms)
+[11:24] moments chest-1-taps: ui - ms, show - ms, 4.9 fps (135 frames, jank 99.26%, p90 700 p99 750 ms, 135 over 50 ms)
+[11:45] moments chest-1-continue: ui - ms, show - ms
+[11:45] PASS moments chest-1-ends-in-6s: the closing button was up 6 s after the taps
+[12:07] moments chest-2-show: ui - ms, show 515 ms, 6.4 fps (112 frames, jank 99.11%, p90 450 p99 600 ms, 112 over 50 ms)
+[12:58] moments chest-2-taps: ui - ms, show - ms, 5.2 fps (130 frames, jank 99.23%, p90 700 p99 750 ms, 130 over 50 ms)
+[13:23] moments chest-2-continue: ui - ms, show - ms
+[13:23] PASS moments chest-2-ends-in-6s: the closing button was up 6 s after the taps
+[13:23] PASS console console-no-page-errors: 0 lines
+[13:23] native lines ([nbar], goals slow, card times): 3 (native-lines.txt)
+[13:41] moments: complete file /data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-15zofw5.suit after 1.2 s
+[13:41] PASS moments mo-complete-file: complete: /data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-15zofw5.suit
+[13:46] moments: day7 file /data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-1sips5e.suit after 4.7 s
+[13:46] PASS moments mo-day7-file: day7: /data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-1sips5e.suit
+[14:07] !! mo-goals: the goals tap landed on #/s/2/17: tab bar probe
+[14:36] moments mo-goals: ui - ms, show 1340 ms
+[14:37] moments before day 7: player {}
+[14:58] moments mo-day7: ui - ms, show - ms
+[15:14] moments day 7: player {"frames":29,"avg":0.4596845517241381,"worst":4.737086}
+[15:18] FAIL moments mo-day7-continue: no Continue on the Day 7 screen (see shots)
+[15:44] moments mo-day7-back: ui - ms, show - ms
+[16:10] moments mo-day7-again: ui - ms, show - ms
+[16:26] moments mo-day7-skip: ui - ms, show 122 ms
+[16:35] FAIL moments mo-day7-skip-shows-buttons: no Continue 0.7 s after a tap mid-film
+[16:52] moments mo-day7-back2: ui - ms, show - ms
+[16:57] first lesson page: #/learn/c/arbain/h1/0
+[17:16] moments mo-lesson: ui - ms, show - ms
+[17:30] moments lesson: stuck at pick 1, OCR run instead
+[18:01] moments fin-1-scroll-hadith: ui - ms, show - ms
+[18:12] FAIL moments fin-1-hadith-scrolls-alone: swipe in the hadith: question/bar moved ? px, hadith moved ? px, options moved ? px
+[18:28] moments fin-1-scroll-options: ui - ms, show - ms
+[18:51] FAIL moments fin-1-options-scroll-alone: swipe in the options: question/bar moved ? px, hadith moved ? px
+[19:21] moments fin-2-option: ui - ms, show - ms
+[19:53] moments fin-3-green-button: ui - ms, show - ms
+[20:34] moments fin-4-option: ui - ms, show - ms
+[21:09] moments fin-5-report-close: ui - ms, show - ms
+[21:57] moments fin-6-option: ui - ms, show - ms
+[22:34] moments fin-7-report-close: ui - ms, show - ms
+[23:32] moments fin-8-option: ui - ms, show - ms
+[23:59] moments fin-9-report-close: ui - ms, show - ms
+[24:36] moments fin-10-option: ui - ms, show - ms
+[25:14] lesson 12: nothing to tap
+[25:18] lesson 13: nothing to tap
+[25:23] lesson 14: nothing to tap
+[25:24] FAIL moments mo-lesson-end: no end page (pick 1)
+[25:24] PASS budget fps:moments: 5.4 vs 4
+[25:24] done
