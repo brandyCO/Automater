@@ -1,0 +1,221 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of crash
+12-26 13:55:25.681 E/AndroidRuntime( 3169): FATAL EXCEPTION: main
+12-26 13:55:25.681 E/AndroidRuntime( 3169): Process: app.rigtest, PID: 3169
+12-26 13:55:25.681 E/AndroidRuntime( 3169): java.lang.IllegalArgumentException: Unknown color
+12-26 13:55:25.681 E/AndroidRuntime( 3169): 	at android.graphics.Color.parseColor(Color.java:1400)
+12-26 13:55:25.681 E/AndroidRuntime( 3169): 	at app.rigtest.Main$Stage.<init>(Main.java:47)
+12-26 13:55:25.681 E/AndroidRuntime( 3169): 	at app.rigtest.Main.lambda$onCreate$0$app-rigtest-Main(Main.java:35)
+12-26 13:55:25.681 E/AndroidRuntime( 3169): 	at app.rigtest.Main$1.run(D8$$SyntheticClass:0)
+12-26 13:55:25.681 E/AndroidRuntime( 3169): 	at android.os.Handler.handleCallback(Handler.java:789)
+12-26 13:55:25.681 E/AndroidRuntime( 3169): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-26 13:55:25.681 E/AndroidRuntime( 3169): 	at android.os.Looper.loop(Looper.java:164)
+12-26 13:55:25.681 E/AndroidRuntime( 3169): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-26 13:55:25.681 E/AndroidRuntime( 3169): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 13:55:25.681 E/AndroidRuntime( 3169): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-26 13:55:25.681 E/AndroidRuntime( 3169): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-26 13:55:31.601 E/AndroidRuntime( 3227): FATAL EXCEPTION: main
+12-26 13:55:31.601 E/AndroidRuntime( 3227): Process: app.rigtest, PID: 3227
+12-26 13:55:31.601 E/AndroidRuntime( 3227): java.lang.IllegalArgumentException: Unknown color
+12-26 13:55:31.601 E/AndroidRuntime( 3227): 	at android.graphics.Color.parseColor(Color.java:1400)
+12-26 13:55:31.601 E/AndroidRuntime( 3227): 	at app.rigtest.Main$Stage.<init>(Main.java:47)
+12-26 13:55:31.601 E/AndroidRuntime( 3227): 	at app.rigtest.Main.lambda$onCreate$0$app-rigtest-Main(Main.java:35)
+12-26 13:55:31.601 E/AndroidRuntime( 3227): 	at app.rigtest.Main$1.run(D8$$SyntheticClass:0)
+12-26 13:55:31.601 E/AndroidRuntime( 3227): 	at android.os.Handler.handleCallback(Handler.java:789)
+12-26 13:55:31.601 E/AndroidRuntime( 3227): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-26 13:55:31.601 E/AndroidRuntime( 3227): 	at android.os.Looper.loop(Looper.java:164)
+12-26 13:55:31.601 E/AndroidRuntime( 3227): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-26 13:55:31.601 E/AndroidRuntime( 3227): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 13:55:31.601 E/AndroidRuntime( 3227): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-26 13:55:31.601 E/AndroidRuntime( 3227): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-26 13:55:37.821 E/AndroidRuntime( 3265): FATAL EXCEPTION: main
+12-26 13:55:37.821 E/AndroidRuntime( 3265): Process: app.rigtest, PID: 3265
+12-26 13:55:37.821 E/AndroidRuntime( 3265): java.lang.IllegalArgumentException: Unknown color
+12-26 13:55:37.821 E/AndroidRuntime( 3265): 	at android.graphics.Color.parseColor(Color.java:1400)
+12-26 13:55:37.821 E/AndroidRuntime( 3265): 	at app.rigtest.Main$Stage.<init>(Main.java:47)
+12-26 13:55:37.821 E/AndroidRuntime( 3265): 	at app.rigtest.Main.lambda$onCreate$0$app-rigtest-Main(Main.java:35)
+12-26 13:55:37.821 E/AndroidRuntime( 3265): 	at app.rigtest.Main$1.run(D8$$SyntheticClass:0)
+12-26 13:55:37.821 E/AndroidRuntime( 3265): 	at android.os.Handler.handleCallback(Handler.java:789)
+12-26 13:55:37.821 E/AndroidRuntime( 3265): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-26 13:55:37.821 E/AndroidRuntime( 3265): 	at android.os.Looper.loop(Looper.java:164)
+12-26 13:55:37.821 E/AndroidRuntime( 3265): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-26 13:55:37.821 E/AndroidRuntime( 3265): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 13:55:37.821 E/AndroidRuntime( 3265): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-26 13:55:37.821 E/AndroidRuntime( 3265): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-26 13:55:43.264 E/RIG     ( 3299): failed
+12-26 13:55:43.264 E/RIG     ( 3299): java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.Integer.intValue()' on a null object reference
+12-26 13:55:43.264 E/RIG     ( 3299): 	at app.rigtest.Suit.<init>(Suit.java:63)
+12-26 13:55:43.264 E/RIG     ( 3299): 	at app.rigtest.Main.lambda$onCreate$1$app-rigtest-Main(Main.java:33)
+12-26 13:55:43.264 E/RIG     ( 3299): 	at app.rigtest.Main$2.run(D8$$SyntheticClass:0)
+12-26 13:55:43.264 E/RIG     ( 3299): 	at android.os.Handler.handleCallback(Handler.java:789)
+12-26 13:55:43.264 E/RIG     ( 3299): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-26 13:55:43.264 E/RIG     ( 3299): 	at android.os.Looper.loop(Looper.java:164)
+12-26 13:55:43.264 E/RIG     ( 3299): 	at android.os.HandlerThread.run(HandlerThread.java:65)
+12-26 13:55:49.432 E/AndroidRuntime( 3333): FATAL EXCEPTION: main
+12-26 13:55:49.432 E/AndroidRuntime( 3333): Process: app.rigtest, PID: 3333
+12-26 13:55:49.432 E/AndroidRuntime( 3333): java.lang.IllegalArgumentException: Unknown color
+12-26 13:55:49.432 E/AndroidRuntime( 3333): 	at android.graphics.Color.parseColor(Color.java:1400)
+12-26 13:55:49.432 E/AndroidRuntime( 3333): 	at app.rigtest.Main$Stage.<init>(Main.java:47)
+12-26 13:55:49.432 E/AndroidRuntime( 3333): 	at app.rigtest.Main.lambda$onCreate$0$app-rigtest-Main(Main.java:35)
+12-26 13:55:49.432 E/AndroidRuntime( 3333): 	at app.rigtest.Main$1.run(D8$$SyntheticClass:0)
+12-26 13:55:49.432 E/AndroidRuntime( 3333): 	at android.os.Handler.handleCallback(Handler.java:789)
+12-26 13:55:49.432 E/AndroidRuntime( 3333): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-26 13:55:49.432 E/AndroidRuntime( 3333): 	at android.os.Looper.loop(Looper.java:164)
+12-26 13:55:49.432 E/AndroidRuntime( 3333): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-26 13:55:49.432 E/AndroidRuntime( 3333): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 13:55:49.432 E/AndroidRuntime( 3333): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-26 13:55:49.432 E/AndroidRuntime( 3333): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-26 13:55:55.424 E/AndroidRuntime( 3368): FATAL EXCEPTION: main
+12-26 13:55:55.424 E/AndroidRuntime( 3368): Process: app.rigtest, PID: 3368
+12-26 13:55:55.424 E/AndroidRuntime( 3368): java.lang.IllegalArgumentException: Unknown color
+12-26 13:55:55.424 E/AndroidRuntime( 3368): 	at android.graphics.Color.parseColor(Color.java:1400)
+12-26 13:55:55.424 E/AndroidRuntime( 3368): 	at app.rigtest.Main$Stage.<init>(Main.java:47)
+12-26 13:55:55.424 E/AndroidRuntime( 3368): 	at app.rigtest.Main.lambda$onCreate$0$app-rigtest-Main(Main.java:35)
+12-26 13:55:55.424 E/AndroidRuntime( 3368): 	at app.rigtest.Main$1.run(D8$$SyntheticClass:0)
+12-26 13:55:55.424 E/AndroidRuntime( 3368): 	at android.os.Handler.handleCallback(Handler.java:789)
+12-26 13:55:55.424 E/AndroidRuntime( 3368): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-26 13:55:55.424 E/AndroidRuntime( 3368): 	at android.os.Looper.loop(Looper.java:164)
+12-26 13:55:55.424 E/AndroidRuntime( 3368): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-26 13:55:55.424 E/AndroidRuntime( 3368): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 13:55:55.424 E/AndroidRuntime( 3368): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-26 13:55:55.424 E/AndroidRuntime( 3368): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-26 13:56:01.443 E/AndroidRuntime( 3402): FATAL EXCEPTION: main
+12-26 13:56:01.443 E/AndroidRuntime( 3402): Process: app.rigtest, PID: 3402
+12-26 13:56:01.443 E/AndroidRuntime( 3402): java.lang.IllegalArgumentException: Unknown color
+12-26 13:56:01.443 E/AndroidRuntime( 3402): 	at android.graphics.Color.parseColor(Color.java:1400)
+12-26 13:56:01.443 E/AndroidRuntime( 3402): 	at app.rigtest.Main$Stage.<init>(Main.java:47)
+12-26 13:56:01.443 E/AndroidRuntime( 3402): 	at app.rigtest.Main.lambda$onCreate$0$app-rigtest-Main(Main.java:35)
+12-26 13:56:01.443 E/AndroidRuntime( 3402): 	at app.rigtest.Main$1.run(D8$$SyntheticClass:0)
+12-26 13:56:01.443 E/AndroidRuntime( 3402): 	at android.os.Handler.handleCallback(Handler.java:789)
+12-26 13:56:01.443 E/AndroidRuntime( 3402): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-26 13:56:01.443 E/AndroidRuntime( 3402): 	at android.os.Looper.loop(Looper.java:164)
+12-26 13:56:01.443 E/AndroidRuntime( 3402): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-26 13:56:01.443 E/AndroidRuntime( 3402): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 13:56:01.443 E/AndroidRuntime( 3402): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-26 13:56:01.443 E/AndroidRuntime( 3402): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-26 13:56:07.491 E/AndroidRuntime( 3439): FATAL EXCEPTION: main
+12-26 13:56:07.491 E/AndroidRuntime( 3439): Process: app.rigtest, PID: 3439
+12-26 13:56:07.491 E/AndroidRuntime( 3439): java.lang.IllegalArgumentException: Unknown color
+12-26 13:56:07.491 E/AndroidRuntime( 3439): 	at android.graphics.Color.parseColor(Color.java:1400)
+12-26 13:56:07.491 E/AndroidRuntime( 3439): 	at app.rigtest.Main$Stage.<init>(Main.java:47)
+12-26 13:56:07.491 E/AndroidRuntime( 3439): 	at app.rigtest.Main.lambda$onCreate$0$app-rigtest-Main(Main.java:35)
+12-26 13:56:07.491 E/AndroidRuntime( 3439): 	at app.rigtest.Main$1.run(D8$$SyntheticClass:0)
+12-26 13:56:07.491 E/AndroidRuntime( 3439): 	at android.os.Handler.handleCallback(Handler.java:789)
+12-26 13:56:07.491 E/AndroidRuntime( 3439): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-26 13:56:07.491 E/AndroidRuntime( 3439): 	at android.os.Looper.loop(Looper.java:164)
+12-26 13:56:07.491 E/AndroidRuntime( 3439): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-26 13:56:07.491 E/AndroidRuntime( 3439): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 13:56:07.491 E/AndroidRuntime( 3439): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-26 13:56:07.491 E/AndroidRuntime( 3439): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-26 13:56:13.543 E/AndroidRuntime( 3474): FATAL EXCEPTION: main
+12-26 13:56:13.543 E/AndroidRuntime( 3474): Process: app.rigtest, PID: 3474
+12-26 13:56:13.543 E/AndroidRuntime( 3474): java.lang.IllegalArgumentException: Unknown color
+12-26 13:56:13.543 E/AndroidRuntime( 3474): 	at android.graphics.Color.parseColor(Color.java:1400)
+12-26 13:56:13.543 E/AndroidRuntime( 3474): 	at app.rigtest.Main$Stage.<init>(Main.java:47)
+12-26 13:56:13.543 E/AndroidRuntime( 3474): 	at app.rigtest.Main.lambda$onCreate$0$app-rigtest-Main(Main.java:35)
+12-26 13:56:13.543 E/AndroidRuntime( 3474): 	at app.rigtest.Main$1.run(D8$$SyntheticClass:0)
+12-26 13:56:13.543 E/AndroidRuntime( 3474): 	at android.os.Handler.handleCallback(Handler.java:789)
+12-26 13:56:13.543 E/AndroidRuntime( 3474): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-26 13:56:13.543 E/AndroidRuntime( 3474): 	at android.os.Looper.loop(Looper.java:164)
+12-26 13:56:13.543 E/AndroidRuntime( 3474): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-26 13:56:13.543 E/AndroidRuntime( 3474): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 13:56:13.543 E/AndroidRuntime( 3474): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-26 13:56:13.543 E/AndroidRuntime( 3474): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-26 13:58:18.194 E/AndroidRuntime( 3690): FATAL EXCEPTION: main
+12-26 13:58:18.194 E/AndroidRuntime( 3690): Process: app.rigtest, PID: 3690
+12-26 13:58:18.194 E/AndroidRuntime( 3690): java.lang.IllegalArgumentException: Unknown color
+12-26 13:58:18.194 E/AndroidRuntime( 3690): 	at android.graphics.Color.parseColor(Color.java:1400)
+12-26 13:58:18.194 E/AndroidRuntime( 3690): 	at app.rigtest.Main$Stage.<init>(Main.java:47)
+12-26 13:58:18.194 E/AndroidRuntime( 3690): 	at app.rigtest.Main.lambda$onCreate$0$app-rigtest-Main(Main.java:35)
+12-26 13:58:18.194 E/AndroidRuntime( 3690): 	at app.rigtest.Main$1.run(D8$$SyntheticClass:0)
+12-26 13:58:18.194 E/AndroidRuntime( 3690): 	at android.os.Handler.handleCallback(Handler.java:789)
+12-26 13:58:18.194 E/AndroidRuntime( 3690): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-26 13:58:18.194 E/AndroidRuntime( 3690): 	at android.os.Looper.loop(Looper.java:164)
+12-26 13:58:18.194 E/AndroidRuntime( 3690): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-26 13:58:18.194 E/AndroidRuntime( 3690): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 13:58:18.194 E/AndroidRuntime( 3690): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-26 13:58:18.194 E/AndroidRuntime( 3690): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-26 14:00:23.365 E/AndroidRuntime( 3913): FATAL EXCEPTION: main
+12-26 14:00:23.365 E/AndroidRuntime( 3913): Process: app.rigtest, PID: 3913
+12-26 14:00:23.365 E/AndroidRuntime( 3913): java.lang.IllegalArgumentException: Unknown color
+12-26 14:00:23.365 E/AndroidRuntime( 3913): 	at android.graphics.Color.parseColor(Color.java:1400)
+12-26 14:00:23.365 E/AndroidRuntime( 3913): 	at app.rigtest.Main$Stage.<init>(Main.java:47)
+12-26 14:00:23.365 E/AndroidRuntime( 3913): 	at app.rigtest.Main.lambda$onCreate$0$app-rigtest-Main(Main.java:35)
+12-26 14:00:23.365 E/AndroidRuntime( 3913): 	at app.rigtest.Main$1.run(D8$$SyntheticClass:0)
+12-26 14:00:23.365 E/AndroidRuntime( 3913): 	at android.os.Handler.handleCallback(Handler.java:789)
+12-26 14:00:23.365 E/AndroidRuntime( 3913): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-26 14:00:23.365 E/AndroidRuntime( 3913): 	at android.os.Looper.loop(Looper.java:164)
+12-26 14:00:23.365 E/AndroidRuntime( 3913): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-26 14:00:23.365 E/AndroidRuntime( 3913): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 14:00:23.365 E/AndroidRuntime( 3913): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-26 14:00:23.365 E/AndroidRuntime( 3913): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-26 14:02:28.395 E/RIG     ( 4129): failed
+12-26 14:02:28.395 E/RIG     ( 4129): java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.Integer.intValue()' on a null object reference
+12-26 14:02:28.395 E/RIG     ( 4129): 	at app.rigtest.Suit.<init>(Suit.java:63)
+12-26 14:02:28.395 E/RIG     ( 4129): 	at app.rigtest.Main.lambda$onCreate$1$app-rigtest-Main(Main.java:33)
+12-26 14:02:28.395 E/RIG     ( 4129): 	at app.rigtest.Main$2.run(D8$$SyntheticClass:0)
+12-26 14:02:28.395 E/RIG     ( 4129): 	at android.os.Handler.handleCallback(Handler.java:789)
+12-26 14:02:28.395 E/RIG     ( 4129): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-26 14:02:28.395 E/RIG     ( 4129): 	at android.os.Looper.loop(Looper.java:164)
+12-26 14:02:28.395 E/RIG     ( 4129): 	at android.os.HandlerThread.run(HandlerThread.java:65)
+12-26 14:04:33.945 E/RIG     ( 4341): failed
+12-26 14:04:33.945 E/RIG     ( 4341): java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.Integer.intValue()' on a null object reference
+12-26 14:04:33.945 E/RIG     ( 4341): 	at app.rigtest.Suit.<init>(Suit.java:63)
+12-26 14:04:33.945 E/RIG     ( 4341): 	at app.rigtest.Main.lambda$onCreate$1$app-rigtest-Main(Main.java:33)
+12-26 14:04:33.945 E/RIG     ( 4341): 	at app.rigtest.Main$2.run(D8$$SyntheticClass:0)
+12-26 14:04:33.945 E/RIG     ( 4341): 	at android.os.Handler.handleCallback(Handler.java:789)
+12-26 14:04:33.945 E/RIG     ( 4341): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-26 14:04:33.945 E/RIG     ( 4341): 	at android.os.Looper.loop(Looper.java:164)
+12-26 14:04:33.945 E/RIG     ( 4341): 	at android.os.HandlerThread.run(HandlerThread.java:65)
+12-26 14:06:39.602 E/RIG     ( 4553): failed
+12-26 14:06:39.602 E/RIG     ( 4553): java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.Integer.intValue()' on a null object reference
+12-26 14:06:39.602 E/RIG     ( 4553): 	at app.rigtest.Suit.<init>(Suit.java:63)
+12-26 14:06:39.602 E/RIG     ( 4553): 	at app.rigtest.Main.lambda$onCreate$1$app-rigtest-Main(Main.java:33)
+12-26 14:06:39.602 E/RIG     ( 4553): 	at app.rigtest.Main$2.run(D8$$SyntheticClass:0)
+12-26 14:06:39.602 E/RIG     ( 4553): 	at android.os.Handler.handleCallback(Handler.java:789)
+12-26 14:06:39.602 E/RIG     ( 4553): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-26 14:06:39.602 E/RIG     ( 4553): 	at android.os.Looper.loop(Looper.java:164)
+12-26 14:06:39.602 E/RIG     ( 4553): 	at android.os.HandlerThread.run(HandlerThread.java:65)
+12-26 14:08:46.624 E/AndroidRuntime( 4766): FATAL EXCEPTION: main
+12-26 14:08:46.624 E/AndroidRuntime( 4766): Process: app.rigtest, PID: 4766
+12-26 14:08:46.624 E/AndroidRuntime( 4766): java.lang.IllegalArgumentException: Unknown color
+12-26 14:08:46.624 E/AndroidRuntime( 4766): 	at android.graphics.Color.parseColor(Color.java:1400)
+12-26 14:08:46.624 E/AndroidRuntime( 4766): 	at app.rigtest.Main$Stage.<init>(Main.java:47)
+12-26 14:08:46.624 E/AndroidRuntime( 4766): 	at app.rigtest.Main.lambda$onCreate$0$app-rigtest-Main(Main.java:35)
+12-26 14:08:46.624 E/AndroidRuntime( 4766): 	at app.rigtest.Main$1.run(D8$$SyntheticClass:0)
+12-26 14:08:46.624 E/AndroidRuntime( 4766): 	at android.os.Handler.handleCallback(Handler.java:789)
+12-26 14:08:46.624 E/AndroidRuntime( 4766): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-26 14:08:46.624 E/AndroidRuntime( 4766): 	at android.os.Looper.loop(Looper.java:164)
+12-26 14:08:46.624 E/AndroidRuntime( 4766): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-26 14:08:46.624 E/AndroidRuntime( 4766): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 14:08:46.624 E/AndroidRuntime( 4766): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-26 14:08:46.624 E/AndroidRuntime( 4766): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-26 14:10:53.391 E/AndroidRuntime( 4983): FATAL EXCEPTION: main
+12-26 14:10:53.391 E/AndroidRuntime( 4983): Process: app.rigtest, PID: 4983
+12-26 14:10:53.391 E/AndroidRuntime( 4983): java.lang.IllegalArgumentException: Unknown color
+12-26 14:10:53.391 E/AndroidRuntime( 4983): 	at android.graphics.Color.parseColor(Color.java:1400)
+12-26 14:10:53.391 E/AndroidRuntime( 4983): 	at app.rigtest.Main$Stage.<init>(Main.java:47)
+12-26 14:10:53.391 E/AndroidRuntime( 4983): 	at app.rigtest.Main.lambda$onCreate$0$app-rigtest-Main(Main.java:35)
+12-26 14:10:53.391 E/AndroidRuntime( 4983): 	at app.rigtest.Main$1.run(D8$$SyntheticClass:0)
+12-26 14:10:53.391 E/AndroidRuntime( 4983): 	at android.os.Handler.handleCallback(Handler.java:789)
+12-26 14:10:53.391 E/AndroidRuntime( 4983): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-26 14:10:53.391 E/AndroidRuntime( 4983): 	at android.os.Looper.loop(Looper.java:164)
+12-26 14:10:53.391 E/AndroidRuntime( 4983): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-26 14:10:53.391 E/AndroidRuntime( 4983): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 14:10:53.391 E/AndroidRuntime( 4983): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-26 14:10:53.391 E/AndroidRuntime( 4983): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-26 14:13:01.313 E/AndroidRuntime( 5197): FATAL EXCEPTION: main
+12-26 14:13:01.313 E/AndroidRuntime( 5197): Process: app.rigtest, PID: 5197
+12-26 14:13:01.313 E/AndroidRuntime( 5197): java.lang.IllegalArgumentException: Unknown color
+12-26 14:13:01.313 E/AndroidRuntime( 5197): 	at android.graphics.Color.parseColor(Color.java:1400)
+12-26 14:13:01.313 E/AndroidRuntime( 5197): 	at app.rigtest.Main$Stage.<init>(Main.java:47)
+12-26 14:13:01.313 E/AndroidRuntime( 5197): 	at app.rigtest.Main.lambda$onCreate$0$app-rigtest-Main(Main.java:35)
+12-26 14:13:01.313 E/AndroidRuntime( 5197): 	at app.rigtest.Main$1.run(D8$$SyntheticClass:0)
+12-26 14:13:01.313 E/AndroidRuntime( 5197): 	at android.os.Handler.handleCallback(Handler.java:789)
+12-26 14:13:01.313 E/AndroidRuntime( 5197): 	at android.os.Handler.dispatchMessage(Handler.java:98)
+12-26 14:13:01.313 E/AndroidRuntime( 5197): 	at android.os.Looper.loop(Looper.java:164)
+12-26 14:13:01.313 E/AndroidRuntime( 5197): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-26 14:13:01.313 E/AndroidRuntime( 5197): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 14:13:01.313 E/AndroidRuntime( 5197): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-26 14:13:01.313 E/AndroidRuntime( 5197): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
