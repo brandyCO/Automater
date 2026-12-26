@@ -41,6 +41,7 @@ public final class Main extends Activity {
   }
 
   final class Stage extends View implements Choreographer.FrameCallback {
+    /** (always the same one: a new one a frame fills an old phone's memory, and the system closes the app) */ private final Picture spare = new Picture();
     private final SuitPainter[] all; private final boolean still; private final int times, frames; private int n, seen; private long first, last; private final double[] own, gap, whole;
     Stage(Context c, SuitPainter[] all) {
       super(c); this.all = all; still = getIntent().getBooleanExtra("still", false); times = getIntent().getIntExtra("times", 1); frames = getIntent().getIntExtra("secs", 15) * 60; own = new double[frames]; gap = new double[frames]; whole = new double[frames];
@@ -63,9 +64,9 @@ public final class Main extends Activity {
       if (n >= frames) return; float t = n / 60f; long a = System.nanoTime();
       for (int r = 0; r < times; r++) {
         // (the drawing of the extra rounds is recorded too, on a canvas nobody sees)
-        Canvas q = g; Picture spare = null; if (r > 0) { spare = new Picture(); q = spare.beginRecording(getWidth(), getHeight()); }
+        Canvas q = r == 0 ? g : spare.beginRecording(getWidth(), getHeight());
         for (int i = 0; i < all.length; i++) show(q, all[i], t, i, all.length == 1 ? 1 : 2, all.length == 1 ? 1 : 2);
-        if (spare != null) spare.endRecording();
+        if (r > 0) spare.endRecording();
       }
       own[n++] = (System.nanoTime() - a) / 1e6;
     }
