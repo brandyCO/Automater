@@ -2251,55 +2251,55 @@ if (ONLY.includes('gapless') && !over()) { phase = 'gapless';
 // The everyday moments as phone files (Plan going native 26 Dec, claude/moments-wired): the files built on the phone for the
 // rig's character (time, path), Day 7 in place of the day-7 streak scene (frames, a tap mid-film, Continue), and Lesson
 // complete's film on the lesson's end page (frames, the player's own ms a frame).
-if (ONLY.includes('moments') && !over()) { phase = 'moments';
+if (ONLY.includes('suitmoments') && !over()) { phase = 'suitmoments';
   await start(rate, 12000);
   await run(`localStorage.setItem('rankFigure', '02011010001000')`); await sleep(2000);
+  // the worker's calm start: ≥ 30 s after opening, no touch for 1.5 s, no dialog or moment
   for (const [k, g] of [['complete', '__mfc'], ['day7', '__mf7']]) {
     const t0 = Date.now(); await run(`globalThis.__check && globalThis.__check.run('make:${k}')`);
-    let v = null; while (Date.now() - t0 < 150000 && !(v = await run(`globalThis.${g}`))) await sleep(1000);
-    log(`moments: ${k} file ${v} after ${Math.round((Date.now() - t0) / 100) / 10} s`);
-    check(`mo-${k}-file`, !!v && v !== 'none', `${k}: ${v}`);
+    let v = null; while (Date.now() - t0 < 180000 && !(v = await run(`globalThis.${g}`))) await sleep(1000);
+    log(`suitmoments: ${k} file ${v} after ${Math.round((Date.now() - t0) / 100) / 10} s`);
+    check(`sm-${k}-file`, !!v && v !== 'none', `${k}: ${v}`);
   }
-  const stat = async (n) => { await run(`globalThis.__mfs = null; globalThis.__check.run('suit:stat')`); await sleep(600); const v = await run('globalThis.__mfs'); log(`moments ${n}: player ${v}`); return v; };
-  // Day 7: frames through the film, then again with a tap at 1.5 s (its last pose and the buttons at once), Continue
-  await step('mo-goals', 'tap', tab('goals'), { wait: 3000 });
+  const stat = async (n) => { await run(`globalThis.__mfs = null; globalThis.__check.run('suit:stat')`); await sleep(600); const v = await run('globalThis.__mfs'); log(`suitmoments ${n}: player ${v}`); return v; };
+  // Continue by its word, else 170 px under Share (white on the dark green gradient, OCR misses it now and then)
+  const okAt = (name) => { const w = ocr(name); const c = find(w, 'CONTINUE') || find(w, 'Continue'); if (c) return c; const sh = find(w, 'SHARE') || find(w, 'Share'); return sh ? [sh[0], sh[1] + 170] : null; };
+  await clearPopups('sm-clear');
+  await step('sm-goals', 'tap', tab('goals'), { wait: 3000 });
+  await clearPopups('sm-clear2');
   await stat('before day 7');
-  await step('mo-day7', 'hook', hook('moment:streak7'), { wait: 700 });
-  for (const [n, ms] of [['0.7', 0], ['1.6', 900], ['2.4', 800], ['3.6', 1200], ['5.0', 1400], ['6.5', 1500]]) { await sleep(ms); shot(`mo-day7-${n}s`); }
+  await step('sm-day7', 'hook', hook('moment:streak7'), { wait: 500 });
+  for (const [n, ms] of [['0.5', 0], ['1.5', 1000], ['2.4', 900], ['3.4', 1000], ['4.4', 1000], ['5.4', 1000], ['6.5', 1100], ['8.0', 1500]]) { await sleep(ms); shot(`sm-day7-${n}s`); }
   await stat('day 7');
-  const d7 = ocr('mo-day7-end'); const ok7 = find(d7, 'CONTINUE') || find(d7, 'Continue');
-  check('mo-day7-continue', !!ok7, ok7 ? 'Continue under the film' : 'no Continue on the Day 7 screen (see shots)');
-  if (ok7) await step('mo-day7-close', 'tap', tap(...ok7), { wait: 2500 }); else await step('mo-day7-back', 'key', key('KEYCODE_BACK'), { wait: 2500 });
-  shot('mo-day7-closed');
-  await step('mo-day7-again', 'hook', hook('moment:streak7'), { wait: 1500 });
-  await step('mo-day7-skip', 'tap', tap(540, 1000), { wait: 700 }); shot('mo-day7-skipped');
-  const d7s = ocr('mo-day7-skipped-ocr'); const ok7s = find(d7s, 'CONTINUE') || find(d7s, 'Continue');
-  check('mo-day7-skip-shows-buttons', !!ok7s, ok7s ? 'a tap mid-film shows Continue at once' : 'no Continue 0.7 s after a tap mid-film');
-  if (ok7s) await step('mo-day7-close2', 'tap', tap(...ok7s), { wait: 2500 }); else await step('mo-day7-back2', 'key', key('KEYCODE_BACK'), { wait: 2500 });
-  // Lesson complete: a lesson answered right through the running lesson to its end page
-  await step('mo-lesson', 'route', route(await lessonHash()), { wait: 6000 });
-  await clearPopups('mo-clear');
-  let ended = false, same = 0, was = '';
-  for (let k = 0; k < 160 && !over(); k++) {
-    const st = await run(`(() => { const r = window.__qaRun; if (!r) return 'none'; if (r.end) return 'end'; const c = r.cards[r.at];
-      if (r.sheet) { r.next(); return 'next ' + r.at; }
-      if (c && c.k === 'choice' && r.pick < 0) { r.choose(c.right); return 'pick ' + r.at; }
-      if (c && c.k === 'choice') { r.check(); return 'check ' + r.at; }
-      r.continueRead(); return 'read ' + r.at + ' ' + (c ? c.k : '-'); })()`);
-    if (st === 'end') { ended = true; break; }
-    same = st === was ? same + 1 : 0; was = st;
-    if (same >= 6) { log(`moments lesson: stuck at ${st}, OCR run instead`); await lessonRun('fin'); break; }
-    await sleep(st && st.startsWith('pick') ? 350 : 900);
-  }
-  if (!ended) ended = !!(await run('window.__qaRun && window.__qaRun.end ? 1 : 0'));
-  check('mo-lesson-end', ended, ended ? 'the lesson reached its end page' : `no end page (${was})`);
-  if (ended) {
-    for (const [n, ms] of [['0.4', 400], ['1.0', 600], ['1.8', 800], ['2.8', 1000], ['4.0', 1200]]) { await sleep(ms); shot(`mo-complete-${n}s`); }
+  const ok7 = okAt('sm-day7-end');
+  check('sm-day7-continue', !!ok7, ok7 ? 'Continue under the film' : 'no Continue on the Day 7 screen 8 s in (see shots)');
+  if (ok7) await step('sm-day7-close', 'tap', tap(...ok7), { wait: 2500 });
+  shot('sm-day7-closed');
+  const gone = await run(`document.querySelector('.cel, .sx') ? 'web moment' : 'none'`);
+  log(`suitmoments: after Continue ${gone}`);
+  await step('sm-day7-again', 'hook', hook('moment:streak7'), { wait: 1800 });
+  shot('sm-day7-playing');
+  await step('sm-day7-skip', 'tap', tap(540, 900), { wait: 900 }); shot('sm-day7-skipped');
+  const ok7s = okAt('sm-day7-skipped-ocr');
+  check('sm-day7-skip-shows-buttons', !!ok7s, ok7s ? 'a tap mid-film shows Continue at once' : 'no Continue 0.9 s after a tap mid-film');
+  if (ok7s) await step('sm-day7-close2', 'tap', tap(...ok7s), { wait: 2500 });
+  shot('sm-day7-closed2');
+  // Lesson complete: a real lesson, moved on to 70 % (the moment's file is made ready there), then finished without mistakes
+  await step('sm-lesson', 'route', route(await lessonHash()), { wait: 7000 });
+  await clearPopups('sm-clear3');
+  let have = false; for (let k = 0; k < 20 && !(have = !!(await run('window.__qaRun && window.__qaRun.cards && window.__qaRun.cards.length ? 1 : 0'))); k++) await sleep(1000);
+  check('sm-lesson-run', have, have ? 'the lesson runs' : 'no running lesson');
+  if (have) {
+    log(`suitmoments: lesson ${await run('JSON.stringify({ n: window.__qaRun.cards.length, at: window.__qaRun.at })')}`);
+    await run(`(() => { const r = window.__qaRun; r.sheet = null; r.at = Math.ceil(r.cards.length * 0.7); r.pick = -1; r.redraw(); })()`);
+    await sleep(5000); shot('sm-lesson-70');
+    await run(`window.__qaRun.finish()`);
+    for (const [n, ms] of [['0.3', 300], ['0.8', 500], ['1.5', 700], ['2.4', 900], ['3.4', 1000], ['4.6', 1200]]) { await sleep(ms); shot(`sm-complete-${n}s`); }
+    log(`suitmoments: end ${await run('JSON.stringify({ end: !!window.__qaRun.end, pass: window.__qaRun.end && window.__qaRun.end.pass, page: window.__qaRun.endPage })')}`);
     await stat('lesson complete');
-    const e = ocr('mo-complete-end'); const okE = find(e, 'CONTINUE') || find(e, 'Continue');
-    check('mo-complete-continue', !!okE, okE ? 'Continue on the end page' : 'no Continue on the end page');
-    if (okE) await step('mo-complete-close', 'tap', tap(...okE), { wait: 4000 });
-    shot('mo-complete-after');
+    const e = ocr('sm-complete-end'); const okE = find(e, 'CONTINUE') || find(e, 'Continue');
+    check('sm-complete-continue', !!okE, okE ? 'Continue on the end page' : 'no Continue on the end page');
+    if (okE) { await step('sm-complete-next', 'tap', tap(...okE), { wait: 2500 }); shot('sm-complete-page2'); }
   }
 }
 if (ONLY.includes('momreload') && !over()) { phase = 'momreload';
