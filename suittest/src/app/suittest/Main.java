@@ -109,6 +109,10 @@ public final class Main extends Activity {
             // (when the slow frames fell, in the film's seconds, and how long each took: a stall at a moment says what caused it)
             StringBuilder slow = new StringBuilder(); int k = 0; for (int i = 60; i < frames && k < 12; i++) if (own[i] > 16.7) { slow.append(k++ == 0 ? "" : ",").append(String.format(java.util.Locale.ROOT, "[%.2f,%.1f]", i / 60.0, own[i])); }
             Log.i("SUIT", "{\"suit\":\"" + name + "\",\"times\":" + times + ",\"slowAt\":[" + slow + "]}");
+            // ("win" a,b: the frames between those seconds of the film on their own, e.g. a burst)
+            String win = getIntent().getStringExtra("win");
+            if (win != null) { String[] ab = win.split(","); double t0 = Double.parseDouble(ab[0]), t1 = Double.parseDouble(ab[1]); java.util.ArrayList<Double> in = new java.util.ArrayList<>(); for (int i = 0; i < frames; i++) { double t = i / 60.0; if (t >= t0 && t <= t1) in.add(own[i]); }
+              java.util.Collections.sort(in); if (!in.isEmpty()) Log.i("SUIT", String.format(java.util.Locale.ROOT, "{\"suit\":\"%s\",\"times\":%d,\"win\":\"%s\",\"winMid\":%.2f,\"win95\":%.2f,\"winWorst\":%.2f,\"winFrames\":%d}", name, times, win, in.get(in.size() / 2), in.get(in.size() * 95 / 100), in.get(in.size() - 1), in.size())); }
             Log.i("SUIT", String.format("{\"suit\":\"" + name + "\",\"api\":%d,\"count\":%d,\"times\":%d,\"ownMid\":%.2f,\"own95\":%.2f,\"ownWorst\":%.2f,\"firstFrame\":%.2f,\"firstSecondMid\":%.2f,\"over16\":%d,\"frames\":%d,\"gapMid\":%.1f,\"gap95\":%.1f,\"lateFrames\":%d,\"wholeMid\":%.1f}",
                 Build.VERSION.SDK_INT, count, times, warm[warm.length / 2], warm[warm.length * 95 / 100], warm[warm.length - 1], cold, start[30], over, warm.length, G[G.length / 2], G[G.length * 95 / 100], late, W.length > 0 ? W[W.length / 2] : -1));
         }
