@@ -1,0 +1,53 @@
+# The app's costume player (ayah-studio Suit.java, copied in by suittest/sync.sh) on an Android emulator: frames to compare
+# with the web player, and its speed. Starts when suittest/ changes on this branch; results come back to suittest/results.
+name: Costume player on Android
+
+on:
+  push:
+    branches: ['claude/project-thread-75qjx6']
+    paths: ['suittest/**', '!suittest/results/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  speed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [33]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: suittest
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: bash suittest/build.sh "$GITHUB_WORKSPACE/suit.apk"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 35
+        with:
+          api-level: ${{ matrix.api }}
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 3072M
+          cores: 4
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash suittest/run.sh suit.apk out
+      - name: Keep the results on this branch
+        if: always()
+        run: |
+          D="suittest/results/api${{ matrix.api }}"; rm -rf "$D"; mkdir -p "$D" && cp -r out/* "$D/" 2>/dev/null || true
+          git config user.name github-actions && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add suittest/results && git commit -qm "Costume player on Android ${{ matrix.api }}" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i * 3)); done
