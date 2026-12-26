@@ -2,17 +2,20 @@
 # On the emulator: frames to compare with the web, two still screenshots, then the speed with one and three costumes, each
 # frame's own work done 1, 6 and 12 times over.  suittest/run.sh APK OUT
 APK=$1; OUT=$2; mkdir -p "$OUT"; T=${FRAMES:-0.5,1.5,3,4.5,6,8,10,12,14}
-adb wait-for-device; adb shell wm size 1080x2400; adb shell wm density 480
+[ -f "$(dirname "$0")/only.env" ] && . "$(dirname "$0")/only.env"
+adb wait-for-device; adb shell wm size 1080x2400; adb shell wm density 480; API=$(adb shell getprop ro.build.version.sdk | tr -d '\r'); eval "C=\${COUNTS_$API:-}"; C=${C:-${COUNTS:-1 3}}
 adb install -r "$APK"; adb shell svc power stayon true; sleep 15; adb logcat -c
 go() { adb shell am force-stop app.suittest; adb shell am start -W -n app.suittest/.Main "$@" >/dev/null; }
 wait_for() { for i in $(seq 90); do sleep 2; [ "$(adb logcat -d -s SUIT:I | grep -c "$1")" -ge "$2" ] && return 0; done; return 1; }
+if [ -z "$ONLY3" ]; then
 go --es frames "$T" --ef px 1.15; wait_for '"frames"' 1; adb pull /sdcard/Android/data/app.suittest/files/frames "$OUT/frames" >/dev/null
 for t in 8 16; do go --ef hold $t; sleep 6; adb exec-out screencap -p > "$OUT/hold-$t.png"; done
-k=0; for c in 1 3; do for n in 1 6 12; do
+fi
+k=0; for c in $C; do for n in 1 6 12; do
   go --ei count $c --ei times $n --ei secs 8; k=$((k + 1)); wait_for ownMid $k
 done; done
 # (the heaviest costume so far, the Kurdish girl, alone)
-for n in 1 6 12; do go --es suit kurdishGirl2 --ei count 1 --ei times $n --ei secs 8; k=$((k + 1)); wait_for ownMid $k; done
+[ -z "$ONLY3" ] && for n in 1 6 12; do go --es suit kurdishGirl2 --ei count 1 --ei times $n --ei secs 8; k=$((k + 1)); wait_for ownMid $k; done
 adb logcat -d -s SUIT:V | grep -o '{.*}' | tee "$OUT/speed.txt"
 adb logcat -d -v time AndroidRuntime:E DEBUG:F SUIT:E '*:S' > "$OUT/crashes.txt"; cat "$OUT/crashes.txt"
 timeout 15 adb emu kill >/dev/null 2>&1; sleep 4; pkill -9 -f qemu-system; exit 0

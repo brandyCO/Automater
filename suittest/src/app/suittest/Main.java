@@ -24,7 +24,7 @@ import java.util.Arrays;
  * Results go to logcat, tag SUIT.
  */
 public final class Main extends Activity {
-    private Suit suit; private SuitPainter paint; private float px; private int bgc; private String name;
+    private Suit suit; private SuitPainter paint; private SuitPainter[] paints; private float px; private int bgc; private String name;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -36,7 +36,9 @@ public final class Main extends Activity {
             float[] v = suit.view; bgc = 0xFF000000 | Integer.parseInt(suit.paper.replace("#", ""), 16);
             px = frames != null ? getIntent().getFloatExtra("px", 1.15f) : Math.min(w / (count == 1 ? 1f : 3f) / v[2], w / (count == 1 ? 1f : 3f) / v[3]);
             paint = new SuitPainter(suit, px, frames == null); double load = (System.nanoTime() - a) / 1e6;
-            long open = paint.memory(); paint.opened(true); long after = paint.memory(); paint.opened(false);
+            // (each costume on screen is its own: its own points and pictures, as in the app)
+            paints = new SuitPainter[count]; paints[0] = paint; for (int i = 1; i < count; i++) paints[i] = new SuitPainter(new Suit(file), px, frames == null); load = (System.nanoTime() - a) / 1e6;
+            long open = 0, after = 0; for (SuitPainter q : paints) { open += q.memory(); q.opened(true); after += q.memory(); q.opened(false); }
             int points = 0; for (Suit.Part p : suit.parts) points += p.points;
             Log.i("SUIT", String.format("{\"suit\":\"%s\",\"kb\":%d,\"read\":%.1f,\"load\":%.1f,\"parts\":%d,\"points\":%d,\"pictures\":%d,\"picMB\":%.2f,\"picMBafterOpening\":%.2f,\"px\":%.3f,\"count\":%d,\"api\":%d}", name, file.length / 1024, read, load, suit.parts.length, points, suit.picAt.length, open / 1048576.0, after / 1048576.0, px, count, Build.VERSION.SDK_INT));
             if (frames != null) { shoot(frames); return; }
@@ -79,7 +81,7 @@ public final class Main extends Activity {
         private void one(Canvas q, double t, float w, float h, int i) {
             float side = count == 1 ? w : w / 3, x0 = count == 1 ? 0 : side * (i % 3), y0 = count == 1 ? (h - side) / 2 : side * 0.3f + (i / 3) * side, k = Math.min(side / suit.view[2], side / suit.view[3]);
             q.drawRect(x0, y0, x0 + side, y0 + side, bg);
-            suit.to((float) t); paint.opened(t > suit.open + 0.5f); int sc = q.save(); q.clipRect(x0, y0, x0 + side, y0 + side); q.translate(x0 + (side - suit.view[2] * k) / 2 - suit.view[0] * k, y0 + (side - suit.view[3] * k) / 2 - suit.view[1] * k); q.scale(k, k); paint.draw(q); q.restoreToCount(sc);
+            SuitPainter paint = paints[i]; Suit suit = paint.suit; suit.to((float) t); paint.opened(t > suit.open + 0.5f); int sc = q.save(); q.clipRect(x0, y0, x0 + side, y0 + side); q.translate(x0 + (side - suit.view[2] * k) / 2 - suit.view[0] * k, y0 + (side - suit.view[3] * k) / 2 - suit.view[1] * k); q.scale(k, k); paint.draw(q); q.restoreToCount(sc);
         }
         @Override protected void onDraw(Canvas g) {
             float w = getWidth(), h = getHeight();
@@ -88,9 +90,13 @@ public final class Main extends Activity {
             long a = System.nanoTime(); double t = n / 60.0;
             for (int r = 0; r < times; r++) {
                 // (the drawing of the extra rounds is recorded too, on a canvas nobody sees)
-                Canvas q = g; Picture spare = null; if (r > 0) { spare = new Picture(); q = spare.beginRecording((int) w, (int) h); }
+                Canvas q = g; Picture spare = null;
+                // (before Android 9 a Picture is drawn by the processor and refuses the graphics chip's pictures: the extra rounds go
+                // onto the screen's own canvas, clipped away, which costs this thread the same and the drawing almost nothing)
+                if (r > 0 && Build.VERSION.SDK_INT >= 28) { spare = new Picture(); q = spare.beginRecording((int) w, (int) h); }
+                else if (r > 0) { g.save(); g.clipRect(0, 0, 0, 0); }
                 for (int i = 0; i < count; i++) one(q, t + i * 3.1, w, h, i);
-                if (spare != null) spare.endRecording();
+                if (spare != null) spare.endRecording(); else if (r > 0) g.restore();
             }
             own[n] = (System.nanoTime() - a) / 1e6; if (n == 0) cold = own[0]; n++;
         }
