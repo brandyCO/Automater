@@ -2265,6 +2265,8 @@ if (ONLY.includes('suitmoments') && !over()) { phase = 'suitmoments';
   const stat = async (n) => { await run(`globalThis.__mfs = null; globalThis.__check.run('suit:stat')`); await sleep(600); const v = await run('globalThis.__mfs'); log(`suitmoments ${n}: player ${v}`); return v; };
   // Continue by its word, else 170 px under Share (white on the dark green gradient, OCR misses it now and then)
   const okAt = (name) => { const w = ocr(name); const c = find(w, 'CONTINUE') || find(w, 'Continue'); if (c) return c; const sh = find(w, 'SHARE') || find(w, 'Share'); return sh ? [sh[0], sh[1] + 170] : null; };
+  const loads = async (n) => { await run(`globalThis.__mfk = null; globalThis.__check.run('suit:known')`); await sleep(500); const v = await run('globalThis.__mfk'); log(`suitmoments ${n}: files ${v}`); try { return JSON.parse(v).loads || []; } catch { return []; } };
+  await sleep(30000); // the start's own work done first (the player took 24-36 s to load right after a start: runs 499/503)
   await clearPopups('sm-clear');
   await step('sm-goals', 'tap', tab('goals'), { wait: 3000 });
   await clearPopups('sm-clear2');
@@ -2272,13 +2274,16 @@ if (ONLY.includes('suitmoments') && !over()) { phase = 'suitmoments';
   await step('sm-day7', 'hook', hook('moment:streak7'), { wait: 500 });
   for (const [n, ms] of [['0.5', 0], ['1.5', 1000], ['2.4', 900], ['3.4', 1000], ['4.4', 1000], ['5.4', 1000], ['6.5', 1100], ['8.0', 1500]]) { await sleep(ms); shot(`sm-day7-${n}s`); }
   await stat('day 7');
+  const l7 = (await loads('day 7')).filter((x) => x.key === 'day7orig').pop();
+  log(`suitmoments: day 7 ${!l7 ? 'no player asked' : l7.wall <= 2500 ? `film (player ready in ${l7.wall} ms)` : `today's scene (player ${l7.wall} ms, over 2.5 s)`}`);
   const ok7 = okAt('sm-day7-end');
   check('sm-day7-continue', !!ok7, ok7 ? 'Continue under the film' : 'no Continue on the Day 7 screen 8 s in (see shots)');
   if (ok7) await step('sm-day7-close', 'tap', tap(...ok7), { wait: 2500 });
   shot('sm-day7-closed');
   const gone = await run(`document.querySelector('.cel, .sx') ? 'web moment' : 'none'`);
   log(`suitmoments: after Continue ${gone}`);
-  await run(`globalThis.__check.run('moment:streak7')`); await sleep(2200);
+  await clearPopups('sm-clear2b');
+  await run(`globalThis.__check.run('moment:streak7')`); await sleep(4000);
   shot('sm-day7-playing'); tap(540, 900)(); await sleep(900); shot('sm-day7-skipped');
   const ok7s = okAt('sm-day7-skipped-ocr');
   check('sm-day7-skip-shows-buttons', !!ok7s, ok7s ? 'a tap mid-film shows Continue at once' : 'no Continue 0.9 s after a tap mid-film');
@@ -2291,8 +2296,11 @@ if (ONLY.includes('suitmoments') && !over()) { phase = 'suitmoments';
   check('sm-lesson-run', have, have ? 'the lesson runs' : 'no running lesson');
   if (have) {
     log(`suitmoments: lesson ${await run('JSON.stringify({ n: window.__qaRun.cards.length, at: window.__qaRun.at })')}`);
+    await run(`(() => { const r = window.__qaRun; r.sheet = null; r.at = Math.ceil(r.cards.length * 0.4); r.pick = -1; r.redraw(); })()`);
+    let lc = null; for (let k = 0; k < 30 && !lc; k++) { await sleep(1000); lc = (await loads('lesson 40')).find((x) => x.key === 'complete4'); }
+    log(`suitmoments: lesson film ${lc ? `ready in ${lc.wall} ms (phone ${lc.phone} ms)` : 'not ready 30 s after 40 %'}`);
     await run(`(() => { const r = window.__qaRun; r.sheet = null; r.at = Math.ceil(r.cards.length * 0.7); r.pick = -1; r.redraw(); })()`);
-    await sleep(5000); shot('sm-lesson-70');
+    await sleep(2500); shot('sm-lesson-70');
     await run(`globalThis.__mfk = null; globalThis.__check.run('suit:known')`); await sleep(500); log(`suitmoments: files ${await run('globalThis.__mfk')}`);
     await run(`window.__qaRun.finish()`);
     for (const [n, ms] of [['0.3', 300], ['0.8', 500], ['1.5', 700]]) { await sleep(ms); shot(`sm-complete-${n}s`); }
