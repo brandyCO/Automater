@@ -2675,12 +2675,20 @@ if (ONLY.includes('costumes') && !over()) { phase = 'costumes';
     await start(r, 12000);
     await step(`cs-${r}x-collection`, 'route', route('#/me/costumes'), { wait: 4000, gfx: true });
     await step(`cs-${r}x-scroll`, 'swipe', async () => { for (let i = 0; i < 4; i++) { swipe(540, 1850, 540, 900, 450); await sleep(700); } return { swipes: 4 }; }, { wait: 1500, gfx: true });
-    for (const id of three) {
+    // Each film's numbers twice: its first 1.2 s once it plays (start-up: first pictures to the screen), then the next 5 s
+    // (steady). The spiky ones of runs 496/497 (Kurdish man 1x, astronomer 6x) are opened a second time.
+    const again = { 1: 'kurdishMan', 6: 'astronomer', 12: 'hedgehog' }[r];
+    for (const [n, id] of [...three, again].entries()) {
       let cost = null;
-      await step(`cs-${r}x-open-${id}`, 'route', async () => { await run(`sessionStorage.setItem('costumeAt', '${id}'); location.hash = '#/me/costume'`); return { costume: id }; },
-        { wait: 7000, gfx: true, during: async () => { cost = await costOf(); } });
-      steps[steps.length - 1].costume = cost; save(); log(`costumes ${r}x ${id}: ${JSON.stringify(cost)}`);
-      await step(`cs-${r}x-back-${id}`, 'key', key('KEYCODE_BACK'), { wait: 2500 });
+      const nm = n === three.length ? `${id}-again` : id;
+      await step(`cs-${r}x-open-${nm}`, 'route', async () => { await run(`sessionStorage.setItem('costumeAt', '${id}'); location.hash = '#/me/costume'`); return { costume: id }; },
+        { wait: 300, gfx: true, during: async () => {
+          let i = 0; for (; i < 40; i++) { if ((await run(`(globalThis.__costume?.id === '${id}') ? 1 : 0`)) === 1) break; await sleep(250); }
+          const t = i * 250; await sleep(1200); const st = await costOf(); await sleep(5000); const sd = await costOf();
+          cost = st && { id, info: st.info, playsAfterMs: t + 300, start: st.stat, steady: sd?.stat };
+        } });
+      steps[steps.length - 1].costume = cost; save(); log(`costumes ${r}x ${nm}: ${JSON.stringify(cost)}`);
+      await step(`cs-${r}x-back-${nm}`, 'key', key('KEYCODE_BACK'), { wait: 2500 });
     }
     await step(`cs-${r}x-collection-again`, 'route', route('#/me/costumes'), { wait: 3000, gfx: true });
     await step(`cs-${r}x-open-${buy}`, 'route', async () => { await run(`sessionStorage.setItem('costumeAt', '${buy}'); location.hash = '#/me/costume'`); return { costume: buy }; }, { wait: 6000 });
