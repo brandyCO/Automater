@@ -2254,6 +2254,7 @@ if (ONLY.includes('gapless') && !over()) { phase = 'gapless';
 if (ONLY.includes('suitmoments') && !over()) { phase = 'suitmoments';
   await start(rate, 12000);
   await run(`localStorage.setItem('rankFigure', '02011010001000')`); await sleep(2000);
+  await clearPopups('sm-clear0');
   // the worker's calm start: ≥ 30 s after opening, no touch for 1.5 s, no dialog or moment
   for (const [k, g] of [['complete', '__mfc'], ['day7', '__mf7']]) {
     const t0 = Date.now(); await run(`globalThis.__check && globalThis.__check.run('make:${k}')`);
@@ -2277,9 +2278,8 @@ if (ONLY.includes('suitmoments') && !over()) { phase = 'suitmoments';
   shot('sm-day7-closed');
   const gone = await run(`document.querySelector('.cel, .sx') ? 'web moment' : 'none'`);
   log(`suitmoments: after Continue ${gone}`);
-  await step('sm-day7-again', 'hook', hook('moment:streak7'), { wait: 1800 });
-  shot('sm-day7-playing');
-  await step('sm-day7-skip', 'tap', tap(540, 900), { wait: 900 }); shot('sm-day7-skipped');
+  await run(`globalThis.__check.run('moment:streak7')`); await sleep(2200);
+  shot('sm-day7-playing'); tap(540, 900)(); await sleep(900); shot('sm-day7-skipped');
   const ok7s = okAt('sm-day7-skipped-ocr');
   check('sm-day7-skip-shows-buttons', !!ok7s, ok7s ? 'a tap mid-film shows Continue at once' : 'no Continue 0.9 s after a tap mid-film');
   if (ok7s) await step('sm-day7-close2', 'tap', tap(...ok7s), { wait: 2500 });
@@ -2293,8 +2293,11 @@ if (ONLY.includes('suitmoments') && !over()) { phase = 'suitmoments';
     log(`suitmoments: lesson ${await run('JSON.stringify({ n: window.__qaRun.cards.length, at: window.__qaRun.at })')}`);
     await run(`(() => { const r = window.__qaRun; r.sheet = null; r.at = Math.ceil(r.cards.length * 0.7); r.pick = -1; r.redraw(); })()`);
     await sleep(5000); shot('sm-lesson-70');
+    await run(`globalThis.__mfk = null; globalThis.__check.run('suit:known')`); await sleep(500); log(`suitmoments: files ${await run('globalThis.__mfk')}`);
     await run(`window.__qaRun.finish()`);
-    for (const [n, ms] of [['0.3', 300], ['0.8', 500], ['1.5', 700], ['2.4', 900], ['3.4', 1000], ['4.6', 1200]]) { await sleep(ms); shot(`sm-complete-${n}s`); }
+    for (const [n, ms] of [['0.3', 300], ['0.8', 500], ['1.5', 700]]) { await sleep(ms); shot(`sm-complete-${n}s`); }
+    await clearPopups('sm-clear4');
+    for (const [n, ms] of [['a0.3', 300], ['a0.8', 500], ['a1.5', 700], ['a2.4', 900], ['a3.4', 1000], ['a4.6', 1200]]) { await sleep(ms); shot(`sm-complete-${n}s`); }
     log(`suitmoments: end ${await run('JSON.stringify({ end: !!window.__qaRun.end, pass: window.__qaRun.end && window.__qaRun.end.pass, page: window.__qaRun.endPage })')}`);
     await stat('lesson complete');
     const e = ocr('sm-complete-end'); const okE = find(e, 'CONTINUE') || find(e, 'Continue');
