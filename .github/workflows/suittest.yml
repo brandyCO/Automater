@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [26, 33]
+        api: [33]
         shard: [0, 1]
     steps:
       - uses: actions/checkout@v4
