@@ -2271,11 +2271,21 @@ if (ONLY.includes('suitmoments') && !over()) { phase = 'suitmoments';
   await step('sm-goals', 'tap', tab('goals'), { wait: 3000 });
   await clearPopups('sm-clear2');
   await stat('before day 7');
+  // Day 7's film made ready ahead, as the app does in the lesson that lights the 7th flame (its 121 pictures took ~10 s here)
+  const ahead7 = async (n) => {
+    const t0 = Date.now(); await run(`globalThis.__check.run('ahead:day7')`);
+    let a = null; for (let k = 0; k < 45 && !a; k++) { await sleep(1000); a = (await loads(n)).find((x) => x.key === 'day7orig' && x.steps !== 'kept' && x.wall > 0); }
+    log(`suitmoments: day 7 made ready ahead ${a ? `in ${a.wall} ms (phone ${a.phone} ms, steps ${a.steps})` : 'NOT within 45 s'} (${Math.round((Date.now() - t0) / 1000)} s)`);
+    return !!a;
+  };
+  await ahead7('ahead 1');
   await step('sm-day7', 'hook', hook('moment:streak7'), { wait: 500 });
   for (const [n, ms] of [['0.5', 0], ['1.5', 1000], ['2.4', 900], ['3.4', 1000], ['4.4', 1000], ['5.4', 1000], ['6.5', 1100], ['8.0', 1500]]) { await sleep(ms); shot(`sm-day7-${n}s`); }
   await stat('day 7');
   const l7 = (await loads('day 7')).filter((x) => x.key === 'day7orig').pop();
-  log(`suitmoments: day 7 ${!l7 ? 'no player asked' : l7.wall <= 2500 ? `film (player ready in ${l7.wall} ms)` : `today's scene (player ${l7.wall} ms, over 2.5 s)`}`);
+  const film7 = !!l7 && l7.wall <= 2500;
+  log(`suitmoments: day 7 ${!l7 ? 'no player asked' : film7 ? `film (player ${l7.steps === 'kept' ? 'kept, taken' : 'ready'} in ${l7.wall} ms)` : `today's scene (player ${l7.wall} ms, over 2.5 s)`}`);
+  check('sm-day7-film', film7, film7 ? 'the Day 7 film played' : 'Day 7 fell back to today\'s scene');
   const ok7 = okAt('sm-day7-end');
   check('sm-day7-continue', !!ok7, ok7 ? 'Continue under the film' : 'no Continue on the Day 7 screen 8 s in (see shots)');
   if (ok7) await step('sm-day7-close', 'tap', tap(...ok7), { wait: 2500 });
@@ -2283,10 +2293,14 @@ if (ONLY.includes('suitmoments') && !over()) { phase = 'suitmoments';
   const gone = await run(`document.querySelector('.cel, .sx') ? 'web moment' : 'none'`);
   log(`suitmoments: after Continue ${gone}`);
   await clearPopups('sm-clear2b');
+  await ahead7('ahead 2');
   await run(`globalThis.__check.run('moment:streak7')`); await sleep(4000);
   shot('sm-day7-playing'); tap(540, 900)(); await sleep(900); shot('sm-day7-skipped');
+  const l7b = (await loads('day 7 again')).filter((x) => x.key === 'day7orig').pop();
+  const film7b = !!l7b && l7b.wall <= 2500;
   const ok7s = okAt('sm-day7-skipped-ocr');
-  check('sm-day7-skip-shows-buttons', !!ok7s, ok7s ? 'a tap mid-film shows Continue at once' : 'no Continue 0.9 s after a tap mid-film');
+  if (film7b) check('sm-day7-skip-shows-buttons', !!ok7s, ok7s ? 'a tap mid-film shows Continue at once' : 'no Continue 0.9 s after a tap mid-film');
+  else log(`suitmoments: second Day 7 was today's scene (player ${l7b ? l7b.wall : '-'} ms): skip check not asked`);
   if (ok7s) await step('sm-day7-close2', 'tap', tap(...ok7s), { wait: 2500 });
   shot('sm-day7-closed2');
   // Lesson complete: a real lesson, moved on to 70 % (the moment's file is made ready there), then finished without mistakes
