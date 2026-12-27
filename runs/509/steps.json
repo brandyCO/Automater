@@ -1,0 +1,913 @@
+[
+ {
+  "name": "cold-start-1",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 6,
+  "attachMs": 2647,
+  "firstScreenMs": 4487,
+  "displayedMs": 2224,
+  "a": {
+   "frames": 421,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5967,
+   "blank": "179 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "cold-start-2",
+  "phase": "cold",
+  "kind": "launch",
+  "rate": 6,
+  "attachMs": 2940,
+  "firstScreenMs": 4349,
+  "displayedMs": 2303,
+  "a": {
+   "frames": 514,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5733,
+   "blank": "160 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "cold-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 983,
+  "showMs": 198,
+  "alive": true,
+  "a": {
+   "frames": 299,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2100,
+   "settleMs": 2700
+  }
+ },
+ {
+  "name": "cold-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2240,
+  "showMs": 61,
+  "alive": true,
+  "a": {
+   "frames": 263,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cold-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1525,
+  "showMs": 42,
+  "alive": true,
+  "a": {
+   "frames": 218,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cold-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 2841,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 284,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "cold-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 248,
+  "alive": true,
+  "a": {
+   "frames": 202,
+   "finger": true,
+   "reactMs": 1067,
+   "switchMs": null,
+   "settleMs": 1200
+  }
+ },
+ {
+  "name": "warm-tab-goals",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 844,
+  "showMs": 50,
+  "alive": true,
+  "a": {
+   "frames": 276,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2067,
+   "settleMs": 2333
+  }
+ },
+ {
+  "name": "warm-tab-learn",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2333,
+  "showMs": 74,
+  "alive": true,
+  "a": {
+   "frames": 271,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-ranks",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1725,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 239,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "warm-tab-me",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1685,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 220,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 567
+  }
+ },
+ {
+  "name": "warm-tab-read",
+  "phase": "cold",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 1103,
+  "alive": true,
+  "a": {
+   "frames": 247,
+   "finger": true,
+   "reactMs": 900,
+   "switchMs": null,
+   "settleMs": 1067
+  }
+ },
+ {
+  "name": "back-goals",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 927,
+  "showMs": 139,
+  "alive": true,
+  "a": {
+   "frames": 291,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2200,
+   "settleMs": 2200,
+   "blank": "9 frames, first at +1900 ms"
+  }
+ },
+ {
+  "name": "back-sheet-open",
+  "phase": "back",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:duel",
+  "uiMs": 2308,
+  "showMs": 753,
+  "alive": true,
+  "a": {
+   "frames": 188,
+   "reactMs": 0,
+   "switchMs": 1133,
+   "settleMs": 1267
+  }
+ },
+ {
+  "name": "back-sheet-close",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 2875,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 242,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-sheet",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "Goals -> duel sheet -> back -> #/goals"
+ },
+ {
+  "name": "back-tasbih-open",
+  "phase": "back",
+  "kind": "missing",
+  "want": [
+   "Count",
+   "COUNT"
+  ]
+ },
+ {
+  "name": "back-pushed-from",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 6893,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 398,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-pushed-open",
+  "phase": "back",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/streak",
+  "uiMs": 2061,
+  "showMs": 1196,
+  "alive": true,
+  "a": {
+   "frames": 220,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1867,
+   "blank": "21 frames, first at +0 ms",
+   "dark": "dark flash at +0 ms"
+  }
+ },
+ {
+  "name": "back-pushed-back",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 2147,
+  "showMs": 224,
+  "alive": true,
+  "a": {
+   "frames": 218,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-pushed",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "Me -> streak screen -> back -> #/goals"
+ },
+ {
+  "name": "back-from-ranks-open",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2181,
+  "showMs": 65,
+  "alive": true,
+  "a": {
+   "frames": 253,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-from-ranks",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 464,
+  "alive": true,
+  "a": {
+   "frames": 212,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 933
+  }
+ },
+ {
+  "name": "back-from-ranks-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "ranks + back -> #/s/1/1 (expected the home tab)"
+ },
+ {
+  "name": "back-from-me-open",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1076,
+  "showMs": 72,
+  "alive": true,
+  "a": {
+   "frames": 291,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 1933,
+   "settleMs": 2767
+  }
+ },
+ {
+  "name": "back-from-me",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 645,
+  "alive": true,
+  "a": {
+   "frames": 312,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1400,
+   "blank": "7 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "back-from-me-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "me + back -> #/s/1/1 (expected the home tab)"
+ },
+ {
+  "name": "back-from-learn-open",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 840,
+  "showMs": 167,
+  "alive": true,
+  "a": {
+   "frames": 303,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2033,
+   "settleMs": 2167
+  }
+ },
+ {
+  "name": "back-from-learn",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 442,
+  "alive": true,
+  "a": {
+   "frames": 234,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 867
+  }
+ },
+ {
+  "name": "back-from-learn-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "learn + back -> #/s/1/1 (expected the home tab)"
+ },
+ {
+  "name": "back-from-goals-open",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 977,
+  "showMs": 107,
+  "alive": true,
+  "a": {
+   "frames": 295,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2333,
+   "settleMs": 2333
+  }
+ },
+ {
+  "name": "back-from-goals",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 98,
+  "alive": true,
+  "a": {
+   "frames": 370,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1300,
+   "blank": "9 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "back-from-goals-home",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "goals + back -> #/s/1/1 (expected the home tab)"
+ },
+ {
+  "name": "back-switch-goals",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 815,
+  "showMs": 53,
+  "alive": true,
+  "a": {
+   "frames": 264,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2233,
+   "settleMs": 2300
+  }
+ },
+ {
+  "name": "back-switch-ranks",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1835,
+  "showMs": 116,
+  "alive": true,
+  "a": {
+   "frames": 244,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-switch-me",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1865,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 229,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 633
+  }
+ },
+ {
+  "name": "back-switch-learn",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 1382,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 186,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-switch-ranks",
+  "phase": "back",
+  "kind": "tap",
+  "rate": 6,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 2014,
+  "showMs": 91,
+  "alive": true,
+  "a": {
+   "frames": 244,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "back-after-switches",
+  "phase": "back",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 193,
+  "alive": true,
+  "a": {
+   "frames": 255,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 867
+  }
+ },
+ {
+  "name": "back-no-walk-through-tabs",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "5 tab switches + back -> #/s/1/1"
+ },
+ {
+  "name": "back-home-first-stays",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "home + 1 back -> focus mCurrentFocus=Window{25bef00 u0 com.brandyco.ayahstudio/com.brandyco.ayahstudio.MainActivity} (one back must never leave)"
+ },
+ {
+  "name": "back-home-says-again",
+  "phase": "back",
+  "kind": "check",
+  "ok": false,
+  "note": "\"Press back again to exit\" after the first back"
+ },
+ {
+  "name": "back-home-second-leaves",
+  "phase": "back",
+  "kind": "check",
+  "ok": true,
+  "note": "home + back + back -> focus mCurrentFocus=Window{b0585a7 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}"
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "cs-collection",
+  "phase": "costumes",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/costumes",
+  "uiMs": 4534,
+  "showMs": 2902,
+  "alive": true,
+  "a": {
+   "frames": 486,
+   "reactMs": 0,
+   "switchMs": 10000,
+   "settleMs": 5600,
+   "blank": "48 frames, first at +8400 ms"
+  }
+ },
+ {
+  "name": "cs-stage",
+  "phase": "costumes",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/costume",
+  "uiMs": 3443,
+  "showMs": 383,
+  "alive": true,
+  "a": {
+   "frames": 244,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5300,
+   "blank": "15 frames, first at +1100 ms"
+  }
+ },
+ {
+  "name": "cs-stage-back",
+  "phase": "costumes",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1475,
+  "showMs": 402,
+  "alive": true,
+  "a": {
+   "frames": 130,
+   "reactMs": 0,
+   "switchMs": 2500,
+   "settleMs": 2900,
+   "blank": "9 frames, first at +2500 ms"
+  }
+ },
+ {
+  "name": "cs-back-leaves-stage",
+  "phase": "costumes",
+  "kind": "check",
+  "ok": true,
+  "note": "after back: #/me/costumes"
+ },
+ {
+  "name": "cs-no-crash",
+  "phase": "costumes",
+  "kind": "check",
+  "ok": true,
+  "note": "FATAL lines 0 -> 0"
+ },
+ {
+  "name": "sm-complete-file",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": true,
+  "note": "complete: /data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-ithsye.suit"
+ },
+ {
+  "name": "sm-day7-file",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": false,
+  "note": "day7: null"
+ },
+ {
+  "name": "sm-goals-landed",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/s/1/1\",\"html\":\"calm nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"section.done-card.show.cel-off\",\"section.done-card.show.cel-off\",\"section.done-card.show.cel-off\",\"section.done-card.show.cel (bar-probe.txt, shots/probe-sm-goals.jpg)"
+ },
+ {
+  "name": "sm-goals",
+  "phase": "suitmoments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 9265,
+  "alive": true,
+  "a": {
+   "frames": 1970,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 167
+  }
+ },
+ {
+  "name": "sm-day7",
+  "phase": "suitmoments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:streak7",
+  "uiMs": 0,
+  "showMs": 2848,
+  "alive": true,
+  "a": {
+   "frames": 788,
+   "reactMs": 0,
+   "switchMs": 4167,
+   "settleMs": 5633,
+   "blank": "41 frames, first at +4167 ms"
+  }
+ },
+ {
+  "name": "sm-day7-film",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": true,
+  "note": "the Day 7 film played"
+ },
+ {
+  "name": "sm-day7-continue",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": true,
+  "note": "Continue under the film"
+ },
+ {
+  "name": "sm-day7-close",
+  "phase": "suitmoments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 539,
+  "y": 2163,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 552,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 233
+  }
+ },
+ {
+  "name": "sm-day7-skip-shows-buttons",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": true,
+  "note": "a tap mid-film shows Continue at once"
+ },
+ {
+  "name": "sm-day7-close2",
+  "phase": "suitmoments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 539,
+  "y": 2163,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 474,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 100
+  }
+ },
+ {
+  "name": "sm-lesson",
+  "phase": "suitmoments",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/c/arbain/h1/0",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 668,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "sm-lesson-run",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": true,
+  "note": "the lesson runs"
+ },
+ {
+  "name": "sm-complete-continue",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": false,
+  "note": "no Continue on the end page"
+ },
+ {
+  "name": "budget-start-first-screen",
+  "phase": "budget",
+  "kind": "check",
+  "ok": false,
+  "note": "4487 ms vs baseline 3748 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-cold-tab-learn",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "61 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-cold-tab-ranks",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "42 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-cold-tab-me",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "1 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-warm-tab-goals",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "50 ms vs baseline 154 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-warm-tab-learn",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "74 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-warm-tab-ranks",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "1 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ },
+ {
+  "name": "budget-screen-warm-tab-me",
+  "phase": "budget",
+  "kind": "check",
+  "ok": true,
+  "note": "1 ms vs baseline 80 (run 134 on 730dbe6a (the build Marwan has) for screens with the 12 Dec tab clock (from the tap command's return); start:first-screen and fps:lesson from runs 127/128 on 474d607d, fps:moments from run 126. Read is left out: its show call is the reader bars, not the page. fps:lesson = answer steps with >25 frames (run 128: 5.5).)"
+ }
+]
