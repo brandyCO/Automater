@@ -2668,7 +2668,10 @@ if (ONLY.includes('costumes') && !over()) { phase = 'costumes';
   const today = `(() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })()`;
   const SEED = `(() => { const j = JSON.parse(localStorage.getItem('journey') || '{}'); j.days = j.days || {}; const k = ${today}; const d = j.days[k] = j.days[k] || {}; d.n = Object.assign({}, d.n, { qacs: 12000 }); j.claimed = Object.assign({}, j.claimed, { qacs: 1 }); localStorage.setItem('journey', JSON.stringify(j)); return 'ok'; })()`;
   const costOf = async () => { const v = await run(`(async () => { const c = globalThis.__costume; if (!c) return null; const s = await c.stat(); return JSON.stringify({ id: c.id, info: c.info, stat: s }); })()`); return v ? JSON.parse(v) : null; };
-  for (const [r, three, buy] of [[1, ['camel', 'kurdishMan', 'elephant'], 'oryx'], [6, ['nightBlanket', 'falconer', 'astronomer'], 'somali'], [12, ['kurdishGirl', 'honeycomb', 'hedgehog'], 'malayKite']]) {
+  const csRates = (process.env.QA_CS_RATES || '1,6,12').split(',').map(Number);
+  // What a stage's opening waited for (app branch claude/cs-probe marks: paint, font, build, show; long tasks; pictures made)
+  const probe = async (nm) => { const v = await run(`(() => { const p = globalThis.__csProbe; if (!p) return null; const o = p.m.filter((x) => x[0] === 'open').pop(); const t = o ? o[1] - 2000 : 0; const calls = (window.__calls || []).filter((c) => c[2] >= t).map((c) => [c[0], c[1], Math.round(c[2])]); return JSON.stringify({ t0: o && o[1], m: p.m.filter((x) => x[1] >= t), lt: p.lt.filter((x) => x[0] >= t), art: p.art.filter((x) => x[1] >= t), calls }); })()`); if (v) { fs.writeFileSync(`${OUT}/probe-${nm}.json`, v); log(`probe ${nm}: ${v.slice(0, 1500)}`); } };
+  for (const [r, three, buy] of [[1, ['camel', 'kurdishMan', 'elephant'], 'oryx'], [6, ['nightBlanket', 'falconer', 'astronomer'], 'somali'], [12, ['kurdishGirl', 'honeycomb', 'hedgehog'], 'malayKite']].filter((x) => csRates.includes(x[0]))) {
     if (over()) break;
     await start(r, 12000);
     log(`costumes ${r}x: seed Light ${await run(SEED)}`); await sleep(9000);
@@ -2681,10 +2684,10 @@ if (ONLY.includes('costumes') && !over()) { phase = 'costumes';
     for (const [n, id] of [...three, again].entries()) {
       let cost = null;
       const nm = n === three.length ? `${id}-again` : id;
-      await step(`cs-${r}x-open-${nm}`, 'route', async () => { await run(`sessionStorage.setItem('costumeAt', '${id}'); location.hash = '#/me/costume'`); return { costume: id }; },
+      await step(`cs-${r}x-open-${nm}`, 'route', async () => { await run(`globalThis.__csProbe?.m.push(['open', Math.round(performance.now())]); sessionStorage.setItem('costumeAt', '${id}'); location.hash = '#/me/costume'`); return { costume: id }; },
         { wait: 300, gfx: true, during: async () => {
           let i = 0; for (; i < 40; i++) { if ((await run(`(globalThis.__costume?.id === '${id}') ? 1 : 0`)) === 1) break; await sleep(250); }
-          const t = i * 250; await sleep(1200); const st = await costOf(); await sleep(5000); const sd = await costOf();
+          const t = i * 250; await sleep(1200); const st = await costOf(); await sleep(5000); const sd = await costOf(); await probe(`${r}x-${nm}`);
           cost = st && { id, info: st.info, playsAfterMs: t + 300, start: st.stat, steady: sd?.stat };
         } });
       steps[steps.length - 1].costume = cost; save(); log(`costumes ${r}x ${nm}: ${JSON.stringify(cost)}`);
