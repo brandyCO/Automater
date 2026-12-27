@@ -1,0 +1,33 @@
+[0:03] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:09] origin https://localhost
+[0:30] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:22] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:22] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:42] pop-up flags set to shown (week gifts today, season teaser)
+[1:42] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[1:45] (reader bars hidden before the me tab: page tap to show them)
+[1:56] me me-open: ui 2876 ms, show 1293 ms
+[2:54] me me-room: ui 1682 ms, show 957 ms
+[3:02] me me-room-back: ui 401 ms, show 169 ms
+[3:23] me me-open-w: ui - ms, show - ms
+[6:25] ?? me me-wardrobe: none of ["Wardrobe","wardrobe","Outfits"] after scrolling
+[6:34] me me-wardrobe-route: ui 1809 ms, show 1233 ms
+[6:42] me me-wardrobe-back: ui 575 ms, show 260 ms
+[7:02] shop me-open-2: ui - ms, show - ms
+[7:22] ?? shop shop-open: none of ["Shop","shop"] on screen (ocr/shop-open.txt)
+[7:31] shop shop-open-hook: ui 2307 ms, show 945 ms
+[7:53] shop shop-scroll: ui - ms, show - ms
+[8:09] shop shop-back-button: ui 1569 ms, show 1044 ms
+[8:15] shop shop-open-again: ui 336 ms, show 151 ms
+[8:24] shop shop-back-key: ui - ms, show - ms
+[8:37] lesson: 4 path tips still up after the taps; rig marks them seen
+[8:42] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[8:42] PASS console console-no-page-errors: 0 lines
+[8:42] native lines ([nbar], goals slow, card times): 1 (native-lines.txt)
+[9:21] costumes cs-collection: ui 1020 ms, show 433 ms
+[9:40] costumes cs-stage: ui 7393 ms, show 4512 ms
+[9:57] costumes cs-stage-back: ui 2009 ms, show 503 ms
+[9:58] costumes: after back on #/me/costumes
+[9:58] PASS costumes cs-back-leaves-stage: after back: #/me/costumes
+[9:58] PASS costumes cs-no-crash: FATAL lines 0 -> 0
+[9:58] done
