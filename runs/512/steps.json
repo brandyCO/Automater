@@ -1,0 +1,439 @@
+[
+ {
+  "name": "me-open",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 3875,
+  "showMs": 2620,
+  "alive": true,
+  "a": {
+   "frames": 407,
+   "finger": true,
+   "reactMs": 300,
+   "switchMs": 4500,
+   "settleMs": 4600,
+   "blank": "47 frames, first at +2933 ms"
+  }
+ },
+ {
+  "name": "me-room",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 221,
+  "y": 383,
+  "uiMs": 1648,
+  "showMs": 617,
+  "alive": true,
+  "text": "Room,room",
+  "a": {
+   "frames": 128,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0,
+   "blank": "19 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "me-room-back",
+  "phase": "me",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 390,
+  "showMs": 161,
+  "alive": true,
+  "a": {
+   "frames": 158,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 1267,
+   "blank": "3 frames, first at -100 ms"
+  }
+ },
+ {
+  "name": "me-open-w",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 543,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "me-wardrobe",
+  "phase": "me",
+  "kind": "missing",
+  "want": [
+   "Wardrobe",
+   "wardrobe",
+   "Outfits"
+  ]
+ },
+ {
+  "name": "me-wardrobe-route",
+  "phase": "me",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/wardrobe",
+  "uiMs": 1825,
+  "showMs": 1335,
+  "alive": true,
+  "a": {
+   "frames": 193,
+   "reactMs": 0,
+   "switchMs": 833,
+   "settleMs": 1100,
+   "blank": "25 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "me-wardrobe-back",
+  "phase": "me",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 951,
+  "showMs": 369,
+  "alive": true,
+  "a": {
+   "frames": 150,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "me-open-2",
+  "phase": "shop",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 494,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "shop-open",
+  "phase": "shop",
+  "kind": "missing",
+  "want": [
+   "Shop",
+   "shop"
+  ]
+ },
+ {
+  "name": "shop-open-hook",
+  "phase": "shop",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 1663,
+  "showMs": 822,
+  "alive": true,
+  "a": {
+   "frames": 241,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 2833
+  }
+ },
+ {
+  "name": "shop-scroll",
+  "phase": "shop",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 439,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5600
+  }
+ },
+ {
+  "name": "shop-back-button",
+  "phase": "shop",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 218,
+  "uiMs": 1819,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 197,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "shop-open-again",
+  "phase": "shop",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 1126,
+  "showMs": 386,
+  "alive": true,
+  "a": {
+   "frames": 105,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "shop-back-key",
+  "phase": "shop",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 462,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "x12-cold-start",
+  "phase": "x12",
+  "kind": "launch",
+  "rate": 12,
+  "a": {
+   "frames": 459,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5833,
+   "blank": "159 frames, first at +133 ms"
+  }
+ },
+ {
+  "name": "x12-tab-goals",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 1915,
+  "showMs": 1243,
+  "alive": true,
+  "a": {
+   "frames": 413,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 2100,
+   "settleMs": 3300,
+   "blank": "27 frames, first at +2333 ms"
+  }
+ },
+ {
+  "name": "x12-tab-learn",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 540,
+  "y": 2250,
+  "uiMs": 2886,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 284,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "x12-tab-ranks",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 756,
+  "y": 2250,
+  "uiMs": 1607,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 246,
+   "finger": true,
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "x12-tab-me",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 1567,
+  "showMs": 1,
+  "alive": true,
+  "a": {
+   "frames": 270,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3900
+  }
+ },
+ {
+  "name": "x12-tab-read",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 108,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 757,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5800
+  }
+ },
+ {
+  "name": "x12-shop",
+  "phase": "x12",
+  "kind": "hook",
+  "rate": 12,
+  "hook": "sheet:shop",
+  "uiMs": 1767,
+  "showMs": 392,
+  "alive": true,
+  "a": {
+   "frames": 210,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5433
+  }
+ },
+ {
+  "name": "x12-shop-back",
+  "phase": "x12",
+  "kind": "tap",
+  "rate": 12,
+  "x": 108,
+  "y": 218,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 822,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 5567
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "cs-collection",
+  "phase": "costumes",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/costumes",
+  "uiMs": 697,
+  "showMs": 388,
+  "alive": true,
+  "a": {
+   "frames": 211,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "cs-stage",
+  "phase": "costumes",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/costume",
+  "uiMs": 4246,
+  "showMs": 2823,
+  "alive": true,
+  "a": {
+   "frames": 335,
+   "reactMs": 0,
+   "switchMs": 2500,
+   "settleMs": 5867,
+   "blank": "12 frames, first at +5367 ms"
+  }
+ },
+ {
+  "name": "cs-stage-back",
+  "phase": "costumes",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1552,
+  "showMs": 274,
+  "alive": true,
+  "a": {
+   "frames": 125,
+   "reactMs": 0,
+   "switchMs": 2100,
+   "settleMs": 2667,
+   "blank": "8 frames, first at +2100 ms",
+   "dark": "dark flash at +2100 ms"
+  }
+ },
+ {
+  "name": "cs-back-leaves-stage",
+  "phase": "costumes",
+  "kind": "check",
+  "ok": true,
+  "note": "after back: #/me/costumes"
+ },
+ {
+  "name": "cs-no-crash",
+  "phase": "costumes",
+  "kind": "check",
+  "ok": true,
+  "note": "FATAL lines 0 -> 0"
+ }
+]

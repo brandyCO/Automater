@@ -1,0 +1,41 @@
+[0:01] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:07] origin https://localhost
+[0:29] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:22] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:22] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"calm nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[1:42] pop-up flags set to shown (week gifts today, season teaser)
+[1:42] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[1:44] (reader bars hidden before the me tab: page tap to show them)
+[1:59] me me-open: ui 3875 ms, show 2620 ms
+[2:37] me me-room: ui 1648 ms, show 617 ms
+[2:45] me me-room-back: ui 390 ms, show 161 ms
+[3:07] me me-open-w: ui - ms, show - ms
+[6:16] ?? me me-wardrobe: none of ["Wardrobe","wardrobe","Outfits"] after scrolling
+[6:24] me me-wardrobe-route: ui 1825 ms, show 1335 ms
+[6:32] me me-wardrobe-back: ui 951 ms, show 369 ms
+[6:52] shop me-open-2: ui - ms, show - ms
+[7:07] ?? shop shop-open: none of ["Shop","shop"] on screen (ocr/shop-open.txt)
+[7:17] shop shop-open-hook: ui 1663 ms, show 822 ms
+[7:39] shop shop-scroll: ui - ms, show - ms
+[7:55] shop shop-back-button: ui 1819 ms, show - ms
+[8:03] shop shop-open-again: ui 1126 ms, show 386 ms
+[8:21] shop shop-back-key: ui - ms, show - ms
+[9:38] lesson: 4 path tips still up after the taps; rig marks them seen
+[10:27] (reader bars hidden before the goals tab: page tap to show them)
+[10:41] x12 x12-tab-goals: ui 1915 ms, show 1243 ms
+[10:54] x12 x12-tab-learn: ui 2886 ms, show 1 ms
+[11:06] x12 x12-tab-ranks: ui 1607 ms, show 1 ms
+[11:19] x12 x12-tab-me: ui 1567 ms, show 1 ms
+[11:49] x12 x12-tab-read: ui - ms, show - ms
+[12:00] x12 x12-shop: ui 1767 ms, show 392 ms
+[12:31] x12 x12-shop-back: ui - ms, show - ms
+[12:32] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[12:33] PASS console console-no-page-errors: 0 lines
+[12:33] native lines ([nbar], goals slow, card times): 13 (native-lines.txt)
+[13:07] costumes cs-collection: ui 697 ms, show 388 ms
+[13:24] costumes cs-stage: ui 4246 ms, show 2823 ms
+[13:40] costumes cs-stage-back: ui 1552 ms, show 274 ms
+[13:41] costumes: after back on #/me/costumes
+[13:41] PASS costumes cs-back-leaves-stage: after back: #/me/costumes
+[13:41] PASS costumes cs-no-crash: FATAL lines 0 -> 0
+[13:41] done
