@@ -1,0 +1,446 @@
+[
+ {
+  "name": "me-open",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 5624,
+  "showMs": 3724,
+  "alive": true,
+  "a": {
+   "frames": 469,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 5867,
+   "settleMs": 5867,
+   "blank": "98 frames, first at +2600 ms"
+  }
+ },
+ {
+  "name": "me-room",
+  "phase": "me",
+  "kind": "missing",
+  "want": [
+   "Room",
+   "room"
+  ]
+ },
+ {
+  "name": "me-room-route",
+  "phase": "me",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/room",
+  "uiMs": 1399,
+  "showMs": 486,
+  "alive": true,
+  "a": {
+   "frames": 121,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0,
+   "blank": "25 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "me-room-back",
+  "phase": "me",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 658,
+  "showMs": 169,
+  "alive": true,
+  "a": {
+   "frames": 140,
+   "reactMs": 0,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "me-open-w",
+  "phase": "me",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 541,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "me-wardrobe",
+  "phase": "me",
+  "kind": "missing",
+  "want": [
+   "Wardrobe",
+   "wardrobe",
+   "Outfits"
+  ]
+ },
+ {
+  "name": "me-wardrobe-route",
+  "phase": "me",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/wardrobe",
+  "uiMs": 1937,
+  "showMs": 1350,
+  "alive": true,
+  "a": {
+   "frames": 203,
+   "reactMs": 0,
+   "switchMs": 433,
+   "settleMs": 767,
+   "blank": "13 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "me-wardrobe-back",
+  "phase": "me",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 882,
+  "showMs": 207,
+  "alive": true,
+  "a": {
+   "frames": 160,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "me-open-2",
+  "phase": "shop",
+  "kind": "tap",
+  "rate": 6,
+  "x": 972,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 560,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "shop-open",
+  "phase": "shop",
+  "kind": "missing",
+  "want": [
+   "Shop",
+   "shop"
+  ]
+ },
+ {
+  "name": "shop-open-hook",
+  "phase": "shop",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 2283,
+  "showMs": 1087,
+  "alive": true,
+  "a": {
+   "frames": 274,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 3867
+  }
+ },
+ {
+  "name": "shop-scroll",
+  "phase": "shop",
+  "kind": "swipe",
+  "rate": 6,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 600,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5067
+  }
+ },
+ {
+  "name": "shop-back-button",
+  "phase": "shop",
+  "kind": "tap",
+  "rate": 6,
+  "x": 108,
+  "y": 218,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 332,
+   "finger": false,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "shop-open-again",
+  "phase": "shop",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "sheet:shop",
+  "uiMs": 382,
+  "showMs": 191,
+  "alive": true,
+  "a": {
+   "frames": 87,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 100
+  }
+ },
+ {
+  "name": "shop-back-key",
+  "phase": "shop",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "cs-collection",
+  "phase": "costumes",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/costumes",
+  "uiMs": 1143,
+  "showMs": 688,
+  "alive": true,
+  "a": {
+   "frames": 249,
+   "reactMs": 0,
+   "switchMs": 867,
+   "settleMs": 1467,
+   "blank": "23 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "cs-stage",
+  "phase": "costumes",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/costume",
+  "uiMs": 1273,
+  "showMs": 609,
+  "alive": true,
+  "a": {
+   "frames": 195,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4367
+  }
+ },
+ {
+  "name": "cs-stage-back",
+  "phase": "costumes",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 1461,
+   "reactMs": 0,
+   "switchMs": 600,
+   "settleMs": 5567
+  }
+ },
+ {
+  "name": "cs-back-leaves-stage",
+  "phase": "costumes",
+  "kind": "check",
+  "ok": false,
+  "note": "after back: #/me/costume"
+ },
+ {
+  "name": "cs-no-crash",
+  "phase": "costumes",
+  "kind": "check",
+  "ok": true,
+  "note": "FATAL lines 0 -> 0"
+ },
+ {
+  "name": "sm-complete-file",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": true,
+  "note": "complete: /data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit"
+ },
+ {
+  "name": "sm-day7-file",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": false,
+  "note": "day7: null"
+ },
+ {
+  "name": "sm-goals-landed",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/s/1/1\",\"html\":\"nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"section.done-card.show.cel-off\",\"section.done-card.show.cel-off\",\"section.done-card.show.cel-off\",\"section.done-card.show.cel-off\" (bar-probe.txt, shots/probe-sm-goals.jpg)"
+ },
+ {
+  "name": "sm-goals",
+  "phase": "suitmoments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 9371,
+  "alive": true,
+  "a": {
+   "frames": 1486,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "sm-day7",
+  "phase": "suitmoments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:streak7",
+  "uiMs": 0,
+  "showMs": 3340,
+  "alive": true,
+  "a": {
+   "frames": 815,
+   "reactMs": 0,
+   "switchMs": 5700,
+   "settleMs": 5700,
+   "blank": "34 frames, first at +5700 ms"
+  }
+ },
+ {
+  "name": "sm-day7-film",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": false,
+  "note": "Day 7 fell back to today's scene"
+ },
+ {
+  "name": "sm-day7-continue",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": true,
+  "note": "Continue under the film"
+ },
+ {
+  "name": "sm-day7-close",
+  "phase": "suitmoments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 794,
+  "y": 2164,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 598,
+   "finger": false,
+   "reactMs": 0,
+   "switchMs": 367,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "sm-day7-skip-shows-buttons",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": true,
+  "note": "a tap mid-film shows Continue at once"
+ },
+ {
+  "name": "sm-day7-close2",
+  "phase": "suitmoments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 539,
+  "y": 2163,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 509,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 100
+  }
+ },
+ {
+  "name": "sm-lesson",
+  "phase": "suitmoments",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/c/arbain/h1/0",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 655,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "sm-lesson-run",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": true,
+  "note": "the lesson runs"
+ },
+ {
+  "name": "sm-complete-continue",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": false,
+  "note": "no Continue on the end page"
+ }
+]

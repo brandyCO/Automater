@@ -1,0 +1,120 @@
+[0:02] android sdk 33, WebView versionName=109.0.5414.123, exact alarms SCHEDULE_EXACT_ALARM: allow
+[0:10] origin https://localhost
+[0:35] flags after restart 1: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[1:39] tab bar from layout: top 2004 bh 198 (WebView at 128) -> y 2241, fixed place kept
+[1:39] geometry {"geo":{"dpr":3,"w":360,"h":734,"safeTop":0,"tabs":[[42.39583492279053,702,"tab-btn read"],[111.19791793823242,702,"tab-btn goals on has-dot"],[180.0000114440918,702,"tab-btn learn"],[248.8020896911621,702,"tab-btn ranks"],[317.6041679382324,702,"tab-btn me"]],"theme":"nbar emerald","lsTheme":null},"off":[0,128],"TAB":{"read":[108,2250],"goals":[324,2250],"learn":[540,2250],"ranks":[756,2250],"me":[972,2250]},"BACK":[108,218]}
+[2:02] pop-up flags set to shown (week gifts today, season teaser)
+[2:02] state before cold: 1|1|1|sb-jposubjybzstfmnngews-auth-token|, CPU 6x
+[2:05] (reader bars hidden before the me tab: page tap to show them)
+[2:19] me me-open: ui 5624 ms, show 3724 ms
+[6:01] ?? me me-room: none of ["Room","room"] after scrolling
+[6:10] me me-room-route: ui 1399 ms, show 486 ms
+[6:18] me me-room-back: ui 658 ms, show 169 ms
+[6:40] me me-open-w: ui - ms, show - ms
+[9:21] ?? me me-wardrobe: none of ["Wardrobe","wardrobe","Outfits"] after scrolling
+[9:30] me me-wardrobe-route: ui 1937 ms, show 1350 ms
+[9:38] me me-wardrobe-back: ui 882 ms, show 207 ms
+[10:01] shop me-open-2: ui - ms, show - ms
+[10:14] ?? shop shop-open: none of ["Shop","shop"] on screen (ocr/shop-open.txt)
+[10:25] shop shop-open-hook: ui 2283 ms, show 1087 ms
+[10:50] shop shop-scroll: ui - ms, show - ms
+[11:08] shop shop-back-button: ui - ms, show - ms
+[11:14] shop shop-open-again: ui 382 ms, show 191 ms
+[11:23] shop shop-back-key: ui - ms, show - ms
+[11:38] lesson: 4 path tips still up after the taps; rig marks them seen
+[11:42] state before moments: 1|1|1|sb-jposubjybzstfmnngews-auth-token|
+[11:42] PASS console console-no-page-errors: 0 lines
+[11:42] native lines ([nbar], goals slow, card times): 12 (native-lines.txt)
+[12:14] costumes cs-collection: ui 1143 ms, show 688 ms
+[12:28] costumes cs-stage: ui 1273 ms, show 609 ms
+[13:29] costumes cs-stage-back: ui - ms, show - ms
+[13:31] costumes: after back on #/me/costume
+[13:31] FAIL costumes cs-back-leaves-stage: after back: #/me/costume
+[13:32] PASS costumes cs-no-crash: FATAL lines 0 -> 0
+[13:58] suitmoments: complete file /data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit after 1 s
+[13:58] PASS suitmoments sm-complete-file: complete: /data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit
+[17:00] suitmoments: day7 file undefined after 181.5 s
+[17:02] FAIL suitmoments sm-day7-file: day7: null
+[18:38] !! sm-goals: the goals tap landed on #/s/1/1: tab bar probe
+[19:05] suitmoments sm-goals: ui - ms, show 9371 ms
+[19:31] suitmoments before day 7: player {}
+[19:33] suitmoments ahead 1 before: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[19:36] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[19:38] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[19:41] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[19:43] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[19:46] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[19:48] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[19:51] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[19:53] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[19:56] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[19:59] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:01] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:04] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:06] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:09] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:11] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:14] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:16] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:19] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:21] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:24] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:26] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:29] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:31] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:34] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:36] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:39] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:41] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:44] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:46] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:49] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:51] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:53] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:56] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[20:58] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[21:01] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[21:03] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[21:05] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[21:07] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[21:10] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[21:13] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[21:15] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[21:18] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[21:21] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[21:23] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[21:26] suitmoments ahead 1: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[21:26] suitmoments: day 7 made ready ahead NOT within 45 s (113 s)
+[21:57] suitmoments sm-day7: ui - ms, show 3340 ms
+[22:23] suitmoments day 7: player {}
+[22:25] suitmoments day 7: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":null,"loads":[]}
+[22:25] suitmoments: day 7 no player asked
+[22:25] FAIL suitmoments sm-day7-film: Day 7 fell back to today's scene
+[22:47] PASS suitmoments sm-day7-continue: Continue under the film
+[23:11] suitmoments sm-day7-close: ui - ms, show - ms
+[23:12] suitmoments: after Continue none
+[23:53] suitmoments ahead 2 before: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":"/data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-1nbei4t.suit","loads":[]}
+[23:55] suitmoments ahead 2: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":"/data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-1nbei4t.suit","loads":[]}
+[23:57] suitmoments ahead 2: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":"/data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-1nbei4t.suit","loads":[]}
+[23:59] suitmoments ahead 2: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":"/data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-1nbei4t.suit","loads":[]}
+[24:01] suitmoments ahead 2: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":"/data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-1nbei4t.suit","loads":[]}
+[24:03] suitmoments ahead 2: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":"/data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-1nbei4t.suit","loads":[]}
+[24:05] suitmoments ahead 2: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":"/data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-1nbei4t.suit","loads":[{"key":"day7orig","wall":9442,"phone":9246,"steps":"1/79/25/9141","pics":121}]}
+[24:05] suitmoments: day 7 made ready ahead in 9442 ms (phone 9246 ms, steps 1/79/25/9141) (12 s)
+[24:13] suitmoments day 7 again: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":"/data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-1nbei4t.suit","loads":[{"key":"day7orig","wall":9442,"phone":9246,"steps":"1/79/25/9141","pics":121},{"key":"day7orig","wall":0,"phone":0,"steps":"kept","pics":1}]}
+[24:34] PASS suitmoments sm-day7-skip-shows-buttons: a tap mid-film shows Continue at once
+[24:53] suitmoments sm-day7-close2: ui - ms, show - ms
+[24:59] first lesson page: #/learn/c/arbain/h1/0
+[25:24] suitmoments sm-lesson: ui - ms, show - ms
+[25:56] PASS suitmoments sm-lesson-run: the lesson runs
+[25:56] suitmoments: lesson {"n":15,"at":0}
+[25:58] suitmoments lesson 40: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":"/data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-1nbei4t.suit","loads":[{"key":"day7orig","wall":9442,"phone":9246,"steps":"1/79/25/9141","pics":121},{"key":"day7orig","wall":0,"phone":0,"steps":"kept","pics":1}]}
+[26:00] suitmoments lesson 40: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":"/data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-1nbei4t.suit","loads":[{"key":"day7orig","wall":9442,"phone":9246,"steps":"1/79/25/9141","pics":121},{"key":"day7orig","wall":0,"phone":0,"steps":"kept","pics":1},{"key":"complete4","wall":1473,"phone":1343,"steps":"1/26/8/1308","pics":62}]}
+[26:00] suitmoments: lesson film ready in 1473 ms (phone 1343 ms)
+[26:04] suitmoments: files {"complete":"/data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-198012e.suit","day7":"/data/user/0/com.brandyco.ayahstudio/cache/moments/day7orig-1nbei4t.suit","loads":[{"key":"day7orig","wall":9442,"phone":9246,"steps":"1/79/25/9141","pics":121},{"key":"day7orig","wall":0,"phone":0,"steps":"kept","pics":1},{"key":"complete4","wall":1473,"phone":1343,"steps":"1/26/8/1308","pics":62}]}
+[27:01] suitmoments: Fajr chest card not up
+[27:32] suitmoments: friend streak moment not up
+[28:10] suitmoments: end {"end":true,"pass":true,"page":0}
+[28:11] suitmoments lesson complete: player {"frames":572,"avg":0.2720059475524476,"worst":5.251596}
+[28:40] FAIL suitmoments sm-complete-continue: no Continue on the end page
+[28:41] done
