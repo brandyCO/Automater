@@ -1,0 +1,421 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "cs-6x-collection",
+  "phase": "costumes",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/costumes",
+  "uiMs": 423,
+  "showMs": 227,
+  "alive": true,
+  "frames": 23,
+  "fps": 4.9,
+  "jankPct": 100,
+  "p50": 97,
+  "p90": 250,
+  "p99": 400,
+  "over50": 23,
+  "a": {
+   "frames": 197,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 367
+  }
+ },
+ {
+  "name": "cs-6x-scroll",
+  "phase": "costumes",
+  "kind": "swipe",
+  "rate": 6,
+  "swipes": 4,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "frames": 21,
+  "fps": 2,
+  "jankPct": 100,
+  "p50": 200,
+  "p90": 450,
+  "p99": 500,
+  "over50": 21,
+  "a": {
+   "frames": 203,
+   "reactMs": 0,
+   "switchMs": 200,
+   "settleMs": 4933
+  }
+ },
+ {
+  "name": "cs-6x-open-nightBlanket",
+  "phase": "costumes",
+  "kind": "route",
+  "rate": 6,
+  "costume": {
+   "id": "nightBlanket",
+   "info": {
+    "ms": 1474,
+    "parts": 123,
+    "points": 12686,
+    "seconds": 11.300000190734863,
+    "opening": 0.5,
+    "kb": 451,
+    "mb": 31.351123809814453,
+    "steps": "19/105/103/1248",
+    "pics": 122
+   },
+   "playsAfterMs": 550,
+   "start": {
+    "frames": 12,
+    "avg": 0.7947270833333334,
+    "worst": 2.714574
+   },
+   "steady": {
+    "frames": 27,
+    "avg": 0.6847164074074072,
+    "worst": 2.298205
+   }
+  },
+  "uiMs": 984,
+  "showMs": 329,
+  "alive": true,
+  "frames": 54,
+  "fps": 4.8,
+  "jankPct": 98.15,
+  "p50": 350,
+  "p90": 650,
+  "p99": 700,
+  "over50": 54,
+  "a": {
+   "frames": 396,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5867
+  }
+ },
+ {
+  "name": "cs-6x-back-nightBlanket",
+  "phase": "costumes",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1877,
+  "showMs": 140,
+  "alive": true,
+  "a": {
+   "frames": 134,
+   "reactMs": 0,
+   "switchMs": 2567,
+   "settleMs": 2967,
+   "blank": "9 frames, first at +2567 ms"
+  }
+ },
+ {
+  "name": "cs-6x-open-falconer",
+  "phase": "costumes",
+  "kind": "route",
+  "rate": 6,
+  "costume": {
+   "id": "falconer",
+   "info": {
+    "ms": 1341,
+    "parts": 119,
+    "points": 17805,
+    "seconds": 14.780000686645508,
+    "opening": 3.0999999046325684,
+    "kb": 656,
+    "mb": 14.068183898925781,
+    "steps": "69/125/5/1142",
+    "pics": 114
+   },
+   "playsAfterMs": 800,
+   "start": {
+    "frames": 13,
+    "avg": 0.894662076923077,
+    "worst": 3.834058
+   },
+   "steady": {
+    "frames": 28,
+    "avg": 0.7814256071428572,
+    "worst": 3.729492
+   }
+  },
+  "uiMs": 927,
+  "showMs": 222,
+  "alive": true,
+  "frames": 54,
+  "fps": 4.9,
+  "jankPct": 98.15,
+  "p50": 400,
+  "p90": 650,
+  "p99": 800,
+  "over50": 54,
+  "a": {
+   "frames": 388,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5900
+  }
+ },
+ {
+  "name": "cs-6x-back-falconer",
+  "phase": "costumes",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1685,
+  "showMs": 78,
+  "alive": true,
+  "a": {
+   "frames": 128,
+   "reactMs": 0,
+   "switchMs": 2167,
+   "settleMs": 2667,
+   "blank": "8 frames, first at +2167 ms",
+   "dark": "dark flash at +2167 ms"
+  }
+ },
+ {
+  "name": "cs-6x-open-astronomer",
+  "phase": "costumes",
+  "kind": "route",
+  "rate": 6,
+  "costume": {
+   "id": "astronomer",
+   "info": {
+    "ms": 1448,
+    "parts": 86,
+    "points": 8071,
+    "seconds": 11.010000228881836,
+    "opening": 0.009999999776482582,
+    "kb": 307,
+    "mb": 13.415897369384766,
+    "steps": "7/51/18/1373",
+    "pics": 86
+   },
+   "playsAfterMs": 550,
+   "start": {
+    "frames": 13,
+    "avg": 0.5242623076923076,
+    "worst": 3.572429
+   },
+   "steady": {
+    "frames": 30,
+    "avg": 1.2192115666666665,
+    "worst": 22.511625
+   }
+  },
+  "uiMs": 841,
+  "showMs": 170,
+  "alive": true,
+  "frames": 58,
+  "fps": 5.2,
+  "jankPct": 100,
+  "p50": 350,
+  "p90": 550,
+  "p99": 600,
+  "over50": 58,
+  "a": {
+   "frames": 395,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5833
+  }
+ },
+ {
+  "name": "cs-6x-back-astronomer",
+  "phase": "costumes",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1946,
+  "showMs": 90,
+  "alive": true,
+  "a": {
+   "frames": 134,
+   "reactMs": 0,
+   "switchMs": 2633,
+   "settleMs": 3200
+  }
+ },
+ {
+  "name": "cs-6x-open-astronomer-again",
+  "phase": "costumes",
+  "kind": "route",
+  "rate": 6,
+  "costume": {
+   "id": "astronomer",
+   "info": {
+    "ms": 1480,
+    "parts": 86,
+    "points": 8071,
+    "seconds": 11.010000228881836,
+    "opening": 0.009999999776482582,
+    "kb": 307,
+    "mb": 13.415897369384766,
+    "steps": "5/73/5/1396",
+    "pics": 86
+   },
+   "playsAfterMs": 300,
+   "start": {
+    "frames": 8,
+    "avg": 0.31447375,
+    "worst": 0.559151
+   },
+   "steady": {
+    "frames": 31,
+    "avg": 0.3758189032258064,
+    "worst": 3.33792
+   }
+  },
+  "uiMs": 878,
+  "showMs": 131,
+  "alive": true,
+  "frames": 54,
+  "fps": 5.2,
+  "jankPct": 98.15,
+  "p50": 350,
+  "p90": 550,
+  "p99": 700,
+  "over50": 54,
+  "a": {
+   "frames": 355,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5667
+  }
+ },
+ {
+  "name": "cs-6x-back-astronomer-again",
+  "phase": "costumes",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1435,
+  "showMs": 437,
+  "alive": true,
+  "a": {
+   "frames": 125,
+   "reactMs": 0,
+   "switchMs": 2167,
+   "settleMs": 2833,
+   "blank": "6 frames, first at +2167 ms",
+   "dark": "dark flash at +2167 ms"
+  }
+ },
+ {
+  "name": "cs-6x-collection-again",
+  "phase": "costumes",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/me/costumes",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "note": "recording unreadable"
+  }
+ },
+ {
+  "name": "cs-6x-open-somali",
+  "phase": "costumes",
+  "kind": "route",
+  "rate": 6,
+  "costume": "somali",
+  "uiMs": 648,
+  "showMs": 200,
+  "alive": true,
+  "a": {
+   "frames": 269,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5867
+  }
+ },
+ {
+  "name": "cs-6x-get",
+  "phase": "costumes",
+  "kind": "tap",
+  "rate": 6,
+  "x": 540,
+  "y": 1581,
+  "uiMs": 1660,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 208,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 367,
+   "settleMs": 3133
+  }
+ },
+ {
+  "name": "cs-6x-moment",
+  "phase": "costumes",
+  "kind": "tap",
+  "rate": 6,
+  "x": 829,
+  "y": 1730,
+  "uiMs": 1841,
+  "showMs": 0,
+  "alive": true,
+  "frames": 72,
+  "fps": 5.3,
+  "jankPct": 100,
+  "p50": 350,
+  "p90": 550,
+  "p99": 650,
+  "over50": 72,
+  "costume": {
+   "id": "somali",
+   "info": {
+    "ms": 2035,
+    "parts": 177,
+    "points": 17365,
+    "seconds": 9.800000190734863,
+    "opening": 0,
+    "kb": 381,
+    "mb": 13.458740234375,
+    "steps": "3/56/19/1957",
+    "pics": 167
+   },
+   "stat": {
+    "frames": 45,
+    "avg": 0.3779294,
+    "worst": 0.629505
+   }
+  },
+  "a": {
+   "frames": 462,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 5967
+  }
+ },
+ {
+  "name": "cs-6x-after",
+  "phase": "costumes",
+  "kind": "key",
+  "rate": 6,
+  "key": "KEYCODE_BACK",
+  "uiMs": 1544,
+  "showMs": 327,
+  "alive": true,
+  "a": {
+   "frames": 123,
+   "reactMs": 0,
+   "switchMs": 1967,
+   "settleMs": 2667,
+   "blank": "8 frames, first at +1967 ms",
+   "dark": "dark flash at +1967 ms"
+  }
+ }
+]
