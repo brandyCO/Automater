@@ -2251,6 +2251,24 @@ if (ONLY.includes('gapless') && !over()) { phase = 'gapless';
 // The everyday moments as phone files (Plan going native 26 Dec, claude/moments-wired): the files built on the phone for the
 // rig's character (time, path), Day 7 in place of the day-7 streak scene (frames, a tap mid-film, Continue), and Lesson
 // complete's film on the lesson's end page (frames, the player's own ms a frame).
+// Costume screens (next-update 5dc47c14: collection #/me/costumes, stage page #/me/costume): open, play, back, no crash
+if (ONLY.includes('costumes') && !over()) { phase = 'costumes';
+  await start(rate, 12000);
+  await run(`localStorage.setItem('rankFigure', '02011010001000')`); await sleep(2000);
+  await clearPopups('cs-clear0');
+  await step('cs-collection', 'route', route('#/me/costumes'), { wait: 4000 });
+  for (const [n, ms] of [['1', 0], ['3', 2000]]) { await sleep(ms); shot(`cs-collection-${n}s`); }
+  const fatal0 = shq('adb logcat -d | grep -c "FATAL EXCEPTION" || true').trim();
+  await step('cs-stage', 'route', route('#/me/costume'), { wait: 3000 });
+  for (const [n, ms] of [['1', 0], ['3', 2000], ['6', 3000]]) { await sleep(ms); shot(`cs-stage-${n}s`); }
+  await step('cs-stage-back', 'key', key('KEYCODE_BACK'), { wait: 2500 });
+  shot('cs-after-back');
+  const h = await run('location.hash');
+  log(`costumes: after back on ${h}`);
+  check('cs-back-leaves-stage', h !== '#/me/costume', `after back: ${h}`);
+  const fatal = shq('adb logcat -d | grep -c "FATAL EXCEPTION" || true').trim();
+  check('cs-no-crash', fatal === fatal0 || fatal === '0', `FATAL lines ${fatal0} -> ${fatal}`);
+}
 if (ONLY.includes('suitmoments') && !over()) { phase = 'suitmoments';
   await start(rate, 12000);
   await run(`localStorage.setItem('rankFigure', '02011010001000')`); await sleep(2000);
