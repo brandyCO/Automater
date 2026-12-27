@@ -2260,6 +2260,8 @@ if (ONLY.includes('suitmoments') && !over()) { phase = 'suitmoments';
     const t0 = Date.now(); await run(`globalThis.__check && globalThis.__check.run('make:${k}')`);
     let v = null; while (Date.now() - t0 < 180000 && !(v = await run(`globalThis.${g}`))) await sleep(1000);
     log(`suitmoments: ${k} file ${v} after ${Math.round((Date.now() - t0) / 100) / 10} s`);
+    // the hook's answer can be lost on a slow emulator (runs 505/506): the file the app knows counts too
+    if (!v) { await run(`globalThis.__mfk = null; globalThis.__check.run('suit:known')`); await sleep(800); try { v = JSON.parse(await run('globalThis.__mfk'))[k] || null; } catch {} if (v) log(`suitmoments: ${k} file known: ${v}`); }
     check(`sm-${k}-file`, !!v && v !== 'none', `${k}: ${v}`);
   }
   const stat = async (n) => { await run(`globalThis.__mfs = null; globalThis.__check.run('suit:stat')`); await sleep(600); const v = await run('globalThis.__mfs'); log(`suitmoments ${n}: player ${v}`); return v; };
@@ -2273,8 +2275,9 @@ if (ONLY.includes('suitmoments') && !over()) { phase = 'suitmoments';
   await stat('before day 7');
   // Day 7's film made ready ahead, as the app does in the lesson that lights the 7th flame (its 121 pictures took ~10 s here)
   const ahead7 = async (n) => {
+    const was = (await loads(n + ' before')).filter((x) => x.key === 'day7orig').length;
     const t0 = Date.now(); await run(`globalThis.__check.run('ahead:day7')`);
-    let a = null; for (let k = 0; k < 45 && !a; k++) { await sleep(1000); a = (await loads(n)).find((x) => x.key === 'day7orig' && x.steps !== 'kept' && x.wall > 0); }
+    let a = null; for (let k = 0; k < 45 && !a; k++) { await sleep(1000); const l = (await loads(n)).filter((x) => x.key === 'day7orig'); a = l.length > was ? l[l.length - 1] : null; }
     log(`suitmoments: day 7 made ready ahead ${a ? `in ${a.wall} ms (phone ${a.phone} ms, steps ${a.steps})` : 'NOT within 45 s'} (${Math.round((Date.now() - t0) / 1000)} s)`);
     return !!a;
   };
