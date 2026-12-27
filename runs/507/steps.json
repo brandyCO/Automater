@@ -1,0 +1,153 @@
+[
+ {
+  "name": "console-no-page-errors",
+  "phase": "console",
+  "kind": "check",
+  "ok": true,
+  "note": "no uncaught page errors or bad selectors in the log"
+ },
+ {
+  "name": "sm-complete-file",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": true,
+  "note": "complete: /data/user/0/com.brandyco.ayahstudio/cache/moments/complete4-taly74.suit"
+ },
+ {
+  "name": "sm-day7-file",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": false,
+  "note": "day7: null"
+ },
+ {
+  "name": "sm-goals-landed",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": false,
+  "note": "tab tap landed elsewhere; page {\"hash\":\"#/s/1/1\",\"html\":\"calm nbar\",\"dialogs\":[],\"nav\":\"tabbar\",\"at702\":[\"div.done-row\",\"a.chip\",\"button.primary.brand-btn\",\"button.primary.brand-btn\",\"button.primary.brand-btn\"],\"w\":360,\"h\":734,\"cel (bar-probe.txt, shots/probe-sm-goals.jpg)"
+ },
+ {
+  "name": "sm-goals",
+  "phase": "suitmoments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 324,
+  "y": 2250,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 2541,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "sm-day7",
+  "phase": "suitmoments",
+  "kind": "hook",
+  "rate": 6,
+  "hook": "moment:streak7",
+  "uiMs": 0,
+  "showMs": 2774,
+  "alive": true,
+  "a": {
+   "frames": 375,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 4967,
+   "blank": "16 frames, first at +0 ms"
+  }
+ },
+ {
+  "name": "sm-day7-film",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": true,
+  "note": "the Day 7 film played"
+ },
+ {
+  "name": "sm-day7-continue",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": true,
+  "note": "Continue under the film"
+ },
+ {
+  "name": "sm-day7-close",
+  "phase": "suitmoments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 539,
+  "y": 2163,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 403,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 267
+  }
+ },
+ {
+  "name": "sm-day7-skip-shows-buttons",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": true,
+  "note": "a tap mid-film shows Continue at once"
+ },
+ {
+  "name": "sm-day7-close2",
+  "phase": "suitmoments",
+  "kind": "tap",
+  "rate": 6,
+  "x": 539,
+  "y": 2163,
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 413,
+   "finger": true,
+   "reactMs": 0,
+   "switchMs": 0,
+   "settleMs": 67
+  }
+ },
+ {
+  "name": "sm-lesson",
+  "phase": "suitmoments",
+  "kind": "route",
+  "rate": 6,
+  "route": "#/learn/c/arbain/h1/0",
+  "uiMs": 0,
+  "showMs": 0,
+  "alive": true,
+  "a": {
+   "frames": 533,
+   "note": "nothing changed on screen",
+   "reactMs": null,
+   "switchMs": null,
+   "settleMs": 0
+  }
+ },
+ {
+  "name": "sm-lesson-run",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": true,
+  "note": "the lesson runs"
+ },
+ {
+  "name": "sm-complete-continue",
+  "phase": "suitmoments",
+  "kind": "check",
+  "ok": false,
+  "note": "no Continue on the end page"
+ }
+]
