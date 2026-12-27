@@ -2671,16 +2671,17 @@ if (ONLY.includes('costumes') && !over()) { phase = 'costumes';
   const csRates = (process.env.QA_CS_RATES || '1,6,12').split(',').map(Number);
   // What a stage's opening waited for (app branch claude/cs-probe marks: paint, font, build, show; long tasks; pictures made)
   const probe = async (nm) => { const v = await run(`(() => { const p = globalThis.__csProbe; if (!p) return null; const o = p.m.filter((x) => x[0] === 'open').pop(); const t = o ? o[1] - 2000 : 0; const calls = (window.__calls || []).filter((c) => c[2] >= t).map((c) => [c[0], c[1], Math.round(c[2])]); return JSON.stringify({ t0: o && o[1], m: p.m.filter((x) => x[1] >= t), lt: p.lt.filter((x) => x[0] >= t), art: p.art.filter((x) => x[1] >= t), calls }); })()`); if (v) { fs.writeFileSync(`${OUT}/probe-${nm}.json`, v); log(`probe ${nm}: ${v.slice(0, 1500)}`); } };
-  if (process.env.QA_CS_COLD) {
+  for (const wait of (process.env.QA_CS_COLD || '').split(',').filter(Boolean).map(Number)) {
     // The kit owner's order (run 513: stage 4.5 s): a cold start, the collection soon after, the stage ~6 s later.
-    await start(rate, 12000);
+    // `wait` (ms) extra after the start: past the work that begins ~30 s after launch (a moment film build).
+    await start(rate, 12000); log(`cs-cold wait ${wait}`); await sleep(wait);
     await run(`localStorage.setItem('rankFigure', '02011010001000')`); await sleep(2000);
     await clearPopups('cs-cold-clear0');
     await step('cs-cold-collection', 'route', route('#/me/costumes'), { wait: 4000 });
     await sleep(2000);
     await step('cs-cold-stage', 'route', async () => { await run(`globalThis.__csProbe?.m.push(['open', Math.round(performance.now())]); location.hash = '#/me/costume'`); return {}; }, { wait: 3000 });
     const v = await run(`(() => { const p = globalThis.__csProbe; if (!p) return null; const o = p.m.filter((x) => x[0] === 'open').pop(); const t = o ? o[1] - 3000 : 0; return JSON.stringify({ t0: o && o[1], m: p.m.filter((x) => /^mb/.test(x[0]) || x[1] >= t), lt: p.lt.filter((x) => x[0] >= t), art: p.art.filter((x) => x[1] >= t).map((a) => [a[0].slice(13, 30), a[1], a[2], a[3], a[4]]), calls: (window.__calls || []).filter((c) => c[2] >= t && c[1] !== 'art').map((c) => [c[0], c[1], Math.round(c[2])]) }); })()`);
-    if (v) { for (let i = 0; i < v.length; i += 1800) log(`probe cold ${i / 1800}: ${v.slice(i, i + 1800)}`); }
+    if (v) { for (let i = 0; i < v.length; i += 1800) log(`probe cold ${wait} ${i / 1800}: ${v.slice(i, i + 1800)}`); }
   }
   for (const [r, three, buy] of [[1, ['camel', 'kurdishMan', 'elephant'], 'oryx'], [6, ['nightBlanket', 'falconer', 'astronomer'], 'somali'], [12, ['kurdishGirl', 'honeycomb', 'hedgehog'], 'malayKite']].filter((x) => csRates.includes(x[0]))) {
     if (over()) break;
